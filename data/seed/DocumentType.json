@@ -6,8 +6,8 @@
         "referenceId": "PassportPhoto"
       },
       "DeveloperName": "PassportPhoto",
-      "MasterLabel": "Passport Photo",
-      "Description": "A current color photo, passport size.",
+      "MasterLabel": "Photo of Applicant",
+      "Description": "A recent color photo of the applicant's face, passport size. Not a copy of a passport.",
       "IsActive": true,
       "Language": "en_US"
     },
