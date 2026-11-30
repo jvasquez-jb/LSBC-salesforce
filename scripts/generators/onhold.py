@@ -11,7 +11,8 @@ verified in person before it goes on (Jonathan, 30 Nov 2026). Staff tell the app
   the same holder is still On Hold.
 - <Object> Schedule: Expired On Hold Applications, nightly at 01:30 (org time): an application On Hold for 30 days or
   more is closed (an Individual Application Denied, since the applicant did not come in; a Business License Application
-  Canceled, as it has no Denied status), with the reason in Decision Reason, and the applicant's portal login is deactivated through the
+  Canceled, as it has no Denied status), with the reason in Decision Reason; its fees still Due or Partially Paid are
+  canceled, as Decide does when it refuses an application; and the applicant's portal login is deactivated through the
   Apex action PortalLoginDeactivation (a user can't be changed in the same transaction as the application, so it runs
   a moment later). For a person's application the login is the person's; for a business application, the portal login
   that submitted it. Staff reactivate by hand (Admin Guide).
@@ -188,8 +189,9 @@ def expiry_schedule(outdir, obj, label):
     api = f'{obj}ScheduleExpiredOnHoldApplications'
     f = StaffFlow(api, f'{label} Schedule: Expired On Hold Applications',
                   f'{label} Schedule: Expired On Hold Applications. Nightly at 01:30 (org time): sets to ' + EXPIRED_STATUS[obj] + ' each application that has been On Hold '
-                  'for 30 days or more without the applicant being verified in person, with the reason in Decision Reason. The application\'s '
-                  'after-save trigger then deactivates the applicant\'s portal login. Staff reactivate both by hand if needed.',
+                  'for 30 days or more without the applicant being verified in person, with the reason in Decision Reason, cancels its '
+                  'fees still Due or Partially Paid (as Decide does) and deactivates the applicant\'s portal login. Staff reactivate the '
+                  'login and the application by hand if needed; canceled fees are raised again by staff.',
                   process='AutoLaunchedFlow')
     f.formula('forB_IsExpired', 'Boolean',
               'NOT(ISBLANK({!$Record.OnHoldDate__c})) && {!$Record.OnHoldDate__c} <= TODAY() - 30',
@@ -197,7 +199,17 @@ def expiry_schedule(outdir, obj, label):
     f.decide('IsItThirtyDaysOnHold', 'Has It Been On Hold for 30 Days?', [
         ('Expired', 'Yes', [('forB_IsExpired', 'EqualTo', True)], 'CloseApplication', 'and')], None)
     f.update('CloseApplication', f'Set Status to {EXPIRED_STATUS[obj]}', obj, '$Record.Id', [
-        ('Status', EXPIRED_STATUS[obj]), ('DecisionReason__c', EXPIRED_REASON)], 'GetApplicantPortalUser')
+        ('Status', EXPIRED_STATUS[obj]), ('DecisionReason__c', EXPIRED_REASON)], 'CancelUnpaidFees')
+    # As Decide does when it refuses an application: fees no longer owed. An update that matches nothing doesn't fault.
+    f.el['recordUpdates'].append(
+        f'<recordUpdates><name>CancelUnpaidFees</name><description>The application is {EXPIRED_STATUS[obj].lower()}, so its fees '
+        'still Due or Partially Paid are canceled: they are no longer owed.</description><label>Set Unpaid Fees to Canceled</label>'
+        f'{LOC}{conn("GetApplicantPortalUser")}<filterLogic>1 AND (2 OR 3)</filterLogic>'
+        '<filters><field>ParentRecordId</field><operator>EqualTo</operator><value><elementReference>$Record.Id</elementReference></value></filters>'
+        '<filters><field>Status</field><operator>EqualTo</operator><value><stringValue>DUE</stringValue></value></filters>'
+        '<filters><field>Status</field><operator>EqualTo</operator><value><stringValue>PARTIALLY_PAID</stringValue></value></filters>'
+        '<inputAssignments><field>Status</field><value><stringValue>CANCELED</stringValue></value></inputAssignments>'
+        '<object>RegulatoryTrxnFee</object></recordUpdates>')
     # A person's application: the person's portal login. A business application: the portal login that submitted it.
     user_filters = ([('AccountId', 'EqualTo', '=$Record.AccountId')] if obj == 'IndividualApplication' else
                     [('Id', 'EqualTo', '=$Record.CreatedById'), ('ContactId', 'IsNull', False)])
