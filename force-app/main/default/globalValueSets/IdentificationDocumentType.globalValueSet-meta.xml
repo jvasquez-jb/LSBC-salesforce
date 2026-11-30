@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>DriversLicenseOrStateId</fullName>
+        <default>false</default>
+        <label>Driver&apos;s License or State ID</label>
+    </customValue>
+    <customValue>
+        <fullName>Passport</fullName>
+        <default>false</default>
+        <label>Passport</label>
+    </customValue>
+    <customValue>
+        <fullName>SocialSecurityCard</fullName>
+        <default>false</default>
+        <label>Social Security Card</label>
+    </customValue>
+    <customValue>
+        <fullName>MilitaryId</fullName>
+        <default>false</default>
+        <label>Military ID</label>
+    </customValue>
+    <customValue>
+        <fullName>BirthCertificate</fullName>
+        <default>false</default>
+        <label>Birth Certificate</label>
+    </customValue>
+    <description>The forms of identification an applicant can upload. Birth Certificate is offered only on student registrations (school forms).</description>
+    <masterLabel>Identification Document Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

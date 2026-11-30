@@ -450,5 +450,16 @@ Still open:
   says how long a registration lasts.
 - Self-registration is the Sign Up flow page (`/sign-up`); the template Register page (`/SelfRegister`) is unused
   and kept (Jonathan, 19 Nov 2026).
+- Demo fraud controls (30 Nov 2026, design 3.6): disclaimer label `ApplicationFraudDisclaimer` on every portal application
+  screen (`schoolforms.py`; `scripts/generators/disclaimer.py` patches the nine Apply forms and the two subflows, safe to
+  rerun after editing them); upload limit from labels `DocumentUploadMaxMegabytes`/`DocumentUploadAllowedTypes`, enforced
+  by `DocumentChecklistUploadController.checkUploadedFile`; ID is one Identification row (`IdentificationDocument`, or
+  `StudentIdentificationDocument` with Birth Certificate) whose choices save to `IdentificationDocumentType__c`. A changed
+  published template is replaced with `load_templates.py --replace <UniqueName>` (loads `<UniqueName>V2`, old one
+  Obsolete). On Hold: `scripts/generators/onhold.py` (Place On Hold, Release Hold, the 30-day schedules); the portal login
+  is deactivated by Apex `PortalLoginDeactivation` (future), because the application triggers can't take a Run
+  Asynchronously path (formula start conditions). Status value On Hold is added in Setup (both objects, 30 Nov 2026). After 30 days On Hold an Individual Application is Denied (Jonathan: they failed to come in), a Business License Application Canceled. A student's Identification must include one choice that shows the date of birth (not only the Social Security card).
+  Generative AI is not provisioned in LSBC-Partial (no Prompt Builder; Jonathan holds `PublicSectorGenerativeAIPsl` and
+  `UseSetupWithAgentforce`; the Agentforce Platform User licence doesn't fit a Salesforce user): AI review of uploads waits.
 - Staff app LSBC Licensing: image is content asset `LSBCSeal2026` (a deploy can't add a version to an existing
   asset, so new images get a new asset), header colour `#091580`.

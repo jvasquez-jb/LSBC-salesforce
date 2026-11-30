@@ -8,6 +8,8 @@
         <members>LetterPdfSaveAction</members>
         <members>LicensePdfController</members>
         <members>LicensePdfControllerTest</members>
+        <members>PortalLoginDeactivation</members>
+        <members>PortalLoginDeactivationTest</members>
         <members>PortalUserRegistration</members>
         <members>PortalUserRegistrationTest</members>
         <name>ApexClass</name>
@@ -124,14 +126,19 @@
         <members>BusinessLicenseApplication.CertifiedName__c</members>
         <members>BusinessLicenseApplication.DecisionReason__c</members>
         <members>BusinessLicenseApplication.DirectionsToLocation__c</members>
+        <members>BusinessLicenseApplication.InPersonVerifiedBy__c</members>
+        <members>BusinessLicenseApplication.InPersonVerifiedDate__c</members>
         <members>BusinessLicenseApplication.IsCertified__c</members>
         <members>BusinessLicenseApplication.IsPremisesLeased__c</members>
         <members>BusinessLicenseApplication.LicenseTypeId</members>
+        <members>BusinessLicenseApplication.OnHoldDate__c</members>
+        <members>BusinessLicenseApplication.OnHoldReason__c</members>
         <members>BusinessLicenseApplication.PaymentDate</members>
         <members>BusinessLicenseApplication.PrimaryOwnerId</members>
         <members>BusinessLicenseApplication.RequestedOpeningDate__c</members>
         <members>BusinessLicenseApplication.ReturnReason__c</members>
         <members>BusinessLicenseApplication.Status</members>
+        <members>BusinessLicenseApplication.StatusBeforeHold__c</members>
         <members>BusinessLicenseApplication.WasReturned</members>
         <members>Case.AccountId</members>
         <members>Case.AddressChangeAppliedDate__c</members>
@@ -170,6 +177,7 @@
         <members>DocumentChecklistItem.Comments</members>
         <members>DocumentChecklistItem.DocumentTypeId</members>
         <members>DocumentChecklistItem.DocumentTypeName__c</members>
+        <members>DocumentChecklistItem.IdentificationDocumentType__c</members>
         <members>DocumentChecklistItem.IsAccepted</members>
         <members>DocumentChecklistItem.IsSentToBoard__c</members>
         <members>DocumentChecklistItem.Name</members>
@@ -211,6 +219,8 @@
         <members>IndividualApplication.FelonyConviction__c</members>
         <members>IndividualApplication.FridayHours__c</members>
         <members>IndividualApplication.HasNonTransferableLicenseType__c</members>
+        <members>IndividualApplication.InPersonVerifiedBy__c</members>
+        <members>IndividualApplication.InPersonVerifiedDate__c</members>
         <members>IndividualApplication.InitiallyLicensedName__c</members>
         <members>IndividualApplication.IsCertified__c</members>
         <members>IndividualApplication.IsLouisianaResident__c</members>
@@ -219,6 +229,8 @@
         <members>IndividualApplication.LicenseTypeId</members>
         <members>IndividualApplication.MondayHours__c</members>
         <members>IndividualApplication.NoShowFeeAcknowledged__c</members>
+        <members>IndividualApplication.OnHoldDate__c</members>
+        <members>IndividualApplication.OnHoldReason__c</members>
         <members>IndividualApplication.OriginatingState__c</members>
         <members>IndividualApplication.PaymentDate</members>
         <members>IndividualApplication.PreviouslyEnrolledInLouisiana__c</members>
@@ -228,6 +240,7 @@
         <members>IndividualApplication.ReturnReason__c</members>
         <members>IndividualApplication.SaturdayHours__c</members>
         <members>IndividualApplication.Status</members>
+        <members>IndividualApplication.StatusBeforeHold__c</members>
         <members>IndividualApplication.SundayHours__c</members>
         <members>IndividualApplication.ThursdayHours__c</members>
         <members>IndividualApplication.TookHandsOnPractical__c</members>
@@ -392,6 +405,11 @@
         <name>CustomField</name>
     </types>
     <types>
+        <members>ApplicationFraudDisclaimer</members>
+        <members>ApplicationOnHoldMessage</members>
+        <members>DocumentUploadAllowedTypes</members>
+        <members>DocumentUploadFileLimit</members>
+        <members>DocumentUploadMaxMegabytes</members>
         <members>ElavonPaymentUrl</members>
         <members>LicenseGovernorName</members>
         <name>CustomLabel</name>
@@ -495,11 +513,13 @@
         <members>EducationAndTrainingTransferHoursCertification</members>
         <members>ExamAccommodationsDisabilityDocumentation</members>
         <members>IdentityDriversLicenseOrStateId</members>
+        <members>IdentityIdentificationDocument</members>
         <members>IdentityMilitaryId</members>
         <members>IdentityPassportPhoto</members>
         <members>IdentityProofOfAddress</members>
         <members>IdentityProofOfNameChange</members>
         <members>IdentitySocialSecurityCard</members>
+        <members>IdentityStudentIdentificationDocument</members>
         <members>LicensureCertificationOfLicensure</members>
         <members>LicensureLocalOccupationalLicense</members>
         <members>LicensureOperatorLicense</members>
@@ -566,7 +586,9 @@
     </types>
     <types>
         <members>AccreditationScheduleExpiredBonds</members>
+        <members>BusinessLicenseApplicationScheduleExpiredOnHoldApplications</members>
         <members>BusinessLicenseScheduleExpiredAndLapsedLicenses</members>
+        <members>IndividualApplicationScheduleExpiredOnHoldApplications</members>
         <members>PreliminaryApplicationReferenceScheduleExpiredDrafts</members>
         <members>RecordTriggerAccountAfterSave</members>
         <members>RecordTriggerAccountContactRelationAfterSave</members>
@@ -607,6 +629,8 @@
         <members>ScreenFlowAccreditationCEProviderList</members>
         <members>ScreenFlowBusinessLicenseApplicationDecide</members>
         <members>ScreenFlowBusinessLicenseApplicationFacility</members>
+        <members>ScreenFlowBusinessLicenseApplicationPlaceOnHold</members>
+        <members>ScreenFlowBusinessLicenseApplicationReleaseHold</members>
         <members>ScreenFlowBusinessLicenseApplicationSchool</members>
         <members>ScreenFlowBusinessLicenseApplicationShop</members>
         <members>ScreenFlowBusinessLicenseMarkPrinted</members>
@@ -621,7 +645,9 @@
         <members>ScreenFlowIndividualApplicationDecide</members>
         <members>ScreenFlowIndividualApplicationExamination</members>
         <members>ScreenFlowIndividualApplicationNewLicensure</members>
+        <members>ScreenFlowIndividualApplicationPlaceOnHold</members>
         <members>ScreenFlowIndividualApplicationReciprocity</members>
+        <members>ScreenFlowIndividualApplicationReleaseHold</members>
         <members>ScreenFlowIndividualApplicationRenewal</members>
         <members>ScreenFlowIndividualApplicationResume</members>
         <members>ScreenFlowIndividualApplicationRetake</members>
@@ -659,6 +685,7 @@
     </types>
     <types>
         <members>ApplicationReturnReason</members>
+        <members>IdentificationDocumentType</members>
         <members>Parish</members>
         <members>State</members>
         <members>YesNo</members>
@@ -840,12 +867,16 @@
         <members>Account.RecordPayment</members>
         <members>BusinessLicenseApplication.Decide</members>
         <members>BusinessLicenseApplication.GenerateLetter</members>
+        <members>BusinessLicenseApplication.PlaceOnHold</members>
+        <members>BusinessLicenseApplication.ReleaseHold</members>
         <members>BusinessLicenseApplication.UploadDocuments</members>
         <members>Case.ApplyAddressChange</members>
         <members>Case.NewViolation</members>
         <members>Case.RecordComplaint</members>
         <members>IndividualApplication.Decide</members>
         <members>IndividualApplication.GenerateLetter</members>
+        <members>IndividualApplication.PlaceOnHold</members>
+        <members>IndividualApplication.ReleaseHold</members>
         <members>IndividualApplication.UploadDocuments</members>
         <members>Payment__c.Refund</members>
         <members>RecordAlert.EndStopCode</members>
@@ -853,6 +884,7 @@
         <name>QuickAction</name>
     </types>
     <types>
+        <members>InPersonVerificationRequired</members>
         <members>NameChangeProofPending</members>
         <members>StopCode01</members>
         <members>StopCode02</members>
@@ -1211,10 +1243,14 @@
     <types>
         <members>BusinessLicense.StatusDraftOutOfStateLicense</members>
         <members>BusinessLicenseApplication.StatusFinalOnlyThroughDecide</members>
+        <members>BusinessLicenseApplication.StatusLeaveOnHoldOnlyThroughVerification</members>
+        <members>BusinessLicenseApplication.StatusOnHoldOnlyThroughPlaceOnHold</members>
         <members>DocumentChecklistItem.StatusEditOnlyThroughPrimaryItem</members>
         <members>DocumentChecklistItem.StatusEditOnlyWithAccommodationAccess</members>
         <members>Event.SubjectDescriptionEditOnlyByCreator</members>
         <members>IndividualApplication.StatusFinalOnlyThroughDecide</members>
+        <members>IndividualApplication.StatusLeaveOnHoldOnlyThroughVerification</members>
+        <members>IndividualApplication.StatusOnHoldOnlyThroughPlaceOnHold</members>
         <members>PaymentAllocation__c.FeeItemRequired</members>
         <members>Payment__c.AmountMinAppliedAmount</members>
         <members>Payment__c.RefundAmountMaxUnappliedAmount</members>

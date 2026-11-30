@@ -54,6 +54,10 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
+                <field>IdentificationDocumentType__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
                 <field>PrimaryChecklistItem__c</field>
             </layoutItems>
             <layoutItems>

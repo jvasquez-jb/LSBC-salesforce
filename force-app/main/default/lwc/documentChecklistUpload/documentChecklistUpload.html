@@ -20,6 +20,11 @@
                                 <p lwc:if={row.instruction} class="lsbc-row__instruction">{row.instruction}</p>
                                 <p class={row.statusClass}>{row.statusText}</p>
                                 <p lwc:if={row.isReturned} class="lsbc-row__returned">Board's note: {row.comments}</p>
+                                <lightning-checkbox-group lwc:if={row.asksIdentification} class="lsbc-id-choice"
+                                    name={row.id} data-id={row.id} label="Which identification are you uploading? Choose one or more."
+                                    options={row.identificationChoices} value={row.identificationTypes}
+                                    disabled={row.identificationLocked} onchange={handleIdentificationChange}>
+                                </lightning-checkbox-group>
                                 <ul lwc:if={row.hasFiles} class="lsbc-files" aria-label="Files">
                                     <template for:each={row.files} for:item="file">
                                         <li key={file.key} class="lsbc-file">
@@ -47,6 +52,8 @@
                                             label={slot.label}
                                             variant="label-hidden"
                                             record-id={slot.itemId}
+                                            accept={acceptedFormats}
+                                            disabled={row.needsIdentification}
                                             data-id={slot.itemId}
                                             onuploadfinished={handleUploadFinished}>
                                         </lightning-file-upload>

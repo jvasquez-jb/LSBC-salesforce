@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OnHoldDate__c</fullName>
+    <description>The day the application was put On Hold. If the applicant has not verified in person 30 days later, the nightly schedule cancels the application and deactivates their portal login. Cleared by Release Hold.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>The day it was put On Hold. It is canceled 30 days later unless the hold is released.</inlineHelpText>
+    <label>On Hold Date</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

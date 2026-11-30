@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IdentificationDocumentType__c</fullName>
+    <description>On the Identification checklist item: the forms of identification the applicant chose to upload, one or more. Chosen on the Documents screen before the upload box opens; Birth Certificate is offered only on student registrations.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>The identification the applicant chose to upload. Check the files match.</inlineHelpText>
+    <label>Identification Document Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>IdentificationDocumentType</valueSetName>
+    </valueSet>
+    <visibleLines>5</visibleLines>
+</CustomField>

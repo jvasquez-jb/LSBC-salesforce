@@ -34,7 +34,9 @@ F.lookup('GetStopCode', 'Get Stop Code', 'RecordAlert', [('Id', 'EqualTo', REF('
          ['Id', 'Subject', 'Description', 'IsActive', 'WhatId', 'EffectiveDate', 'RecordAlertCategoryId'], 'IsItActive', first=True, sort=None)
 F.decision('IsItActive', 'Is the Stop Code Active?', [('Active', 'Yes', [cond('GetStopCode.IsActive', 'EqualTo', BOOL(True))], 'GetNameChangeCategory', 'and')], 'AlreadyEnded')
 F.lookup('GetNameChangeCategory', 'Get Name Change Category', 'RecordAlertCategory', [('DeveloperName', 'EqualTo', STR('NameChangeProofPending'))],
-         ['Id'], 'IsItANameChange', first=True, sort=None)
+         ['Id'], 'GetVerificationCategory', first=True, sort=None)
+F.lookup('GetVerificationCategory', 'Get In-Person Verification Category', 'RecordAlertCategory',
+         [('DeveloperName', 'EqualTo', STR('InPersonVerificationRequired'))], ['Id'], 'IsItANameChange', first=True, sort=None)
 F.decision('IsItANameChange', 'Is It a Name Change?', [
     ('NameChange', 'Yes', [cond('GetStopCode.RecordAlertCategoryId', 'EqualTo', REF('GetNameChangeCategory.Id'))], 'GetPerson', 'and')], 'ConfirmEnd')
 F.lookup('GetPerson', 'Get Person', 'Account', [('Id', 'EqualTo', REF('GetStopCode.WhatId'))],
@@ -53,6 +55,12 @@ F.screen('ConfirmEnd', 'Confirm End', [
     F.display('CE_Intro', '<p><b>{!GetStopCode.Subject}</b></p><p>{!GetStopCode.Description}</p>'
               '<p>Ending the stop code lets the holder\'s licenses print again. If the system set it (for example for an unpaid fee or an expired exam), '
               'it is set again at the next check unless its cause is fixed.</p>'),
+    # In-Person Verification Required comes with an application On Hold: ending the stop code doesn't release it.
+    F.display('CE_Verification', '<p><b>This stop code doesn\'t release the application that is On Hold.</b> Once the applicant has been '
+              'verified in person, use Release Hold on the application instead: it ends this stop code too.</p>')
+    .replace('</fields>', '<visibilityRule><conditionLogic>and</conditionLogic><conditions><leftValueReference>GetStopCode.RecordAlertCategoryId'
+             '</leftValueReference><operator>EqualTo</operator><rightValue><elementReference>GetVerificationCategory.Id</elementReference>'
+             '</rightValue></conditions></visibilityRule></fields>'),
 ], 'EndStopCode', next_label='End Stop Code')
 update('EndStopCode', 'End Stop Code', 'recordId', 'RecordAlert', [
     ('IsActive', BOOL(False)), ('ValidUntilDate', REF('forDT_EndAt'))], 'Ended', 'CouldNotEndStopCode')

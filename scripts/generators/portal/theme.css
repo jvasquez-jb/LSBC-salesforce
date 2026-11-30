@@ -95,6 +95,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .lsbc-kicker { display: block; font: 500 11px/1.2 var(--lsbc-sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--lsbc-ink); margin: 0 0 10px; }
 .lsbc-button, .lsbc-button:visited { display: inline-block; background: var(--lsbc-ink); color: #FFFFFF !important; font: 500 12px/1 var(--lsbc-sans); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; padding: 16px 22px; border-radius: 0; white-space: nowrap; }
 .lsbc-button:hover, .lsbc-button:focus { background: var(--lsbc-navy); color: #FFFFFF !important; text-decoration: none; }
+/* Fraud disclaimer at the foot of every application form screen (custom label ApplicationFraudDisclaimer). */
+.lsbc-disclaimer { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--lsbc-rule); color: var(--lsbc-grey); font: 400 12px/1.5 var(--lsbc-sans); }
 
 /* Topic circles (Architectural Digest) */
 .lsbc-circles { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px 48px; padding: 64px 0 56px; }

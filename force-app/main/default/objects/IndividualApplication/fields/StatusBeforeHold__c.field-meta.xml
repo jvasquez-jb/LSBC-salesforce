@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>StatusBeforeHold__c</fullName>
+    <description>The status the application had when it was put On Hold. Release Hold puts it back; blank means In Review.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>The status Release Hold returns the application to.</inlineHelpText>
+    <label>Status Before Hold</label>
+    <length>40</length><required>false</required><unique>false</unique>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+</CustomField>

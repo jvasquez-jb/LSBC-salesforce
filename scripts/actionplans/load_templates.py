@@ -13,7 +13,13 @@ Source: data/actionPlanTemplates/DocumentChecklists.csv, one row per checklist i
 in the Sent to the Board category: the subflow then ticks the item's Sent to the Board box and files it under its
 document type's usual category.
 
+To change a published template from the CSV (a published template can't be edited), name it in --replace: the script
+loads it as a new template with the same Name and a Unique Name ending V2, V3, ..., publishes it and sets the old
+template's published versions to Obsolete. The checklist subflow matches a template by Unique Name or Name and reads
+only Final versions, so the new one takes over; checklists already made keep their items.
+
 Run from the repo root: python3 -I scripts/actionplans/load_templates.py [--target-org <alias>] [--dry-run]
+    [--replace <TemplateUniqueName>,<TemplateUniqueName>]
 """
 import csv, json, subprocess, sys, urllib.parse, urllib.request
 from collections import OrderedDict
@@ -22,6 +28,7 @@ API = 'v66.0'
 args = sys.argv[1:]
 org = args[args.index('--target-org') + 1] if '--target-org' in args else None
 dry = '--dry-run' in args
+replace = set(args[args.index('--replace') + 1].split(',')) if '--replace' in args else set()
 
 cmd = ['sf', 'org', 'display', '--json'] + (['--target-org', org] if org else [])
 info = json.loads(subprocess.run(cmd, capture_output=True, text=True).stdout)['result']
@@ -68,12 +75,25 @@ missing = sorted({r['DocumentType'] for rows in templates.values() for r in rows
 if missing:
     sys.exit(f'Document types not in the org (load data/seed/DocumentType.json first): {missing}')
 
-existing = {r['UniqueName'] for r in query('SELECT UniqueName FROM ActionPlanTemplate')}
-for un, rows in templates.items():
-    if un in existing:
-        print(f'{un}: exists, left alone')
+unknown = replace - set(templates)
+if unknown:
+    sys.exit(f'--replace names templates not in the CSV: {sorted(unknown)}')
+all_templates = query('SELECT Id, UniqueName, Name FROM ActionPlanTemplate')
+existing = {r['UniqueName'] for r in all_templates}
+for csv_un, rows in templates.items():
+    un, old = csv_un, []
+    if csv_un in existing and csv_un not in replace:
+        print(f'{csv_un}: exists, left alone')
         continue
-    print(f'{un}: creating with {len(rows)} items' + (' (dry run)' if dry else ''))
+    if csv_un in replace:
+        # The old templates: this Unique Name and earlier replacements of it (V2, V3, ...).
+        old = [r['Id'] for r in all_templates if r['UniqueName'] == csv_un or
+               (r['UniqueName'].startswith(csv_un + 'V') and r['UniqueName'][len(csv_un) + 1:].isdigit())]
+        n = 2
+        while f'{csv_un}V{n}' in existing:
+            n += 1
+        un = f'{csv_un}V{n}'
+    print(f'{un}: creating with {len(rows)} items' + (f', replacing {len(old)} template(s)' if old else '') + (' (dry run)' if dry else ''))
     if dry:
         continue
     first = rows[0]
@@ -100,4 +120,8 @@ for un, rows in templates.items():
                                'ValueLiteral': v})
     create(values)
     call('PATCH', f'/services/data/{API}/sobjects/ActionPlanTemplateVersion/{vid}', {'Status': 'Final'})
+    if old:
+        ids = "','".join(old)
+        for v in query(f"SELECT Id FROM ActionPlanTemplateVersion WHERE ActionPlanTemplateId IN ('{ids}') AND Status = 'Final'"):
+            call('PATCH', f'/services/data/{API}/sobjects/ActionPlanTemplateVersion/{v["Id"]}', {'Status': 'Obsolete'})
 print('done')

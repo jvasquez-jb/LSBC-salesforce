@@ -14,6 +14,28 @@
     {
       "attributes": {
         "type": "DocumentType",
+        "referenceId": "IdentificationDocument"
+      },
+      "DeveloperName": "IdentificationDocument",
+      "MasterLabel": "Identification",
+      "Description": "One or more forms of identification the applicant chooses: driver's license or state ID, passport, Social Security card or military ID (birth certificate for students).",
+      "IsActive": true,
+      "Language": "en_US"
+    },
+    {
+      "attributes": {
+        "type": "DocumentType",
+        "referenceId": "StudentIdentificationDocument"
+      },
+      "DeveloperName": "StudentIdentificationDocument",
+      "MasterLabel": "Student Identification",
+      "Description": "One or more forms of identification for a student the school chooses: birth certificate, driver's license or state ID, passport, Social Security card or military ID.",
+      "IsActive": true,
+      "Language": "en_US"
+    },
+    {
+      "attributes": {
+        "type": "DocumentType",
         "referenceId": "DriversLicenseOrStateId"
       },
       "DeveloperName": "DriversLicenseOrStateId",

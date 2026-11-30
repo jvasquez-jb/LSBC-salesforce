@@ -21,6 +21,7 @@ INDIVIDUAL = [
     ('Submitted', 'New from the portal or from staff intake. Check the applicant, the Checklist tab and the Fees tab, then move it to Application Accepted.'),
     ('Application Accepted', 'Being worked. Accept or return each document on the Checklist tab and check the fees, then move it to In Review.'),
     ('In Review', 'Documents and fees are being checked. When every required document is accepted and the fees are paid, approve or deny with <b>Decide</b>.'),
+    ('On Hold', 'Set only by <b>Place On Hold</b> when a document is in doubt: the applicant must be verified in person. Use <b>Release Hold</b> once they have been; after 30 days the application is closed automatically. The Path refuses it.'),
     ('Approved', DECIDE),
     ('Denied', REFUSE),
 ]
@@ -29,6 +30,7 @@ BUSINESS = [
     ('Application Accepted', 'Being worked. Accept or return each document on the Checklist tab and check the fees, then move it to In Review.'),
     ('In Review', 'Documents and fees are being checked. Move it to Inspection Phase when the premises are ready to inspect.'),
     ('Inspection Phase', 'The inspector visits the premises. When the inspection passes, approve with <b>Decide</b>.'),
+    ('On Hold', 'Set only by <b>Place On Hold</b> when a document is in doubt: the applicant must be verified in person. Use <b>Release Hold</b> once they have been; after 30 days the application is closed automatically. The Path refuses it.'),
     ('Approved', DECIDE),
     ('Approved with Conditions', 'Not set by Decide today. Approve with <b>Decide</b>; ask an administrator if conditions must be recorded.'),
     ('Canceled', REFUSE),

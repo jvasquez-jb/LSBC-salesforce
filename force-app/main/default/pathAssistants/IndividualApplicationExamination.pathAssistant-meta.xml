@@ -17,6 +17,10 @@
         <picklistValueName>In Review</picklistValueName>
     </pathAssistantSteps>
     <pathAssistantSteps>
+        <info>&lt;p&gt;Set only by &lt;b&gt;Place On Hold&lt;/b&gt; when a document is in doubt: the applicant must be verified in person. Use &lt;b&gt;Release Hold&lt;/b&gt; once they have been; after 30 days the application is closed automatically. The Path refuses it.&lt;/p&gt;</info>
+        <picklistValueName>On Hold</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
         <info>&lt;p&gt;Set only by &lt;b&gt;Decide&lt;/b&gt; at the top of the page, which also issues the license and its number. The Path refuses it.&lt;/p&gt;</info>
         <picklistValueName>Approved</picklistValueName>
     </pathAssistantSteps>

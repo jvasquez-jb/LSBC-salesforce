@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>StatusLeaveOnHoldOnlyThroughVerification</fullName>
+    <active>true</active>
+    <description>An application On Hold moves on only through Release Hold, after the applicant is verified in person (it sets In Person Verified Date in the same save), or when it is denied or canceled.</description>
+    <errorConditionFormula>AND(
+    ISCHANGED(Status),
+    ISPICKVAL(PRIORVALUE(Status), &quot;On Hold&quot;),
+    NOT(ISCHANGED(InPersonVerifiedDate__c)),
+    NOT(ISPICKVAL(Status, &quot;Denied&quot;)),
+    NOT(ISPICKVAL(Status, &quot;Canceled&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage>This application is On Hold until the applicant is verified in person. Use Release Hold at the top of the page once they have been verified.</errorMessage>
+</ValidationRule>

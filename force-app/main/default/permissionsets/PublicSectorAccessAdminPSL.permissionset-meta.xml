@@ -2,6 +2,56 @@
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <description>Enables user access to all Public Sector objects and features.</description>
     <fieldPermissions>
+        <editable>true</editable>
+        <field>BusinessLicenseApplication.InPersonVerifiedBy__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>BusinessLicenseApplication.InPersonVerifiedDate__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>BusinessLicenseApplication.OnHoldDate__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>BusinessLicenseApplication.OnHoldReason__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>BusinessLicenseApplication.StatusBeforeHold__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>IndividualApplication.InPersonVerifiedBy__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>IndividualApplication.InPersonVerifiedDate__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>IndividualApplication.OnHoldDate__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>IndividualApplication.OnHoldReason__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>IndividualApplication.StatusBeforeHold__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>false</editable>
         <field>PersonExamination.AttemptOrder__c</field>
         <readable>true</readable>
@@ -404,6 +454,11 @@
     <fieldPermissions>
         <editable>false</editable>
         <field>DocumentChecklistItem.DocumentTypeName__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>DocumentChecklistItem.IdentificationDocumentType__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -977,6 +1032,22 @@
     <flowAccesses>
         <enabled>true</enabled>
         <flow>ScreenFlowRegulatoryTransactionFeeItemChangeYear</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>ScreenFlowBusinessLicenseApplicationPlaceOnHold</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>ScreenFlowBusinessLicenseApplicationReleaseHold</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>ScreenFlowIndividualApplicationPlaceOnHold</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>ScreenFlowIndividualApplicationReleaseHold</flow>
     </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Public Sector Access - Admin</label>

@@ -216,4 +216,136 @@ private class DocumentChecklistUploadControllerTest {
             Assert.isTrue(e.getMessage().contains('already been accepted'), e.getMessage());
         }
     }
+
+    private static Id attachFile(Id itemId, String fileName) {
+        ContentVersion v = new ContentVersion(Title = fileName, PathOnClient = fileName, VersionData = Blob.valueOf('x'),
+            FirstPublishLocationId = itemId);
+        insert v;
+        return [SELECT ContentDocumentId FROM ContentVersion WHERE Id = :v.Id].ContentDocumentId;
+    }
+
+    @isTest
+    static void aFileOfAnAcceptedTypeWithinTheSizeLimitIsKept() {
+        IndividualApplication app = application();
+        DocumentChecklistItem photo = item(app.Id, 'New');
+        Id doc = attachFile(photo.Id, 'license.pdf');
+
+        Test.startTest();
+        DocumentChecklistUploadController.checkUploadedFile(photo.Id, doc);
+        Test.stopTest();
+
+        Assert.areEqual(1, linkCount(photo.Id, doc), 'An accepted file stays on the item');
+    }
+
+    @isTest
+    static void aFileOfATypeNotAcceptedIsDeletedWithAMessage() {
+        IndividualApplication app = application();
+        DocumentChecklistItem photo = item(app.Id, 'New');
+        Id doc = attachFile(photo.Id, 'license.exe');
+
+        String message;
+        Test.startTest();
+        try {
+            DocumentChecklistUploadController.checkUploadedFile(photo.Id, doc);
+        } catch (AuraHandledException e) {
+            message = e.getMessage();
+        }
+        Test.stopTest();
+
+        Assert.isTrue(message != null && message.contains('not accepted'), 'The person is told why: ' + message);
+        Assert.areEqual(0, [SELECT COUNT() FROM ContentDocument WHERE Id = :doc], 'The file is deleted');
+    }
+
+    @isTest
+    static void theSizeAndTypeRulesFollowTheLabels() {
+        Decimal maxMb = Decimal.valueOf(System.Label.DocumentUploadMaxMegabytes.trim());
+        Integer justOver = Integer.valueOf(maxMb * 1024 * 1024) + 1;
+        Assert.isNull(DocumentChecklistUploadController.uploadProblem('PDF', 1000), 'Extensions are compared ignoring case');
+        Assert.isNotNull(DocumentChecklistUploadController.uploadProblem('pdf', justOver), 'A file over the maximum is refused');
+        Assert.isNotNull(DocumentChecklistUploadController.uploadProblem(null, 1000), 'A file with no extension is refused');
+    }
+
+    private static DocumentChecklistItem identificationItem(Id appId, String documentType) {
+        DocumentCategory identity = [SELECT Id FROM DocumentCategory WHERE DeveloperName = 'Identity'];
+        DocumentType t = [SELECT Id FROM DocumentType WHERE DeveloperName = :documentType];
+        DocumentChecklistItem d = new DocumentChecklistItem(Name = 'Identification', ParentRecordId = appId,
+            DocumentCategoryId = identity.Id, DocumentTypeId = t.Id, Status = 'New', IsRequired = true);
+        insert d;
+        return d;
+    }
+
+    private static List<String> values(List<DocumentChecklistUploadController.Choice> choices) {
+        List<String> v = new List<String>();
+        for (DocumentChecklistUploadController.Choice c : choices) v.add(c.value);
+        return v;
+    }
+
+    @isTest
+    static void anIdentificationRowOffersItsChoicesAndOnlyAStudentsOffersABirthCertificate() {
+        IndividualApplication app = application();
+        DocumentChecklistItem adult = identificationItem(app.Id, 'IdentificationDocument');
+        DocumentChecklistItem student = identificationItem(app.Id, 'StudentIdentificationDocument');
+        DocumentChecklistItem photo = item(app.Id, 'New');
+
+        List<DocumentChecklistUploadController.Item> items = DocumentChecklistUploadController.getItems(app.Id, null, null);
+
+        List<String> adultChoices = values(find(items, adult.Id).identificationChoices);
+        List<String> studentChoices = values(find(items, student.Id).identificationChoices);
+        Assert.isTrue(adultChoices.contains('Passport') && !adultChoices.contains('BirthCertificate'), 'Adults: ' + adultChoices);
+        Assert.isTrue(studentChoices.contains('BirthCertificate'), 'Students may use a birth certificate: ' + studentChoices);
+        Assert.isTrue(find(items, photo.Id).identificationChoices.isEmpty(), 'Other rows ask nothing');
+    }
+
+    @isTest
+    static void choosingMoreThanOneIdentificationIsSaved() {
+        IndividualApplication app = application();
+        DocumentChecklistItem id = identificationItem(app.Id, 'IdentificationDocument');
+
+        Test.startTest();
+        DocumentChecklistUploadController.setIdentificationTypes(id.Id, new List<String>{ 'Passport', 'MilitaryId' });
+        Test.stopTest();
+
+        String saved = [SELECT IdentificationDocumentType__c FROM DocumentChecklistItem WHERE Id = :id.Id].IdentificationDocumentType__c;
+        Assert.isTrue(saved.contains('Passport') && saved.contains('MilitaryId'), 'Both choices are kept: ' + saved);
+    }
+
+    @isTest
+    static void aBirthCertificateIsRefusedOutsideStudentRegistrationAndTheLastChoiceStaysWhileAFileIsThere() {
+        IndividualApplication app = application();
+        DocumentChecklistItem id = identificationItem(app.Id, 'IdentificationDocument');
+        String refused;
+        try {
+            DocumentChecklistUploadController.setIdentificationTypes(id.Id, new List<String>{ 'BirthCertificate' });
+        } catch (AuraHandledException e) {
+            refused = e.getMessage();
+        }
+        Assert.isNotNull(refused, 'A birth certificate is not offered to adults');
+
+        DocumentChecklistUploadController.setIdentificationTypes(id.Id, new List<String>{ 'Passport' });
+        attach(id.Id, 'passport', null);
+        String kept;
+        try {
+            DocumentChecklistUploadController.setIdentificationTypes(id.Id, new List<String>());
+        } catch (AuraHandledException e) {
+            kept = e.getMessage();
+        }
+        Assert.isNotNull(kept, 'With a file uploaded, at least one form of identification stays chosen');
+    }
+
+    @isTest
+    static void aStudentsIdentificationMustShowTheirDateOfBirth() {
+        IndividualApplication app = application();
+        DocumentChecklistItem id = identificationItem(app.Id, 'StudentIdentificationDocument');
+        String refused;
+        try {
+            DocumentChecklistUploadController.setIdentificationTypes(id.Id, new List<String>{ 'SocialSecurityCard' });
+        } catch (AuraHandledException e) {
+            refused = e.getMessage();
+        }
+        Assert.isTrue(refused != null && refused.contains('date of birth'), 'A Social Security card alone is refused: ' + refused);
+
+        DocumentChecklistUploadController.setIdentificationTypes(id.Id, new List<String>{ 'SocialSecurityCard', 'BirthCertificate' });
+        String saved = [SELECT IdentificationDocumentType__c FROM DocumentChecklistItem WHERE Id = :id.Id].IdentificationDocumentType__c;
+        Assert.isTrue(saved.contains('BirthCertificate'), 'With a birth certificate it is accepted: ' + saved);
+    }
 }

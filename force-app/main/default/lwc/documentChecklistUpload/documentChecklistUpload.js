@@ -3,6 +3,9 @@ import { FlowAttributeChangeEvent } from 'lightning/flowSupport';
 import getItems from '@salesforce/apex/DocumentChecklistUploadController.getItems';
 import addFileSlot from '@salesforce/apex/DocumentChecklistUploadController.addFileSlot';
 import removeFile from '@salesforce/apex/DocumentChecklistUploadController.removeFile';
+import checkUploadedFile from '@salesforce/apex/DocumentChecklistUploadController.checkUploadedFile';
+import setIdentificationTypes from '@salesforce/apex/DocumentChecklistUploadController.setIdentificationTypes';
+import ALLOWED_TYPES from '@salesforce/label/c.DocumentUploadAllowedTypes';
 
 // Display wording for each checklist status. Only presentation: the flow owns every status change.
 const STATUS_TEXT = {
@@ -25,6 +28,9 @@ export default class DocumentChecklistUpload extends LightningElement {
     @api uploadedItemIds = [];
     // Staff entering a paper application can upload documents that are sent to the Board. Off on the portal.
     @api allowSentToBoard = false;
+
+    // The file types the picker offers (custom label DocumentUploadAllowedTypes); the server checks them again.
+    acceptedFormats = ALLOWED_TYPES.split(',').map((t) => '.' + t.trim().toLowerCase());
 
     @track groups = [];
     loading = true;
@@ -155,15 +161,27 @@ export default class DocumentChecklistUpload extends LightningElement {
             slots,
             hasSlots: slots.length > 0,
             // Add another file: offered once the row holds a file, while no empty extra box is already showing.
-            canAddFile: item.canAddFile && !slots.some((s) => s.isExtra)
+            canAddFile: item.canAddFile && !slots.some((s) => s.isExtra),
+            // Identification rows: the upload box opens once at least one form of identification is chosen.
+            asksIdentification: (item.identificationChoices || []).length > 0,
+            needsIdentification: (item.identificationChoices || []).length > 0 && !(item.identificationTypes || []).length,
+            identificationLocked: !OPEN.has(item.status) && item.status !== 'Pending'
         };
     }
 
-    handleUploadFinished(event) {
+    // The server checks the file against the upload limit and deletes it if it breaks it; only a file it keeps counts
+    // as uploaded.
+    async handleUploadFinished(event) {
+        const itemId = event.target.dataset.id;
+        const file = (event.detail.files || [])[0];
         const ids = new Set(this.uploadedItemIds || []);
-        ids.add(event.target.dataset.id);
-        this.setUploaded(ids);
-        this.load();
+        ids.add(itemId);
+        await this.run(() => checkUploadedFile({ itemId, contentDocumentId: file && file.documentId }), ids);
+    }
+
+    async handleIdentificationChange(event) {
+        const itemId = event.target.dataset.id;
+        await this.run(() => setIdentificationTypes({ itemId, types: event.detail.value }));
     }
 
     async handleAddFile(event) {

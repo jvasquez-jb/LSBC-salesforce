@@ -16,4 +16,44 @@
         <shortDescription>Elavon Payment URL</shortDescription>
         <value>https://www.lsbc.louisiana.gov</value>
     </labels>
+    <labels>
+        <fullName>ApplicationFraudDisclaimer</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application Fraud Disclaimer</shortDescription>
+        <value>Providing false or misleading information, or submitting altered or fraudulent documents, may result in denial of this application, revocation of any license or permit issued, and referral for prosecution under Louisiana law.</value>
+    </labels>
+    <labels>
+        <fullName>DocumentUploadFileLimit</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document Upload File Limit</shortDescription>
+        <value>Upload PDF, JPG or PNG files. Each file must be 25 MB or smaller.</value>
+    </labels>
+    <labels>
+        <fullName>DocumentUploadMaxMegabytes</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document Upload Max Megabytes</shortDescription>
+        <value>25</value>
+    </labels>
+    <labels>
+        <fullName>DocumentUploadAllowedTypes</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document Upload Allowed Types</shortDescription>
+        <value>pdf,jpg,jpeg,png</value>
+    </labels>
+    <labels>
+        <fullName>ApplicationOnHoldMessage</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application On Hold Message</shortDescription>
+        <value>Please visit the Board office with your original identification within 30 days to continue this application.</value>
+    </labels>
 </CustomLabels>

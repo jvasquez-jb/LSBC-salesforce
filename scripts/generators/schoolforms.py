@@ -39,8 +39,9 @@ LOC = '<locationX>0</locationX><locationY>0</locationY>'
 
 
 class Flow:
-    def __init__(self, api, label, desc, process='Flow'):
+    def __init__(self, api, label, desc, process='Flow', disclaimer=True):
         self.api, self.label, self.desc, self.process = api, label, desc, process
+        self.disclaimer = disclaimer  # forms show the fraud disclaimer at the foot of every screen; lists don't
         self.el = {k: [] for k in ORDER}
         self.first = None
 
@@ -134,8 +135,11 @@ class Flow:
         x = (f'<screens><name>{name}</name><label>{e(label)}</label>{LOC}<allowBack>{"true" if back else "false"}</allowBack>'
              f'<allowFinish>{"false" if last and back else "true"}</allowFinish><allowPause>{"true" if pause else "false"}</allowPause>{conn(nxt)}')
         x += ''.join(fields)
+        prefix = fields[0].split('<name>')[1].split('_')[0]
         if last:
-            x += display(fields[0].split('<name>')[1].split('_')[0] + '_BackToMyApplications', BACK_TO_MY_APPLICATIONS)
+            x += display(prefix + '_BackToMyApplications', BACK_TO_MY_APPLICATIONS)
+        if self.disclaimer:
+            x += display(prefix + '_FraudDisclaimer' + name, FRAUD_DISCLAIMER)
         if next_label:
             x += f'<nextOrFinishButtonLabel>{e(next_label)}</nextOrFinishButtonLabel>'
         if pause:
@@ -167,6 +171,11 @@ PAUSED_TEXT = ('<p><b>Your application is saved.</b></p><p>To pick it up where y
 # theme CSS), opening My Applications in the same tab (a link in a flow opens a new tab unless the target is set).
 BACK_TO_MY_APPLICATIONS = ('<p><a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status">'
                            'Back to My Applications</a></p>')
+
+
+# The fraud disclaimer every application form screen ends with. The wording is the custom label, so the Board's
+# approved text replaces the sample without regenerating the forms.
+FRAUD_DISCLAIMER = '<p class="lsbc-disclaimer">{!$Label.ApplicationFraudDisclaimer}</p>'
 
 
 # ---- screen field helpers ----
@@ -1087,7 +1096,7 @@ def my_school(outdir):
     f = Flow('ScreenFlowAccountMySchool', 'My School',
              'Screen Flow: Account My School. The School Administrator\'s home on the portal: the school\'s licenses, its students '
              '(Student Registration applications on the school\'s course offerings, with status) and links to the school forms. '
-             'Read only; runs in system context, showing only the schools the signed-in person administers.')
+             'Read only; runs in system context, showing only the schools the signed-in person administers.', disclaimer=False)
     school_start(f, 'My School', 'GetSchool')
     f.screen('ChooseSchool', 'My School', [radio('CS_School', 'School', ['choice_Schools'])], 'GetSchool', back=False, pause=False)
     f.lookup('GetSchool', 'Get School', 'Account', [('Id', 'EqualTo', '=CS_School')], ['Id', 'Name', 'LastInstructorRosterQuarter__c'], 'GetLicenses', first=True)
@@ -1129,7 +1138,7 @@ def my_businesses(outdir):
     f = Flow('ScreenFlowAccountMyBusinesses', 'My Businesses',
              'Screen Flow: Account My Businesses. A portal page for owners and managers: the businesses the signed-in person is '
              'related to as Owner or Manager, with their licenses, open business applications and violations. Read only; runs in '
-             'system context and shows only those businesses.')
+             'system context and shows only those businesses.', disclaimer=False)
     f.lookup('GetRunningUser', 'Get Running User', 'User', [('Id', 'EqualTo', '=$User.Id')], ['Id', 'ContactId'], 'GetRelationships', first=True)
     f.lookup('GetRelationships', 'Get Business Relationships', 'AccountContactRelation', [
         ('ContactId', 'EqualTo', '=GetRunningUser.ContactId'), ('IsActive', 'EqualTo', True)], ['Id', 'AccountId', 'Roles'], 'LoopThroughRelationships', sort='Id')

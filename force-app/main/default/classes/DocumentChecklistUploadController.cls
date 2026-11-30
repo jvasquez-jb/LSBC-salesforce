@@ -19,6 +19,21 @@ public with sharing class DocumentChecklistUploadController {
 
     private static final Set<String> OPEN_STATUSES = new Set<String>{ 'New', 'Pending', 'Rejected' };
 
+    // The Identification rows: the applicant chooses which forms of identification they upload (one or more) before
+    // the upload box opens. Only a student's identification offers a birth certificate.
+    private static final String ADULT_ID = 'IdentificationDocument';
+    private static final String STUDENT_ID = 'StudentIdentificationDocument';
+    private static final String BIRTH_CERTIFICATE = 'BirthCertificate';
+    // A student's identification must prove their age: at least one choice other than the Social Security card,
+    // which shows no date of birth (Jonathan, 30 Nov 2026).
+    private static final String SOCIAL_SECURITY_CARD = 'SocialSecurityCard';
+
+    public class Choice {
+        @AuraEnabled public String label;
+        @AuraEnabled public String value;
+        Choice(String label, String value) { this.label = label; this.value = value; }
+    }
+
     public class FileInfo {
         @AuraEnabled public Id contentDocumentId;
         @AuraEnabled public String name;
@@ -43,6 +58,9 @@ public with sharing class DocumentChecklistUploadController {
         // True when the item holds a file staff haven't seen: any file on a New item, or on a returned item a file added
         // after it was returned (the returned file stays on the item until the applicant replaces it).
         @AuraEnabled public Boolean hasNewFile = false;
+        // On an Identification row: the forms of identification offered, and those chosen. Empty on other rows.
+        @AuraEnabled public List<Choice> identificationChoices = new List<Choice>();
+        @AuraEnabled public List<String> identificationTypes = new List<String>();
     }
 
     /**
@@ -58,7 +76,8 @@ public with sharing class DocumentChecklistUploadController {
         Map<Id, Datetime> changed = new Map<Id, Datetime>();
         for (DocumentChecklistItem d : [
                 SELECT Id, Name, Instruction, IsRequired, Status, Comments, IsSentToBoard__c, PrimaryChecklistItem__c,
-                       LastModifiedDate, DocumentCategory.DeveloperName, DocumentCategory.MasterLabel
+                       LastModifiedDate, DocumentCategory.DeveloperName, DocumentCategory.MasterLabel,
+                       DocumentType.DeveloperName, IdentificationDocumentType__c
                 FROM DocumentChecklistItem
                 WHERE ParentRecordId = :applicationId
                 ORDER BY CreatedDate, Name]) {
@@ -75,6 +94,12 @@ public with sharing class DocumentChecklistUploadController {
             i.isSentToBoard = d.IsSentToBoard__c;
             i.primaryItemId = toId(d.PrimaryChecklistItem__c);
             i.category = d.DocumentCategory?.MasterLabel == null ? 'Other Documents' : d.DocumentCategory.MasterLabel;
+            if (i.primaryItemId == null) {
+                i.identificationChoices = identificationChoices(d.DocumentType?.DeveloperName);
+                if (!i.identificationChoices.isEmpty() && String.isNotBlank(d.IdentificationDocumentType__c)) {
+                    i.identificationTypes = d.IdentificationDocumentType__c.split(';');
+                }
+            }
             items.put(i.id, i);
             changed.put(i.id, d.LastModifiedDate);
         }
@@ -175,11 +200,88 @@ public with sharing class DocumentChecklistUploadController {
         }
     }
 
+    /**
+     * Checks a file just uploaded to a checklist item against the upload limit: the file types in custom label
+     * DocumentUploadAllowedTypes and the size in DocumentUploadMaxMegabytes (the screen states both through
+     * DocumentUploadFileLimit). A file that breaks the limit is deleted and the person is told why, so it never counts
+     * as uploaded. The file picker already offers only the allowed types; this catches anything that gets past it.
+     */
+    @AuraEnabled
+    public static void checkUploadedFile(Id itemId, Id contentDocumentId) {
+        DocumentChecklistItem item = visibleItem(itemId);
+        FileAccess files = new FileAccess();
+        ContentDocumentLink link = files.link(item.Id, contentDocumentId);
+        if (link == null) return;
+        ContentDocument doc = [SELECT Id, Title, FileExtension, ContentSize FROM ContentDocument WHERE Id = :contentDocumentId];
+        String problem = uploadProblem(doc.FileExtension, doc.ContentSize);
+        if (problem == null) return;
+        files.deleteLink(link);
+        files.deleteDocument(contentDocumentId);
+        throw error('"' + doc.Title + '" was not uploaded: ' + problem + ' ' + System.Label.DocumentUploadFileLimit);
+    }
+
+    /**
+     * Saves which forms of identification the applicant is uploading on an Identification row. At least one stays
+     * chosen once the row holds a file.
+     */
+    @AuraEnabled
+    public static void setIdentificationTypes(Id itemId, List<String> types) {
+        DocumentChecklistItem item = visibleItem(itemId);
+        List<Choice> offered = identificationChoices(item.DocumentType?.DeveloperName);
+        if (offered.isEmpty()) throw error('This document does not ask which identification you are uploading.');
+        if (!OPEN_STATUSES.contains(item.Status)) throw error('This document has already been accepted, so it can\'t be changed.');
+        Set<String> allowed = new Set<String>();
+        for (Choice c : offered) allowed.add(c.value);
+        List<String> chosen = new List<String>();
+        for (String t : types == null ? new List<String>() : types) {
+            if (!allowed.contains(t)) throw error('That form of identification is not accepted here.');
+            if (!chosen.contains(t)) chosen.add(t);
+        }
+        if (item.DocumentType?.DeveloperName == STUDENT_ID && !chosen.isEmpty() && !showsDateOfBirth(chosen)) {
+            throw error('Choose at least one that shows the student\'s date of birth: a birth certificate, driver\'s license '
+                + 'or state ID, passport or military ID. A Social Security card can be added with it.');
+        }
+        FileAccess files = new FileAccess();
+        if (chosen.isEmpty() && !files.linksFor(new Set<Id>{ item.Id }).isEmpty()) {
+            throw error('Choose at least one form of identification for the file you uploaded.');
+        }
+        files.saveIdentificationTypes(item, String.join(chosen, ';'));
+    }
+
+    private static Boolean showsDateOfBirth(List<String> chosen) {
+        for (String t : chosen) if (t != SOCIAL_SECURITY_CARD) return true;
+        return false;
+    }
+
+    // The forms of identification an Identification row offers, in the value set's order; empty for other rows.
+    private static List<Choice> identificationChoices(String documentType) {
+        List<Choice> choices = new List<Choice>();
+        if (documentType != ADULT_ID && documentType != STUDENT_ID) return choices;
+        for (Schema.PicklistEntry e : DocumentChecklistItem.IdentificationDocumentType__c.getDescribe().getPicklistValues()) {
+            if (!e.isActive()) continue;
+            if (e.getValue() == BIRTH_CERTIFICATE && documentType != STUDENT_ID) continue;
+            choices.add(new Choice(e.getLabel(), e.getValue()));
+        }
+        return choices;
+    }
+
+    // Why a file breaks the upload limit, or null when it is within it.
+    @TestVisible
+    private static String uploadProblem(String extension, Integer sizeInBytes) {
+        Set<String> allowed = new Set<String>();
+        for (String t : System.Label.DocumentUploadAllowedTypes.split(',')) allowed.add(t.trim().toLowerCase());
+        String ext = extension == null ? '' : extension.toLowerCase();
+        if (!allowed.contains(ext)) return 'this type of file is not accepted.';
+        Decimal maxBytes = Decimal.valueOf(System.Label.DocumentUploadMaxMegabytes.trim()) * 1024 * 1024;
+        if (sizeInBytes != null && sizeInBytes > maxBytes) return 'the file is too large.';
+        return null;
+    }
+
     // The item, read with sharing: a user who can't see it gets an error, never another user's item.
     private static DocumentChecklistItem visibleItem(Id itemId) {
         List<DocumentChecklistItem> found = [
-            SELECT Id, Name, ParentRecordId, DocumentTypeId, DocumentCategoryId, Instruction, IsSentToBoard__c, Status,
-                   PrimaryChecklistItem__c
+            SELECT Id, Name, ParentRecordId, DocumentTypeId, DocumentType.DeveloperName, DocumentCategoryId, Instruction,
+                   IsSentToBoard__c, Status, PrimaryChecklistItem__c
             FROM DocumentChecklistItem WHERE Id = :itemId];
         if (found.isEmpty()) throw error('That document could not be found. Refresh the page.');
         return found[0];
@@ -244,6 +346,10 @@ public with sharing class DocumentChecklistUploadController {
 
         void deleteLink(ContentDocumentLink link) {
             delete new ContentDocumentLink(Id = link.Id);
+        }
+
+        void saveIdentificationTypes(DocumentChecklistItem item, String types) {
+            update new DocumentChecklistItem(Id = item.Id, IdentificationDocumentType__c = types);
         }
 
         void deleteDocument(Id contentDocumentId) {

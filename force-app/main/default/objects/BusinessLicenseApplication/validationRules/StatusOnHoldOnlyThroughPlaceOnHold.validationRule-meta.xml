@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>StatusOnHoldOnlyThroughPlaceOnHold</fullName>
+    <active>true</active>
+    <description>On Hold is set only by the Place On Hold action, which also records the reason and the date, adds the In-Person Verification Required stop code and reminds staff to notify the applicant. Stops the Path or an edit setting On Hold directly.</description>
+    <errorConditionFormula>AND(
+    ISCHANGED(Status),
+    ISPICKVAL(Status, &quot;On Hold&quot;),
+    NOT(ISCHANGED(OnHoldDate__c))
+)</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage>Use Place On Hold at the top of the page to put an application On Hold.</errorMessage>
+</ValidationRule>
