@@ -459,7 +459,6 @@ Still open:
   Obsolete). On Hold: `scripts/generators/onhold.py` (Place On Hold, Release Hold, the 30-day schedules); the portal login
   is deactivated by Apex `PortalLoginDeactivation` (future), because the application triggers can't take a Run
   Asynchronously path (formula start conditions). Status value On Hold is added in Setup (both objects, 30 Nov 2026). After 30 days On Hold an Individual Application is Denied (Jonathan: they failed to come in), a Business License Application Canceled. A student's Identification must include one choice that shows the date of birth (not only the Social Security card).
-  Generative AI is not provisioned in LSBC-Partial (no Prompt Builder; Jonathan holds `PublicSectorGenerativeAIPsl` and
-  `UseSetupWithAgentforce`; the Agentforce Platform User licence doesn't fit a Salesforce user): AI review of uploads waits.
+  Salesforce generative AI needs Data Cloud, which LSBC won't buy (30 Nov 2026): instead Apex `DocumentFileCheck` (queued after each upload passes the limit) reads the file's hidden details and sets `AuthenticityRisk__c` High (AI tag), Medium (editing software), Low, or Not Checked (receipts, files over 4 MB, the queueable's 12 MB heap). List view Documents Flagged for Review. Don't propose a paid ID verification service: it needs state procurement.
 - Staff app LSBC Licensing: image is content asset `LSBCSeal2026` (a deploy can't add a version to an existing
   asset, so new images get a new asset), header colour `#091580`.

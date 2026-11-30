@@ -3,6 +3,8 @@
     <types>
         <members>DocumentChecklistUploadController</members>
         <members>DocumentChecklistUploadControllerTest</members>
+        <members>DocumentFileCheck</members>
+        <members>DocumentFileCheckTest</members>
         <members>LetterPdfController</members>
         <members>LetterPdfControllerTest</members>
         <members>LetterPdfSaveAction</members>
@@ -174,6 +176,9 @@
         <members>CourseOffering.Name</members>
         <members>CourseOffering.School__c</members>
         <members>CourseOffering.StartDate</members>
+        <members>DocumentChecklistItem.AuthenticityCheckedDate__c</members>
+        <members>DocumentChecklistItem.AuthenticityReview__c</members>
+        <members>DocumentChecklistItem.AuthenticityRisk__c</members>
         <members>DocumentChecklistItem.Comments</members>
         <members>DocumentChecklistItem.DocumentTypeId</members>
         <members>DocumentChecklistItem.DocumentTypeName__c</members>
@@ -746,6 +751,7 @@
     <types>
         <members>BusinessLicense.LicensesReadyToPrint</members>
         <members>BusinessLicenseApplication.ApplicationsAwaitingReview</members>
+        <members>DocumentChecklistItem.DocumentsFlaggedForReview</members>
         <members>IndividualApplication.ApplicationsAwaitingReview</members>
         <members>Payment__c.AllPayments</members>
         <members>Payment__c.PaymentsReceivedThisWeek</members>

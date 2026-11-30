@@ -214,7 +214,11 @@ public with sharing class DocumentChecklistUploadController {
         if (link == null) return;
         ContentDocument doc = [SELECT Id, Title, FileExtension, ContentSize FROM ContentDocument WHERE Id = :contentDocumentId];
         String problem = uploadProblem(doc.FileExtension, doc.ContentSize);
-        if (problem == null) return;
+        if (problem == null) {
+            // The file details check reads the file in the background and records what it finds for staff.
+            System.enqueueJob(new DocumentFileCheck(item.Id, contentDocumentId));
+            return;
+        }
         files.deleteLink(link);
         files.deleteDocument(contentDocumentId);
         throw error('"' + doc.Title + '" was not uploaded: ' + problem + ' ' + System.Label.DocumentUploadFileLimit);

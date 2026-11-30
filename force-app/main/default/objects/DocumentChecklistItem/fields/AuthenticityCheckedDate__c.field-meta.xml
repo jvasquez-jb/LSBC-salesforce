@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AuthenticityCheckedDate__c</fullName>
+    <description>When the file details check last read the item's file.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>When the file was last checked automatically.</inlineHelpText>
+    <label>Authenticity Checked Date</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

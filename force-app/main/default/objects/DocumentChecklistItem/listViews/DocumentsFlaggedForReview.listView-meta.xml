@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DocumentsFlaggedForReview</fullName>
+    <columns>Name</columns>
+    <columns>Status</columns>
+    <columns>AuthenticityRisk__c</columns>
+    <columns>AuthenticityReview__c</columns>
+    <columns>AuthenticityCheckedDate__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>AuthenticityRisk__c</field>
+        <operation>equals</operation>
+        <value>High,Medium</value>
+    </filters>
+    <filters>
+        <field>Status</field>
+        <operation>equals</operation>
+        <value>Pending</value>
+    </filters>
+    <label>Documents Flagged for Review</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AuthenticityRisk__c</fullName>
+    <description>Set automatically after an upload by the file details check (Apex DocumentFileCheck), which reads the file's hidden details. High: an AI-generated tag. Medium: editing software recorded. Low: no warning sign found. Not Checked: too large to check or a payment receipt. A flag is a reason to look closer, not proof.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>From the automatic check of the file's hidden details. High or Medium: look closer before accepting; use Place On Hold if in doubt. Low doesn't prove the document is genuine.</inlineHelpText>
+    <label>Authenticity Risk</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Not Checked</fullName><default>false</default><label>Not Checked</label></value>
+            <value><fullName>Low</fullName><default>false</default><label>Low</label></value>
+            <value><fullName>Medium</fullName><default>false</default><label>Medium</label></value>
+            <value><fullName>High</fullName><default>false</default><label>High</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

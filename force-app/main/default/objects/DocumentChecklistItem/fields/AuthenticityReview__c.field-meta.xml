@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AuthenticityReview__c</fullName>
+    <description>What the file details check found, in plain words, for the staff member reviewing the document.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>What the automatic check found in the file's hidden details.</inlineHelpText>
+    <label>Authenticity Review</label>
+    <length>2000</length>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

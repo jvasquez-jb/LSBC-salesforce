@@ -1,0 +1,56 @@
+@isTest
+private class DocumentFileCheckTest {
+
+    private static Blob fileWith(String hidden) {
+        // Some leading bytes so the marker lands at different alignments.
+        return Blob.valueOf('xx\u0001header ' + hidden + ' trailer');
+    }
+
+    @isTest
+    static void anAiTagIsHigh() {
+        for (String lead : new List<String>{ '', 'a', 'ab' }) {
+            DocumentFileCheck.Result r = DocumentFileCheck.assess('jpg', fileWith(lead + '<Iptc4xmpExt:DigitalSourceType>trainedAlgorithmicMedia'));
+            Assert.areEqual('High', r.risk, 'Found at any alignment: ' + lead);
+        }
+    }
+
+    @isTest
+    static void editingSoftwareIsMedium() {
+        DocumentFileCheck.Result r = DocumentFileCheck.assess('jpg', fileWith('Exif Software: Adobe Photoshop 25.0'));
+        Assert.areEqual('Medium', r.risk);
+        Assert.isTrue(r.review.contains('Photoshop'), r.review);
+    }
+
+    @isTest
+    static void aPlainPhotoIsLowAndAMissingCameraRecordIsNoted() {
+        Assert.areEqual('Low', DocumentFileCheck.assess('jpg', fileWith('Exif Make: Apple')).risk);
+        DocumentFileCheck.Result r = DocumentFileCheck.assess('jpg', fileWith('no details'));
+        Assert.areEqual('Low', r.risk);
+        Assert.isTrue(r.review.contains('no camera details'), r.review);
+    }
+
+    @isTest
+    static void theCheckRecordsItsResultOnTheItem() {
+        Id personType = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName().get('PersonAccount').getRecordTypeId();
+        Account acc = new Account(FirstName = 'File', LastName = 'Check', RecordTypeId = personType);
+        insert acc;
+        RegulatoryAuthorizationType licenseType = new RegulatoryAuthorizationType(Name = 'File Check Test License');
+        insert licenseType;
+        IndividualApplication app = new IndividualApplication(AccountId = acc.Id, Category = 'License', LicenseTypeId = licenseType.Id);
+        insert app;
+        DocumentChecklistItem item = new DocumentChecklistItem(Name = 'Identification', ParentRecordId = app.Id, Status = 'New');
+        insert item;
+        ContentVersion v = new ContentVersion(Title = 'id', PathOnClient = 'id.jpg', VersionData = fileWith('GIMP 2.10'),
+            FirstPublishLocationId = item.Id);
+        insert v;
+        Id docId = [SELECT ContentDocumentId FROM ContentVersion WHERE Id = :v.Id].ContentDocumentId;
+
+        Test.startTest();
+        System.enqueueJob(new DocumentFileCheck(item.Id, docId));
+        Test.stopTest();
+
+        DocumentChecklistItem after = [SELECT AuthenticityRisk__c, AuthenticityReview__c, AuthenticityCheckedDate__c FROM DocumentChecklistItem WHERE Id = :item.Id];
+        Assert.areEqual('Medium', after.AuthenticityRisk__c);
+        Assert.isNotNull(after.AuthenticityCheckedDate__c);
+    }
+}
