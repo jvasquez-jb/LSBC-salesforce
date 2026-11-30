@@ -217,9 +217,14 @@ export default class DocumentChecklistUpload extends LightningElement {
     async run(action, uploadedAfter) {
         this.busy = true;
         try {
-            await action();
-            if (uploadedAfter) this.setUploaded(uploadedAfter);
-            this.errorMessage = undefined;
+            // An action may return a message instead of failing (a refused upload: an error would undo its delete).
+            const refused = await action();
+            if (typeof refused === 'string' && refused) {
+                this.errorMessage = refused;
+            } else {
+                if (uploadedAfter) this.setUploaded(uploadedAfter);
+                this.errorMessage = undefined;
+            }
         } catch (e) {
             this.errorMessage = (e && e.body && e.body.message) || 'That did not work. Refresh the page and try again, or call the Board at 225-756-3404.';
         } finally {

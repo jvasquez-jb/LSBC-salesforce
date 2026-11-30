@@ -231,9 +231,10 @@ private class DocumentChecklistUploadControllerTest {
         Id doc = attachFile(photo.Id, 'license.pdf');
 
         Test.startTest();
-        DocumentChecklistUploadController.checkUploadedFile(photo.Id, doc);
+        String message = DocumentChecklistUploadController.checkUploadedFile(photo.Id, doc);
         Test.stopTest();
 
+        Assert.isNull(message, 'No message for a file that is kept');
         Assert.areEqual(1, linkCount(photo.Id, doc), 'An accepted file stays on the item');
     }
 
@@ -243,13 +244,9 @@ private class DocumentChecklistUploadControllerTest {
         DocumentChecklistItem photo = item(app.Id, 'New');
         Id doc = attachFile(photo.Id, 'license.exe');
 
-        String message;
+        // Returned, not thrown: a thrown error would roll back the delete in a real request.
         Test.startTest();
-        try {
-            DocumentChecklistUploadController.checkUploadedFile(photo.Id, doc);
-        } catch (AuraHandledException e) {
-            message = e.getMessage();
-        }
+        String message = DocumentChecklistUploadController.checkUploadedFile(photo.Id, doc);
         Test.stopTest();
 
         Assert.isTrue(message != null && message.contains('not accepted'), 'The person is told why: ' + message);

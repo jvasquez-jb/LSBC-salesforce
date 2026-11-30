@@ -182,12 +182,12 @@
             <label>Yes</label>
         </rules>
     </decisions>
-    <description>The Board&apos;s Accommodation Request Form, offered inside every exam application. Shows the Board&apos;s confidentiality statement and records the accommodations requested on a Person Disability record, one per form: coming back to the step or resuming updates the same record, and answering No after Yes deletes it with its documentation item and file. When an accommodation is requested, it adds a required Documentation for Disability Related Needs checklist item (Exam Accommodations category) to the form&apos;s draft, once, and shows its upload (Subflow: Document Checklist Upload). Applicants must upload it before they continue; staff entering a paper application can leave it for later. The item moves to the application at Certify with the other documents. Runs in system context because the details field is encrypted and not open to portal users.</description>
+    <description>The Board's Accommodation Request Form, offered inside every exam application. Shows the Board's confidentiality statement and records the accommodations requested on a Person Disability record, one per form: coming back to the step or resuming updates the same record, and answering No after Yes deletes it with its documentation item and file. When an accommodation is requested, it adds a required Documentation for Disability Related Needs checklist item (Exam Accommodations category) to the form's draft, once, and shows its upload (Subflow: Document Checklist Upload). Applicants must upload it before they continue; staff entering a paper application can leave it for later. The item moves to the application at Certify with the other documents. Runs in system context because the details field is encrypted and not open to portal users.</description>
     <dynamicChoiceSets>
         <name>choice_Accommodations</name>
         <dataType>Multipicklist</dataType>
-        <displayField xsi:nil="true"/>
-        <object xsi:nil="true"/>
+        <displayField xsi:nil="true"></displayField>
+        <object xsi:nil="true"></object>
         <picklistField>Accommodations__c</picklistField>
         <picklistObject>PersonDisability</picklistObject>
     </dynamicChoiceSets>
@@ -201,7 +201,7 @@
     <formulas>
         <name>forT_RequestName</name>
         <dataType>String</dataType>
-        <expression>LEFT(&quot;Accommodation request: &quot; &amp; {!varT_ExamName} &amp; &quot; examination&quot;, 80)</expression>
+        <expression>LEFT("Accommodation request: " &amp; {!varT_ExamName} &amp; " examination", 80)</expression>
     </formulas>
     <interviewLabel>Subflow: Accommodation Request {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Subflow: Accommodation Request</label>
@@ -267,7 +267,7 @@
     </recordCreates>
     <recordCreates>
         <name>CreateDocumentationItem</name>
-        <description>The required documentation item, on the form&apos;s draft. It moves to the application at Certify with the other documents, where staff accept or return it.</description>
+        <description>The required documentation item, on the form's draft. It moves to the application at Certify with the other documents, where staff accept or return it.</description>
         <label>Create Documentation Item</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
@@ -321,7 +321,7 @@
     </recordCreates>
     <recordDeletes>
         <name>DeleteDocumentationFileLink</name>
-        <description>Unlinks the file from the documentation item first: Salesforce won&apos;t delete a file while it is linked to a checklist item.</description>
+        <description>Unlinks the file from the documentation item first: Salesforce won't delete a file while it is linked to a checklist item.</description>
         <label>Delete Documentation File Link</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
@@ -417,7 +417,7 @@
     </recordLookups>
     <recordLookups>
         <name>GetExistingRequest</name>
-        <description>The accommodation request this form already recorded (created since the form&apos;s draft started), when the applicant comes back to this step or resumes a saved form. It is updated instead of adding another.</description>
+        <description>The accommodation request this form already recorded (created since the form's draft started), when the applicant comes back to this step or resumes a saved form. It is updated instead of adding another.</description>
         <label>Get Existing Request</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
@@ -604,7 +604,7 @@
     </recordLookups>
     <recordUpdates>
         <name>UpdateAccommodationRequest</name>
-        <description>Saves the applicant&apos;s current answers on the request this form already recorded.</description>
+        <description>Saves the applicant's current answers on the request this form already recorded.</description>
         <label>Update Accommodation Request</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
@@ -678,8 +678,8 @@
                 </width>
             </styleProperties>
         </fields>
-        <pauseButtonLabel>Save for later</pauseButtonLabel>
-        <pausedText>&lt;p&gt;&lt;b&gt;Your application is saved.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;To pick it up where you left off, go to &lt;a target=&quot;_self&quot; href=&quot;/LPI/s/view-license-permit-status&quot;&gt;My Applications&lt;/a&gt; and choose Continue. Saved applications are kept for 30 days from when you last worked on them, then deleted.&lt;/p&gt;</pausedText>
+        <fields><name>AR_FraudDisclaimer</name><fieldText>&lt;p class="lsbc-disclaimer"&gt;{!$Label.ApplicationFraudDisclaimer}&lt;/p&gt;</fieldText><fieldType>DisplayText</fieldType></fields><pauseButtonLabel>Save for later</pauseButtonLabel>
+        <pausedText>&lt;p&gt;&lt;b&gt;Your application is saved.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;To pick it up where you left off, go to &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;My Applications&lt;/a&gt; and choose Continue. Saved applications are kept for 30 days from when you last worked on them, then deleted.&lt;/p&gt;</pausedText>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
@@ -764,8 +764,8 @@
                 </width>
             </styleProperties>
         </fields>
-        <pauseButtonLabel>Save for later</pauseButtonLabel>
-        <pausedText>&lt;p&gt;&lt;b&gt;Your application is saved.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;To pick it up where you left off, go to &lt;a target=&quot;_self&quot; href=&quot;/LPI/s/view-license-permit-status&quot;&gt;My Applications&lt;/a&gt; and choose Continue. Saved applications are kept for 30 days from when you last worked on them, then deleted.&lt;/p&gt;</pausedText>
+        <fields><name>ACC_FraudDisclaimer</name><fieldText>&lt;p class="lsbc-disclaimer"&gt;{!$Label.ApplicationFraudDisclaimer}&lt;/p&gt;</fieldText><fieldType>DisplayText</fieldType></fields><pauseButtonLabel>Save for later</pauseButtonLabel>
+        <pausedText>&lt;p&gt;&lt;b&gt;Your application is saved.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;To pick it up where you left off, go to &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;My Applications&lt;/a&gt; and choose Continue. Saved applications are kept for 30 days from when you last worked on them, then deleted.&lt;/p&gt;</pausedText>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
@@ -779,7 +779,7 @@
     <status>Active</status>
     <subflows>
         <name>UploadDocumentation</name>
-        <description>The documentation upload, limited to the Exam Accommodations category. Applicants can&apos;t continue without the file; staff entering a paper application can.</description>
+        <description>The documentation upload, limited to the Exam Accommodations category. Applicants can't continue without the file; staff entering a paper application can.</description>
         <label>Upload Documentation</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
@@ -824,7 +824,7 @@
         </value>
     </variables>
     <variables>
-        <description>The applicant&apos;s person account.</description>
+        <description>The applicant's person account.</description>
         <name>varT_AccountId</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
@@ -863,7 +863,7 @@
     </variables>
     <variables>
         <name>varT_DraftId</name>
-        <description>The form&apos;s draft (Preliminary Application Reference). The documentation item is filed under it until Certify.</description>
+        <description>The form's draft (Preliminary Application Reference). The documentation item is filed under it until Certify.</description>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>

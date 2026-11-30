@@ -1,7 +1,8 @@
 """Adds the fraud disclaimer to every screen of the portal application forms that no generator writes, and the upload
 limit text to the Documents screen.
 
-The nine Apply forms (and the two subflows every form shows: documents and certification) are maintained by hand
+The nine Apply forms (and the subflows whose screens the forms show: applicant details, accommodation request, exam
+no-show notice, education, out-of-state licenses, documents, certification and payment) are maintained by hand
 (flowkit.py, which wrote them, is not in this repo). The school forms get the same disclaimer from schoolforms.py.
 The wording is the custom label ApplicationFraudDisclaimer, so the Board's approved text replaces the sample without
 touching the flows. Each screen gets a display text field <prefix>_FraudDisclaimer at the foot, after its own fields.
@@ -31,6 +32,12 @@ FLOWS = [
     'ScreenFlowBusinessLicenseApplicationSchool',
     'SubflowDocumentChecklistUpload',
     'SubflowApplicationCertification',
+    'SubflowApplicantDetails',
+    'SubflowAccommodationRequest',
+    'SubflowApplicationNoShowAcknowledgement',
+    'SubflowSchoolsAttended',
+    'SubflowOutOfStateLicenses',
+    'SubflowApplicationPayment',
 ]
 DISCLAIMER = '<p class="lsbc-disclaimer">{!$Label.ApplicationFraudDisclaimer}</p>'
 LIMIT = '{!$Label.DocumentUploadFileLimit}'

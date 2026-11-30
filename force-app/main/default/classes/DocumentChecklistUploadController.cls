@@ -205,23 +205,25 @@ public with sharing class DocumentChecklistUploadController {
      * DocumentUploadAllowedTypes and the size in DocumentUploadMaxMegabytes (the screen states both through
      * DocumentUploadFileLimit). A file that breaks the limit is deleted and the person is told why, so it never counts
      * as uploaded. The file picker already offers only the allowed types; this catches anything that gets past it.
+     * Returns the message for the person when the file was deleted, or null when it is kept. The message is returned,
+     * not thrown: an error would roll back the delete and leave the file on the item.
      */
     @AuraEnabled
-    public static void checkUploadedFile(Id itemId, Id contentDocumentId) {
+    public static String checkUploadedFile(Id itemId, Id contentDocumentId) {
         DocumentChecklistItem item = visibleItem(itemId);
         FileAccess files = new FileAccess();
         ContentDocumentLink link = files.link(item.Id, contentDocumentId);
-        if (link == null) return;
+        if (link == null) return null;
         ContentDocument doc = [SELECT Id, Title, FileExtension, ContentSize FROM ContentDocument WHERE Id = :contentDocumentId];
         String problem = uploadProblem(doc.FileExtension, doc.ContentSize);
         if (problem == null) {
             // The file details check reads the file in the background and records what it finds for staff.
             System.enqueueJob(new DocumentFileCheck(item.Id, contentDocumentId));
-            return;
+            return null;
         }
         files.deleteLink(link);
         files.deleteDocument(contentDocumentId);
-        throw error('"' + doc.Title + '" was not uploaded: ' + problem + ' ' + System.Label.DocumentUploadFileLimit);
+        return '"' + doc.Title + '" was not uploaded: ' + problem + ' ' + System.Label.DocumentUploadFileLimit;
     }
 
     /**
