@@ -520,7 +520,7 @@
         <members>IdentityDriversLicenseOrStateId</members>
         <members>IdentityIdentificationDocument</members>
         <members>IdentityMilitaryId</members>
-        <members>IdentityPassportPhoto</members>
+        <members>IdentityPhotoOfApplicant</members>
         <members>IdentityProofOfAddress</members>
         <members>IdentityProofOfNameChange</members>
         <members>IdentitySocialSecurityCard</members>

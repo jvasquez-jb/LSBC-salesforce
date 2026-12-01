@@ -3,9 +3,9 @@
     {
       "attributes": {
         "type": "DocumentType",
-        "referenceId": "PassportPhoto"
+        "referenceId": "PhotoOfApplicant"
       },
-      "DeveloperName": "PassportPhoto",
+      "DeveloperName": "PhotoOfApplicant",
       "MasterLabel": "Photo of Applicant",
       "Description": "A recent color photo of the applicant's face, passport size. Not a copy of a passport.",
       "IsActive": true,
