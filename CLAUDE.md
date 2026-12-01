@@ -475,7 +475,10 @@ Still open:
   data, rerun after any menu deploy). A translated radio or checkbox hands the flow its *translated* label: after any
   portal flow change run `choicevalues.py` (`forT_<Field>Value` = English label; logic and saved values use it; visibility
   compares with the choice resource), then `translations.py extract`. Never put English text a user sees in a flow
-  formula or Apex/LWC string: use a custom label. A translation must be under 1,000 characters (split display texts), the
+  formula, a subflow input (certification, no-show statement, heading: Translation Workbench doesn't translate those) or an
+  Apex/LWC string: use a custom label (`{!$Label.X}`, or `$Label.X` as a subflow input's element reference). `schoolforms.py`
+  swaps a display input's English for the label with that exact value (`label_ref`) and stops if none exists; its `page()`
+  keeps a page's translations. A translation must be under 1,000 characters (split display texts), the
   address component's inputs other than `addressLabel` are default values (never translate them), and a component
   input's translation value needs `<value><stringValue>`. A screen box that needs a hint (placeholder) uses the standard
   Email or Phone component (`label`, `placeholder` translated; read as `{!Field.value}`): Sign Up's email and mobile do, and

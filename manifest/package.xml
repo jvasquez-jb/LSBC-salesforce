@@ -417,6 +417,8 @@
         <members>DocumentUploadMaxMegabytes</members>
         <members>ElavonPaymentUrl</members>
         <members>LicenseGovernorName</members>
+        <members>PortalActivityHoursAttestation</members>
+        <members>PortalAffidavitSchoolHeading</members>
         <members>PortalApplicationsColumnApplication</members>
         <members>PortalApplicationsColumnReason</members>
         <members>PortalApplicationsColumnStatus</members>
@@ -428,10 +430,19 @@
         <members>PortalApplicationsReturnedToYou</members>
         <members>PortalApplicationsSeeLetter</members>
         <members>PortalApplicationsSubmittedHeader</members>
+        <members>PortalContractualFeesAttestation</members>
+        <members>PortalExamApplicationAttestation</members>
+        <members>PortalExamApplicationNoShowStatement</members>
+        <members>PortalExamNamePracticalAndState</members>
+        <members>PortalExamNameThreadingWritten</members>
+        <members>PortalFacilityAttestation</members>
         <members>PortalFeesDue</members>
         <members>PortalFeesFee</members>
         <members>PortalFeesPartlyPaid</members>
+        <members>PortalInstructorRosterAttestation</members>
         <members>PortalLanguageCode</members>
+        <members>PortalNoShowStatement</members>
+        <members>PortalNoShowStatementPerExam</members>
         <members>PortalNotOnFile</members>
         <members>PortalNotYetNumbered</members>
         <members>PortalProvidersApprovedFor</members>
@@ -448,6 +459,7 @@
         <members>PortalRegistrationAlreadyHasLogin</members>
         <members>PortalRegistrationEmailInUse</members>
         <members>PortalRegistrationFailed</members>
+        <members>PortalRelinquishHoursAttestation</members>
         <members>PortalRenewalAlreadyWaiting</members>
         <members>PortalRenewalBoardWillContact</members>
         <members>PortalRenewalDuplicateRefused</members>
@@ -469,6 +481,12 @@
         <members>PortalSearchNoSchoolsMatched</members>
         <members>PortalSearchSchoolFound</members>
         <members>PortalSearchSchoolsFound</members>
+        <members>PortalStudentEnrollmentAttestation</members>
+        <members>PortalStudentEnrollmentEducationHeading</members>
+        <members>PortalTemporaryPermitAttestation</members>
+        <members>PortalTerminationAttestation</members>
+        <members>PortalThreadingPermitNoShowStatement</members>
+        <members>PortalTransferHoursAttestation</members>
         <members>PortalUploadAcceptedCannotChange</members>
         <members>PortalUploadAcceptedCannotRemove</members>
         <members>PortalUploadAcceptedNoMoreFiles</members>

@@ -19,6 +19,28 @@ ORDER = ['actionCalls', 'assignments', 'choices', 'decisions', 'description', 'd
          'variables']
 
 
+# Text a form passes to a shared subflow for display is a custom label, so Translation Workbench can translate it (a
+# subflow input's text isn't translatable). The generator keeps the English for readability; label_ref swaps it for the
+# label with exactly that value, and stops if there is none.
+DISPLAY_INPUTS = {'varT_AttestationText', 'varT_StatementText', 'varT_Heading', 'varT_ExamName'}
+_LABELS = None
+
+
+def label_ref(name, v):
+    global _LABELS
+    if name not in DISPLAY_INPUTS or not isinstance(v, str) or v.startswith('=') or not v:
+        return v
+    if _LABELS is None:
+        import xml.etree.ElementTree as ET
+        ns = '{http://soap.sforce.com/2006/04/metadata}'
+        root = ET.parse(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
+                                     'force-app/main/default/labels/CustomLabels.labels-meta.xml')).getroot()
+        _LABELS = {l.findtext(ns + 'value'): l.findtext(ns + 'fullName') for l in root.findall(ns + 'labels')}
+    if v not in _LABELS:
+        raise SystemExit(f'{name}: add a custom label (Portal...) with this text first: {v[:80]}')
+    return '=$Label.' + _LABELS[v]
+
+
 def val(v):
     if v is None:
         return ''
@@ -116,6 +138,7 @@ class Flow:
     def subflow(self, name, label, flow, inputs, nxt, outputs=()):
         x = f'<subflows><name>{name}</name><label>{e(label)}</label>{LOC}{conn(nxt)}<flowName>{flow}</flowName>'
         for n, v in inputs:
+            v = label_ref(n, v)
             x += f'<inputAssignments><name>{n}</name><value>{val(v)}</value></inputAssignments>'
         for n, ref in outputs:
             x += f'<outputAssignments><assignToReference>{ref}</assignToReference><name>{n}</name></outputAssignments>'
@@ -1200,8 +1223,26 @@ def page(dev, label, url, intro, flow):
                                  'componentName': 'forceCommunity:seoAssistant', 'id': u('seo'), 'renditionMap': {}, 'type': 'component'}],
                  'id': u('hidden'), 'regionName': 'sfdcHiddenRegion', 'type': 'region'}],
             'themeLayoutType': 'Inner', 'type': 'view', 'viewType': f'custom-{url}'}
+    # Keep the Spanish and Vietnamese (each component's renditions, written by translations.py site) of a page that exists.
+    import os
+    old_path = f'{EXPERIENCE}/views/{dev}.json'
+    if os.path.exists(old_path):
+        kept = {}
+        stack = [json.load(open(old_path, encoding='utf-8'))]
+        while stack:
+            node = stack.pop()
+            if isinstance(node, dict):
+                if node.get('type') == 'component' and node.get('renditions'):
+                    kept[node['id']] = (node['renditionMap'], node['renditions'])
+                stack.extend(node.values())
+            elif isinstance(node, list):
+                stack.extend(node)
+        for region in view['regions']:
+            for c in region.get('components', []):
+                if c['id'] in kept:
+                    c['renditionMap'], c['renditions'] = kept[c['id']]
     for kind, data in (('routes', route), ('views', view)):
-        open(f'{EXPERIENCE}/{kind}/{dev}.json', 'w').write(json.dumps(data, indent=2))
+        open(f'{EXPERIENCE}/{kind}/{dev}.json', 'w', encoding='utf-8').write(json.dumps(data, indent=2, ensure_ascii=False))
     print('wrote page', url)
 
 

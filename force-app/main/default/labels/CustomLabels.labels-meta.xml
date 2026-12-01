@@ -856,4 +856,148 @@
         <shortDescription>Portal Language Code</shortDescription>
         <value>en_US</value>
     </labels>
+    <labels>
+        <fullName>PortalAffidavitSchoolHeading</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Affidavit School Heading</shortDescription>
+        <value>School attended</value>
+    </labels>
+    <labels>
+        <fullName>PortalInstructorRosterAttestation</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Instructor Roster Attestation</shortDescription>
+        <value>I certify that this roster lists the instructors teaching at the school for the quarter shown.</value>
+    </labels>
+    <labels>
+        <fullName>PortalFacilityAttestation</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Facility Attestation</shortDescription>
+        <value>I certify that all persons employed and/or performing services are appropriately licensed/permitted by this board.</value>
+    </labels>
+    <labels>
+        <fullName>PortalContractualFeesAttestation</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Contractual Fees Attestation</shortDescription>
+        <value>I certify, as the school owner or authorized school personnel, the section of the Certification of Contractual Fees chosen above for this student, and that the notarized original is uploaded with this form.</value>
+    </labels>
+    <labels>
+        <fullName>PortalExamApplicationNoShowStatement</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Exam Application No Show Statement</shortDescription>
+        <value>I understand that if I fail to show for my scheduled examination without proper notification, a seven day notice or 24 hours emergency notice, I will be required upon reapplication to submit a $25.00 administrative fee.</value>
+    </labels>
+    <labels>
+        <fullName>PortalExamApplicationAttestation</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Exam Application Attestation</shortDescription>
+        <value>The applicant hereby makes application for license by examination as shown, and the information given is true and correct. I certify, as the school's representative, that the applicant (and, where the form asks, the instructor) signed the paper application, which the school keeps on file.</value>
+    </labels>
+    <labels>
+        <fullName>PortalNoShowStatementPerExam</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal No Show Statement Per Exam</shortDescription>
+        <value>I UNDERSTAND THAT IF I FAIL TO SHOW FOR MY SCHEDULED EXAMINATION WITHOUT PROPER NOTIFICATION, A SEVEN DAY NOTICE OR 24 HOURS EMERGENCY NOTICE, I WILL BE REQUIRED UPON REAPPLICATION TO SUBMIT AN ADDITIONAL $25.00 ADMINISTRATIVE FEE PER EXAM.</value>
+    </labels>
+    <labels>
+        <fullName>PortalNoShowStatement</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal No Show Statement</shortDescription>
+        <value>I UNDERSTAND THAT IF I FAIL TO SHOW FOR MY SCHEDULED EXAMINATION WITHOUT PROPER NOTIFICATION, A SEVEN DAY NOTICE OR 24 HOURS EMERGENCY NOTICE, I WILL BE REQUIRED UPON REAPPLICATION TO SUBMIT A $25.00 ADMINISTRATIVE FEE.</value>
+    </labels>
+    <labels>
+        <fullName>PortalExamNamePracticalAndState</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Exam Name Practical And State</shortDescription>
+        <value>practical and state</value>
+    </labels>
+    <labels>
+        <fullName>PortalStudentEnrollmentEducationHeading</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Student Enrollment Education Heading</shortDescription>
+        <value>6-9. Education: the last grade the student completed (at least the 10th grade: 10, 11, 12, GED or high school diploma), the year, and the school where they completed it</value>
+    </labels>
+    <labels>
+        <fullName>PortalStudentEnrollmentAttestation</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Student Enrollment Attestation</shortDescription>
+        <value>18. The applicant swears and affirms that this application is complete and the answers set forth above are true and correct to the best of their knowledge and belief. They understand they must be registered with the Louisiana State Board of Cosmetology and will be allowed credit for school attendance in accordance with Louisiana Administrative Code 46:XXXI.715, and that at the time of the State Board examination, if the exam team determines they cannot understand, read and speak English, they will not be allowed to take the exam. 19-21. We hereby certify that this application has been completed to the best of our knowledge, and that the applicant signed the paper application, which the school keeps on file.</value>
+    </labels>
+    <labels>
+        <fullName>PortalTemporaryPermitAttestation</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Temporary Permit Attestation</shortDescription>
+        <value>By signing this application, I am acknowledging that I am currently licensed to practice cosmetology, esthetics, or manicuring in another state as required in Administrative Rule 1113.A &amp; B for temporary permits. I also understand that this permit is only valid for a period of 33 days from the time it was issued and can only be renewed one time before completion of testing.</value>
+    </labels>
+    <labels>
+        <fullName>PortalThreadingPermitNoShowStatement</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Threading Permit No Show Statement</shortDescription>
+        <value>Fees are non-refundable. I understand that if I fail to show for my scheduled examination without proper notification, a seven day notice or 24 hour emergency notice, I will be required upon re-application to pay a $25.00 fee to obtain another test date.</value>
+    </labels>
+    <labels>
+        <fullName>PortalExamNameThreadingWritten</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Exam Name Threading Written</shortDescription>
+        <value>threading written</value>
+    </labels>
+    <labels>
+        <fullName>PortalActivityHoursAttestation</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Activity Hours Attestation</shortDescription>
+        <value>I certify, as the school's representative, that the activity above took place as reported, and that the student and the senior instructor signed the paper reporting form, which the school keeps on file.</value>
+    </labels>
+    <labels>
+        <fullName>PortalRelinquishHoursAttestation</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Relinquish Hours Attestation</shortDescription>
+        <value>I certify, as the school's representative, that the student signed the notarized letter uploaded with this form, relinquishing the hours shown.</value>
+    </labels>
+    <labels>
+        <fullName>PortalTerminationAttestation</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Termination Attestation</shortDescription>
+        <value>School: I certify that the above information is correct and complete.</value>
+    </labels>
+    <labels>
+        <fullName>PortalTransferHoursAttestation</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Transfer Hours Attestation</shortDescription>
+        <value>I certify, as the school's representative, that the transfer hours above are correct and that the school accepts the hours shown.</value>
+    </labels>
 </CustomLabels>

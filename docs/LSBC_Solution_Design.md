@@ -1317,7 +1317,8 @@ The applicant picks the language; no one approves it.
   choice resource. Rerun it after any change to a portal flow.
 - **Platform limits met.** A translation must be under 1,000 characters, so long display texts are split into parts
   (`RQ_ThreadingPart2`, `SC_ChecklistPart2`, `MS_Forms`). Text templates in screen flows can't be translated, so
-  translated text in a formula comes from a custom label.
+  translated text in a formula comes from a custom label. Text a form passes to a shared subflow (certification
+  statements, no-show statements, headings, exam names) isn't translated either, so it is a custom label too (1 Dec 2026).
 
 ## 4. Case management and violations — Week 10
 
@@ -2137,3 +2138,4 @@ the source.
 | 1 Dec 2026 | Sign Up: mobile number required on both paths, checked as 10 digits; email and mobile boxes show example placeholders (`PT-09a`). |
 | 1 Dec 2026 | Fraud disclaimer carries LSBC's wording and stays a footer on every application screen (`PT-18`); the duplicate attestation on the Reciprocity and Retake certification screens is removed. |
 | 1 Dec 2026 | Reciprocity and Student Enrollment (LSBC): "Last grade or level completed" offers 10th Grade and above only and is required (the 10th-grade requirement), on the Foreign path and for every enrolled student; the Military path no longer asks the felony question (`FelonyConviction__c` kept for earlier applications). |
+| 1 Dec 2026 | Portal languages (3.7): the certification and no-show statements, headings and exam names forms pass to shared subflows move to 18 custom labels, so they show in Spanish and Vietnamese. |

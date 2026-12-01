@@ -13,6 +13,14 @@
         <name>DocumentUploadFileLimit</name>
     </customLabels>
     <customLabels>
+        <label>Certifico, como representante de la escuela, que la actividad indicada arriba se realizó tal como se informa, y que el estudiante y el instructor principal firmaron el formulario de informe en papel, que la escuela conserva en sus archivos.</label>
+        <name>PortalActivityHoursAttestation</name>
+    </customLabels>
+    <customLabels>
+        <label>Escuela a la que asistió</label>
+        <name>PortalAffidavitSchoolHeading</name>
+    </customLabels>
+    <customLabels>
         <label>Solicitud</label>
         <name>PortalApplicationsColumnApplication</name>
     </customLabels>
@@ -57,6 +65,30 @@
         <name>PortalApplicationsSubmittedHeader</name>
     </customLabels>
     <customLabels>
+        <label>Certifico, como propietario de la escuela o personal autorizado de la escuela, la sección de la Certificación de tarifas contractuales elegida arriba para este estudiante, y que el original notariado se sube con este formulario.</label>
+        <name>PortalContractualFeesAttestation</name>
+    </customLabels>
+    <customLabels>
+        <label>El solicitante presenta por este medio la solicitud de licencia por examen como se indica, y la información proporcionada es verdadera y correcta. Certifico, como representante de la escuela, que el solicitante (y, cuando el formulario lo pide, el instructor) firmó la solicitud en papel, que la escuela conserva en sus archivos.</label>
+        <name>PortalExamApplicationAttestation</name>
+    </customLabels>
+    <customLabels>
+        <label>Entiendo que si no me presento a mi examen programado sin la notificación correspondiente (un aviso con siete días de anticipación o un aviso de emergencia con 24 horas de anticipación), al volver a presentar la solicitud deberé pagar una tarifa administrativa de $25.00.</label>
+        <name>PortalExamApplicationNoShowStatement</name>
+    </customLabels>
+    <customLabels>
+        <label>práctico y estatal</label>
+        <name>PortalExamNamePracticalAndState</name>
+    </customLabels>
+    <customLabels>
+        <label>escrito de threading</label>
+        <name>PortalExamNameThreadingWritten</name>
+    </customLabels>
+    <customLabels>
+        <label>Certifico que todas las personas empleadas o que prestan servicios cuentan con la licencia o el permiso correspondiente de esta Junta.</label>
+        <name>PortalFacilityAttestation</name>
+    </customLabels>
+    <customLabels>
         <label>Pendiente</label>
         <name>PortalFeesDue</name>
     </customLabels>
@@ -69,8 +101,20 @@
         <name>PortalFeesPartlyPaid</name>
     </customLabels>
     <customLabels>
+        <label>Certifico que esta lista incluye a los instructores que enseñan en la escuela durante el trimestre indicado.</label>
+        <name>PortalInstructorRosterAttestation</name>
+    </customLabels>
+    <customLabels>
         <label>es</label>
         <name>PortalLanguageCode</name>
+    </customLabels>
+    <customLabels>
+        <label>ENTIENDO QUE SI NO ME PRESENTO A MI EXAMEN PROGRAMADO SIN LA NOTIFICACIÓN CORRESPONDIENTE (UN AVISO CON SIETE DÍAS DE ANTICIPACIÓN O UN AVISO DE EMERGENCIA CON 24 HORAS DE ANTICIPACIÓN), AL VOLVER A PRESENTAR LA SOLICITUD DEBERÉ PAGAR UNA TARIFA ADMINISTRATIVA DE $25.00.</label>
+        <name>PortalNoShowStatement</name>
+    </customLabels>
+    <customLabels>
+        <label>ENTIENDO QUE SI NO ME PRESENTO A MI EXAMEN PROGRAMADO SIN LA NOTIFICACIÓN CORRESPONDIENTE (UN AVISO CON SIETE DÍAS DE ANTICIPACIÓN O UN AVISO DE EMERGENCIA CON 24 HORAS DE ANTICIPACIÓN), AL VOLVER A PRESENTAR LA SOLICITUD DEBERÉ PAGAR UNA TARIFA ADMINISTRATIVA ADICIONAL DE $25.00 POR EXAMEN.</label>
+        <name>PortalNoShowStatementPerExam</name>
     </customLabels>
     <customLabels>
         <label>No consta en el registro</label>
@@ -135,6 +179,10 @@
     <customLabels>
         <label>No se pudo crear su cuenta de acceso. Llame a la Junta al 225-756-3404.</label>
         <name>PortalRegistrationFailed</name>
+    </customLabels>
+    <customLabels>
+        <label>Certifico, como representante de la escuela, que el estudiante firmó la carta notariada que se sube con este formulario, renunciando a las horas indicadas.</label>
+        <name>PortalRelinquishHoursAttestation</name>
     </customLabels>
     <customLabels>
         <label>{0}: ya hay una renovación de esta licencia en espera de revisión de la Junta, por lo que no se renovó de nuevo.</label>
@@ -219,6 +267,30 @@
     <customLabels>
         <label>Se encontraron {0} escuelas.</label>
         <name>PortalSearchSchoolsFound</name>
+    </customLabels>
+    <customLabels>
+        <label>18. El solicitante jura y afirma que esta solicitud está completa y que las respuestas indicadas arriba son verdaderas y correctas según su leal saber y entender. Entiende que debe estar registrado ante la Junta Estatal de Cosmetología de Luisiana y que se le acreditará la asistencia a la escuela conforme al Código Administrativo de Luisiana 46:XXXI.715, y que, al momento del examen de la Junta Estatal, si el equipo examinador determina que no puede entender, leer y hablar inglés, no se le permitirá presentar el examen. 19-21. Certificamos por este medio que esta solicitud se completó según nuestro leal saber y entender, y que el solicitante firmó la solicitud en papel, que la escuela conserva en sus archivos.</label>
+        <name>PortalStudentEnrollmentAttestation</name>
+    </customLabels>
+    <customLabels>
+        <label>6-9. Educación: el último grado que completó el estudiante (al menos el 10.º grado: 10.º, 11.º, 12.º, GED o diploma de escuela secundaria), el año y la escuela donde lo completó</label>
+        <name>PortalStudentEnrollmentEducationHeading</name>
+    </customLabels>
+    <customLabels>
+        <label>Al firmar esta solicitud, reconozco que actualmente tengo licencia para ejercer la cosmetología, la estética o la manicura en otro estado, como lo exige la Regla Administrativa 1113.A y B para los permisos temporales. También entiendo que este permiso solo es válido por un período de 33 días a partir de su emisión y que solo puede renovarse una vez antes de completar los exámenes.</label>
+        <name>PortalTemporaryPermitAttestation</name>
+    </customLabels>
+    <customLabels>
+        <label>Escuela: certifico que la información anterior es correcta y completa.</label>
+        <name>PortalTerminationAttestation</name>
+    </customLabels>
+    <customLabels>
+        <label>Las tarifas no son reembolsables. Entiendo que si no me presento a mi examen programado sin la notificación correspondiente (un aviso con siete días de anticipación o un aviso de emergencia con 24 horas de anticipación), al volver a presentar la solicitud deberé pagar una tarifa de $25.00 para obtener otra fecha de examen.</label>
+        <name>PortalThreadingPermitNoShowStatement</name>
+    </customLabels>
+    <customLabels>
+        <label>Certifico, como representante de la escuela, que las horas de transferencia indicadas arriba son correctas y que la escuela acepta las horas indicadas.</label>
+        <name>PortalTransferHoursAttestation</name>
     </customLabels>
     <customLabels>
         <label>Este documento ya fue aceptado, por lo que no se puede cambiar.</label>
