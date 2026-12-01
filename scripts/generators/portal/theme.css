@@ -63,6 +63,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .forceCommunityLanguagePicker .languagePickerTrigger { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 10px 0 !important; height: auto !important; color: var(--lsbc-ink) !important; font: 500 12px/1 var(--lsbc-sans) !important; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
 .forceCommunityLanguagePicker .languagePickerTrigger:hover, .forceCommunityLanguagePicker .languagePickerTrigger:focus { text-decoration: underline; text-underline-offset: 5px; }
 .forceCommunityLanguagePicker .languagePickerTrigger svg, .forceCommunityLanguagePicker .languagePickerTrigger .slds-icon { fill: var(--lsbc-ink) !important; }
+/* Same line as Sign up: the trigger and its label lose Salesforce's own padding, text and arrow centred, ink like Sign up */
+.forceCommunityLanguagePicker, .forceCommunityLanguagePicker .uiMenu, .forceCommunityLanguagePicker .uiPopupTrigger { display: flex !important; align-items: center; height: auto !important; }
+.forceCommunityLanguagePicker .languagePickerTrigger { display: inline-flex !important; align-items: center; gap: 6px; padding: 0 !important; line-height: 1 !important; }
+.forceCommunityLanguagePicker .languagePickerTrigger .triggerLabel { padding: 0 !important; line-height: 1 !important; color: var(--lsbc-ink) !important; font-weight: 500 !important; }
+.forceCommunityLanguagePicker .languagePickerTrigger .triggerDownArrow { margin: 0 !important; align-self: center; }
 /* The header's top row (selector, Sign up, Log in) sits above the menu bar, so the open list is not covered by MORE */
 .themeHeaderTopRow { position: relative; z-index: 20 !important; }
 .forceCommunityLanguagePicker .languagePickerMenu { z-index: 9100 !important; border-radius: 0 !important; border: 1px solid var(--lsbc-ink) !important; box-shadow: none !important; background: #FFFFFF !important; }
