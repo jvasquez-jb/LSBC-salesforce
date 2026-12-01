@@ -474,8 +474,10 @@ Still open:
   portal flow change run `choicevalues.py` (`forT_<Field>Value` = English label; logic and saved values use it; visibility
   compares with the choice resource), then `translations.py extract`. Never put English text a user sees in a flow
   formula or Apex/LWC string: use a custom label. A translation must be under 1,000 characters (split display texts), the
-  address component's inputs other than `addressLabel` are default values (never translate them), and its translation
-  value needs `<value><stringValue>`. Translations deploy as add/replace only. On an Aura site, a component's
+  address component's inputs other than `addressLabel` are default values (never translate them), and a component
+  input's translation value needs `<value><stringValue>`. A screen box that needs a hint (placeholder) uses the standard
+  Email or Phone component (`label`, `placeholder` translated; read as `{!Field.value}`): Sign Up's email and mobile do, and
+  the mobile is required and checked as 10 digits (Jonathan, 1 Dec 2026). Translations deploy as add/replace only. On an Aura site, a component's
   translation is `renditionMap` + `renditions` in its view JSON (what Builder's Import Translation saves).
 - Staff app LSBC Licensing: image is content asset `LSBCSeal2026` (a deploy can't add a version to an existing
   asset, so new images get a new asset), header colour `#091580`.
