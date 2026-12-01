@@ -2238,11 +2238,6 @@
                     <name>QM_Explanation</name>
                 </fields>
                 <fields>
-                    <fieldText>Quý vị đã từng bị kết án hoặc bị quản chế vì một tội trọng chưa?</fieldText>
-                    <helpText>Nếu câu trả lời là CÓ, quý vị hãy đính kèm giải trình và hồ sơ cho thấy quý vị đã hoàn thành các nghĩa vụ theo lệnh của tòa án.</helpText>
-                    <name>QM_Felony</name>
-                </fields>
-                <fields>
                     <fieldText>Quý vị đã từng lấy hoặc cố gắng lấy giấy chứng nhận đăng ký (giấy phép) bằng cách gian lận chưa?</fieldText>
                     <helpText>Nếu câu trả lời là CÓ, quý vị hãy đính kèm giải trình và hồ sơ cho thấy quý vị đã hoàn thành các nghĩa vụ theo lệnh của tòa án.</helpText>
                     <name>QM_Fraud</name>
@@ -3820,8 +3815,28 @@
     <flowDefinitions>
         <flows>
             <choices>
+                <choiceText>Lớp 11</choiceText>
+                <name>choice_EleventhGrade</name>
+            </choices>
+            <choices>
+                <choiceText>GED (tương đương trung học)</choiceText>
+                <name>choice_GED</name>
+            </choices>
+            <choices>
+                <choiceText>Bằng tốt nghiệp trung học</choiceText>
+                <name>choice_HighSchoolDiploma</name>
+            </choices>
+            <choices>
                 <choiceText>Không</choiceText>
                 <name>choice_No</name>
+            </choices>
+            <choices>
+                <choiceText>Lớp 10</choiceText>
+                <name>choice_TenthGrade</name>
+            </choices>
+            <choices>
+                <choiceText>Lớp 12</choiceText>
+                <name>choice_TwelfthGrade</name>
             </choices>
             <choices>
                 <choiceText>Có</choiceText>
@@ -3843,6 +3858,11 @@
                 <fields>
                     <fieldText>Lớp hoặc trình độ cao nhất đã hoàn thành</fieldText>
                     <name>S_EducationLevel</name>
+                </fields>
+                <fields>
+                    <fieldText>Lớp hoặc trình độ cao nhất đã hoàn thành</fieldText>
+                    <helpText>Yêu cầu tối thiểu đã hoàn thành lớp 10 hoặc tương đương.</helpText>
+                    <name>S_EducationLevelTenthOrAbove</name>
                 </fields>
                 <fields>
                     <fieldText>Tên trường</fieldText>

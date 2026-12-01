@@ -2238,11 +2238,6 @@
                     <name>QM_Explanation</name>
                 </fields>
                 <fields>
-                    <fieldText>¿Alguna vez ha sido condenado(a) o puesto(a) en libertad condicional por un delito grave?</fieldText>
-                    <helpText>Si la respuesta es SÍ, adjunte una explicación y documentos que demuestren que cumplió con las obligaciones ordenadas por el tribunal.</helpText>
-                    <name>QM_Felony</name>
-                </fields>
-                <fields>
                     <fieldText>¿Ha obtenido o intentado obtener un certificado de registro (licencia) mediante fraude?</fieldText>
                     <helpText>Si la respuesta es SÍ, adjunte una explicación y documentos que demuestren que cumplió con las obligaciones ordenadas por el tribunal.</helpText>
                     <name>QM_Fraud</name>
@@ -3820,8 +3815,28 @@
     <flowDefinitions>
         <flows>
             <choices>
+                <choiceText>11.º grado</choiceText>
+                <name>choice_EleventhGrade</name>
+            </choices>
+            <choices>
+                <choiceText>GED (equivalente de secundaria)</choiceText>
+                <name>choice_GED</name>
+            </choices>
+            <choices>
+                <choiceText>Diploma de escuela secundaria</choiceText>
+                <name>choice_HighSchoolDiploma</name>
+            </choices>
+            <choices>
                 <choiceText>No</choiceText>
                 <name>choice_No</name>
+            </choices>
+            <choices>
+                <choiceText>10.º grado</choiceText>
+                <name>choice_TenthGrade</name>
+            </choices>
+            <choices>
+                <choiceText>12.º grado</choiceText>
+                <name>choice_TwelfthGrade</name>
             </choices>
             <choices>
                 <choiceText>Sí</choiceText>
@@ -3843,6 +3858,11 @@
                 <fields>
                     <fieldText>Último grado o nivel completado</fieldText>
                     <name>S_EducationLevel</name>
+                </fields>
+                <fields>
+                    <fieldText>Último grado o nivel completado</fieldText>
+                    <helpText>Se requiere haber completado al menos el 10.º grado o su equivalente.</helpText>
+                    <name>S_EducationLevelTenthOrAbove</name>
                 </fields>
                 <fields>
                     <fieldText>Nombre de la escuela</fieldText>
