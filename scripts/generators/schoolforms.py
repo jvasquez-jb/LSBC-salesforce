@@ -346,8 +346,8 @@ def student_enrollment(outdir):
         ('varT_AccountId', '=varT_StudentId'), ('varB_IsStaffEntry', False), ('varB_AskGender', False)], 'Education')
     # 6-9: education
     f.subflow('Education', 'Education', 'SubflowSchoolsAttended', [
-        ('varT_AccountId', '=varT_StudentId'), ('varT_Heading', '6-9. Education: the last grade the student completed (8, 9, 10, 11, 12 or GED), the year, and the school where they completed it'),
-        ('varB_AskEducationLevel', True)], 'PriorEnrollment')
+        ('varT_AccountId', '=varT_StudentId'), ('varT_Heading', '6-9. Education: the last grade the student completed (at least the 10th grade: 10, 11, 12, GED or high school diploma), the year, and the school where they completed it'),
+        ('varB_AskEducationLevel', True), ('varB_TenthGradeOrAbove', True)], 'PriorEnrollment')
     # 1-2 questions, 10-11 explanation
     f.screen('PriorEnrollment', 'Prior Enrollment', [
         radio('PE_EnrolledInLouisiana', '1. Have you ever been enrolled in a Louisiana cosmetology school?', ['choice_Yes', 'choice_No'],
