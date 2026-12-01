@@ -341,7 +341,9 @@ Still open:
   item to its fee code Product. Continuing-education attendance is a Training Course Participant with Entry Type
   Continuing Education (Training Course `Continuing Education`, one offering per CLOSE seminar): stop codes skip it.
 - Payments: online payments are Elavon (link out with `$Label.ElavonPaymentUrl`, receipt uploaded; PayStar dropped 23 Nov
-  2026; the old `PayStarPaymentUrl` label stays in LSBC-Partial only because old flow versions use it). Record Payment (Account) for mail and counter; accepting a Payment Receipt checklist item
+  2026; the old `PayStarPaymentUrl` label stays in LSBC-Partial only because old flow versions use it; so does
+  `PortalReciprocityAttestation`, retired 1 Dec 2026 when the fraud disclaimer footer took over its wording. A labels retrieve
+  brings both back: remove them from `force-app` again). Record Payment (Account) for mail and counter; accepting a Payment Receipt checklist item
   creates the Card payment (`SubflowPaymentReceiptPaymentCreate`, one per receipt via the unique
   `ChecklistItem__c`). No cash, no deposit number. When Record Payment leaves an application's fees (and those of the
   applications certified with it) fully paid, it links the payment to the open receipt item and accepts it, so no Card

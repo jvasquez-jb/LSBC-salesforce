@@ -93,10 +93,6 @@
         <name>PortalProvidersNoneThisYear</name>
     </customLabels>
     <customLabels>
-        <label>Bằng việc ký đơn này, tôi xác nhận rằng thông tin cung cấp ở trên là đúng sự thật và chính xác, và tôi chịu hình phạt về tội khai man nếu khai sai. Tôi cũng xác nhận rằng tôi biết việc một cá nhân làm việc mà không có giấy phép chuyên viên thẩm mỹ, thợ làm móng, chuyên viên chăm sóc da hoặc giảng viên hợp lệ của Louisiana là vi phạm Luật Thẩm mỹ Louisiana.</label>
-        <name>PortalReciprocityAttestation</name>
-    </customLabels>
-    <customLabels>
         <label>Quý vị sẽ nhận ngày thi tiểu bang qua bưu điện.</label>
         <name>PortalReciprocityExamDateByMail</name>
     </customLabels>

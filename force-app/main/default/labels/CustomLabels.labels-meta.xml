@@ -625,14 +625,6 @@
         <value>The hands-on practical exam</value>
     </labels>
     <labels>
-        <fullName>PortalReciprocityAttestation</fullName>
-        <categories>Portal</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Portal Reciprocity Attestation</shortDescription>
-        <value>By signing this application, I certify that the information provided above is true and accurate under penalty of perjury. I also certify that I am aware that it is a violation of the Louisiana Cosmetology Laws for an individual to work without a valid Louisiana cosmetologist, manicurist, esthetician or instructor license.</value>
-    </labels>
-    <labels>
         <fullName>PortalRenewalAlreadyWaiting</fullName>
         <categories>Portal</categories>
         <language>en_US</language>

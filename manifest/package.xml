@@ -437,7 +437,6 @@
         <members>PortalProvidersApprovedFor</members>
         <members>PortalProvidersNoneListed</members>
         <members>PortalProvidersNoneThisYear</members>
-        <members>PortalReciprocityAttestation</members>
         <members>PortalReciprocityExamDateByMail</members>
         <members>PortalReciprocityExamDetailsByEmailAndMail</members>
         <members>PortalReciprocityNationalExam</members>

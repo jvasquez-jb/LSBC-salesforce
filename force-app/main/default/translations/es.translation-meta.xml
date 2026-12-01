@@ -93,10 +93,6 @@
         <name>PortalProvidersNoneThisYear</name>
     </customLabels>
     <customLabels>
-        <label>Al firmar esta solicitud, certifico, bajo pena de perjurio, que la información proporcionada anteriormente es verdadera y exacta. También certifico que sé que constituye una violación de las Leyes de Cosmetología de Luisiana que una persona trabaje sin una licencia válida de Luisiana de cosmetólogo(a), manicurista, esteticista o instructor(a).</label>
-        <name>PortalReciprocityAttestation</name>
-    </customLabels>
-    <customLabels>
         <label>Recibirá por correo postal la fecha de su examen estatal.</label>
         <name>PortalReciprocityExamDateByMail</name>
     </customLabels>
