@@ -662,11 +662,22 @@
                     </validationRule>
                 </fields>
                 <fields>
-                    <fieldText>Địa chỉ email</fieldText>
                     <helpText>Địa chỉ email riêng của quý vị. Đây sẽ là tên người dùng của quý vị.</helpText>
+                    <inputParameters>
+                        <name>label</name>
+                        <value>
+                            <stringValue>Địa chỉ email</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>placeholder</name>
+                        <value>
+                            <stringValue>ten@vidu.com</stringValue>
+                        </value>
+                    </inputParameters>
                     <name>NA_Email</name>
                     <validationRule>
-                        <errorMessage>Nhập địa chỉ email hợp lệ.</errorMessage>
+                        <errorMessage>Vui lòng nhập địa chỉ email hợp lệ, ví dụ ten@vidu.com.</errorMessage>
                     </validationRule>
                 </fields>
                 <fields>
@@ -686,8 +697,17 @@
                     <name>NA_MiddleName</name>
                 </fields>
                 <fields>
-                    <fieldText>Số điện thoại di động</fieldText>
+                    <helpText>Hội đồng có thể nhắn tin cho quý vị về giấy phép trong tương lai.</helpText>
+                    <inputParameters>
+                        <name>label</name>
+                        <value>
+                            <stringValue>Số điện thoại di động</stringValue>
+                        </value>
+                    </inputParameters>
                     <name>NA_Mobile</name>
+                    <validationRule>
+                        <errorMessage>Vui lòng nhập số điện thoại 10 chữ số, ví dụ (225) 555-0100.</errorMessage>
+                    </validationRule>
                 </fields>
                 <name>NewApplicant</name>
                 <nextOrFinishButtonLabel>Đăng ký</nextOrFinishButtonLabel>
@@ -724,11 +744,22 @@
             </screens>
             <screens>
                 <fields>
-                    <fieldText>Địa chỉ email</fieldText>
                     <helpText>Địa chỉ email riêng của quý vị. Đây sẽ là tên người dùng của quý vị.</helpText>
+                    <inputParameters>
+                        <name>label</name>
+                        <value>
+                            <stringValue>Địa chỉ email</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>placeholder</name>
+                        <value>
+                            <stringValue>ten@vidu.com</stringValue>
+                        </value>
+                    </inputParameters>
                     <name>R_Email</name>
                     <validationRule>
-                        <errorMessage>Nhập địa chỉ email hợp lệ.</errorMessage>
+                        <errorMessage>Vui lòng nhập địa chỉ email hợp lệ, ví dụ ten@vidu.com.</errorMessage>
                     </validationRule>
                 </fields>
                 <fields>
@@ -746,9 +777,17 @@
                     <name>R_LicenseNumber</name>
                 </fields>
                 <fields>
-                    <fieldText>Số điện thoại di động</fieldText>
                     <helpText>Trong tương lai, Hội đồng có thể nhắn tin cho quý vị về giấy phép.</helpText>
+                    <inputParameters>
+                        <name>label</name>
+                        <value>
+                            <stringValue>Số điện thoại di động</stringValue>
+                        </value>
+                    </inputParameters>
                     <name>R_Mobile</name>
+                    <validationRule>
+                        <errorMessage>Vui lòng nhập số điện thoại 10 chữ số, ví dụ (225) 555-0100.</errorMessage>
+                    </validationRule>
                 </fields>
                 <fields>
                     <fieldText>Mã ZIP</fieldText>

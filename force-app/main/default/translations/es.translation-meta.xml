@@ -662,11 +662,22 @@
                     </validationRule>
                 </fields>
                 <fields>
-                    <fieldText>Correo electrónico</fieldText>
                     <helpText>Su propio correo electrónico. Será su nombre de usuario.</helpText>
+                    <inputParameters>
+                        <name>label</name>
+                        <value>
+                            <stringValue>Correo electrónico</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>placeholder</name>
+                        <value>
+                            <stringValue>nombre@ejemplo.com</stringValue>
+                        </value>
+                    </inputParameters>
                     <name>NA_Email</name>
                     <validationRule>
-                        <errorMessage>Ingrese un correo electrónico válido.</errorMessage>
+                        <errorMessage>Ingrese un correo electrónico válido, por ejemplo nombre@ejemplo.com.</errorMessage>
                     </validationRule>
                 </fields>
                 <fields>
@@ -686,8 +697,17 @@
                     <name>NA_MiddleName</name>
                 </fields>
                 <fields>
-                    <fieldText>Número de celular</fieldText>
+                    <helpText>Es posible que la Junta le envíe mensajes de texto sobre su licencia en el futuro.</helpText>
+                    <inputParameters>
+                        <name>label</name>
+                        <value>
+                            <stringValue>Número de celular</stringValue>
+                        </value>
+                    </inputParameters>
                     <name>NA_Mobile</name>
+                    <validationRule>
+                        <errorMessage>Ingrese un número de teléfono de 10 dígitos, por ejemplo (225) 555-0100.</errorMessage>
+                    </validationRule>
                 </fields>
                 <name>NewApplicant</name>
                 <nextOrFinishButtonLabel>Registrarse</nextOrFinishButtonLabel>
@@ -724,11 +744,22 @@
             </screens>
             <screens>
                 <fields>
-                    <fieldText>Correo electrónico</fieldText>
                     <helpText>Su propio correo electrónico. Será su nombre de usuario.</helpText>
+                    <inputParameters>
+                        <name>label</name>
+                        <value>
+                            <stringValue>Correo electrónico</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>placeholder</name>
+                        <value>
+                            <stringValue>nombre@ejemplo.com</stringValue>
+                        </value>
+                    </inputParameters>
                     <name>R_Email</name>
                     <validationRule>
-                        <errorMessage>Ingrese un correo electrónico válido.</errorMessage>
+                        <errorMessage>Ingrese un correo electrónico válido, por ejemplo nombre@ejemplo.com.</errorMessage>
                     </validationRule>
                 </fields>
                 <fields>
@@ -746,9 +777,17 @@
                     <name>R_LicenseNumber</name>
                 </fields>
                 <fields>
-                    <fieldText>Número de celular</fieldText>
                     <helpText>La Junta podría enviarle mensajes de texto sobre su licencia en el futuro.</helpText>
+                    <inputParameters>
+                        <name>label</name>
+                        <value>
+                            <stringValue>Número de celular</stringValue>
+                        </value>
+                    </inputParameters>
                     <name>R_Mobile</name>
+                    <validationRule>
+                        <errorMessage>Ingrese un número de teléfono de 10 dígitos, por ejemplo (225) 555-0100.</errorMessage>
+                    </validationRule>
                 </fields>
                 <fields>
                     <fieldText>Código postal</fieldText>

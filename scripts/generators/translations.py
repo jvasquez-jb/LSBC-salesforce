@@ -24,7 +24,7 @@ Translation Workbench files from it.
 What the sheet covers. Site: the text of each page's components (headings and intros, the home page and footer HTML,
 the hero, search placeholders, the Log in button, page titles), keyed Site.<component id>.<attribute>, and the menu
 items, keyed Menu.<menu>.<label>. Per flow: choice labels, screen help and button labels, the paused message, each screen
-field's label, help text, validation error and the standard address component's label. Custom
+field's label, help text, validation error, and the labels and placeholders of the standard address, email and phone components. Custom
 labels in LABELS below. What it does not: text that flow formulas build (the portal's on-screen messages are custom
 labels instead, so they are covered), picklist values, and data such as licence type names, which stay in English.
 
@@ -56,7 +56,10 @@ NS = '{http://soap.sforce.com/2006/04/metadata}'
 SKIP_LABELS = {'LicenseGovernorName', 'ElavonPaymentUrl', 'DocumentUploadMaxMegabytes', 'DocumentUploadAllowedTypes'}
 
 SCREEN_ATTRS = ['backButtonLabel', 'helpText', 'nextOrFinishButtonLabel', 'pauseButtonLabel', 'pausedText']
-ADDRESS_INPUTS = {'addressLabel'}  # the other inputs are default values, not labels
+# Standard screen components' inputs that are labels or hints. The address component's other inputs are default
+# values, never translated.
+COMPONENT_INPUTS = {'flowruntime:address': {'addressLabel'}, 'flowruntime:email': {'label', 'placeholder'},
+                    'flowruntime:phone': {'label', 'placeholder'}}
 
 SITE = os.path.join(BASE, 'experiences/LSBC_LPI1')
 # Component attributes that hold text visitors read. Others (colours, URLs, switches) are left alone.
@@ -94,10 +97,11 @@ def flow_rows(api):
             add(prefix + '.fieldText', f.findtext(NS + 'fieldText'))
             add(prefix + '.helpText', f.findtext(NS + 'helpText'))
             add(prefix + '.errorMessage', f.findtext(f'{NS}validationRule/{NS}errorMessage'))
-            if (f.findtext(NS + 'extensionName') or '').startswith('flowruntime:address'):
+            wanted = COMPONENT_INPUTS.get(f.findtext(NS + 'extensionName') or '', set())
+            if wanted:
                 for p in f.findall(NS + 'inputParameters'):
                     pname = p.findtext(NS + 'name')
-                    if pname in ADDRESS_INPUTS:
+                    if pname in wanted:
                         add(f'{prefix}.input.{pname}', p.findtext(f'{NS}value/{NS}stringValue'))
     return out
 

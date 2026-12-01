@@ -989,7 +989,8 @@ as an external lookup key. That distinction is the whole point of the design: th
 public types is a licence number, not a personal identifier.
 
 `PT-09a` `[SETTLED]` **Capture a mobile number at registration**, to support text messaging in a
-later phase.
+later phase. Required on both Sign Up paths since 1 Dec 2026 (Jonathan): a 10-digit number, placeholder
+`(225) 555-0100`; the email box shows `name@example.com` (the standard Phone and Email screen components).
 
 `PT-09b` `[SETTLED]` **A rejection sends an automated email** explaining the reason.
 
@@ -2132,3 +2133,4 @@ the source.
 | 30 Nov 2026 | `OPEN-57`: LSBC's order holds 150,000 rule calls for the first contract year (30,000 now, 120,000 from 15 Jan 2027) and 11,000 portal logins a month; rules stay in the rules engine and the move to Flow is dropped. Only the portal add-on licence seats stay open. |
 | 30 Nov 2026 | Demo feedback (`PT-03`, `PT-18`, `PT-15`, `BR-01`): fraud disclaimer label on every portal application screen; the upload limit stated and enforced (types and size from labels); one Identification row where the applicant chooses one or more forms of ID (Birth Certificate for students only), replacing the separate ID rows on seven templates; On Hold for in-person verification with stop code In-Person Verification Required, Place On Hold and Release Hold, and after 30 days a nightly schedule denies the application (cancels a business application) and deactivates the portal login; a student's identification must show the date of birth. Uploads get an automatic file details check (AI tags, editing software) recorded for staff, since LSBC won't buy Data Cloud for Salesforce AI (section 3.6). |
 | 1 Dec 2026 | Portal in Spanish and Vietnamese (3.7): language selector in the header, a language choice on Sign Up and a Language page for signed-in users; every portal flow, label, page and menu translated from one sheet (`translations.py`); choice fields keep English values underneath (`choicevalues.py`); on-screen formula messages, upload component and registration errors moved to custom labels. Emails, letters, licences and data stay English. |
+| 1 Dec 2026 | Sign Up: mobile number required on both paths, checked as 10 digits; email and mobile boxes show example placeholders (`PT-09a`). |
