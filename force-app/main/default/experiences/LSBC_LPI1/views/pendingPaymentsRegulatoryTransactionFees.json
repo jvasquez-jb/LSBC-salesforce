@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "1ae607ed-6045-4fdc-b3d7-5c8e3aa7eb9c",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "1720dd92-d722-5437-9873-c3a70f4c00a0",
+            "vi": "68e624f8-0694-591b-b345-1ad1b03c0b96"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "1720dd92-d722-5437-9873-c3a70f4c00a0",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and how to pay -->\n<h1 class=\"lsbc-page-title\">Tarifas pendientes</h1>\n<p class=\"lsbc-page-intro\">Estas son las tarifas de sus solicitudes y licencias que aún no se han pagado. Páguelas en línea con Elavon desde el paso de pago del formulario de solicitud, o pague a la Junta con cheque o giro postal. Si se interrumpió su paso de pago, llame a la Junta al 225-756-3404 y asociaremos su pago con la tarifa.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "68e624f8-0694-591b-b345-1ad1b03c0b96",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and how to pay -->\n<h1 class=\"lsbc-page-title\">Lệ phí phải đóng</h1>\n<p class=\"lsbc-page-intro\">Đây là các lệ phí chưa thanh toán của đơn và giấy phép của quý vị. Quý vị có thể thanh toán trực tuyến qua Elavon ở bước thanh toán của đơn, hoặc gửi séc hay lệnh chuyển tiền cho Hội đồng. Nếu bước thanh toán bị gián đoạn, vui lòng gọi cho Hội đồng theo số 225-756-3404 và chúng tôi sẽ đối chiếu khoản thanh toán với lệ phí.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         },
         {
           "componentAttributes": {

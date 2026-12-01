@@ -12,12 +12,16 @@
 public without sharing class PortalUserRegistration {
 
     public static final String PORTAL_PROFILE = 'LSBC Portal User';
+    /** The portal's languages. Anything else, or none, gives English. */
+    public static final Set<String> PORTAL_LANGUAGES = new Set<String>{ 'en_US', 'es', 'vi' };
 
     public class Request {
         @InvocableVariable(label='Person Account Id' required=true)
         public Id accountId;
         @InvocableVariable(label='Email' required=true)
         public String email;
+        @InvocableVariable(label='Language Code' description='The language the portal is shown in for this user: en_US, es or vi. Blank gives English.')
+        public String languageCode;
     }
 
     public class Result {
@@ -43,11 +47,11 @@ public without sharing class PortalUserRegistration {
         Account acc = [SELECT Id, FirstName, LastName, PersonContactId FROM Account WHERE Id = :req.accountId AND IsPersonAccount = true LIMIT 1];
 
         if (![SELECT Id FROM User WHERE ContactId = :acc.PersonContactId LIMIT 1].isEmpty()) {
-            res.errorMessage = 'You already have a portal login. Use Log in, or Forgot your password.';
+            res.errorMessage = System.Label.PortalRegistrationAlreadyHasLogin;
             return res;
         }
         if (![SELECT Id FROM User WHERE Username = :email LIMIT 1].isEmpty()) {
-            res.errorMessage = 'That email address is already used by another login. Use a different email address, or call the Board at 225-756-3404.';
+            res.errorMessage = System.Label.PortalRegistrationEmailInUse;
             return res;
         }
 
@@ -63,18 +67,23 @@ public without sharing class PortalUserRegistration {
             TimeZoneSidKey = 'America/Chicago',
             LocaleSidKey = 'en_US',
             EmailEncodingKey = 'UTF-8',
-            LanguageLocaleKey = 'en_US'
+            LanguageLocaleKey = languageFor(req.languageCode)
         );
         try {
             res.userId = Site.createExternalUser(u, acc.Id, null, true);
             if (res.userId == null) {
-                res.errorMessage = 'Your login could not be created. Please call the Board at 225-756-3404.';
+                res.errorMessage = System.Label.PortalRegistrationFailed;
             }
         } catch (Exception e) {
-            res.errorMessage = 'Your login could not be created. Please call the Board at 225-756-3404.';
+            res.errorMessage = System.Label.PortalRegistrationFailed;
             System.debug(LoggingLevel.ERROR, 'Portal registration failed for ' + acc.Id + ': ' + e.getMessage());
         }
         return res;
+    }
+
+    @TestVisible
+    private static String languageFor(String code) {
+        return PORTAL_LANGUAGES.contains(code) ? code : 'en_US';
     }
 
     private static String uniqueNickname(Account acc) {

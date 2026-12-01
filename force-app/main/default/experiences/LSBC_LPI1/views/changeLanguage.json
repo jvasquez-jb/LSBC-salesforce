@@ -1,0 +1,116 @@
+{
+  "appPageId": "39740273-a4f0-4311-b732-31661924917d",
+  "componentName": "siteforce:sldsOneColLayout",
+  "dataProviders": [],
+  "id": "28008251-8075-5840-a5b5-1bed1b659e88",
+  "label": "Language",
+  "regions": [
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Language</h1>\n<p class=\"lsbc-page-intro\">Choose the language the portal is shown in.</p>"
+          },
+          "componentName": "forceCommunity:richTextInline",
+          "id": "e40c7486-6b8d-5076-96f7-f1e248a12312",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {
+            "es": "5f57413a-4f28-5da2-bf30-195f74c14d7f",
+            "vi": "4e4a4b74-db0a-5a5d-91c1-b29c7631a904"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "5f57413a-4f28-5da2-bf30-195f74c14d7f",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Idioma</h1>\n<p class=\"lsbc-page-intro\">Elija el idioma en que se muestra el portal.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "4e4a4b74-db0a-5a5d-91c1-b29c7631a904",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Ngôn ngữ</h1>\n<p class=\"lsbc-page-intro\">Chọn ngôn ngữ hiển thị của cổng thông tin.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        }
+      ],
+      "id": "7d4fefff-56d3-5c8e-89ed-5c6c7378b8fc",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "flowArguments": "",
+            "flowName": "ScreenFlowUserChangeLanguage"
+          },
+          "componentName": "forceCommunity:flowCommunity",
+          "id": "d72b7d6d-0768-572d-addb-f10ad103b688",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "b5dabb93-81e4-5aa3-972b-b8bb291a255c",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "id": "d501d45b-ab40-598a-8749-ca1187d10582",
+      "regionName": "footer",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "customHeadTags": "",
+            "description": "",
+            "title": "Language"
+          },
+          "componentName": "forceCommunity:seoAssistant",
+          "id": "52d123f2-d34f-5079-8435-9bc0fbf62191",
+          "renditionMap": {
+            "es": "25925489-c837-5b2f-a3e9-c0da6867bdf2",
+            "vi": "2ad432d4-dbdc-5698-ad7a-d969b5a13838"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "25925489-c837-5b2f-a3e9-c0da6867bdf2",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Idioma"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "2ad432d4-dbdc-5698-ad7a-d969b5a13838",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Ngôn ngữ"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        }
+      ],
+      "id": "513588ab-482a-5d52-9897-0154b2d7384e",
+      "regionName": "sfdcHiddenRegion",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "custom-change-language"
+}

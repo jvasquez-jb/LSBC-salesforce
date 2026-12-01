@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "5cd66400-673a-5332-9ef9-7ea81a5c47ec",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "b16e0131-2d0e-54c3-9f47-2eb9e4212b13",
+            "vi": "c7297710-5289-5e45-a857-c539d5fd14f0"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "b16e0131-2d0e-54c3-9f47-2eb9e4212b13",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Lista trimestral de instructores</h1>\n<p class=\"lsbc-page-intro\">Presente la lista de instructores de su escuela para el trimestre.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "c7297710-5289-5e45-a857-c539d5fd14f0",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Danh sách giảng viên hằng quý</h1>\n<p class=\"lsbc-page-intro\">Nộp danh sách giảng viên của trường quý vị cho quý này.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "b7b9e005-5bda-5549-b460-a5de5003b6f7",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "05241c49-5bf7-5bc5-a802-319f9eaf128a",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "56b66715-fd25-5d8d-9037-ffac71df8d12",
+            "vi": "5996021d-ac59-5788-8fbf-1b85790821c3"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "56b66715-fd25-5d8d-9037-ffac71df8d12",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Lista trimestral de instructores"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "5996021d-ac59-5788-8fbf-1b85790821c3",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Danh sách giảng viên hằng quý"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "6a597de0-c740-57c0-a9c9-a91380a97dad",

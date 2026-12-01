@@ -6,18 +6,49 @@ import removeFile from '@salesforce/apex/DocumentChecklistUploadController.remov
 import checkUploadedFile from '@salesforce/apex/DocumentChecklistUploadController.checkUploadedFile';
 import setIdentificationType from '@salesforce/apex/DocumentChecklistUploadController.setIdentificationType';
 import ALLOWED_TYPES from '@salesforce/label/c.DocumentUploadAllowedTypes';
+import L_StatusNew from '@salesforce/label/c.PortalUploadStatusNew';
+import L_StatusPending from '@salesforce/label/c.PortalUploadStatusPending';
+import L_StatusAccepted from '@salesforce/label/c.PortalUploadStatusAccepted';
+import L_StatusRejected from '@salesforce/label/c.PortalUploadStatusRejected';
+import L_SentToBoardText from '@salesforce/label/c.PortalUploadSentToBoardText';
+import L_NoDocuments from '@salesforce/label/c.PortalUploadNoDocuments';
+import L_LoadFailed from '@salesforce/label/c.PortalUploadLoadFailed';
+import L_WhichIdentificationIs from '@salesforce/label/c.PortalUploadWhichIdentificationIs';
+import L_ReplaceFile from '@salesforce/label/c.PortalUploadReplaceFile';
+import L_Remove from '@salesforce/label/c.PortalUploadRemove';
+import L_ReplaceNamed from '@salesforce/label/c.PortalUploadReplaceNamed';
+import L_RemoveNamed from '@salesforce/label/c.PortalUploadRemoveNamed';
+import L_ReplaceConfirm from '@salesforce/label/c.PortalUploadReplaceConfirm';
+import L_RemoveConfirm from '@salesforce/label/c.PortalUploadRemoveConfirm';
+import L_AnotherFile from '@salesforce/label/c.PortalUploadAnotherFile';
+import L_SentToBoard from '@salesforce/label/c.PortalUploadSentToBoard';
+import L_Required from '@salesforce/label/c.PortalUploadRequired';
+import L_Optional from '@salesforce/label/c.PortalUploadOptional';
+import L_ActionFailed from '@salesforce/label/c.PortalUploadActionFailed';
+import L_Loading from '@salesforce/label/c.PortalUploadLoading';
+import L_BoardNote from '@salesforce/label/c.PortalUploadBoardNote';
+import L_Files from '@salesforce/label/c.PortalUploadFiles';
+import L_Yes from '@salesforce/label/c.PortalUploadYes';
+import L_No from '@salesforce/label/c.PortalUploadNo';
+import L_WhichIdentificationPlaceholder from '@salesforce/label/c.PortalUploadWhichIdentificationPlaceholder';
+import L_AddAnotherFile from '@salesforce/label/c.PortalUploadAddAnotherFile';
+import L_WhichIdentificationFile from '@salesforce/label/c.PortalUploadWhichIdentificationFile';
+import L_Cancel from '@salesforce/label/c.PortalUploadCancel';
+
+// Fills {0} in a label. Labels are translated into the portal's languages in Translation Workbench.
+const fill = (label, value) => label.replace('{0}', value);
 
 // Display wording for each checklist status. Only presentation: the flow owns every status change.
 const STATUS_TEXT = {
-    New: 'Not uploaded yet',
-    Pending: 'Uploaded, waiting for the Board to review',
-    Accepted: 'Accepted',
-    Rejected: 'Returned by the Board'
+    New: L_StatusNew,
+    Pending: L_StatusPending,
+    Accepted: L_StatusAccepted,
+    Rejected: L_StatusRejected
 };
 
 // Documents that reach the Board by mail or straight from another state or company. The applicant may upload a copy
 // so review can start, but the official document still has to arrive as the instruction says.
-const SENT_TO_BOARD_TEXT = 'Provide it as the instruction says (by mail, sent straight from another state or organization, or shown at the inspection). You can submit without it. If you have a copy, you may upload it here so we can start reviewing; the official document must still reach the Board.';
+const SENT_TO_BOARD_TEXT = L_SentToBoardText;
 
 const OPEN = new Set(['New', 'Rejected']);
 
@@ -31,6 +62,9 @@ export default class DocumentChecklistUpload extends LightningElement {
 
     // The file types the picker offers (custom label DocumentUploadAllowedTypes); the server checks them again.
     acceptedFormats = ALLOWED_TYPES.split(',').map((t) => '.' + t.trim().toLowerCase());
+
+    // Fixed wording on the template, from custom labels.
+    label = { loading: L_Loading, boardNote: L_BoardNote, files: L_Files, yes: L_Yes, no: L_No, whichPlaceholder: L_WhichIdentificationPlaceholder, addAnother: L_AddAnotherFile, whichFile: L_WhichIdentificationFile, cancel: L_Cancel };
 
     @track groups = [];
     loading = true;
@@ -50,7 +84,7 @@ export default class DocumentChecklistUpload extends LightningElement {
     }
 
     get noItemsMessage() {
-        return !this.loading && !this.errorMessage && !this.hasItems ? 'There are no documents to upload for this application.' : undefined;
+        return !this.loading && !this.errorMessage && !this.hasItems ? L_NoDocuments : undefined;
     }
 
     // Flow calls this on Next. The server decides what is wrong with an Identification row (a file without its form of
@@ -91,7 +125,7 @@ export default class DocumentChecklistUpload extends LightningElement {
             this.buildGroups();
             this.errorMessage = undefined;
         } catch (e) {
-            this.errorMessage = 'Your documents could not be loaded. Refresh the page, or call the Board at 225-756-3404.';
+            this.errorMessage = L_LoadFailed;
         } finally {
             this.loading = false;
         }
@@ -150,11 +184,11 @@ export default class DocumentChecklistUpload extends LightningElement {
                     typeOptions,
                     typeValue: i.identificationType,
                     typeLocked,
-                    typeLabel: 'Which identification is ' + f.name + '?',
-                    removeLabel: returned ? 'Replace file' : 'Remove',
-                    removeAlt: (returned ? 'Replace ' : 'Remove ') + f.name,
+                    typeLabel: fill(L_WhichIdentificationIs, f.name),
+                    removeLabel: returned ? L_ReplaceFile : L_Remove,
+                    removeAlt: fill(returned ? L_ReplaceNamed : L_RemoveNamed, f.name),
                     confirming: this.confirmKey === key,
-                    confirmText: returned ? 'Take ' + f.name + ' off so you can upload a new file?' : 'Remove ' + f.name + '?'
+                    confirmText: fill(returned ? L_ReplaceConfirm : L_RemoveConfirm, f.name)
                 });
             });
         });
@@ -168,12 +202,12 @@ export default class DocumentChecklistUpload extends LightningElement {
         });
         if (OPEN.has(item.status) && !hasFile(item)) slots.push(slot(item, item.name, false));
         extraItems.forEach((i) => {
-            if (OPEN.has(i.status) && !hasFile(i)) slots.push(slot(i, item.name + ' (another file)', true));
+            if (OPEN.has(i.status) && !hasFile(i)) slots.push(slot(i, fill(L_AnotherFile, item.name), true));
         });
 
         return {
             ...item,
-            requiredText: item.isSentToBoard ? 'Sent to the Board' : item.isRequired ? 'Required' : 'Optional',
+            requiredText: item.isSentToBoard ? L_SentToBoard : item.isRequired ? L_Required : L_Optional,
             requiredClass: item.isSentToBoard ? 'lsbc-badge lsbc-badge_board' : item.isRequired ? 'lsbc-badge lsbc-badge_required' : 'lsbc-badge',
             statusText: sentToBoard ? SENT_TO_BOARD_TEXT : STATUS_TEXT[shownStatus] || shownStatus,
             statusClass: 'lsbc-status lsbc-status_' + (shownStatus || 'New').toLowerCase(),
@@ -249,7 +283,7 @@ export default class DocumentChecklistUpload extends LightningElement {
                 this.errorMessage = undefined;
             }
         } catch (e) {
-            this.errorMessage = (e && e.body && e.body.message) || 'That did not work. Refresh the page and try again, or call the Board at 225-756-3404.';
+            this.errorMessage = (e && e.body && e.body.message) || L_ActionFailed;
         } finally {
             this.busy = false;
         }

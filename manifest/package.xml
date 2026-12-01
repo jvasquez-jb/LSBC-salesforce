@@ -417,6 +417,107 @@
         <members>DocumentUploadMaxMegabytes</members>
         <members>ElavonPaymentUrl</members>
         <members>LicenseGovernorName</members>
+        <members>PortalApplicationsColumnApplication</members>
+        <members>PortalApplicationsColumnReason</members>
+        <members>PortalApplicationsColumnStatus</members>
+        <members>PortalApplicationsColumnSubmitted</members>
+        <members>PortalApplicationsNoneReturned</members>
+        <members>PortalApplicationsNoneSubmitted</members>
+        <members>PortalApplicationsOnHold</members>
+        <members>PortalApplicationsReturnedHeader</members>
+        <members>PortalApplicationsReturnedToYou</members>
+        <members>PortalApplicationsSeeLetter</members>
+        <members>PortalApplicationsSubmittedHeader</members>
+        <members>PortalFeesDue</members>
+        <members>PortalFeesFee</members>
+        <members>PortalFeesPartlyPaid</members>
+        <members>PortalLanguageCode</members>
+        <members>PortalNotOnFile</members>
+        <members>PortalNotYetNumbered</members>
+        <members>PortalProvidersApprovedFor</members>
+        <members>PortalProvidersNoneListed</members>
+        <members>PortalProvidersNoneThisYear</members>
+        <members>PortalReciprocityAttestation</members>
+        <members>PortalReciprocityExamDateByMail</members>
+        <members>PortalReciprocityExamDetailsByEmailAndMail</members>
+        <members>PortalReciprocityNationalExam</members>
+        <members>PortalReciprocityPracticalExam</members>
+        <members>PortalReciprocitySchoolAttended</members>
+        <members>PortalReciprocitySchoolOfTraining</members>
+        <members>PortalReciprocityStateExam</members>
+        <members>PortalReciprocityStateOfTraining</members>
+        <members>PortalRegistrationAlreadyHasLogin</members>
+        <members>PortalRegistrationEmailInUse</members>
+        <members>PortalRegistrationFailed</members>
+        <members>PortalRenewalAlreadyWaiting</members>
+        <members>PortalRenewalBoardWillContact</members>
+        <members>PortalRenewalDuplicateRefused</members>
+        <members>PortalRenewalExpires</members>
+        <members>PortalRenewalFeeUnknown</members>
+        <members>PortalRenewalLicenseNumber</members>
+        <members>PortalRenewalWaitingNote</members>
+        <members>PortalResumeContinue</members>
+        <members>PortalResumeSavedUntil</members>
+        <members>PortalResumeSubmittedNote</members>
+        <members>PortalSearchExpired</members>
+        <members>PortalSearchExpiredOn</members>
+        <members>PortalSearchExpires</members>
+        <members>PortalSearchFirst50Licenses</members>
+        <members>PortalSearchLicenseFound</members>
+        <members>PortalSearchLicenseNumber</members>
+        <members>PortalSearchLicensesFound</members>
+        <members>PortalSearchNoLicensesMatched</members>
+        <members>PortalSearchNoSchoolsMatched</members>
+        <members>PortalSearchSchoolFound</members>
+        <members>PortalSearchSchoolsFound</members>
+        <members>PortalUploadAcceptedCannotChange</members>
+        <members>PortalUploadAcceptedCannotRemove</members>
+        <members>PortalUploadAcceptedNoMoreFiles</members>
+        <members>PortalUploadActionFailed</members>
+        <members>PortalUploadAddAnotherFile</members>
+        <members>PortalUploadAnotherFile</members>
+        <members>PortalUploadBoardNote</members>
+        <members>PortalUploadCancel</members>
+        <members>PortalUploadChooseEachType</members>
+        <members>PortalUploadChooseType</members>
+        <members>PortalUploadDocumentNotFound</members>
+        <members>PortalUploadFileGone</members>
+        <members>PortalUploadFileRefused</members>
+        <members>PortalUploadFileTooLarge</members>
+        <members>PortalUploadFileTypeRefused</members>
+        <members>PortalUploadFiles</members>
+        <members>PortalUploadIntroDefault</members>
+        <members>PortalUploadIntroReceipt</members>
+        <members>PortalUploadIntroRequireAll</members>
+        <members>PortalUploadIntroStaff</members>
+        <members>PortalUploadLoadFailed</members>
+        <members>PortalUploadLoading</members>
+        <members>PortalUploadNeedsBirthDateFile</members>
+        <members>PortalUploadNo</members>
+        <members>PortalUploadNoDocuments</members>
+        <members>PortalUploadNoIdentificationAsked</members>
+        <members>PortalUploadOnlyOwnFiles</members>
+        <members>PortalUploadOptional</members>
+        <members>PortalUploadOtherDocuments</members>
+        <members>PortalUploadRemove</members>
+        <members>PortalUploadRemoveConfirm</members>
+        <members>PortalUploadRemoveFailed</members>
+        <members>PortalUploadRemoveNamed</members>
+        <members>PortalUploadReplaceConfirm</members>
+        <members>PortalUploadReplaceFile</members>
+        <members>PortalUploadReplaceNamed</members>
+        <members>PortalUploadRequired</members>
+        <members>PortalUploadSentToBoard</members>
+        <members>PortalUploadSentToBoardText</members>
+        <members>PortalUploadStatusAccepted</members>
+        <members>PortalUploadStatusNew</members>
+        <members>PortalUploadStatusPending</members>
+        <members>PortalUploadStatusRejected</members>
+        <members>PortalUploadTypeNotAccepted</members>
+        <members>PortalUploadWhichIdentificationFile</members>
+        <members>PortalUploadWhichIdentificationIs</members>
+        <members>PortalUploadWhichIdentificationPlaceholder</members>
+        <members>PortalUploadYes</members>
         <name>CustomLabel</name>
     </types>
     <types>
@@ -668,6 +769,7 @@
         <members>ScreenFlowTrainingCourseParticipantRelinquishHours</members>
         <members>ScreenFlowTrainingCourseParticipantTermination</members>
         <members>ScreenFlowTrainingCourseParticipantTransferHours</members>
+        <members>ScreenFlowUserChangeLanguage</members>
         <members>SubflowAccommodationRequest</members>
         <members>SubflowApplicantDetails</members>
         <members>SubflowApplicationCertification</members>
@@ -987,6 +1089,7 @@
     <types>
         <members>Content</members>
         <members>Flow</members>
+        <members>Language</members>
         <name>Settings</name>
     </types>
     <types>
@@ -1245,6 +1348,11 @@
         <members>PortalLogoWhite</members>
         <members>PortalSeal</members>
         <name>StaticResource</name>
+    </types>
+    <types>
+        <members>es</members>
+        <members>vi</members>
+        <name>Translations</name>
     </types>
     <types>
         <members>BusinessLicense.StatusDraftOutOfStateLicense</members>

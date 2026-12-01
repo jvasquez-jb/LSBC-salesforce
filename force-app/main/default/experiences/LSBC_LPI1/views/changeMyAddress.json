@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "eb3e091e-c665-4ca3-a7f6-5886f5c54d56",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "da2fb9e6-a633-508f-8f1b-1b17ccf20d38",
+            "vi": "af3ad4a6-1b95-56dc-a011-76b3f2981376"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "da2fb9e6-a633-508f-8f1b-1b17ccf20d38",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Cambiar mi dirección</h1>\n<p class=\"lsbc-page-intro\">Pida a la Junta que cambie su dirección postal. Suba un documento que muestre su nombre en la nueva dirección.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "af3ad4a6-1b95-56dc-a011-76b3f2981376",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Đổi địa chỉ của tôi</h1>\n<p class=\"lsbc-page-intro\">Yêu cầu Hội đồng thay đổi địa chỉ gửi thư của quý vị. Tải lên giấy tờ có tên quý vị tại địa chỉ mới.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "eace4f38-eb73-4802-9301-042a585cc84d",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "1a673851-62a4-4aaf-a7d9-78ae378f270e",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "4183cdc8-9c27-5cc1-b76f-5be5192782fa",
+            "vi": "21b82748-3479-505e-813c-63c7e5aa4b55"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "4183cdc8-9c27-5cc1-b76f-5be5192782fa",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Cambiar mi dirección"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "21b82748-3479-505e-813c-63c7e5aa4b55",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Đổi địa chỉ của tôi"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "a929525e-823b-4c93-b9dc-2c137eb48587",

@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "ee2e2ad9-bd5f-435d-bf82-ed6ca0b578b3",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "1e861ee7-b2f9-56e9-9999-d66ce277b7a7",
+            "vi": "2475435e-21ce-5951-9be5-95832b9c21cd"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "1e861ee7-b2f9-56e9-9999-d66ce277b7a7",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Solicitar una declaración jurada</h1>\n<p class=\"lsbc-page-intro\">Pida a la Junta que certifique su licencia de Luisiana ante otro estado o a una dirección.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "2475435e-21ce-5951-9be5-95832b9c21cd",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Yêu cầu bản khai có tuyên thệ</h1>\n<p class=\"lsbc-page-intro\">Yêu cầu Hội đồng xác nhận giấy phép Louisiana của quý vị gửi đến tiểu bang khác hoặc đến một địa chỉ.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "6043787c-0a0a-4cde-b7da-139ef5fa2246",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "4456798f-16dd-483b-ab81-35c353c4e308",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "b317346f-546e-5e44-ab18-b25956f5e632",
+            "vi": "bb5e1535-ee45-54cb-bd39-3c01e683c1d8"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "b317346f-546e-5e44-ab18-b25956f5e632",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Solicitar una declaración jurada"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "bb5e1535-ee45-54cb-bd39-3c01e683c1d8",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Yêu cầu bản khai có tuyên thệ"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "7438b378-6b43-40be-816a-f85e322ab1fd",

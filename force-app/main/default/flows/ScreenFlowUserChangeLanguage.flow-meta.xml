@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <choices>
+        <name>choice_English</name>
+        <choiceText>English</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>en_US</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Spanish</name>
+        <choiceText>Español</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>es</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Vietnamese</name>
+        <choiceText>Tiếng Việt</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>vi</stringValue>
+        </value>
+    </choices>
+    <description>Screen Flow: User Change Language. A portal page in the menu under the user's name: the signed-in portal user chooses English, Español or Tiếng Việt, and the portal is shown in that language from the next page they open. Runs in system context and changes only the running user's own language.</description>
+    <environments>Default</environments>
+    <formulas><name>forT_CLLanguageValue</name><description>The option chosen in CL_Language, in English whatever language the portal is shown in. Logic and saved values use this; screens show the field itself.</description><dataType>String</dataType><expression>IF({!CL_Language} = {!choice_English}, "English", IF({!CL_Language} = {!choice_Spanish}, "Español", IF({!CL_Language} = {!choice_Vietnamese}, "Tiếng Việt", {!CL_Language})))</expression></formulas><formulas>
+        <name>forT_LanguageCode</name>
+        <description>The Salesforce language code of the chosen language. The options keep their own names in every language, so the labels can be compared.</description>
+        <dataType>String</dataType>
+        <expression>CASE({!forT_CLLanguageValue}, "Español", "es", "Tiếng Việt", "vi", "en_US")</expression>
+    </formulas>
+    <interviewLabel>Change Language {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Change Language</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordUpdates>
+        <name>SetLanguage</name>
+        <label>Set Language to the Chosen Language</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Saved</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>NotSaved</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>LanguageLocaleKey</field>
+            <value>
+                <elementReference>forT_LanguageCode</elementReference>
+            </value>
+        </inputAssignments>
+        <object>User</object>
+    </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <screens>
+        <name>ChooseLanguage</name>
+        <label>Change Language</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>SetLanguage</targetReference>
+        </connector>
+        <fields>
+            <name>CL_Language</name>
+            <choiceReferences>choice_English</choiceReferences>
+            <choiceReferences>choice_Spanish</choiceReferences>
+            <choiceReferences>choice_Vietnamese</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Show the portal in</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <nextOrFinishButtonLabel>Save</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>NotSaved</name>
+        <label>Language Not Saved</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>NS_Message</name>
+            <fieldText>&lt;p&gt;Your language could not be saved. Please try again later, or call the Board at 225-756-3404.&lt;/p&gt;&lt;p&gt;&lt;a target="_self" class="lsbc-button" href="/LPI/s/"&gt;Back to Home&lt;/a&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Saved</name>
+        <label>Language Saved</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>SV_Message</name>
+            <fieldText>&lt;p&gt;Your language is saved. Pages you open from now on are shown in it.&lt;/p&gt;&lt;p&gt;&lt;a target="_self" class="lsbc-button" href="/LPI/s/"&gt;Back to Home&lt;/a&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>ChooseLanguage</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+</Flow>

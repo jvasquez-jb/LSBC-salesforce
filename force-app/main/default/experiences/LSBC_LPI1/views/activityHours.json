@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "a235226c-6a16-556e-8cec-4122deb7cdb6",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "199ceacc-b904-5f21-90ba-650faee42870",
+            "vi": "07a7edc5-b0d2-5f9b-93b3-2d234ac6cdbe"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "199ceacc-b904-5f21-90ba-650faee42870",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Excursiones, talleres, exhibiciones y servicio comunitario</h1>\n<p class=\"lsbc-page-intro\">Informe las horas que un estudiante obtuvo en una excursión, taller, exhibición o servicio comunitario.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "07a7edc5-b0d2-5f9b-93b3-2d234ac6cdbe",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Chuyến đi thực tế, hội thảo, triển lãm và phục vụ cộng đồng</h1>\n<p class=\"lsbc-page-intro\">Báo cáo số giờ học viên đạt được qua chuyến đi thực tế, hội thảo, triển lãm hoặc phục vụ cộng đồng.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "0fba3ef1-de26-54c3-8db9-c7635ed8fa7d",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "4cdcbdad-c273-5a45-a675-a6a21d2f57af",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "31ac6c12-549e-5fdb-b724-a006a677ab23",
+            "vi": "71ac7fcb-a340-520a-80a2-c8268cdb5e58"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "31ac6c12-549e-5fdb-b724-a006a677ab23",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Excursiones, talleres, exhibiciones y servicio comunitario"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "71ac7fcb-a340-520a-80a2-c8268cdb5e58",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Chuyến đi thực tế, hội thảo, triển lãm và phục vụ cộng đồng"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "4fba94fa-fad4-5e18-b51f-3fedab82d2d8",

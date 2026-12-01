@@ -1,59 +1,116 @@
 {
-  "appPageId" : "39740273-a4f0-4311-b732-31661924917d",
-  "componentName" : "siteforce:sldsOneColLayout",
-  "dataProviders" : [ ],
-  "id" : "61148b7c-70e2-4dbc-9349-39482b688d6b",
-  "label" : "Assess your License or Permit Needs",
-  "regions" : [ {
-    "components" : [ {
-      "componentAttributes" : {
-        "richTextValue" : "<h1>    <span style=\"color: #2D2D2D;font-size: 21px;\">Assess Your License or Permit Needs</span>   </h1><div class=\"slds-text-body_regular slds-m-top_large slds-p-bottom_x-large\">Decide which licenses and permits you need for your business or profession.</div>"
-      },
-      "componentName" : "forceCommunity:richTextInline",
-      "id" : "08771f96-a87d-4979-bad8-1bccc1b333c9",
-      "renderPriority" : "NEUTRAL",
-      "renditionMap" : { },
-      "type" : "component"
-    } ],
-    "id" : "f96097dd-9fe7-436f-9463-1f8aacb13921",
-    "regionName" : "header",
-    "type" : "region"
-  }, {
-    "components" : [ {
-      "componentAttributes" : {
-        "flowArguments" : "",
-        "flowName" : "pss_lpi__Prescreening"
-      },
-      "componentName" : "forceCommunity:flowCommunity",
-      "id" : "f7a11234-7ca6-437c-bb3c-a95123a50e56",
-      "renderPriority" : "NEUTRAL",
-      "renditionMap" : { },
-      "type" : "component"
-    } ],
-    "id" : "323f381c-ab0a-49ee-a73d-08f2f382ed4e",
-    "regionName" : "content",
-    "type" : "region"
-  }, {
-    "id" : "156b2a7e-3c79-47e5-b1eb-abab927c4b69",
-    "regionName" : "footer",
-    "type" : "region"
-  }, {
-    "components" : [ {
-      "componentAttributes" : {
-        "customHeadTags" : "",
-        "description" : "",
-        "title" : "Assess your License or Permit Needs"
-      },
-      "componentName" : "forceCommunity:seoAssistant",
-      "id" : "4ac29661-d7bb-42a8-9d04-d638b7f3d458",
-      "renditionMap" : { },
-      "type" : "component"
-    } ],
-    "id" : "46cc245e-935a-40b0-a699-1ca411d38889",
-    "regionName" : "sfdcHiddenRegion",
-    "type" : "region"
-  } ],
-  "themeLayoutType" : "Inner",
-  "type" : "view",
-  "viewType" : "pre-screening"
+  "appPageId": "39740273-a4f0-4311-b732-31661924917d",
+  "componentName": "siteforce:sldsOneColLayout",
+  "dataProviders": [],
+  "id": "61148b7c-70e2-4dbc-9349-39482b688d6b",
+  "label": "Assess your License or Permit Needs",
+  "regions": [
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "richTextValue": "<h1>    <span style=\"color: #2D2D2D;font-size: 21px;\">Assess Your License or Permit Needs</span>   </h1><div class=\"slds-text-body_regular slds-m-top_large slds-p-bottom_x-large\">Decide which licenses and permits you need for your business or profession.</div>"
+          },
+          "componentName": "forceCommunity:richTextInline",
+          "id": "08771f96-a87d-4979-bad8-1bccc1b333c9",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {
+            "es": "0f5e2457-7aa9-5484-a288-984d361ed2aa",
+            "vi": "0279512a-1a00-5359-acc2-61ef29b681c0"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "0f5e2457-7aa9-5484-a288-984d361ed2aa",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<h1>    <span style=\"color: #2D2D2D;font-size: 21px;\">Evalúe qué licencia o permiso necesita</span>   </h1><div class=\"slds-text-body_regular slds-m-top_large slds-p-bottom_x-large\">Decida qué licencias y permisos necesita para su negocio o profesión.</div>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "0279512a-1a00-5359-acc2-61ef29b681c0",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<h1>    <span style=\"color: #2D2D2D;font-size: 21px;\">Xác định giấy phép quý vị cần</span>   </h1><div class=\"slds-text-body_regular slds-m-top_large slds-p-bottom_x-large\">Xác định các giấy phép quý vị cần cho cơ sở kinh doanh hoặc nghề nghiệp của mình.</div>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        }
+      ],
+      "id": "f96097dd-9fe7-436f-9463-1f8aacb13921",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "flowArguments": "",
+            "flowName": "pss_lpi__Prescreening"
+          },
+          "componentName": "forceCommunity:flowCommunity",
+          "id": "f7a11234-7ca6-437c-bb3c-a95123a50e56",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "323f381c-ab0a-49ee-a73d-08f2f382ed4e",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "id": "156b2a7e-3c79-47e5-b1eb-abab927c4b69",
+      "regionName": "footer",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "customHeadTags": "",
+            "description": "",
+            "title": "Assess your License or Permit Needs"
+          },
+          "componentName": "forceCommunity:seoAssistant",
+          "id": "4ac29661-d7bb-42a8-9d04-d638b7f3d458",
+          "renditionMap": {
+            "es": "f80ac4c6-ab88-5715-bb42-06539ce5a1f1",
+            "vi": "46f34a5a-c343-5616-83f4-b7c639d520f2"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "f80ac4c6-ab88-5715-bb42-06539ce5a1f1",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Evalúe qué licencia o permiso necesita"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "46f34a5a-c343-5616-83f4-b7c639d520f2",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Xác định giấy phép quý vị cần"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        }
+      ],
+      "id": "46cc245e-935a-40b0-a699-1ca411d38889",
+      "regionName": "sfdcHiddenRegion",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "pre-screening"
 }

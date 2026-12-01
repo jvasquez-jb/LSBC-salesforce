@@ -1129,8 +1129,9 @@ def my_school(outdir):
     f.screen('School', 'My School', [display('MS_Body',
              '<h2>{!GetSchool.Name}</h2><p><b>Licenses</b></p><ul>{!varT_LicensesHtml}</ul>'
              '<p><b>Student applications</b> (newest first)</p><ul>{!varT_StudentsHtml}</ul>'
-             '<p><b>Last instructor roster:</b> {!GetSchool.LastInstructorRosterQuarter__c}</p>'
-             f'<p><b>School forms</b></p><ul>{links}</ul>')], None, back=True, pause=False, next_label='Done')
+             '<p><b>Last instructor roster:</b> {!GetSchool.LastInstructorRosterQuarter__c}</p>'),
+             # The forms list is its own display text: a translated display text must stay under 1,000 characters.
+             display('MS_Forms', f'<p><b>School forms</b></p><ul>{links}</ul>')], None, back=True, pause=False, next_label='Done')
     f.write(outdir, 'GetRunningUser')
 
 
@@ -1235,3 +1236,5 @@ if __name__ == '__main__':
     page('mySchool', 'My School', 'my-school', 'Your school\'s licenses, students and school forms.', 'ScreenFlowAccountMySchool')
     page('myBusinesses', 'My Businesses', 'my-businesses', 'The licenses, applications and violations of the businesses you own or manage.',
          'ScreenFlowAccountMyBusinesses')
+    page('changeLanguage', 'Language', 'change-language', 'Choose the language the portal is shown in.',
+         'ScreenFlowUserChangeLanguage')

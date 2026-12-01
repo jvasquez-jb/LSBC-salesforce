@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "cd779bc3-9ee4-4fcd-9b0d-57926899d7c5",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "a6aa209b-3b18-5cbe-be4d-f464662c6c51",
+            "vi": "6e1cbf27-c00b-59a1-83c2-524fcaccd170"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "a6aa209b-3b18-5cbe-be4d-f464662c6c51",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Renovar una licencia</h1>\n<p class=\"lsbc-page-intro\">Renueve su licencia o permiso, o solicite un duplicado, y pague en línea.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "6e1cbf27-c00b-59a1-83c2-524fcaccd170",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Gia hạn giấy phép</h1>\n<p class=\"lsbc-page-intro\">Gia hạn giấy phép hoặc yêu cầu bản sao, và thanh toán trực tuyến.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "1c641f85-cbd5-4ad1-8781-acecd6613974",

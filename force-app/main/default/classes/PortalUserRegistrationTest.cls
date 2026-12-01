@@ -53,4 +53,13 @@ private class PortalUserRegistrationTest {
         System.assertEquals(null, res[0].userId);
         System.assert(res[0].errorMessage.contains('already have'), res[0].errorMessage);
     }
+
+    @IsTest
+    static void givesEachPortalLanguageAndEnglishOtherwise() {
+        System.assertEquals('es', PortalUserRegistration.languageFor('es'));
+        System.assertEquals('vi', PortalUserRegistration.languageFor('vi'));
+        System.assertEquals('en_US', PortalUserRegistration.languageFor('en_US'));
+        System.assertEquals('en_US', PortalUserRegistration.languageFor(null));
+        System.assertEquals('en_US', PortalUserRegistration.languageFor('fr'));
+    }
 }

@@ -463,5 +463,19 @@ Still open:
   Asynchronously path (formula start conditions). Status value On Hold is added in Setup (both objects, 30 Nov 2026). After 30 days On Hold an Individual Application is Denied (Jonathan: they failed to come in), a Business License Application Canceled. A student's Identification files must include one that shows the date of birth (not only the Social Security card): the
   controller sets `identificationProblem` and the component's `validate()` stops Next.
   Salesforce generative AI needs Data Cloud, which LSBC won't buy (30 Nov 2026): instead Apex `DocumentFileCheck` (queued after each upload passes the limit) reads the file's hidden details and sets `AuthenticityRisk__c` High (AI tag), Medium (editing software), Low, or Not Checked (receipts, files over 4 MB, the queueable's 12 MB heap). List view Documents Flagged for Review. Don't propose a paid ID verification service: it needs state procurement.
+- Portal languages (Jonathan, 1 Dec 2026; design 3.7): English, Español, Tiếng Việt, before go-live, portal only (emails,
+  letters, licences, data and staff screens stay English), chosen by the applicant: header language selector
+  (`forceCommunity:languagePicker`, added by `portaltheme.py`), Sign Up's optional language (label `PortalLanguageCode`
+  translated `es`/`vi` tells the flow the page language: text templates in screen flows can't be translated), and
+  `/change-language` (`ScreenFlowUserChangeLanguage`, profile menu Language / Idioma / Ngôn ngữ). All portal text is one
+  sheet, `data/translations/PortalText.csv`, kept by `scripts/generators/translations.py` (`extract`, `build` → Translation
+  Workbench files, `site <bundle>` → component renditions in the site bundle, `menus` → `NavigationMenuItemLocalization`
+  data, rerun after any menu deploy). A translated radio or checkbox hands the flow its *translated* label: after any
+  portal flow change run `choicevalues.py` (`forT_<Field>Value` = English label; logic and saved values use it; visibility
+  compares with the choice resource), then `translations.py extract`. Never put English text a user sees in a flow
+  formula or Apex/LWC string: use a custom label. A translation must be under 1,000 characters (split display texts), the
+  address component's inputs other than `addressLabel` are default values (never translate them), and its translation
+  value needs `<value><stringValue>`. Translations deploy as add/replace only. On an Aura site, a component's
+  translation is `renditionMap` + `renditions` in its view JSON (what Builder's Import Translation saves).
 - Staff app LSBC Licensing: image is content asset `LSBCSeal2026` (a deploy can't add a version to an existing
   asset, so new images get a new asset), header colour `#091580`.

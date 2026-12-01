@@ -27,8 +27,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "6bbfdd38-6369-4acb-8877-5c3f1756a379",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "2dbed331-6799-5e07-ac82-394435575ad1",
+            "vi": "f4ac1aaa-520c-5056-8da9-24b589788267"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "2dbed331-6799-5e07-ac82-394435575ad1",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<div style=\"text-align: center;\" class=\"inverseTextColor\">Únase a la comunidad para recibir información personalizada y atención al cliente.</div>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "f4ac1aaa-520c-5056-8da9-24b589788267",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<div style=\"text-align: center;\" class=\"inverseTextColor\">Tham gia cộng đồng để nhận thông tin dành riêng cho quý vị và hỗ trợ khách hàng.</div>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         },
         {
           "componentAttributes": {
@@ -68,8 +91,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "3c755b94-7261-4ac3-a430-5a81ec1b30f1",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "bc505e89-1c84-5ccb-b09f-c1de358115fb",
+            "vi": "c572ca6a-2a66-5c3d-ac4e-7c5532e03031"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "bc505e89-1c84-5ccb-b09f-c1de358115fb",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<div style=\"text-align: center;\"><a class=\"inverseTextColor\" href=\"./\">¿Ya tiene una cuenta?</a></div>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "c572ca6a-2a66-5c3d-ac4e-7c5532e03031",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<div style=\"text-align: center;\"><a class=\"inverseTextColor\" href=\"./\">Quý vị đã có tài khoản?</a></div>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "9976637e-fd5e-4e18-9bdd-5a36db31ff31",
@@ -91,8 +137,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "16c6c9e9-9563-4730-b33c-cfa332fa006e",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "035c2553-d314-577e-aebc-4c4c14327edf",
+            "vi": "0d780b02-10eb-59f5-88b5-aadaa12a6f58"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "035c2553-d314-577e-aebc-4c4c14327edf",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Registrarse"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "0d780b02-10eb-59f5-88b5-aadaa12a6f58",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Đăng ký"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "f2f29c24-9d09-4c8d-a8dc-a283f3f5c117",

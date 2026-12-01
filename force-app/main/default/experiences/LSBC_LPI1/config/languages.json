@@ -1,6 +1,23 @@
 {
   "defaultCode" : "en_US",
-  "defaultLabel" : "English (US)",
+  "defaultLabel" : "English",
   "id" : "e71f75dc-9b09-49ee-979c-70f8711e6378",
+  "languages" : [ {
+    "countryCode" : null,
+    "fallbackLanguageId" : null,
+    "id" : "d79ce644-2c16-4ec1-ae5d-e05f8bf126f8",
+    "isActive" : true,
+    "label" : "Español",
+    "languageCode" : "es",
+    "type" : "language"
+  }, {
+    "countryCode" : null,
+    "fallbackLanguageId" : null,
+    "id" : "9ccb9f3f-8435-447f-b014-4bfcaf489dfe",
+    "isActive" : true,
+    "label" : "Tiếng Việt",
+    "languageCode" : "vi",
+    "type" : "language"
+  } ],
   "type" : "languageContainer"
 }

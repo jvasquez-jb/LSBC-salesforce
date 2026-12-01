@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "09779ec9-3ac4-48f5-a707-9c407489543b",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "b79dbde8-751e-5988-bbaf-b8a5670f6b84",
+            "vi": "52bfac53-c61b-5317-9254-2a6a8093971d"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "b79dbde8-751e-5988-bbaf-b8a5670f6b84",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Solicitar reciprocidad</h1>\n<p class=\"lsbc-page-intro\">Transfiera su licencia de otro estado o país a Luisiana.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "52bfac53-c61b-5317-9254-2a6a8093971d",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Nộp đơn xin công nhận giấy phép từ tiểu bang khác (reciprocity)</h1>\n<p class=\"lsbc-page-intro\">Chuyển giấy phép của quý vị từ tiểu bang hoặc quốc gia khác sang Louisiana.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "d8570b13-507e-4bc3-b4c6-000455198646",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "f400ba9b-8d92-4184-844f-9c20ce4215d7",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "c9f23eda-3398-59b3-b614-50f67cce6d3a",
+            "vi": "a1369442-5875-5b09-b496-63b1e147f5e6"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "c9f23eda-3398-59b3-b614-50f67cce6d3a",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Solicitar reciprocidad"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "a1369442-5875-5b09-b496-63b1e147f5e6",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Nộp đơn xin công nhận giấy phép từ tiểu bang khác (reciprocity)"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "fac93901-97bc-4719-9ae8-109965ffac33",

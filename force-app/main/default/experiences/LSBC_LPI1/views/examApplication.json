@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "48993a0a-16d2-5b76-b1a2-8513e726ba25",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "5097a89e-683e-563c-94ae-5c82fced78e4",
+            "vi": "8b3fd966-82a7-5bc3-ad8c-27cb9828af68"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "5097a89e-683e-563c-94ae-5c82fced78e4",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Solicitud de examen</h1>\n<p class=\"lsbc-page-intro\">Solicite el examen nacional, práctico o estatal de un estudiante, un reexamen o una nueva solicitud por inasistencia.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "8b3fd966-82a7-5bc3-ad8c-27cb9828af68",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Đơn thi</h1>\n<p class=\"lsbc-page-intro\">Nộp đơn thi quốc gia, thực hành hoặc tiểu bang cho học viên, đơn thi lại hoặc đơn nộp lại do vắng thi.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "c11bdabe-2a0a-5eb7-a892-c77484e800b8",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "89f5a4b8-0bcf-5fba-8397-273e4cd36ec6",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "35c923ec-1b74-57f7-a903-872749326d50",
+            "vi": "060c0d30-c911-5a13-bf85-8ab7f3500ce9"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "35c923ec-1b74-57f7-a903-872749326d50",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Solicitud de examen"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "060c0d30-c911-5a13-bf85-8ab7f3500ce9",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Đơn thi"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "f3760c74-9df4-5dba-af01-048c2c8568c4",

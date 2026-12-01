@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "53f29d35-a463-5835-88ea-4688efb8159d",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "a1745989-5d18-50e4-a7ca-ee47b4a22dc8",
+            "vi": "47ec33e8-c0fb-5ae4-9c60-acda0f54d677"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "a1745989-5d18-50e4-a7ca-ee47b4a22dc8",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Transferencia de horas</h1>\n<p class=\"lsbc-page-intro\">Informe las horas que un estudiante trae de una escuela de otro estado.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "47ec33e8-c0fb-5ae4-9c60-acda0f54d677",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Chuyển giờ học</h1>\n<p class=\"lsbc-page-intro\">Báo cáo số giờ học viên mang theo từ một trường ở tiểu bang khác.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "9e50c3a4-a5f8-5f2f-a156-398bfc8a0b2e",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "09d2a3fc-bd1b-59e0-936c-bdcae8eaeca1",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "48dd7587-ab60-5808-9017-87e3d2250b45",
+            "vi": "afd297db-429b-5734-a981-e503485548a0"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "48dd7587-ab60-5808-9017-87e3d2250b45",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Transferencia de horas"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "afd297db-429b-5734-a981-e503485548a0",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Chuyển giờ học"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "9f06404b-e233-5501-bc86-efb821ded9cb",

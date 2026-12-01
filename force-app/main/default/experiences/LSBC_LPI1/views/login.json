@@ -31,8 +31,31 @@
           "componentName": "forceCommunity:htmlBlock",
           "id": "0b8333fa-d9f2-4313-8087-761a14bb2b6c",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "51b70fea-ad2c-576b-9b91-e674157a1233",
+            "vi": "3c80f272-349b-5d53-b64c-8bc05e63226d"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "51b70fea-ad2c-576b-9b91-e674157a1233",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Login heading: seal, title and one line -->\n<div class=\"lsbc-login-intro\">\n  <img class=\"lsbc-login-intro__seal\" src=\"/sfsites/c/resource/PortalSeal\" alt=\"\">\n  <h1>Iniciar sesión</h1>\n  <p>en el portal de licencias de LSBC para renovar, solicitar y pagar en línea.</p>\n</div>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "3c80f272-349b-5d53-b64c-8bc05e63226d",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Login heading: seal, title and one line -->\n<div class=\"lsbc-login-intro\">\n  <img class=\"lsbc-login-intro__seal\" src=\"/sfsites/c/resource/PortalSeal\" alt=\"\">\n  <h1>Đăng nhập</h1>\n  <p>vào cổng thông tin cấp phép LSBC để gia hạn, nộp đơn và thanh toán trực tuyến.</p>\n</div>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         },
         {
           "componentAttributes": {
@@ -58,8 +81,31 @@
           "componentName": "forceCommunity:htmlBlock",
           "id": "1936a06d-cf80-4444-8e3d-fe1360ec4a2e",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "c7bbdcf0-4a72-5c0c-a3c8-ea48e4f16dfe",
+            "vi": "4d0bda1c-f193-5675-9ebc-f5771c316bad"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "c7bbdcf0-4a72-5c0c-a3c8-ea48e4f16dfe",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Help under the form -->\n<div class=\"lsbc-login-help\">\n  <p>¿Problemas para iniciar sesión? Llame a la Junta al <a href=\"tel:+12257563404\">225-756-3404</a>.</p>\n  <p><a href=\"/LPI/s/\">Volver al inicio del portal</a></p>\n  <p class=\"lsbc-login-help__address\">Junta Estatal de Cosmetología de Luisiana &middot; 11622 Sunbelt Court, Baton Rouge, Louisiana 70809</p>\n</div>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "4d0bda1c-f193-5675-9ebc-f5771c316bad",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Help under the form -->\n<div class=\"lsbc-login-help\">\n  <p>Gặp khó khăn khi đăng nhập? Hãy gọi cho Hội đồng theo số <a href=\"tel:+12257563404\">225-756-3404</a>.</p>\n  <p><a href=\"/LPI/s/\">Quay lại trang chủ cổng thông tin</a></p>\n  <p class=\"lsbc-login-help__address\">Hội đồng Thẩm mỹ Tiểu bang Louisiana &middot; 11622 Sunbelt Court, Baton Rouge, Louisiana 70809</p>\n</div>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "4d015cb2-b266-468a-9788-4b3c11286dfd",
@@ -82,8 +128,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "58e662dd-07ee-495c-9582-547db2b9f174",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "f3aeb300-5ada-56c8-bf94-269ac2c1ae05",
+            "vi": "76012c5d-0f59-550a-b694-52ac63de91c0"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "f3aeb300-5ada-56c8-bf94-269ac2c1ae05",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Iniciar sesión"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "76012c5d-0f59-550a-b694-52ac63de91c0",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Đăng nhập"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "17d0fd31-df1c-4a7b-8bfe-2959a28f33e6",

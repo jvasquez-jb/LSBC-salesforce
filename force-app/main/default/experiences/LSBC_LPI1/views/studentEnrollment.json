@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "df1060b1-1d07-57db-a45f-9f5dac3fef01",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "27b3fd12-52a5-5262-ac84-acdf9c1fae1e",
+            "vi": "7a46a95e-b4cf-5f24-b66c-7920decb899c"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "27b3fd12-52a5-5262-ac84-acdf9c1fae1e",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Inscripción de estudiantes</h1>\n<p class=\"lsbc-page-intro\">Inscriba en su escuela a un estudiante nuevo, a uno trasladado o a uno que busca formación adicional.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "7a46a95e-b4cf-5f24-b66c-7920decb899c",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Ghi danh học viên</h1>\n<p class=\"lsbc-page-intro\">Ghi danh học viên mới, học viên chuyển trường hoặc học viên muốn học thêm tại trường quý vị.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "ac688000-55f1-571f-b226-ce90174f297f",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "c4573e8b-2d0f-5548-a9c4-21383680f761",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "5eef8d6e-0279-5901-b1db-d224ead81be6",
+            "vi": "944ecb71-f374-5de6-b4eb-24f18c1b6f8e"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "5eef8d6e-0279-5901-b1db-d224ead81be6",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Inscripción de estudiantes"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "944ecb71-f374-5de6-b4eb-24f18c1b6f8e",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Ghi danh học viên"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "06c1bcb5-5270-5c97-b790-52cf14294801",

@@ -100,7 +100,7 @@ public with sharing class DocumentChecklistUploadController {
             i.comments = d.Comments;
             i.isSentToBoard = d.IsSentToBoard__c;
             i.primaryItemId = toId(d.PrimaryChecklistItem__c);
-            i.category = d.DocumentCategory?.MasterLabel == null ? 'Other Documents' : d.DocumentCategory.MasterLabel;
+            i.category = d.DocumentCategory?.MasterLabel == null ? System.Label.PortalUploadOtherDocuments : d.DocumentCategory.MasterLabel;
             i.identificationChoices = identificationChoices(d.DocumentType?.DeveloperName);
             // One form per file. An item saved before that with several forms shows none, so the applicant picks one.
             if (!i.identificationChoices.isEmpty() && String.isNotBlank(d.IdentificationDocumentType__c)
@@ -156,10 +156,9 @@ public with sharing class DocumentChecklistUploadController {
                 else forms.add(i.identificationType);
             }
             if (unchosen) {
-                row.identificationProblem = row.name + ': choose which identification each file is.';
+                row.identificationProblem = System.Label.PortalUploadChooseEachType.replace('{0}', row.name);
             } else if (documentTypes.get(rowId) == STUDENT_ID && !forms.isEmpty() && !showsDateOfBirth(forms)) {
-                row.identificationProblem = row.name + ': add a file that shows the student\'s date of birth: a birth '
-                    + 'certificate, driver\'s license or state ID, passport or military ID. A Social Security card alone is not enough.';
+                row.identificationProblem = System.Label.PortalUploadNeedsBirthDateFile.replace('{0}', row.name);
             }
         }
     }
@@ -174,7 +173,7 @@ public with sharing class DocumentChecklistUploadController {
         DocumentChecklistItem primary = visibleItem(itemId);
         if (primary.PrimaryChecklistItem__c != null) primary = visibleItem(toId(primary.PrimaryChecklistItem__c));
         if (!OPEN_STATUSES.contains(primary.Status)) {
-            throw error('This document has already been accepted, so no more files can be added.');
+            throw error(System.Label.PortalUploadAcceptedNoMoreFiles);
         }
         FileAccess files = new FileAccess();
         List<DocumentChecklistItem> emptyExtras = files.emptyExtras(primary.Id);
@@ -211,13 +210,13 @@ public with sharing class DocumentChecklistUploadController {
                 return;
             }
             if (!OPEN_STATUSES.contains(item.Status)) {
-                throw error('This document has already been accepted, so its file can\'t be removed.');
+                throw error(System.Label.PortalUploadAcceptedCannotRemove);
             }
             ContentDocumentLink link = files.link(item.Id, contentDocumentId);
-            if (link == null) throw error('That file is no longer on this document. Refresh the page.');
+            if (link == null) throw error(System.Label.PortalUploadFileGone);
             Id me = UserInfo.getUserId();
             Boolean own = link.ContentDocument.OwnerId == me;
-            if (!own && !isStaff()) throw error('You can only remove files you uploaded.');
+            if (!own && !isStaff()) throw error(System.Label.PortalUploadOnlyOwnFiles);
 
             Boolean keepCopy = !own || item.Status == 'Rejected';
             if (keepCopy) files.linkTo(contentDocumentId, item.ParentRecordId, link);
@@ -234,7 +233,7 @@ public with sharing class DocumentChecklistUploadController {
         } catch (AuraHandledException e) {
             throw e;
         } catch (Exception e) {
-            throw error('The file could not be removed. Refresh the page and try again, or call the Board at 225-756-3404.');
+            throw error(System.Label.PortalUploadRemoveFailed);
         }
     }
 
@@ -261,7 +260,7 @@ public with sharing class DocumentChecklistUploadController {
         }
         files.deleteLink(link);
         files.deleteDocument(contentDocumentId);
-        return '"' + doc.Title + '" was not uploaded: ' + problem + ' ' + System.Label.DocumentUploadFileLimit;
+        return System.Label.PortalUploadFileRefused.replace('{0}', doc.Title).replace('{1}', problem) + ' ' + System.Label.DocumentUploadFileLimit;
     }
 
     /**
@@ -272,12 +271,12 @@ public with sharing class DocumentChecklistUploadController {
     public static void setIdentificationType(Id itemId, String identificationType) {
         DocumentChecklistItem item = visibleItem(itemId);
         List<Choice> offered = identificationChoices(item.DocumentType?.DeveloperName);
-        if (offered.isEmpty()) throw error('This document does not ask which identification you are uploading.');
-        if (!OPEN_STATUSES.contains(item.Status)) throw error('This document has already been accepted, so it can\'t be changed.');
-        if (String.isBlank(identificationType)) throw error('Choose which identification this file is.');
+        if (offered.isEmpty()) throw error(System.Label.PortalUploadNoIdentificationAsked);
+        if (!OPEN_STATUSES.contains(item.Status)) throw error(System.Label.PortalUploadAcceptedCannotChange);
+        if (String.isBlank(identificationType)) throw error(System.Label.PortalUploadChooseType);
         Boolean allowed = false;
         for (Choice c : offered) if (c.value == identificationType) allowed = true;
-        if (!allowed) throw error('That form of identification is not accepted here.');
+        if (!allowed) throw error(System.Label.PortalUploadTypeNotAccepted);
         new FileAccess().saveIdentificationType(item, identificationType);
     }
 
@@ -304,9 +303,9 @@ public with sharing class DocumentChecklistUploadController {
         Set<String> allowed = new Set<String>();
         for (String t : System.Label.DocumentUploadAllowedTypes.split(',')) allowed.add(t.trim().toLowerCase());
         String ext = extension == null ? '' : extension.toLowerCase();
-        if (!allowed.contains(ext)) return 'this type of file is not accepted.';
+        if (!allowed.contains(ext)) return System.Label.PortalUploadFileTypeRefused;
         Decimal maxBytes = Decimal.valueOf(System.Label.DocumentUploadMaxMegabytes.trim()) * 1024 * 1024;
-        if (sizeInBytes != null && sizeInBytes > maxBytes) return 'the file is too large.';
+        if (sizeInBytes != null && sizeInBytes > maxBytes) return System.Label.PortalUploadFileTooLarge;
         return null;
     }
 
@@ -316,7 +315,7 @@ public with sharing class DocumentChecklistUploadController {
             SELECT Id, Name, ParentRecordId, DocumentTypeId, DocumentType.DeveloperName, DocumentCategoryId, Instruction,
                    IsSentToBoard__c, Status, PrimaryChecklistItem__c
             FROM DocumentChecklistItem WHERE Id = :itemId];
-        if (found.isEmpty()) throw error('That document could not be found. Refresh the page.');
+        if (found.isEmpty()) throw error(System.Label.PortalUploadDocumentNotFound);
         return found[0];
     }
 

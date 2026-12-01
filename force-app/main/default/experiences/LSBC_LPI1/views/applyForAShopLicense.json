@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "09f2e2d4-6ff9-4e93-93b7-a8942f6c5c1a",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "ca393cce-377d-5fc3-809a-a7b96af895a2",
+            "vi": "a0716172-7c5a-5bfb-b4db-3f96b6d6cdbe"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "ca393cce-377d-5fc3-809a-a7b96af895a2",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Solicitar una licencia de salón</h1>\n<p class=\"lsbc-page-intro\">Abra un nuevo salón, múdese a una nueva ubicación, reabra o asuma el salón como nuevo propietario.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "a0716172-7c5a-5bfb-b4db-3f96b6d6cdbe",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Nộp đơn xin giấy phép tiệm</h1>\n<p class=\"lsbc-page-intro\">Mở tiệm mới, chuyển đến địa điểm mới, mở cửa lại hoặc tiếp quản với tư cách chủ mới.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "4002b109-5a51-4a72-b8d0-c4212605b353",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "032e028c-0ddd-4f68-9ad4-bcf0acfee4ba",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "b2de2194-7f34-5be8-839f-e2548b7eaa7c",
+            "vi": "b461838a-0280-58d7-8bc9-a98894702a84"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "b2de2194-7f34-5be8-839f-e2548b7eaa7c",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Solicitar una licencia de salón"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "b461838a-0280-58d7-8bc9-a98894702a84",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Nộp đơn xin giấy phép tiệm"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "563c1002-09fd-47dd-9232-f62bf79320e7",

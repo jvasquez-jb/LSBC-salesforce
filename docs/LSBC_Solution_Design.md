@@ -1282,6 +1282,41 @@ From the Board's demo feedback (Jonathan, 30 Nov 2026).
   Applications shows On Hold with label `ApplicationOnHoldMessage`. Generator: `scripts/generators/onhold.py`. The
   Status value On Hold is added in Setup on both objects, like Application Type.
 
+### 3.7 Portal languages: English, Spanish and Vietnamese (1 Dec 2026)
+
+LSBC's applicants include Spanish and Vietnamese speakers (Jonathan, 1 Dec 2026). The portal is shown in English,
+Español or Tiếng Việt, built before go-live. Only the portal: emails, letters and printed licences stay in English.
+The applicant picks the language; no one approves it.
+
+- **Choosing a language.** Visitors use the language selector in the header, left of Sign up (the standard Aura
+  Language Selector; the site's languages are in `config/languages.json`). Sign Up asks "Language for the portal"
+  (optional; left blank, the login takes the language the visitor is using, read from custom label
+  `PortalLanguageCode`, translated `es` and `vi`), and `PortalUserRegistration` sets the new user's language (English
+  for anything else). Signed in, a user changes it on the Language page (`/change-language`, Language / Idioma / Ngôn
+  ngữ in the menu under their name; `Screen Flow: User Change Language`), which updates their own user's language.
+- **What is translated.** Everything we wrote that the portal shows: every portal flow's labels, help, choices,
+  buttons and messages (Translation Workbench), the custom labels (the on-screen messages that flow formulas build,
+  the upload component's text, the registration and upload errors), the site's pages, home page, footer and header
+  (renditions in the site bundle) and the menu items (`NavigationMenuItemLocalization` records). Salesforce
+  translates its own text (buttons, date pickers, address fields). Translation Workbench and end-user languages are on
+  (`settings/Language`).
+- **What stays in English.** Data: licence type names, statuses and other picklist values shown from records, fee
+  names, document names and instructions from the checklist templates, Board documents. Staff screens and everything
+  saved for staff (staff notes, case descriptions) stay English.
+- **The sheet.** All portal text is one sheet, `data/translations/PortalText.csv` (Key, English, Spanish, Vietnamese),
+  kept by `scripts/generators/translations.py`: `extract` after any portal flow, label, page or menu change (changed
+  English clears its translations), `build` writes the Translation Workbench files, `site` the page renditions,
+  `menus` loads the menu translations. Translations are Claude's drafts; whether LSBC reviews them is a Client
+  Question and doesn't block the build.
+- **Choices stay English underneath.** A translated radio button hands the flow its translated label, which broke
+  every comparison with the English label (Sign Up sent a Spanish "new to the Board" applicant to the licensee path).
+  `scripts/generators/choicevalues.py` gives each choice field a formula, `forT_<Field>Value`, returning the English
+  label whatever the language; decisions, formulas and saved values use it, and screen visibility compares with the
+  choice resource. Rerun it after any change to a portal flow.
+- **Platform limits met.** A translation must be under 1,000 characters, so long display texts are split into parts
+  (`RQ_ThreadingPart2`, `SC_ChecklistPart2`, `MS_Forms`). Text templates in screen flows can't be translated, so
+  translated text in a formula comes from a custom label.
+
 ## 4. Case management and violations — Week 10
 
 **As built (Phase 4).** A violation raises its own fee and, through the Phase 3 stop code rules,
@@ -2096,3 +2131,4 @@ the source.
 | 23 Nov 2026 | Record pages get a Path (`PT-15`): Individual Application and Business License Application (one per record type), Case, Public Complaint and Violation show their Status as chevrons under the header, with guidance per stage (`scripts/generators/paths.py`). Final application statuses (Approved, Approved with Conditions, Denied, Canceled) stay with Decide: validation rule `StatusFinalOnlyThroughDecide` refuses them unless Approved Date or Decision Reason changes in the same save. Draft is no longer offered on Individual Application record types. Document Checklist Item, License and Fee can't have a Path (Salesforce refuses the object); LSBC is told, and a quick accept or return button may follow. |
 | 30 Nov 2026 | `OPEN-57`: LSBC's order holds 150,000 rule calls for the first contract year (30,000 now, 120,000 from 15 Jan 2027) and 11,000 portal logins a month; rules stay in the rules engine and the move to Flow is dropped. Only the portal add-on licence seats stay open. |
 | 30 Nov 2026 | Demo feedback (`PT-03`, `PT-18`, `PT-15`, `BR-01`): fraud disclaimer label on every portal application screen; the upload limit stated and enforced (types and size from labels); one Identification row where the applicant chooses one or more forms of ID (Birth Certificate for students only), replacing the separate ID rows on seven templates; On Hold for in-person verification with stop code In-Person Verification Required, Place On Hold and Release Hold, and after 30 days a nightly schedule denies the application (cancels a business application) and deactivates the portal login; a student's identification must show the date of birth. Uploads get an automatic file details check (AI tags, editing software) recorded for staff, since LSBC won't buy Data Cloud for Salesforce AI (section 3.6). |
+| 1 Dec 2026 | Portal in Spanish and Vietnamese (3.7): language selector in the header, a language choice on Sign Up and a Language page for signed-in users; every portal flow, label, page and menu translated from one sheet (`translations.py`); choice fields keep English values underneath (`choicevalues.py`); on-screen formula messages, upload component and registration errors moved to custom labels. Emails, letters, licences and data stay English. |

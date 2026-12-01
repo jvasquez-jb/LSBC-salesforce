@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "3c711ad9-440b-46f6-8afe-9a38317d30a6",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "48091957-a84e-5a92-a35e-121becc31745",
+            "vi": "0481bbd4-f81f-58c7-b517-4d1b8af4c238"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "48091957-a84e-5a92-a35e-121becc31745",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Solicitar una licencia de establecimiento</h1>\n<p class=\"lsbc-page-intro\">Abra un establecimiento de threading (depilación con hilo) o de diseño alternativo del cabello.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "0481bbd4-f81f-58c7-b517-4d1b8af4c238",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Nộp đơn xin giấy phép cơ sở</h1>\n<p class=\"lsbc-page-intro\">Mở cơ sở threading (se lông bằng chỉ) hoặc tạo kiểu tóc thay thế (Alternative Hair Design).</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "dab382fb-ba64-48ff-8111-39b0eb38b531",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "d7c76163-4452-4f05-9c18-e895dac3b94f",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "ba4bcf48-2c48-5dbc-b486-5f9ce096a645",
+            "vi": "a181ddf3-ec68-5bbf-a5aa-ad647c926f09"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "ba4bcf48-2c48-5dbc-b486-5f9ce096a645",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Solicitar una licencia de establecimiento"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "a181ddf3-ec68-5bbf-a5aa-ad647c926f09",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Nộp đơn xin giấy phép cơ sở"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "7d1d5921-b352-4ca0-bc7c-c2bec933c5f0",

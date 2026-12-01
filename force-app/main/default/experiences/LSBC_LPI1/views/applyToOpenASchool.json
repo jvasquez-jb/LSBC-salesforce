@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "7225fc4c-1c13-4546-aeed-c879cf87b400",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "7a1b1d40-b5b9-52a2-a615-8488149c8dcf",
+            "vi": "2b58f3a6-123b-5d3a-a92e-0b261251d3f4"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "7a1b1d40-b5b9-52a2-a615-8488149c8dcf",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Solicitar la apertura de una escuela</h1>\n<p class=\"lsbc-page-intro\">Inicie el proceso de aprobación de la Junta para abrir una escuela de cosmetología.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "2b58f3a6-123b-5d3a-a92e-0b261251d3f4",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Nộp đơn mở trường</h1>\n<p class=\"lsbc-page-intro\">Bắt đầu quy trình xin Hội đồng phê duyệt mở trường thẩm mỹ.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "555f4c95-cb28-4fba-85ee-5f083b8b4110",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "960fe61f-6631-43fd-bd26-533b321f62fe",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "a1c58272-964e-52c0-a13c-4ef3304dbf4b",
+            "vi": "b1400f93-4419-5d8b-a588-2dd1d58d2464"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "a1c58272-964e-52c0-a13c-4ef3304dbf4b",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Solicitar la apertura de una escuela"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "b1400f93-4419-5d8b-a588-2dd1d58d2464",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Nộp đơn mở trường"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "ebe462ca-f227-4cdf-954c-93699c11c43f",

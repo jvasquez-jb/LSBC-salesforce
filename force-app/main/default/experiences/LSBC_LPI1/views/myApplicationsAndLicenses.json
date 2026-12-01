@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "48a2720b-d660-47ea-a8bb-d6a0f0c7e779",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "f527eaf4-57a5-5109-b932-f499f5006377",
+            "vi": "d3b879d9-629f-56f5-89a4-d86436b3ff79"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "f527eaf4-57a5-5109-b932-f499f5006377",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<h1>    <span style=\"color: #2D2D2D;font-size: 21px;\">Ver el estado de una licencia o permiso</span>   </h1><div class=\"slds-text-body_regular slds-m-top_large slds-p-bottom_x-large\">Vea las solicitudes que ha enviado, las que la Junta le ha devuelto y los formularios que guardó para terminar más tarde.</div><p class=\"slds-p-bottom_large\">¿Se mudó? <a href=\"/LPI/s/change-address\">Cambie su dirección postal</a>.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "d3b879d9-629f-56f5-89a4-d86436b3ff79",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<h1>    <span style=\"color: #2D2D2D;font-size: 21px;\">Xem tình trạng giấy phép</span>   </h1><div class=\"slds-text-body_regular slds-m-top_large slds-p-bottom_x-large\">Xem các đơn quý vị đã nộp, các đơn Hội đồng đã trả lại cho quý vị và các mẫu đơn quý vị đã lưu để hoàn tất sau.</div><p class=\"slds-p-bottom_large\">Quý vị đã chuyển nhà? <a href=\"/LPI/s/change-address\">Đổi địa chỉ gửi thư</a>.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "79e9abb3-4798-4cac-99b7-9e6155fbc32b",

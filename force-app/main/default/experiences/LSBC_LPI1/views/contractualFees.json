@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "5a16f9c7-5129-5030-93c3-648c0b938b64",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "26604fe7-aa5d-5708-b935-86a9778a0ec8",
+            "vi": "4f43c0bc-d409-5eef-8451-5e983cdc78bf"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "26604fe7-aa5d-5708-b935-86a9778a0ec8",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Certificación de tarifas contractuales</h1>\n<p class=\"lsbc-page-intro\">Certifique si un estudiante ha pagado todas las tarifas contractuales a su escuela.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "4f43c0bc-d409-5eef-8451-5e983cdc78bf",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Xác nhận học phí theo hợp đồng</h1>\n<p class=\"lsbc-page-intro\">Xác nhận học viên đã thanh toán đầy đủ học phí theo hợp đồng cho trường của quý vị hay chưa.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "fbac122f-441a-54e7-9bad-92597391b9ac",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "7f8862a2-c32e-52e4-bc16-5c942fd83c4b",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "5f9f79cd-909b-5868-93e7-4f82a2c4af8c",
+            "vi": "cb747965-6417-5fa0-8b3c-40cac14003fd"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "5f9f79cd-909b-5868-93e7-4f82a2c4af8c",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Certificación de tarifas contractuales"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "cb747965-6417-5fa0-8b3c-40cac14003fd",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Xác nhận học phí theo hợp đồng"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "e2c8de11-dfc5-55b2-8efb-7c6cd3ae57f4",

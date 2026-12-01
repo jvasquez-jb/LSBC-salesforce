@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "11b34539-0173-48e2-9540-678d6e0d66a8",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "9c1dc7e2-3163-5f74-9608-18bca3c6fbd5",
+            "vi": "93c5008d-593f-5dde-bab4-ad2df41130e5"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "9c1dc7e2-3163-5f74-9608-18bca3c6fbd5",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Solicitar un permiso de threading</h1>\n<p class=\"lsbc-page-intro\">Depile cejas y vello facial con hilo en Luisiana sin una licencia de cosmetología ni de estética.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "93c5008d-593f-5dde-bab4-ad2df41130e5",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Nộp đơn xin giấy phép threading</h1>\n<p class=\"lsbc-page-intro\">Se lông mày và lông mặt bằng chỉ tại Louisiana mà không cần giấy phép thẩm mỹ hoặc chăm sóc da.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "17809c9a-c806-48a5-b9e0-90fbdd17877c",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "8259fadf-8b46-4c90-88ca-500c88dce939",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "fccfffdc-0c6b-5134-b126-9af8d93d424a",
+            "vi": "8df568b7-637b-5673-8cc4-8161321d9af7"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "fccfffdc-0c6b-5134-b126-9af8d93d424a",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Solicitar un permiso de threading"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "8df568b7-637b-5673-8cc4-8161321d9af7",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Nộp đơn xin giấy phép threading"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "db7e5355-6339-4610-8d7e-db6864dff0fd",

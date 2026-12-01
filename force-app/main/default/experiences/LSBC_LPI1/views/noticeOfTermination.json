@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "20e775aa-5d40-5a20-a82b-646b00d63d93",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "3dded51a-b084-5fbd-aa39-6bb4f850d778",
+            "vi": "f8284cdd-a56e-5383-8557-14e763731274"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "3dded51a-b084-5fbd-aa39-6bb4f850d778",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Aviso de baja</h1>\n<p class=\"lsbc-page-intro\">Informe a la Junta que un estudiante o un instructor en formación dejó de asistir.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "f8284cdd-a56e-5383-8557-14e763731274",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Thông báo chấm dứt</h1>\n<p class=\"lsbc-page-intro\">Thông báo cho Hội đồng rằng học viên hoặc giảng viên đang đào tạo đã ngừng theo học.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "67573fc7-1e61-54b1-ac64-767a41a86b0f",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "141d39f8-e8c5-5d42-9c07-bd4cdb1bb05a",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "66ee057d-bb75-531e-8e36-f076b464408c",
+            "vi": "df6482eb-73f1-59d4-8a17-2857dc4bccc3"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "66ee057d-bb75-531e-8e36-f076b464408c",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Aviso de baja"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "df6482eb-73f1-59d4-8a17-2857dc4bccc3",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Thông báo chấm dứt"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "95f9f6b9-b25f-5bcc-a63c-c754034a67b6",

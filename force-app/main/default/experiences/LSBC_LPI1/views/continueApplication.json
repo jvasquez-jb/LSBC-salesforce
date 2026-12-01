@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "95e719e2-dda1-45b1-8eec-9608fb9140cf",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "cd134e45-110f-5cbc-99f8-a17aec323a1e",
+            "vi": "ca61e727-9e1d-5db5-9938-eb0fc96678b3"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "cd134e45-110f-5cbc-99f8-a17aec323a1e",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Continúe su solicitud</h1>\n<p class=\"lsbc-page-intro\">Retome una solicitud guardada donde la dejó. Las solicitudes guardadas se conservan durante 30 días desde la última vez que trabajó en ellas y luego se eliminan.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "ca61e727-9e1d-5db5-9938-eb0fc96678b3",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Tiếp tục làm đơn của quý vị</h1>\n<p class=\"lsbc-page-intro\">Tiếp tục đơn đã lưu từ chỗ quý vị đã dừng. Đơn đã lưu được giữ trong 30 ngày kể từ lần cuối quý vị làm đơn, sau đó sẽ bị xóa.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "e9d68f4b-02a8-4d53-bc66-1d5e6bc38775",
@@ -52,8 +75,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "12a55c6e-a2ba-44fb-94ee-3a8588887e40",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "1e479c19-9fda-5afa-88e5-e2843b8df43c",
+            "vi": "fe0659ff-f13a-5af5-b438-010693101890"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "1e479c19-9fda-5afa-88e5-e2843b8df43c",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Continuar la solicitud"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "fe0659ff-f13a-5af5-b438-010693101890",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Tiếp tục làm đơn"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "bcd13cc6-7a37-44b0-ad35-0b1ee260e14f",

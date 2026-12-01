@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "007880ab-48c7-534b-ae29-8cfe6d6f0da2",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "3dd40b90-c5e9-5e59-a412-20e377c66751",
+            "vi": "75506789-0e83-598e-bb0f-7ddb058bd024"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "3dd40b90-c5e9-5e59-a412-20e377c66751",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Mi escuela</h1>\n<p class=\"lsbc-page-intro\">Las licencias, los estudiantes y los formularios escolares de su escuela.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "75506789-0e83-598e-bb0f-7ddb058bd024",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Trường của tôi</h1>\n<p class=\"lsbc-page-intro\">Giấy phép, học viên và mẫu đơn của trường quý vị.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "6326421c-f7bf-5ac9-b8a4-ff3cd6e5e922",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "16c1c19c-9d74-5e1a-bbfa-83df1015bc5f",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "88a489a2-386a-5615-a669-f016a6f8b0c4",
+            "vi": "434e0846-3349-5270-8c22-b5778445c03e"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "88a489a2-386a-5615-a669-f016a6f8b0c4",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Mi escuela"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "434e0846-3349-5270-8c22-b5778445c03e",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Trường của tôi"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "9028d476-a810-51ad-9163-15e4dc016ac1",

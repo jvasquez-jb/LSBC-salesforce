@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "4fcb76dd-f9b6-4087-a14e-425688901fdb",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "9c7708a8-67ae-5e94-82e0-ddaa4590e464",
+            "vi": "f1cc049e-4a97-539b-bbaa-b5fb33d88ce5"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "9c7708a8-67ae-5e94-82e0-ddaa4590e464",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Solicitar un permiso temporal</h1>\n<p class=\"lsbc-page-intro\">Un permiso de 33 días para personas con licencia en otro estado, mientras espera presentar el examen en Luisiana.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "f1cc049e-4a97-539b-bbaa-b5fb33d88ce5",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Nộp đơn xin giấy phép tạm thời</h1>\n<p class=\"lsbc-page-intro\">Giấy phép 33 ngày dành cho người có giấy phép ở tiểu bang khác, trong thời gian chờ thi tại Louisiana.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "261e7216-11fd-43bd-a638-e679e7771631",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "956ec4fb-9837-4ddd-acb3-7680bbe04027",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "75623b96-b84e-5ece-9dc4-75a0e3356ae7",
+            "vi": "03c551b3-4f3c-572b-8ae6-71e8f9af3903"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "75623b96-b84e-5ece-9dc4-75a0e3356ae7",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Solicitar un permiso temporal"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "03c551b3-4f3c-572b-8ae6-71e8f9af3903",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Nộp đơn xin giấy phép tạm thời"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "a132bc9b-138e-4423-943f-d596519abac0",

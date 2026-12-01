@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "7571b21e-42b2-4f1b-8dfb-dfc93c4adbe0",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "0499702a-155b-578b-8348-c6dca5db30f6",
+            "vi": "6de50795-4c1b-56f9-8153-4d11c27c2b65"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "0499702a-155b-578b-8348-c6dca5db30f6",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Formularios y recursos</h1>\n<p class=\"lsbc-page-intro\">Solicitudes, documentos de referencia y las leyes y reglamentos.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "6de50795-4c1b-56f9-8153-4d11c27c2b65",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Mẫu đơn và tài liệu</h1>\n<p class=\"lsbc-page-intro\">Đơn, tài liệu tham khảo và luật cùng quy định.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "3d017f89-62b4-404e-b537-aeb0c6720c68",
@@ -31,8 +54,31 @@
           "componentName": "forceCommunity:htmlBlock",
           "id": "91d59772-cdab-4ae4-bd8e-751a51107497",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "e26f3a67-1a06-510c-8c33-d8262da78ef5",
+            "vi": "45605690-2850-5481-a879-d992611b51d2"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "e26f3a67-1a06-510c-8c33-d8262da78ef5",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Forms and Resources: the Board's paper forms and reference documents.\n     Each link opens the PDF on the Board's website in a new tab. -->\n<section class=\"lsbc-section\">\n  <p>La mayoría de las solicitudes se pueden completar en línea en este portal. Abajo están los formularios en papel y los documentos de referencia de la Junta.</p>\n\n  <div class=\"lsbc-doclist\">\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/GoldBook.pdf\" target=\"_blank\" rel=\"noopener\">Leyes y reglamentos de cosmetología</a>\n      <span>El libro de leyes y reglamentos de la Junta (el Gold Book).</span>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/LicenseRenewal.pdf\" target=\"_blank\" rel=\"noopener\">Formulario de renovación de licencia</a>\n      <span>Renueve una licencia o permiso, o solicite un duplicado. También puede hacerlo en línea.</span>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/ReciprocityCOS.pdf\" target=\"_blank\" rel=\"noopener\">Solicitudes de reciprocidad</a>\n      <span>Transfiera una licencia de otro estado, con los requisitos de cada estado. Un paquete por licencia:</span>\n      <span class=\"lsbc-doclist__sub\"><a href=\"http://www.lsbc.louisiana.gov/pdfs/ReciprocityCOS.pdf\" target=\"_blank\" rel=\"noopener\">Cosmetología</a> &middot; <a href=\"http://www.lsbc.louisiana.gov/pdfs/ReciprocityMAN.pdf\" target=\"_blank\" rel=\"noopener\">Manicurista</a> &middot; <a href=\"http://www.lsbc.louisiana.gov/pdfs/ReciprocityEST.pdf\" target=\"_blank\" rel=\"noopener\">Esteticista</a> &middot; <a href=\"http://www.lsbc.louisiana.gov/pdfs/ReciprocityINS.pdf\" target=\"_blank\" rel=\"noopener\">Instructor(a)</a> &middot; <a href=\"http://www.lsbc.louisiana.gov/pdfs/ReciprocityRETAKE.pdf\" target=\"_blank\" rel=\"noopener\">Reexamen</a></span>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/reciprocity-Military.pdf\" target=\"_blank\" rel=\"noopener\">Reciprocidad - Militar</a>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/application_foreign_reciprocity.pdf\" target=\"_blank\" rel=\"noopener\">Solicitud de reciprocidad extranjera</a>\n      <span>Con las agencias aprobadas de evaluación de credenciales.</span>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/temppermit.pdf\" target=\"_blank\" rel=\"noopener\">Solicitud de permiso temporal</a>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/Threading.pdf\" target=\"_blank\" rel=\"noopener\">Solicitud de threading</a>\n      <span>Con la guía de estudio de depilación facial con hilo.</span>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/affidavit.pdf\" target=\"_blank\" rel=\"noopener\">Solicitud de certificación de licencia de Luisiana (declaración jurada)</a>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/LSBC_Shop_Application.pdf\" target=\"_blank\" rel=\"noopener\">Solicitud de salón</a>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/FacilityApp.pdf\" target=\"_blank\" rel=\"noopener\">Solicitud de establecimiento de threading y diseño alternativo del cabello</a>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/Checklist.pdf\" target=\"_blank\" rel=\"noopener\">Requisitos para abrir una nueva escuela</a>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/Schoolforms.pdf\" target=\"_blank\" rel=\"noopener\">Formularios escolares</a>\n      <span>Formularios de inscripción, horas, baja, examen y adaptaciones para escuelas.</span>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/b.pdf\" target=\"_blank\" rel=\"noopener\">Requisitos de transferencia de Florida</a>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/boothrenters_05_14_07.pdf\" target=\"_blank\" rel=\"noopener\">Información para arrendatarios de estaciones</a>\n      <span>Orientación sobre la condición de contratista independiente.</span>\n    </div>\n\n  </div>\n\n  <p>Los proveedores de educación continua aprobados aparecen en la página <a href=\"/LPI/s/ce-providers\">Proveedores de educación continua</a> .</p>\n</section>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "45605690-2850-5481-a879-d992611b51d2",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Forms and Resources: the Board's paper forms and reference documents.\n     Each link opens the PDF on the Board's website in a new tab. -->\n<section class=\"lsbc-section\">\n  <p>Hầu hết các đơn có thể hoàn tất trực tuyến trên cổng thông tin này. Các mẫu đơn giấy và tài liệu tham khảo của Hội đồng có ở bên dưới.</p>\n\n  <div class=\"lsbc-doclist\">\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/GoldBook.pdf\" target=\"_blank\" rel=\"noopener\">Luật và quy định về thẩm mỹ</a>\n      <span>Sách luật và quy định của Hội đồng (Gold Book).</span>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/LicenseRenewal.pdf\" target=\"_blank\" rel=\"noopener\">Mẫu đơn gia hạn giấy phép</a>\n      <span>Gia hạn giấy phép hoặc yêu cầu bản sao. Quý vị cũng có thể làm việc này trực tuyến.</span>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/ReciprocityCOS.pdf\" target=\"_blank\" rel=\"noopener\">Đơn công nhận giấy phép từ tiểu bang khác</a>\n      <span>Chuyển giấy phép từ tiểu bang khác, kèm các yêu cầu theo từng tiểu bang. Mỗi giấy phép một bộ hồ sơ:</span>\n      <span class=\"lsbc-doclist__sub\"><a href=\"http://www.lsbc.louisiana.gov/pdfs/ReciprocityCOS.pdf\" target=\"_blank\" rel=\"noopener\">Thẩm mỹ</a> &middot; <a href=\"http://www.lsbc.louisiana.gov/pdfs/ReciprocityMAN.pdf\" target=\"_blank\" rel=\"noopener\">Thợ làm móng</a> &middot; <a href=\"http://www.lsbc.louisiana.gov/pdfs/ReciprocityEST.pdf\" target=\"_blank\" rel=\"noopener\">Chuyên viên chăm sóc da</a> &middot; <a href=\"http://www.lsbc.louisiana.gov/pdfs/ReciprocityINS.pdf\" target=\"_blank\" rel=\"noopener\">Giảng viên</a> &middot; <a href=\"http://www.lsbc.louisiana.gov/pdfs/ReciprocityRETAKE.pdf\" target=\"_blank\" rel=\"noopener\">Thi lại</a></span>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/reciprocity-Military.pdf\" target=\"_blank\" rel=\"noopener\">Công nhận giấy phép - Quân nhân</a>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/application_foreign_reciprocity.pdf\" target=\"_blank\" rel=\"noopener\">Đơn công nhận giấy phép nước ngoài</a>\n      <span>Kèm danh sách các cơ quan thẩm định văn bằng được chấp thuận.</span>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/temppermit.pdf\" target=\"_blank\" rel=\"noopener\">Đơn xin giấy phép tạm thời</a>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/Threading.pdf\" target=\"_blank\" rel=\"noopener\">Đơn xin giấy phép threading</a>\n      <span>Kèm tài liệu ôn thi se lông mặt bằng chỉ.</span>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/affidavit.pdf\" target=\"_blank\" rel=\"noopener\">Yêu cầu xác nhận giấy phép Louisiana (bản khai có tuyên thệ)</a>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/LSBC_Shop_Application.pdf\" target=\"_blank\" rel=\"noopener\">Đơn xin giấy phép tiệm</a>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/FacilityApp.pdf\" target=\"_blank\" rel=\"noopener\">Đơn xin giấy phép cơ sở threading và tạo kiểu tóc thay thế (Alternative Hair Design)</a>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/Checklist.pdf\" target=\"_blank\" rel=\"noopener\">Yêu cầu để mở trường mới</a>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/Schoolforms.pdf\" target=\"_blank\" rel=\"noopener\">Mẫu đơn của trường</a>\n      <span>Các mẫu đơn ghi danh, giờ học, chấm dứt, thi và điều chỉnh hỗ trợ dành cho trường.</span>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/b.pdf\" target=\"_blank\" rel=\"noopener\">Yêu cầu chuyển giấy phép từ Florida</a>\n    </div>\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"http://www.lsbc.louisiana.gov/pdfs/boothrenters_05_14_07.pdf\" target=\"_blank\" rel=\"noopener\">Thông tin cho người thuê chỗ làm (booth renter)</a>\n      <span>Hướng dẫn về tư cách nhà thầu độc lập.</span>\n    </div>\n\n  </div>\n\n  <p>Danh sách nhà cung cấp giáo dục thường xuyên được phê duyệt có trên trang <a href=\"/LPI/s/ce-providers\">Nhà cung cấp giáo dục thường xuyên</a> .</p>\n</section>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "43376f60-64b5-4159-bc75-0ccc78ae5540",
@@ -54,8 +100,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "c1896d87-d2a4-49e6-85a3-6b0bc38d3abf",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "ec04747f-899e-598e-8fe4-5f89ba39ba65",
+            "vi": "454938a9-0243-5fd9-9a76-a9ebeff200db"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "ec04747f-899e-598e-8fe4-5f89ba39ba65",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Formularios y recursos"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "454938a9-0243-5fd9-9a76-a9ebeff200db",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Mẫu đơn và tài liệu"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "478e1fcd-abf1-492f-9fba-14a69235666d",

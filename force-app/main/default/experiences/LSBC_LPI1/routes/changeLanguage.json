@@ -1,0 +1,12 @@
+{
+  "activeViewId": "28008251-8075-5840-a5b5-1bed1b659e88",
+  "appPageId": "39740273-a4f0-4311-b732-31661924917d",
+  "configurationTags": [],
+  "devName": "changeLanguage",
+  "id": "07f31b06-cc7a-51ea-9b00-58ea050a59d1",
+  "label": "Language",
+  "pageAccess": "RequiresLogin",
+  "routeType": "custom-change-language",
+  "type": "route",
+  "urlPrefix": "change-language"
+}

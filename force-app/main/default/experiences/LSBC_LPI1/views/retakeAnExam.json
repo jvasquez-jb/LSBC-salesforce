@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "14bd0e3a-0a11-4f2c-840c-969136ecce12",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "c729bc2b-dfdf-5015-b45e-cc023bcea6e2",
+            "vi": "a71c21e2-a73c-50ff-b56b-b2c60321514d"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "c729bc2b-dfdf-5015-b45e-cc023bcea6e2",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Volver a tomar un examen</h1>\n<p class=\"lsbc-page-intro\">Solicite volver a tomar el examen nacional, práctico o estatal.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "a71c21e2-a73c-50ff-b56b-b2c60321514d",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Thi lại</h1>\n<p class=\"lsbc-page-intro\">Nộp đơn thi lại kỳ thi quốc gia, thực hành hoặc tiểu bang.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "9f9af8b0-3b7e-4062-977d-d706cf763014",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "a9e36841-82d9-4acb-a818-3bd1c9edc199",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "8d9fc846-cfa8-5f6b-8b14-6192f6eec4e0",
+            "vi": "e2b73e29-b815-5fba-9917-2aba5d13a6eb"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "8d9fc846-cfa8-5f6b-8b14-6192f6eec4e0",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Volver a tomar un examen"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "e2b73e29-b815-5fba-9917-2aba5d13a6eb",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Thi lại"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "b8d4d120-e4b2-4478-8050-d73b970b8d3d",

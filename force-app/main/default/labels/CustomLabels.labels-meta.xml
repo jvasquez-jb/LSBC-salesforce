@@ -56,4 +56,812 @@
         <shortDescription>Application On Hold Message</shortDescription>
         <value>Please visit the Board office with your original identification within 30 days to continue this application.</value>
     </labels>
+    <labels>
+        <fullName>PortalRegistrationAlreadyHasLogin</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Registration Already Has Login</shortDescription>
+        <value>You already have a portal login. Use Log in, or Forgot your password.</value>
+    </labels>
+    <labels>
+        <fullName>PortalRegistrationEmailInUse</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Registration Email In Use</shortDescription>
+        <value>That email address is already used by another login. Use a different email address, or call the Board at 225-756-3404.</value>
+    </labels>
+    <labels>
+        <fullName>PortalRegistrationFailed</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Registration Failed</shortDescription>
+        <value>Your login could not be created. Please call the Board at 225-756-3404.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadOtherDocuments</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Other Documents</shortDescription>
+        <value>Other Documents</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadChooseEachType</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Choose Each Type</shortDescription>
+        <value>{0}: choose which identification each file is.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadNeedsBirthDateFile</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Needs Birth Date File</shortDescription>
+        <value>{0}: add a file that shows the student's date of birth: a birth certificate, driver's license or state ID, passport or military ID. A Social Security card alone is not enough.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadAcceptedNoMoreFiles</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Accepted No More Files</shortDescription>
+        <value>This document has already been accepted, so no more files can be added.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadAcceptedCannotRemove</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Accepted Cannot Remove</shortDescription>
+        <value>This document has already been accepted, so its file can't be removed.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadFileGone</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload File Gone</shortDescription>
+        <value>That file is no longer on this document. Refresh the page.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadOnlyOwnFiles</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Only Own Files</shortDescription>
+        <value>You can only remove files you uploaded.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadRemoveFailed</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Remove Failed</shortDescription>
+        <value>The file could not be removed. Refresh the page and try again, or call the Board at 225-756-3404.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadFileRefused</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload File Refused</shortDescription>
+        <value>"{0}" was not uploaded: {1}</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadNoIdentificationAsked</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload No Identification Asked</shortDescription>
+        <value>This document does not ask which identification you are uploading.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadAcceptedCannotChange</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Accepted Cannot Change</shortDescription>
+        <value>This document has already been accepted, so it can't be changed.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadChooseType</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Choose Type</shortDescription>
+        <value>Choose which identification this file is.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadTypeNotAccepted</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Type Not Accepted</shortDescription>
+        <value>That form of identification is not accepted here.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadFileTypeRefused</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload File Type Refused</shortDescription>
+        <value>this type of file is not accepted.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadFileTooLarge</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload File Too Large</shortDescription>
+        <value>the file is too large.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadDocumentNotFound</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Document Not Found</shortDescription>
+        <value>That document could not be found. Refresh the page.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadStatusNew</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Status New</shortDescription>
+        <value>Not uploaded yet</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadStatusPending</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Status Pending</shortDescription>
+        <value>Uploaded, waiting for the Board to review</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadStatusAccepted</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Status Accepted</shortDescription>
+        <value>Accepted</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadStatusRejected</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Status Rejected</shortDescription>
+        <value>Returned by the Board</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadSentToBoardText</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Sent To Board Text</shortDescription>
+        <value>Provide it as the instruction says (by mail, sent straight from another state or organization, or shown at the inspection). You can submit without it. If you have a copy, you may upload it here so we can start reviewing; the official document must still reach the Board.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadNoDocuments</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload No Documents</shortDescription>
+        <value>There are no documents to upload for this application.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadLoadFailed</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Load Failed</shortDescription>
+        <value>Your documents could not be loaded. Refresh the page, or call the Board at 225-756-3404.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadWhichIdentificationIs</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Which Identification Is</shortDescription>
+        <value>Which identification is {0}?</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadReplaceFile</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Replace File</shortDescription>
+        <value>Replace file</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadRemove</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Remove</shortDescription>
+        <value>Remove</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadReplaceNamed</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Replace Named</shortDescription>
+        <value>Replace {0}</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadRemoveNamed</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Remove Named</shortDescription>
+        <value>Remove {0}</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadReplaceConfirm</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Replace Confirm</shortDescription>
+        <value>Take {0} off so you can upload a new file?</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadRemoveConfirm</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Remove Confirm</shortDescription>
+        <value>Remove {0}?</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadAnotherFile</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Another File</shortDescription>
+        <value>{0} (another file)</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadSentToBoard</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Sent To Board</shortDescription>
+        <value>Sent to the Board</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadRequired</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Required</shortDescription>
+        <value>Required</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadOptional</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Optional</shortDescription>
+        <value>Optional</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadActionFailed</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Action Failed</shortDescription>
+        <value>That did not work. Refresh the page and try again, or call the Board at 225-756-3404.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadLoading</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Loading</shortDescription>
+        <value>Loading your documents</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadBoardNote</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Board Note</shortDescription>
+        <value>Board's note:</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadFiles</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Files</shortDescription>
+        <value>Files</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadYes</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Yes</shortDescription>
+        <value>Yes</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadNo</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload No</shortDescription>
+        <value>No</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadWhichIdentificationPlaceholder</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Which Identification Placeholder</shortDescription>
+        <value>Which identification is this?</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadAddAnotherFile</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Add Another File</shortDescription>
+        <value>+ Add another file</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadWhichIdentificationFile</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Which Identification File</shortDescription>
+        <value>Which identification is this file?</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadCancel</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Cancel</shortDescription>
+        <value>Cancel</value>
+    </labels>
+    <labels>
+        <fullName>PortalSearchNoSchoolsMatched</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Search No Schools Matched</shortDescription>
+        <value>No schools matched your search.</value>
+    </labels>
+    <labels>
+        <fullName>PortalSearchSchoolFound</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Search School Found</shortDescription>
+        <value>{0} school found.</value>
+    </labels>
+    <labels>
+        <fullName>PortalSearchSchoolsFound</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Search Schools Found</shortDescription>
+        <value>{0} schools found.</value>
+    </labels>
+    <labels>
+        <fullName>PortalProvidersApprovedFor</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Providers Approved For</shortDescription>
+        <value>Approved for {0}</value>
+    </labels>
+    <labels>
+        <fullName>PortalProvidersNoneThisYear</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Providers None This Year</shortDescription>
+        <value>No providers are approved for this year yet.</value>
+    </labels>
+    <labels>
+        <fullName>PortalProvidersNoneListed</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Providers None Listed</shortDescription>
+        <value>None listed.</value>
+    </labels>
+    <labels>
+        <fullName>PortalSearchLicenseNumber</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Search License Number</shortDescription>
+        <value>License {0}</value>
+    </labels>
+    <labels>
+        <fullName>PortalNotYetNumbered</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Not Yet Numbered</shortDescription>
+        <value>not yet numbered</value>
+    </labels>
+    <labels>
+        <fullName>PortalSearchExpired</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Search Expired</shortDescription>
+        <value>Expired {0}</value>
+    </labels>
+    <labels>
+        <fullName>PortalSearchExpires</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Search Expires</shortDescription>
+        <value>Expires {0}</value>
+    </labels>
+    <labels>
+        <fullName>PortalSearchExpiredOn</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Search Expired On</shortDescription>
+        <value>on {0}</value>
+    </labels>
+    <labels>
+        <fullName>PortalSearchNoLicensesMatched</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Search No Licenses Matched</shortDescription>
+        <value>No licenses matched your search.</value>
+    </labels>
+    <labels>
+        <fullName>PortalSearchFirst50Licenses</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Search First50 Licenses</shortDescription>
+        <value>Showing the first 50 licenses. Add a city or license type to narrow the search.</value>
+    </labels>
+    <labels>
+        <fullName>PortalSearchLicenseFound</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Search License Found</shortDescription>
+        <value>{0} license found.</value>
+    </labels>
+    <labels>
+        <fullName>PortalSearchLicensesFound</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Search Licenses Found</shortDescription>
+        <value>{0} licenses found.</value>
+    </labels>
+    <labels>
+        <fullName>PortalNotOnFile</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Not On File</shortDescription>
+        <value>Not on file</value>
+    </labels>
+    <labels>
+        <fullName>PortalReciprocitySchoolAttended</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Reciprocity School Attended</shortDescription>
+        <value>Name of the school attended</value>
+    </labels>
+    <labels>
+        <fullName>PortalReciprocitySchoolOfTraining</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Reciprocity School Of Training</shortDescription>
+        <value>School name where training was acquired</value>
+    </labels>
+    <labels>
+        <fullName>PortalReciprocityStateOfTraining</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Reciprocity State Of Training</shortDescription>
+        <value>State where training was acquired</value>
+    </labels>
+    <labels>
+        <fullName>PortalReciprocityExamDateByMail</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Reciprocity Exam Date By Mail</shortDescription>
+        <value>You'll receive your state examination date by mail.</value>
+    </labels>
+    <labels>
+        <fullName>PortalReciprocityExamDetailsByEmailAndMail</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Reciprocity Exam Details By Email And Mail</shortDescription>
+        <value>You'll receive your national testing information by email, if you need the national exam, and your practical and state examination dates by mail.</value>
+    </labels>
+    <labels>
+        <fullName>PortalReciprocityStateExam</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Reciprocity State Exam</shortDescription>
+        <value>The Louisiana state exam (laws and rules)</value>
+    </labels>
+    <labels>
+        <fullName>PortalReciprocityNationalExam</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Reciprocity National Exam</shortDescription>
+        <value>The national (NIC) exam</value>
+    </labels>
+    <labels>
+        <fullName>PortalReciprocityPracticalExam</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Reciprocity Practical Exam</shortDescription>
+        <value>The hands-on practical exam</value>
+    </labels>
+    <labels>
+        <fullName>PortalReciprocityAttestation</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Reciprocity Attestation</shortDescription>
+        <value>By signing this application, I certify that the information provided above is true and accurate under penalty of perjury. I also certify that I am aware that it is a violation of the Louisiana Cosmetology Laws for an individual to work without a valid Louisiana cosmetologist, manicurist, esthetician or instructor license.</value>
+    </labels>
+    <labels>
+        <fullName>PortalRenewalAlreadyWaiting</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Renewal Already Waiting</shortDescription>
+        <value>{0}: a renewal for this license is already waiting for the Board's review, so it was not renewed again.</value>
+    </labels>
+    <labels>
+        <fullName>PortalRenewalLicenseNumber</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Renewal License Number</shortDescription>
+        <value>license {0}</value>
+    </labels>
+    <labels>
+        <fullName>PortalRenewalExpires</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Renewal Expires</shortDescription>
+        <value>expires {0}</value>
+    </labels>
+    <labels>
+        <fullName>PortalRenewalWaitingNote</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Renewal Waiting Note</shortDescription>
+        <value>A renewal for this license is already waiting for the Board's review.</value>
+    </labels>
+    <labels>
+        <fullName>PortalRenewalFeeUnknown</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Renewal Fee Unknown</shortDescription>
+        <value>the renewal fee could not be worked out.</value>
+    </labels>
+    <labels>
+        <fullName>PortalRenewalBoardWillContact</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Renewal Board Will Contact</shortDescription>
+        <value>The Board will contact you.</value>
+    </labels>
+    <labels>
+        <fullName>PortalRenewalDuplicateRefused</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Renewal Duplicate Refused</shortDescription>
+        <value>{0}: a duplicate of this license was already issued in its current renewal period, and only one is allowed per renewal period. Call the Board if you need help.</value>
+    </labels>
+    <labels>
+        <fullName>PortalResumeSubmittedNote</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Resume Submitted Note</shortDescription>
+        <value>(submitted; payment and receipt still to do)</value>
+    </labels>
+    <labels>
+        <fullName>PortalResumeSavedUntil</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Resume Saved Until</shortDescription>
+        <value>last saved {0}. Kept until {1}.</value>
+    </labels>
+    <labels>
+        <fullName>PortalResumeContinue</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Resume Continue</shortDescription>
+        <value>Continue</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationsReturnedToYou</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Applications Returned To You</shortDescription>
+        <value>Returned to you</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationsOnHold</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Applications On Hold</shortDescription>
+        <value>On Hold</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationsSeeLetter</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Applications See Letter</shortDescription>
+        <value>See the Board's letter</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationsReturnedHeader</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Applications Returned Header</shortDescription>
+        <value>The Board has sent these applications back to you. Upload what the Board asks for under &lt;b&gt;Documents to upload&lt;/b&gt; on this page, or follow the Board's letter. The Board then reviews the application again.</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationsSubmittedHeader</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Applications Submitted Header</shortDescription>
+        <value>Applications you have sent to the Board and where each one stands. Business applications are listed after your own.</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationsColumnApplication</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Applications Column Application</shortDescription>
+        <value>Application</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationsColumnSubmitted</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Applications Column Submitted</shortDescription>
+        <value>Submitted</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationsColumnReason</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Applications Column Reason</shortDescription>
+        <value>Reason</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationsColumnStatus</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Applications Column Status</shortDescription>
+        <value>Status</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationsNoneReturned</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Applications None Returned</shortDescription>
+        <value>None of your applications has been returned to you.</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationsNoneSubmitted</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Applications None Submitted</shortDescription>
+        <value>You have not submitted any applications yet. Applications you submit appear here with their status.</value>
+    </labels>
+    <labels>
+        <fullName>PortalFeesFee</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Fees Fee</shortDescription>
+        <value>Fee</value>
+    </labels>
+    <labels>
+        <fullName>PortalFeesPartlyPaid</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Fees Partly Paid</shortDescription>
+        <value>Partly paid, {0} still to pay</value>
+    </labels>
+    <labels>
+        <fullName>PortalFeesDue</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Fees Due</shortDescription>
+        <value>Due</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadIntroStaff</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Intro Staff</shortDescription>
+        <value>Upload the documents received with the paper application. Documents sent to the Board can be uploaded here as they arrive; anything not received yet can be added later with Upload Documents on the application.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadIntroReceipt</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Intro Receipt</shortDescription>
+        <value>Upload your Elavon receipt (a PDF, screenshot or photo). The Board checks it against the fees above before your application is reviewed.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadIntroRequireAll</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Intro Require All</shortDescription>
+        <value>Upload each document below. Documents marked Required must be uploaded before you continue. A clear photo taken with your phone is fine.</value>
+    </labels>
+    <labels>
+        <fullName>PortalUploadIntroDefault</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Upload Intro Default</shortDescription>
+        <value>Upload the documents you have now. Documents marked Required are needed before the Board can finish your application; you can add the rest later from My Applications. A clear photo taken with your phone is fine.</value>
+    </labels>
+    <labels>
+        <fullName>PortalLanguageCode</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Language Code</shortDescription>
+        <value>en_US</value>
+    </labels>
 </CustomLabels>

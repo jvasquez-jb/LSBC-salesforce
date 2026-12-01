@@ -145,7 +145,7 @@
             <name>Needed</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>AR_NeedsAccommodation</leftValueReference>
+                <leftValueReference>forT_ARNeedsAccommodationValue</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Yes</stringValue>
@@ -192,7 +192,7 @@
         <picklistObject>PersonDisability</picklistObject>
     </dynamicChoiceSets>
     <environments>Default</environments>
-    <formulas>
+    <formulas><name>forT_ARNeedsAccommodationValue</name><description>The option chosen in AR_NeedsAccommodation, in English whatever language the portal is shown in. Logic and saved values use this; screens show the field itself.</description><dataType>String</dataType><expression>IF({!AR_NeedsAccommodation} = {!choice_No}, "No", IF({!AR_NeedsAccommodation} = {!choice_Yes}, "Yes", {!AR_NeedsAccommodation}))</expression></formulas><formulas>
         <name>forT_RequestId</name>
         <description>The request recorded on this form: the one found from earlier, or the one just created.</description>
         <dataType>String</dataType>

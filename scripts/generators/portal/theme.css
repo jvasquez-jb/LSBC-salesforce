@@ -58,6 +58,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .themeProfileMenu, .themeProfileMenu [data-region-name="themeHeaderProfileMenu"] { display: flex !important; flex-direction: row; align-items: center; gap: 1.5rem; }
 .lsbc-signup, .lsbc-signup:visited { color: var(--lsbc-ink) !important; font: 500 12px/1 var(--lsbc-sans); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
 .lsbc-signup:hover, .lsbc-signup:focus { text-decoration: underline; text-underline-offset: 5px; }
+/* Language selector (English, Español, Tiếng Việt), left of Sign up: plain text like Sign up, its menu above the nav */
+.forceCommunityLanguagePicker { height: auto !important; background: transparent !important; }
+.forceCommunityLanguagePicker .languagePickerTrigger { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 10px 0 !important; height: auto !important; color: var(--lsbc-ink) !important; font: 500 12px/1 var(--lsbc-sans) !important; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
+.forceCommunityLanguagePicker .languagePickerTrigger:hover, .forceCommunityLanguagePicker .languagePickerTrigger:focus { text-decoration: underline; text-underline-offset: 5px; }
+.forceCommunityLanguagePicker .languagePickerTrigger svg, .forceCommunityLanguagePicker .languagePickerTrigger .slds-icon { fill: var(--lsbc-ink) !important; }
+.forceCommunityLanguagePicker .languagePickerMenu { z-index: 9100 !important; border-radius: 0 !important; border: 1px solid var(--lsbc-ink) !important; box-shadow: none !important; background: #FFFFFF !important; }
+.forceCommunityLanguagePicker .languagePickerMenu a { color: var(--lsbc-ink) !important; font: 500 13px/1.4 var(--lsbc-sans) !important; }
+.forceCommunityLanguagePicker .languagePickerMenu a:hover, .forceCommunityLanguagePicker .languagePickerMenu a:focus { background: #F2F2F2 !important; }
 /* The LWC profile menu's Log in button is .comm-user-profile-menu__login-button; the old Aura one was .profile-loginButton */
 .themeProfileMenu:not(:has(.comm-user-profile-menu__login-button, .profile-loginButton)) .lsbc-signup { display: none !important; }
 .comm-user-profile-menu__login-button, .profile-loginButton { background: var(--lsbc-ink) !important; border: 1px solid var(--lsbc-ink) !important; color: #FFFFFF !important; border-radius: 0 !important; font: 500 12px/1 var(--lsbc-sans) !important; letter-spacing: 0.16em; text-transform: uppercase; padding: 10px 16px !important; height: auto !important; }

@@ -1,6 +1,6 @@
 <template>
     <template lwc:if={showSpinner}>
-        <lightning-spinner alternative-text="Loading your documents" size="small"></lightning-spinner>
+        <lightning-spinner alternative-text={label.loading} size="small"></lightning-spinner>
     </template>
     <template lwc:if={errorMessage}>
         <p class="lsbc-error" role="alert">{errorMessage}</p>
@@ -19,20 +19,20 @@
                                 </p>
                                 <p lwc:if={row.instruction} class="lsbc-row__instruction">{row.instruction}</p>
                                 <p class={row.statusClass}>{row.statusText}</p>
-                                <p lwc:if={row.isReturned} class="lsbc-row__returned">Board's note: {row.comments}</p>
-                                <ul lwc:if={row.hasFiles} class="lsbc-files" aria-label="Files">
+                                <p lwc:if={row.isReturned} class="lsbc-row__returned">{label.boardNote} {row.comments}</p>
+                                <ul lwc:if={row.hasFiles} class="lsbc-files" aria-label={label.files}>
                                     <template for:each={row.files} for:item="file">
                                         <li key={file.key} class="lsbc-file">
                                             <template lwc:if={file.confirming}>
                                                 <span class="lsbc-file__confirm" role="alert">{file.confirmText}</span>
                                                 <button type="button" class="lsbc-link lsbc-link_danger" data-item-id={file.itemId}
-                                                    data-document-id={file.contentDocumentId} onclick={handleRemoveConfirm}>Yes</button>
-                                                <button type="button" class="lsbc-link" onclick={handleRemoveCancel}>No</button>
+                                                    data-document-id={file.contentDocumentId} onclick={handleRemoveConfirm}>{label.yes}</button>
+                                                <button type="button" class="lsbc-link" onclick={handleRemoveCancel}>{label.no}</button>
                                             </template>
                                             <template lwc:else>
                                                 <span class="lsbc-file__name">{file.name}</span>
                                                 <lightning-combobox lwc:if={file.asksType} class="lsbc-file__type"
-                                                    label={file.typeLabel} variant="label-hidden" placeholder="Which identification is this?"
+                                                    label={file.typeLabel} variant="label-hidden" placeholder={label.whichPlaceholder}
                                                     options={file.typeOptions} value={file.typeValue} disabled={file.typeLocked}
                                                     data-id={file.itemId} onchange={handleTypeChange}>
                                                 </lightning-combobox>
@@ -43,13 +43,13 @@
                                     </template>
                                 </ul>
                                 <button lwc:if={row.canAddFile} type="button" class="lsbc-link lsbc-add" data-id={row.id}
-                                    onclick={handleAddFile}>+ Add another file</button>
+                                    onclick={handleAddFile}>{label.addAnother}</button>
                             </div>
                             <div lwc:if={row.hasSlots} class="lsbc-row__upload">
                                 <template for:each={row.slots} for:item="slot">
                                     <div key={slot.itemId} class="lsbc-slot">
                                         <lightning-radio-group lwc:if={slot.asksType} class="lsbc-slot__type" name={slot.itemId}
-                                            label="Which identification is this file?" options={slot.typeOptions}
+                                            label={label.whichFile} options={slot.typeOptions}
                                             value={slot.typeValue} data-id={slot.itemId} onchange={handleTypeChange}>
                                         </lightning-radio-group>
                                         <lightning-file-upload
@@ -62,7 +62,7 @@
                                             onuploadfinished={handleUploadFinished}>
                                         </lightning-file-upload>
                                         <button lwc:if={slot.isExtra} type="button" class="lsbc-link" data-id={slot.itemId}
-                                            onclick={handleSlotCancel}>Cancel</button>
+                                            onclick={handleSlotCancel}>{label.cancel}</button>
                                     </div>
                                 </template>
                             </div>

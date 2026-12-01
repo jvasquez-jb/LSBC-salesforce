@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "fa1bc19f-b01f-55fb-b2dc-4e26afd61ac2",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "bb4b44a5-b4ee-5d29-aee7-3a85f266e7ae",
+            "vi": "34090fb8-1333-5ccb-8a51-ca408fef798e"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "bb4b44a5-b4ee-5d29-aee7-3a85f266e7ae",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Mis negocios</h1>\n<p class=\"lsbc-page-intro\">Las licencias, solicitudes e infracciones de los negocios de los que usted es propietario o gerente.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "34090fb8-1333-5ccb-8a51-ca408fef798e",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Cơ sở kinh doanh của tôi</h1>\n<p class=\"lsbc-page-intro\">Giấy phép, đơn và vi phạm của các cơ sở kinh doanh quý vị làm chủ hoặc quản lý.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "6654cc6d-9fd9-5411-b2d2-d684de0b9fd5",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "ba1c4316-a47f-5195-8cd0-23a022189497",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "a58e2794-3a99-5150-8dbc-ecfd7ca64f7c",
+            "vi": "1b3020e9-1958-5c29-b006-ced8deaaedd6"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "a58e2794-3a99-5150-8dbc-ecfd7ca64f7c",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Mis negocios"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "1b3020e9-1958-5c29-b006-ced8deaaedd6",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Cơ sở kinh doanh của tôi"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "2a81123e-2ca5-5964-acfc-e8eac1e362bb",

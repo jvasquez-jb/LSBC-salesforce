@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "42f3f4ff-e999-5233-bc4c-550dfc59c052",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "8cfa1b02-a94e-5799-8717-e00328eb6f2f",
+            "vi": "553cf7a7-bd68-55d1-b655-9c1cf1960aab"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "8cfa1b02-a94e-5799-8717-e00328eb6f2f",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Renuncia a horas</h1>\n<p class=\"lsbc-page-intro\">Presente la carta notariada de un estudiante que renuncia a horas obtenidas en su escuela.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "553cf7a7-bd68-55d1-b655-9c1cf1960aab",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Từ bỏ giờ học</h1>\n<p class=\"lsbc-page-intro\">Nộp thư có công chứng của học viên về việc từ bỏ số giờ đã đạt được tại trường quý vị.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "677298e2-bed2-5ef0-994f-72ccba2d5286",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "0f106d11-2ecc-5ad3-b75f-70e371eb06d1",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "3826a7d4-7b12-578d-ac9d-ff763b4b7913",
+            "vi": "88e846b2-cde3-5cb4-8cbe-dcfcfcbe42c3"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "3826a7d4-7b12-578d-ac9d-ff763b4b7913",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Renuncia a horas"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "88e846b2-cde3-5cb4-8cbe-dcfcfcbe42c3",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Từ bỏ giờ học"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "6e7bdaa0-efcf-562d-879d-8a2eaf3d730f",

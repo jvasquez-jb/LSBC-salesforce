@@ -7,7 +7,7 @@ Sources (edit these, not the JSON):
   portal/footer.html  the site footer, on every page layout that has one
   portal/home.html    the home page body under the hero
 
-The script also sets the header, profile button, header search and hero attributes, and the branding set colours,
+The script also sets the header (with the language selector), profile button, header search and hero attributes, and the branding set colours,
 fonts and logo. Then deploy force-app/main/default/experiences/LSBC_LPI1 and the Portal* static resources, and publish
 the site (sf community publish --name "LSBC LPI").
 """
@@ -147,7 +147,30 @@ def theme():
                 attrs.update(NAV)
             elif name == 'forceCommunity:htmlBlock' and region == 'themeFooter':
                 attrs['richTextValue'] = footer
+        add_language_picker(view)
     save(path, t)
+
+
+def add_language_picker(view):
+    """The standard Language Selector (English, Español, Tiếng Việt: the site's languages in config/languages.json) at the
+    left of the header's Sign Up and Log in. Its id comes from the region's, so rerunning keeps it."""
+    import uuid
+    for region in walk_regions(view):
+        if region.get('regionName') != 'themeHeaderProfileMenu':
+            continue
+        comps = region.setdefault('components', [])
+        if any(c['componentName'] == 'forceCommunity:languagePicker' for c in comps):
+            continue
+        comps.insert(0, {'componentAttributes': {}, 'componentName': 'forceCommunity:languagePicker',
+                         'id': str(uuid.uuid5(uuid.NAMESPACE_URL, 'lsbc-portal/languagePicker/' + region['id'])),
+                         'renderPriority': 'NEUTRAL', 'renditionMap': {}, 'type': 'component'})
+
+
+def walk_regions(node):
+    for region in node.get('regions', []) or []:
+        yield region
+        for comp in region.get('components', []) or []:
+            yield from walk_regions(comp)
 
 
 def branding():

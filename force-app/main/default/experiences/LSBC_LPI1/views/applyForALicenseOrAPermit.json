@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "e6ea48ab-3ff3-4c8f-8e66-8cd1e0688357",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "6aef78e3-9928-5e0a-a87e-99e1b9733849",
+            "vi": "61d90eb4-f65d-5e1b-a327-77bf80a29008"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "6aef78e3-9928-5e0a-a87e-99e1b9733849",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Solicitar una licencia o permiso</h1>\n<p class=\"lsbc-page-intro\">Presente su solicitud en línea, pague con Elavon y suba sus documentos.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "61d90eb4-f65d-5e1b-a327-77bf80a29008",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Nộp đơn xin giấy phép</h1>\n<p class=\"lsbc-page-intro\">Nộp đơn trực tuyến, thanh toán qua Elavon và tải lên giấy tờ của quý vị.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "6151ef77-ad7a-4ddd-8ae6-6d4dcbcccb7f",
@@ -31,8 +54,31 @@
           "componentName": "forceCommunity:htmlBlock",
           "id": "f48f96f5-16a2-4ba8-ad9b-294120f266ae",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "984a2516-458b-5f34-8e4b-96189ee8ff12",
+            "vi": "84bee3b9-6c80-5672-ba77-3c5409e19a15"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "984a2516-458b-5f34-8e4b-96189ee8ff12",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Apply: the applications that can be completed online. Each opens its own page with the form.\n     Add a row here when a new online form goes live. -->\n<section class=\"lsbc-section\">\n  <p>Elija la solicitud que necesita. Puede guardar una solicitud y terminarla más tarde desde Mis solicitudes; las solicitudes guardadas se conservan durante 30 días.</p>\n\n  <div class=\"lsbc-doclist\">\n\n    <!-- Reciprocity: Regular (Cosmetology, Esthetician, Manicurist, Instructor), Military and Foreign -->\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"/LPI/s/apply-reciprocity\">Solicitar reciprocidad</a>\n      <span>Transfiera una licencia de cosmetología, esteticista, manicurista o instructor(a) de otro estado o país, incluida la reciprocidad militar.</span>\n    </div>\n\n    <!-- Retake: the Application for Reciprocity-Retake Exam -->\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"/LPI/s/retake-exam\">Volver a tomar un examen</a>\n      <span>Vuelva a tomar el examen nacional, práctico o estatal para una solicitud de reciprocidad.</span>\n    </div>\n\n    <!-- Apply for a Temporary Permit -->\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"/LPI/s/temporary-permit\">Solicitar un permiso temporal</a>\n      <span>Un permiso de 33 días para personas con licencia en otro estado, mientras espera presentar el examen en Luisiana.</span>\n    </div>\n\n    <!-- Apply for a Threading Permit -->\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"/LPI/s/threading-permit\">Solicitar un permiso de threading</a>\n      <span>Para personas que depilan el vello facial con hilo y no tienen licencia de cosmetología ni de estética. Incluye el examen de higiene de 15 preguntas.</span>\n    </div>\n\n    <!-- Request an Affidavit -->\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"/LPI/s/affidavit\">Solicitar una declaración jurada</a>\n      <span>Una certificación de su licencia de Luisiana para la junta de otro estado. La primera es gratuita.</span>\n    </div>\n\n    <!-- Apply for a Shop License -->\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"/LPI/s/shop-application\">Solicitar una licencia de salón</a>\n      <span>Para un nuevo salón de cosmetología, manicura, estética o atención a domicilio, una nueva ubicación, una reapertura o un nuevo propietario.</span>\n    </div>\n\n    <!-- Apply for a Facility License -->\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"/LPI/s/facility-application\">Solicitar una licencia de establecimiento</a>\n      <span>Para un establecimiento de threading (depilación con hilo) o de diseño alternativo del cabello (AHD).</span>\n    </div>\n\n    <!-- Apply to Open a School -->\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"/LPI/s/new-school\">Solicitar la apertura de una escuela</a>\n      <span>El primer paso para abrir una escuela de cosmetología, estética o manicura: intención, plan de negocios y estados financieros.</span>\n    </div>\n\n  </div>\n\n  <p>Las demás solicitudes están en la página <a href=\"/LPI/s/forms-and-resources\">Formularios y recursos</a> hasta que estén disponibles en línea.</p>\n</section>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "84bee3b9-6c80-5672-ba77-3c5409e19a15",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Apply: the applications that can be completed online. Each opens its own page with the form.\n     Add a row here when a new online form goes live. -->\n<section class=\"lsbc-section\">\n  <p>Chọn đơn quý vị cần. Quý vị có thể lưu đơn và hoàn tất sau trong mục Đơn của tôi; đơn đã lưu được giữ trong 30 ngày.</p>\n\n  <div class=\"lsbc-doclist\">\n\n    <!-- Reciprocity: Regular (Cosmetology, Esthetician, Manicurist, Instructor), Military and Foreign -->\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"/LPI/s/apply-reciprocity\">Nộp đơn xin công nhận giấy phép từ tiểu bang khác (reciprocity)</a>\n      <span>Chuyển giấy phép thẩm mỹ, chăm sóc da, làm móng hoặc giảng viên từ tiểu bang hoặc quốc gia khác, bao gồm công nhận giấy phép cho quân nhân.</span>\n    </div>\n\n    <!-- Retake: the Application for Reciprocity-Retake Exam -->\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"/LPI/s/retake-exam\">Thi lại</a>\n      <span>Thi lại kỳ thi quốc gia, thực hành hoặc tiểu bang cho đơn công nhận giấy phép từ tiểu bang khác.</span>\n    </div>\n\n    <!-- Apply for a Temporary Permit -->\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"/LPI/s/temporary-permit\">Nộp đơn xin giấy phép tạm thời</a>\n      <span>Giấy phép 33 ngày dành cho người có giấy phép ở tiểu bang khác, trong thời gian chờ thi tại Louisiana.</span>\n    </div>\n\n    <!-- Apply for a Threading Permit -->\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"/LPI/s/threading-permit\">Nộp đơn xin giấy phép threading</a>\n      <span>Dành cho người se lông mặt bằng chỉ và không có giấy phép thẩm mỹ hoặc chăm sóc da. Bao gồm bài thi vệ sinh 15 câu hỏi.</span>\n    </div>\n\n    <!-- Request an Affidavit -->\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"/LPI/s/affidavit\">Yêu cầu bản khai có tuyên thệ</a>\n      <span>Bản xác nhận giấy phép Louisiana của quý vị gửi cho hội đồng của tiểu bang khác. Bản đầu tiên miễn phí.</span>\n    </div>\n\n    <!-- Apply for a Shop License -->\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"/LPI/s/shop-application\">Nộp đơn xin giấy phép tiệm</a>\n      <span>Dành cho tiệm thẩm mỹ, làm móng, chăm sóc da hoặc chăm sóc tại nhà mới, địa điểm mới, mở cửa lại hoặc chủ mới.</span>\n    </div>\n\n    <!-- Apply for a Facility License -->\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"/LPI/s/facility-application\">Nộp đơn xin giấy phép cơ sở</a>\n      <span>Dành cho cơ sở threading (se lông bằng chỉ) hoặc tạo kiểu tóc thay thế (AHD).</span>\n    </div>\n\n    <!-- Apply to Open a School -->\n    <div class=\"lsbc-doclist__item\">\n      <a href=\"/LPI/s/new-school\">Nộp đơn mở trường</a>\n      <span>Bước đầu tiên để mở trường thẩm mỹ, chăm sóc da hoặc làm móng: ý định, kế hoạch kinh doanh và báo cáo tài chính.</span>\n    </div>\n\n  </div>\n\n  <p>Các đơn khác có trên trang <a href=\"/LPI/s/forms-and-resources\">Mẫu đơn &amp; Tài liệu</a> cho đến khi có thể nộp trực tuyến.</p>\n</section>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "b72fd07b-1be6-4f2d-a761-1b6affcfe9ea",

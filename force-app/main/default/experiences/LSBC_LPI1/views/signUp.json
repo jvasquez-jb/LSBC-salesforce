@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:richTextInline",
           "id": "6849f7e6-f7e7-4cc0-a6d5-c4f0a7afbfad",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "d9dfbe91-96ed-5e06-8b18-6d46f3f65676",
+            "vi": "5e52a38a-a732-5d0a-8846-baf6d911598c"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "d9dfbe91-96ed-5e06-8b18-6d46f3f65676",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Registrarse</h1>\n<p class=\"lsbc-page-intro\">Cree su cuenta de acceso para solicitar, renovar y pagar en línea.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "5e52a38a-a732-5d0a-8846-baf6d911598c",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Đăng ký</h1>\n<p class=\"lsbc-page-intro\">Tạo tài khoản đăng nhập để nộp đơn, gia hạn và thanh toán trực tuyến.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "3e097e4d-62d1-46bd-b817-a24890f07b01",
@@ -55,8 +78,31 @@
           },
           "componentName": "forceCommunity:seoAssistant",
           "id": "3907e914-fdcd-4f2e-a3e0-bef7878e679c",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "e9845956-bd8b-58f5-ac9e-fc0675358696",
+            "vi": "c3e2ea00-561e-5894-9519-2180dad2da1b"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "e9845956-bd8b-58f5-ac9e-fc0675358696",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Registrarse"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "c3e2ea00-561e-5894-9519-2180dad2da1b",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Đăng ký"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "e644a088-8804-4e13-8371-16c4df7a2603",
