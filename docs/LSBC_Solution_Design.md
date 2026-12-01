@@ -1243,7 +1243,8 @@ From the Board's demo feedback (Jonathan, 30 Nov 2026).
 
 - **Fraud disclaimer.** Every screen of every portal application form ends with the disclaimer in custom label
   `ApplicationFraudDisclaimer` (LSBC's wording since 1 Dec 2026, citing La. R.S. 37:586(D), 37:581 and 37:600;
-  changing the label needs no flow change). The school forms get it from `schoolforms.py`; the nine Apply forms and the documents and certification
+  changing the label needs no flow change). It stays on every screen as a footer (LSBC, 1 Dec 2026); the Reciprocity and
+  Retake certification screens no longer repeat the same statement above the checkbox. The school forms get it from `schoolforms.py`; the nine Apply forms and the documents and certification
   subflows from `scripts/generators/disclaimer.py`. The site footer is static HTML and can't read a label.
 - **Upload limit.** The Documents screen states the limit (label `DocumentUploadFileLimit`) and enforces it: the file
   picker offers only the types in `DocumentUploadAllowedTypes` (sample `pdf,jpg,jpeg,png`), and
@@ -2134,3 +2135,4 @@ the source.
 | 30 Nov 2026 | Demo feedback (`PT-03`, `PT-18`, `PT-15`, `BR-01`): fraud disclaimer label on every portal application screen; the upload limit stated and enforced (types and size from labels); one Identification row where the applicant chooses one or more forms of ID (Birth Certificate for students only), replacing the separate ID rows on seven templates; On Hold for in-person verification with stop code In-Person Verification Required, Place On Hold and Release Hold, and after 30 days a nightly schedule denies the application (cancels a business application) and deactivates the portal login; a student's identification must show the date of birth. Uploads get an automatic file details check (AI tags, editing software) recorded for staff, since LSBC won't buy Data Cloud for Salesforce AI (section 3.6). |
 | 1 Dec 2026 | Portal in Spanish and Vietnamese (3.7): language selector in the header, a language choice on Sign Up and a Language page for signed-in users; every portal flow, label, page and menu translated from one sheet (`translations.py`); choice fields keep English values underneath (`choicevalues.py`); on-screen formula messages, upload component and registration errors moved to custom labels. Emails, letters, licences and data stay English. |
 | 1 Dec 2026 | Sign Up: mobile number required on both paths, checked as 10 digits; email and mobile boxes show example placeholders (`PT-09a`). |
+| 1 Dec 2026 | Fraud disclaimer carries LSBC's wording and stays a footer on every application screen (`PT-18`); the duplicate attestation on the Reciprocity and Retake certification screens is removed. |
