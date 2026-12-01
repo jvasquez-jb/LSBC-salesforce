@@ -466,6 +466,7 @@
         <members>PortalRenewalExpires</members>
         <members>PortalRenewalFeeUnknown</members>
         <members>PortalRenewalLicenseNumber</members>
+        <members>PortalRenewalTemporaryPermitLimit</members>
         <members>PortalRenewalWaitingNote</members>
         <members>PortalResumeContinue</members>
         <members>PortalResumeSavedUntil</members>
@@ -683,6 +684,11 @@
         <members>StopCodePerson</members>
         <members>StopCodeSchool</members>
         <name>ExpressionSetDefinition</name>
+    </types>
+    <types>
+        <members>EligibilityPermit_V1</members>
+        <members>EligibilityPermit_V2</members>
+        <name>ExpressionSetDefinitionVersion</name>
     </types>
     <types>
         <members>AccountRecordPage</members>

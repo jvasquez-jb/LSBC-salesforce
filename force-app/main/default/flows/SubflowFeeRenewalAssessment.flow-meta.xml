@@ -644,9 +644,9 @@
     </formulas>
     <formulas>
         <name>forT_RenewalFeeName</name>
-        <description>Which Fee Schedule row prices this renewal: the license type's name followed by Renewal, such as Cosmetologist Renewal. A type with no row stops the assessment with a message.</description>
+        <description>Which Fee Schedule row prices this renewal: the license type's name followed by Renewal, such as Cosmetologist Renewal, except a temporary permit, which renews for its initial fee (row Temporary Permit). A type with no row stops the assessment with a message.</description>
         <dataType>String</dataType>
-        <expression>{!GetLicenseType.Name} &amp; &quot; Renewal&quot;</expression>
+        <expression>IF({!GetLicenseType.Name} = &quot;Temporary Permit&quot;, &quot;Temporary Permit&quot;, {!GetLicenseType.Name} &amp; &quot; Renewal&quot;)</expression>
     </formulas>
     <formulas>
         <name>forT_LateFeeName</name>

@@ -209,6 +209,10 @@
         <name>PortalRenewalLicenseNumber</name>
     </customLabels>
     <customLabels>
+        <label>{0}: un permiso temporal solo puede renovarse dos veces. Comuníquese con la Junta.</label>
+        <name>PortalRenewalTemporaryPermitLimit</name>
+    </customLabels>
+    <customLabels>
         <label>Ya hay una renovación de esta licencia en espera de revisión de la Junta.</label>
         <name>PortalRenewalWaitingNote</name>
     </customLabels>
@@ -277,7 +281,7 @@
         <name>PortalStudentEnrollmentEducationHeading</name>
     </customLabels>
     <customLabels>
-        <label>Al firmar esta solicitud, reconozco que actualmente tengo licencia para ejercer la cosmetología, la estética o la manicura en otro estado, como lo exige la Regla Administrativa 1113.A y B para los permisos temporales. También entiendo que este permiso solo es válido por un período de 33 días a partir de su emisión y que solo puede renovarse una vez antes de completar los exámenes.</label>
+        <label>Al firmar esta solicitud, reconozco que actualmente tengo licencia para ejercer la cosmetología, la estética o la manicura en otro estado, como lo exige la Regla Administrativa 1113.A y B para los permisos temporales. También entiendo que este permiso solo es válido por un período de 33 días a partir de su emisión y que solo puede renovarse dos veces, bajo la misma solicitud de reciprocidad, antes de completar los exámenes.</label>
         <name>PortalTemporaryPermitAttestation</name>
     </customLabels>
     <customLabels>
@@ -2344,6 +2348,11 @@
                     <fieldText>¿Alguna vez le han suspendido, revocado o denegado una licencia, certificación o registro en algún estado?</fieldText>
                     <name>Q_PriorAction</name>
                 </fields>
+                <fields>
+                    <fieldText>¿También desea solicitar un permiso temporal?</fieldText>
+                    <helpText>Un permiso temporal le permite trabajar en Luisiana durante 33 días mientras se completa su solicitud de reciprocidad. Puede renovarse dos veces. Su tarifa se agrega a esta solicitud.</helpText>
+                    <name>Q_TemporaryPermit</name>
+                </fields>
                 <name>QuestionsRegular</name>
                 <pauseButtonLabel>Guardar para después</pauseButtonLabel>
                 <pausedText>&lt;p&gt;&lt;b&gt;Su solicitud está guardada.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Para continuar donde la dejó, vaya a &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Mis solicitudes&lt;/a&gt; y elija Continuar. Las solicitudes guardadas se conservan 30 días desde la última vez que trabajó en ellas y luego se eliminan.&lt;/p&gt;</pausedText>
@@ -2988,6 +2997,23 @@
             </choices>
             <screens>
                 <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Ya se solicitó un permiso temporal bajo esa solicitud de reciprocidad.&lt;/b&gt; Renuévelo desde Renovar o elija otra solicitud.&lt;/p&gt;</fieldText>
+                    <name>CR_AlreadyRequested</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Un permiso temporal se emite bajo su solicitud de reciprocidad. Es válido por 33 días y puede renovarse dos veces bajo esa solicitud.&lt;/p&gt;</fieldText>
+                    <name>CR_Intro</name>
+                </fields>
+                <fields>
+                    <fieldText>Su solicitud de reciprocidad</fieldText>
+                    <helpText>La solicitud de reciprocidad a la que pertenece este permiso temporal.</helpText>
+                    <name>CR_Reciprocity</name>
+                </fields>
+                <name>ChooseReciprocity</name>
+                <nextOrFinishButtonLabel>Siguiente</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
                     <fieldText>¿Qué licencia de instructor(a)?</fieldText>
                     <name>HL_InstructorLicense</name>
                 </fields>
@@ -3002,6 +3028,13 @@
                 <name>HeldLicense</name>
                 <pauseButtonLabel>Guardar para después</pauseButtonLabel>
                 <pausedText>&lt;p&gt;&lt;b&gt;Su solicitud está guardada.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Para continuar donde la dejó, vaya a &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Mis solicitudes&lt;/a&gt; y elija Continuar. Las solicitudes guardadas se conservan 30 días desde la última vez que trabajó en ellas y luego se eliminan.&lt;/p&gt;</pausedText>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;Un permiso temporal se solicita con una solicitud de reciprocidad. Solicite la reciprocidad y responda Sí a la pregunta sobre el permiso temporal; si su solicitud de reciprocidad ya está en la Junta, llame a la Junta al 225-756-3404.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/apply-reciprocity"&gt;Solicitar reciprocidad&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NR_Message</name>
+                </fields>
+                <name>NoReciprocity</name>
             </screens>
             <screens>
                 <fields>

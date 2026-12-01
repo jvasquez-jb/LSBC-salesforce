@@ -950,7 +950,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Temporary Permit Attestation</shortDescription>
-        <value>By signing this application, I am acknowledging that I am currently licensed to practice cosmetology, esthetics, or manicuring in another state as required in Administrative Rule 1113.A &amp; B for temporary permits. I also understand that this permit is only valid for a period of 33 days from the time it was issued and can only be renewed one time before completion of testing.</value>
+        <value>By signing this application, I am acknowledging that I am currently licensed to practice cosmetology, esthetics, or manicuring in another state as required in Administrative Rule 1113.A &amp; B for temporary permits. I also understand that this permit is only valid for a period of 33 days from the time it was issued and can only be renewed twice, under the same reciprocity application, before completion of testing.</value>
     </labels>
     <labels>
         <fullName>PortalThreadingPermitNoShowStatement</fullName>
@@ -999,5 +999,13 @@
         <protected>false</protected>
         <shortDescription>Portal Transfer Hours Attestation</shortDescription>
         <value>I certify, as the school's representative, that the transfer hours above are correct and that the school accepts the hours shown.</value>
+    </labels>
+    <labels>
+        <fullName>PortalRenewalTemporaryPermitLimit</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Renewal Temporary Permit Limit</shortDescription>
+        <value>{0}: a temporary permit can be renewed only twice. Please contact the Board.</value>
     </labels>
 </CustomLabels>

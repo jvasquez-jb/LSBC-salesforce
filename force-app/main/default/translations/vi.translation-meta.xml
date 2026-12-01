@@ -209,6 +209,10 @@
         <name>PortalRenewalLicenseNumber</name>
     </customLabels>
     <customLabels>
+        <label>{0}: giấy phép tạm thời chỉ được gia hạn hai lần. Vui lòng liên hệ Hội đồng.</label>
+        <name>PortalRenewalTemporaryPermitLimit</name>
+    </customLabels>
+    <customLabels>
         <label>Đã có một đơn gia hạn giấy phép này đang chờ Hội đồng xem xét.</label>
         <name>PortalRenewalWaitingNote</name>
     </customLabels>
@@ -277,7 +281,7 @@
         <name>PortalStudentEnrollmentEducationHeading</name>
     </customLabels>
     <customLabels>
-        <label>Bằng việc ký đơn này, tôi xác nhận rằng tôi hiện có giấy phép hành nghề thẩm mỹ, chăm sóc da hoặc làm móng tại một tiểu bang khác theo yêu cầu của Quy định Hành chính 1113.A &amp; B đối với giấy phép tạm thời. Tôi cũng hiểu rằng giấy phép này chỉ có hiệu lực trong 33 ngày kể từ ngày cấp và chỉ được gia hạn một lần trước khi hoàn thành các kỳ thi.</label>
+        <label>Bằng việc ký đơn này, tôi xác nhận rằng tôi hiện có giấy phép hành nghề thẩm mỹ, chăm sóc da hoặc làm móng tại một tiểu bang khác theo yêu cầu của Quy định Hành chính 1113.A &amp; B đối với giấy phép tạm thời. Tôi cũng hiểu rằng giấy phép này chỉ có hiệu lực trong 33 ngày kể từ ngày cấp và chỉ được gia hạn hai lần, theo cùng một đơn công nhận giấy phép từ tiểu bang khác, trước khi hoàn thành các kỳ thi.</label>
         <name>PortalTemporaryPermitAttestation</name>
     </customLabels>
     <customLabels>
@@ -2344,6 +2348,11 @@
                     <fieldText>Quý vị đã từng bị đình chỉ, thu hồi hoặc từ chối giấy phép, chứng nhận hoặc đăng ký tại bất kỳ tiểu bang nào chưa?</fieldText>
                     <name>Q_PriorAction</name>
                 </fields>
+                <fields>
+                    <fieldText>Quý vị có muốn nộp đơn xin giấy phép tạm thời cùng lúc không?</fieldText>
+                    <helpText>Giấy phép tạm thời cho phép quý vị làm việc tại Louisiana trong 33 ngày trong khi đơn công nhận giấy phép từ tiểu bang khác của quý vị được hoàn tất. Giấy phép có thể được gia hạn hai lần. Lệ phí của giấy phép được cộng vào đơn này.</helpText>
+                    <name>Q_TemporaryPermit</name>
+                </fields>
                 <name>QuestionsRegular</name>
                 <pauseButtonLabel>Lưu để làm sau</pauseButtonLabel>
                 <pausedText>&lt;p&gt;&lt;b&gt;Đơn của quý vị đã được lưu.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Để tiếp tục từ chỗ đã dừng, quý vị hãy vào &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Đơn của tôi&lt;/a&gt; và chọn Tiếp tục. Đơn đã lưu được giữ 30 ngày kể từ lần cuối quý vị làm việc trên đơn, sau đó sẽ bị xóa.&lt;/p&gt;</pausedText>
@@ -2988,6 +2997,23 @@
             </choices>
             <screens>
                 <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Một giấy phép tạm thời đã được yêu cầu theo đơn công nhận giấy phép đó.&lt;/b&gt; Vui lòng gia hạn tại mục Gia hạn hoặc chọn đơn khác.&lt;/p&gt;</fieldText>
+                    <name>CR_AlreadyRequested</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Giấy phép tạm thời được cấp theo đơn công nhận giấy phép từ tiểu bang khác của quý vị. Giấy phép có hiệu lực 33 ngày và có thể được gia hạn hai lần theo đơn đó.&lt;/p&gt;</fieldText>
+                    <name>CR_Intro</name>
+                </fields>
+                <fields>
+                    <fieldText>Đơn công nhận giấy phép từ tiểu bang khác của quý vị</fieldText>
+                    <helpText>Đơn công nhận giấy phép mà giấy phép tạm thời này thuộc về.</helpText>
+                    <name>CR_Reciprocity</name>
+                </fields>
+                <name>ChooseReciprocity</name>
+                <nextOrFinishButtonLabel>Tiếp theo</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
                     <fieldText>Giấy phép giảng viên nào?</fieldText>
                     <name>HL_InstructorLicense</name>
                 </fields>
@@ -3002,6 +3028,13 @@
                 <name>HeldLicense</name>
                 <pauseButtonLabel>Lưu để làm sau</pauseButtonLabel>
                 <pausedText>&lt;p&gt;&lt;b&gt;Đơn của quý vị đã được lưu.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Để tiếp tục từ chỗ đã dừng, quý vị hãy vào &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Đơn của tôi&lt;/a&gt; và chọn Tiếp tục. Đơn đã lưu được giữ 30 ngày kể từ lần cuối quý vị làm việc trên đơn, sau đó sẽ bị xóa.&lt;/p&gt;</pausedText>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;Giấy phép tạm thời được yêu cầu cùng với đơn công nhận giấy phép từ tiểu bang khác. Vui lòng nộp đơn công nhận giấy phép và trả lời Có cho câu hỏi về giấy phép tạm thời; nếu đơn của quý vị đã được gửi đến Hội đồng, vui lòng gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/apply-reciprocity"&gt;Nộp đơn công nhận giấy phép&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NR_Message</name>
+                </fields>
+                <name>NoReciprocity</name>
             </screens>
             <screens>
                 <fields>
