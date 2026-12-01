@@ -22,7 +22,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Application Fraud Disclaimer</shortDescription>
-        <value>Providing false or misleading information, or submitting altered or fraudulent documents, may result in denial of this application, revocation of any license or permit issued, and referral for prosecution under Louisiana law.</value>
+        <value>By signing this application, I certify that the information provided above is true and accurate under penalty of perjury pursuant to La. R.S. 37:586(D).  I also certify that I am aware that it is a violation of the Louisiana Cosmetology Act, specifically La. R.S. 37:581, for an individual to work without a valid Louisiana cosmetologist, manicurist, esthetician or instructor license. Your application for licensure may be denied under La. R.S. 37:600 if you are found to be working as a cosmetologist, manicurist, esthetician, or instructor before you are issued a valid license by the Board.</value>
     </labels>
     <labels>
         <fullName>DocumentUploadFileLimit</fullName>
@@ -102,7 +102,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Upload Needs Birth Date File</shortDescription>
-        <value>{0}: add a file that shows the student's date of birth: a birth certificate, driver's license or state ID, passport or military ID. A Social Security card alone is not enough.</value>
+        <value>{0}: add a file that shows the student&apos;s date of birth: a birth certificate, driver&apos;s license or state ID, passport or military ID. A Social Security card alone is not enough.</value>
     </labels>
     <labels>
         <fullName>PortalUploadAcceptedNoMoreFiles</fullName>
@@ -118,7 +118,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Upload Accepted Cannot Remove</shortDescription>
-        <value>This document has already been accepted, so its file can't be removed.</value>
+        <value>This document has already been accepted, so its file can&apos;t be removed.</value>
     </labels>
     <labels>
         <fullName>PortalUploadFileGone</fullName>
@@ -150,7 +150,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Upload File Refused</shortDescription>
-        <value>"{0}" was not uploaded: {1}</value>
+        <value>&quot;{0}&quot; was not uploaded: {1}</value>
     </labels>
     <labels>
         <fullName>PortalUploadNoIdentificationAsked</fullName>
@@ -166,7 +166,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Upload Accepted Cannot Change</shortDescription>
-        <value>This document has already been accepted, so it can't be changed.</value>
+        <value>This document has already been accepted, so it can&apos;t be changed.</value>
     </labels>
     <labels>
         <fullName>PortalUploadChooseType</fullName>
@@ -374,7 +374,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Upload Board Note</shortDescription>
-        <value>Board's note:</value>
+        <value>Board&apos;s note:</value>
     </labels>
     <labels>
         <fullName>PortalUploadFiles</fullName>
@@ -590,7 +590,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Reciprocity Exam Date By Mail</shortDescription>
-        <value>You'll receive your state examination date by mail.</value>
+        <value>You&apos;ll receive your state examination date by mail.</value>
     </labels>
     <labels>
         <fullName>PortalReciprocityExamDetailsByEmailAndMail</fullName>
@@ -598,7 +598,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Reciprocity Exam Details By Email And Mail</shortDescription>
-        <value>You'll receive your national testing information by email, if you need the national exam, and your practical and state examination dates by mail.</value>
+        <value>You&apos;ll receive your national testing information by email, if you need the national exam, and your practical and state examination dates by mail.</value>
     </labels>
     <labels>
         <fullName>PortalReciprocityStateExam</fullName>
@@ -638,7 +638,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Renewal Already Waiting</shortDescription>
-        <value>{0}: a renewal for this license is already waiting for the Board's review, so it was not renewed again.</value>
+        <value>{0}: a renewal for this license is already waiting for the Board&apos;s review, so it was not renewed again.</value>
     </labels>
     <labels>
         <fullName>PortalRenewalLicenseNumber</fullName>
@@ -662,7 +662,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Renewal Waiting Note</shortDescription>
-        <value>A renewal for this license is already waiting for the Board's review.</value>
+        <value>A renewal for this license is already waiting for the Board&apos;s review.</value>
     </labels>
     <labels>
         <fullName>PortalRenewalFeeUnknown</fullName>
@@ -734,7 +734,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Applications See Letter</shortDescription>
-        <value>See the Board's letter</value>
+        <value>See the Board&apos;s letter</value>
     </labels>
     <labels>
         <fullName>PortalApplicationsReturnedHeader</fullName>
@@ -742,7 +742,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Applications Returned Header</shortDescription>
-        <value>The Board has sent these applications back to you. Upload what the Board asks for under &lt;b&gt;Documents to upload&lt;/b&gt; on this page, or follow the Board's letter. The Board then reviews the application again.</value>
+        <value>The Board has sent these applications back to you. Upload what the Board asks for under &lt;b&gt;Documents to upload&lt;/b&gt; on this page, or follow the Board&apos;s letter. The Board then reviews the application again.</value>
     </labels>
     <labels>
         <fullName>PortalApplicationsSubmittedHeader</fullName>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Translations xmlns="http://soap.sforce.com/2006/04/metadata">
     <customLabels>
-        <label>Proporcionar información falsa o engañosa, o presentar documentos alterados o fraudulentos, puede dar lugar a la denegación de esta solicitud, la revocación de cualquier licencia o permiso emitido y la remisión para enjuiciamiento conforme a la ley de Luisiana.</label>
+        <label>Al firmar esta solicitud, certifico bajo pena de perjurio, conforme a La. R.S. 37:586(D), que la información proporcionada arriba es verdadera y exacta. También certifico que sé que es una violación de la Ley de Cosmetología de Luisiana, específicamente La. R.S. 37:581, que una persona trabaje sin una licencia válida de Luisiana de cosmetólogo(a), manicurista, esteticista o instructor(a). Su solicitud de licencia puede ser denegada conforme a La. R.S. 37:600 si se determina que usted trabaja como cosmetólogo(a), manicurista, esteticista o instructor(a) antes de que la Junta le otorgue una licencia válida.</label>
         <name>ApplicationFraudDisclaimer</name>
     </customLabels>
     <customLabels>

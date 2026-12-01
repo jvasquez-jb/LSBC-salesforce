@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Translations xmlns="http://soap.sforce.com/2006/04/metadata">
     <customLabels>
-        <label>Việc cung cấp thông tin sai hoặc gây hiểu lầm, hoặc nộp giấy tờ bị sửa đổi hay gian lận, có thể dẫn đến việc từ chối đơn này, thu hồi bất kỳ giấy phép nào đã cấp, và chuyển hồ sơ để truy tố theo luật Louisiana.</label>
+        <label>Bằng việc ký đơn này, tôi xác nhận, chịu hình phạt về tội khai man theo La. R.S. 37:586(D), rằng các thông tin cung cấp ở trên là đúng sự thật và chính xác. Tôi cũng xác nhận rằng tôi biết việc một cá nhân làm việc mà không có giấy phép hợp lệ của Louisiana về chuyên viên thẩm mỹ, thợ làm móng, chuyên viên chăm sóc da hoặc giảng viên là vi phạm Luật Thẩm mỹ Louisiana, cụ thể là La. R.S. 37:581. Đơn xin cấp giấy phép của quý vị có thể bị từ chối theo La. R.S. 37:600 nếu quý vị bị phát hiện đang làm việc với tư cách chuyên viên thẩm mỹ, thợ làm móng, chuyên viên chăm sóc da hoặc giảng viên trước khi được Hội đồng cấp giấy phép hợp lệ.</label>
         <name>ApplicationFraudDisclaimer</name>
     </customLabels>
     <customLabels>
