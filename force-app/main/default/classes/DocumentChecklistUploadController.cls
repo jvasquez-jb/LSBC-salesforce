@@ -19,13 +19,15 @@ public with sharing class DocumentChecklistUploadController {
 
     private static final Set<String> OPEN_STATUSES = new Set<String>{ 'New', 'Pending', 'Rejected' };
 
-    // The Identification rows: the applicant chooses which forms of identification they upload (one or more) before
-    // the upload box opens. Only a student's identification offers a birth certificate.
+    // The Identification rows: each file is one form of identification. Every upload box on the row (the original item
+    // and each extra item) asks which one before it opens, and the choice is saved on that item, so each item says what
+    // its file is. The same form may be chosen for several files (the front and back of a card). Only a student's
+    // identification offers a birth certificate.
     private static final String ADULT_ID = 'IdentificationDocument';
     private static final String STUDENT_ID = 'StudentIdentificationDocument';
     private static final String BIRTH_CERTIFICATE = 'BirthCertificate';
-    // A student's identification must prove their age: at least one choice other than the Social Security card,
-    // which shows no date of birth (Jonathan, 30 Nov 2026).
+    // A student's identification must prove their age: at least one file other than the Social Security card, which
+    // shows no date of birth (Jonathan, 30 Nov 2026). Checked when the applicant clicks Next, so the card can come first.
     private static final String SOCIAL_SECURITY_CARD = 'SocialSecurityCard';
 
     public class Choice {
@@ -58,9 +60,13 @@ public with sharing class DocumentChecklistUploadController {
         // True when the item holds a file staff haven't seen: any file on a New item, or on a returned item a file added
         // after it was returned (the returned file stays on the item until the applicant replaces it).
         @AuraEnabled public Boolean hasNewFile = false;
-        // On an Identification row: the forms of identification offered, and those chosen. Empty on other rows.
+        // On an Identification item (original or extra): the forms of identification offered, and the one its file is
+        // (blank until chosen). Empty on other rows.
         @AuraEnabled public List<Choice> identificationChoices = new List<Choice>();
-        @AuraEnabled public List<String> identificationTypes = new List<String>();
+        @AuraEnabled public String identificationType;
+        // On an Identification row's original item: why the applicant can't continue yet (a file whose form isn't
+        // chosen, or a student's files that don't show the date of birth). Blank when the row is fine.
+        @AuraEnabled public String identificationProblem;
     }
 
     /**
@@ -74,6 +80,7 @@ public with sharing class DocumentChecklistUploadController {
         Set<String> exclude = toSet(excludeCategories);
         Map<Id, Item> items = new Map<Id, Item>();
         Map<Id, Datetime> changed = new Map<Id, Datetime>();
+        Map<Id, String> documentTypes = new Map<Id, String>();
         for (DocumentChecklistItem d : [
                 SELECT Id, Name, Instruction, IsRequired, Status, Comments, IsSentToBoard__c, PrimaryChecklistItem__c,
                        LastModifiedDate, DocumentCategory.DeveloperName, DocumentCategory.MasterLabel,
@@ -94,12 +101,13 @@ public with sharing class DocumentChecklistUploadController {
             i.isSentToBoard = d.IsSentToBoard__c;
             i.primaryItemId = toId(d.PrimaryChecklistItem__c);
             i.category = d.DocumentCategory?.MasterLabel == null ? 'Other Documents' : d.DocumentCategory.MasterLabel;
-            if (i.primaryItemId == null) {
-                i.identificationChoices = identificationChoices(d.DocumentType?.DeveloperName);
-                if (!i.identificationChoices.isEmpty() && String.isNotBlank(d.IdentificationDocumentType__c)) {
-                    i.identificationTypes = d.IdentificationDocumentType__c.split(';');
-                }
+            i.identificationChoices = identificationChoices(d.DocumentType?.DeveloperName);
+            // One form per file. An item saved before that with several forms shows none, so the applicant picks one.
+            if (!i.identificationChoices.isEmpty() && String.isNotBlank(d.IdentificationDocumentType__c)
+                    && !d.IdentificationDocumentType__c.contains(';')) {
+                i.identificationType = d.IdentificationDocumentType__c;
             }
+            documentTypes.put(d.Id, d.DocumentType?.DeveloperName);
             items.put(i.id, i);
             changed.put(i.id, d.LastModifiedDate);
         }
@@ -122,8 +130,38 @@ public with sharing class DocumentChecklistUploadController {
             for (Item i : items.values()) {
                 i.canAddFile = i.primaryItemId == null && !i.files.isEmpty() && OPEN_STATUSES.contains(i.status);
             }
+            setIdentificationProblems(items, documentTypes);
         }
         return items.values();
+    }
+
+    // Checks each Identification row (its original item and the extra items in it): every file needs its form of
+    // identification, and a student's files must include one that shows the date of birth. Accepted rows are left alone.
+    private static void setIdentificationProblems(Map<Id, Item> items, Map<Id, String> documentTypes) {
+        Map<Id, List<Item>> rows = new Map<Id, List<Item>>();
+        for (Item i : items.values()) {
+            if (i.identificationChoices.isEmpty()) continue;
+            Id rowId = i.primaryItemId != null && items.containsKey(i.primaryItemId) ? i.primaryItemId : i.id;
+            if (!rows.containsKey(rowId)) rows.put(rowId, new List<Item>());
+            rows.get(rowId).add(i);
+        }
+        for (Id rowId : rows.keySet()) {
+            Item row = items.get(rowId);
+            if (row.status == 'Accepted') continue;
+            List<String> forms = new List<String>();
+            Boolean unchosen = false;
+            for (Item i : rows.get(rowId)) {
+                if (i.files.isEmpty()) continue;
+                if (String.isBlank(i.identificationType)) unchosen = true;
+                else forms.add(i.identificationType);
+            }
+            if (unchosen) {
+                row.identificationProblem = row.name + ': choose which identification each file is.';
+            } else if (documentTypes.get(rowId) == STUDENT_ID && !forms.isEmpty() && !showsDateOfBirth(forms)) {
+                row.identificationProblem = row.name + ': add a file that shows the student\'s date of birth: a birth '
+                    + 'certificate, driver\'s license or state ID, passport or military ID. A Social Security card alone is not enough.';
+            }
+        }
     }
 
     /**
@@ -227,31 +265,20 @@ public with sharing class DocumentChecklistUploadController {
     }
 
     /**
-     * Saves which forms of identification the applicant is uploading on an Identification row. At least one stays
-     * chosen once the row holds a file.
+     * Saves which form of identification a file on an Identification row is (the original item or an extra item). Chosen
+     * before the upload box opens, and changeable beside the file until the Board accepts the document.
      */
     @AuraEnabled
-    public static void setIdentificationTypes(Id itemId, List<String> types) {
+    public static void setIdentificationType(Id itemId, String identificationType) {
         DocumentChecklistItem item = visibleItem(itemId);
         List<Choice> offered = identificationChoices(item.DocumentType?.DeveloperName);
         if (offered.isEmpty()) throw error('This document does not ask which identification you are uploading.');
         if (!OPEN_STATUSES.contains(item.Status)) throw error('This document has already been accepted, so it can\'t be changed.');
-        Set<String> allowed = new Set<String>();
-        for (Choice c : offered) allowed.add(c.value);
-        List<String> chosen = new List<String>();
-        for (String t : types == null ? new List<String>() : types) {
-            if (!allowed.contains(t)) throw error('That form of identification is not accepted here.');
-            if (!chosen.contains(t)) chosen.add(t);
-        }
-        if (item.DocumentType?.DeveloperName == STUDENT_ID && !chosen.isEmpty() && !showsDateOfBirth(chosen)) {
-            throw error('Choose at least one that shows the student\'s date of birth: a birth certificate, driver\'s license '
-                + 'or state ID, passport or military ID. A Social Security card can be added with it.');
-        }
-        FileAccess files = new FileAccess();
-        if (chosen.isEmpty() && !files.linksFor(new Set<Id>{ item.Id }).isEmpty()) {
-            throw error('Choose at least one form of identification for the file you uploaded.');
-        }
-        files.saveIdentificationTypes(item, String.join(chosen, ';'));
+        if (String.isBlank(identificationType)) throw error('Choose which identification this file is.');
+        Boolean allowed = false;
+        for (Choice c : offered) if (c.value == identificationType) allowed = true;
+        if (!allowed) throw error('That form of identification is not accepted here.');
+        new FileAccess().saveIdentificationType(item, identificationType);
     }
 
     private static Boolean showsDateOfBirth(List<String> chosen) {
@@ -354,8 +381,8 @@ public with sharing class DocumentChecklistUploadController {
             delete new ContentDocumentLink(Id = link.Id);
         }
 
-        void saveIdentificationTypes(DocumentChecklistItem item, String types) {
-            update new DocumentChecklistItem(Id = item.Id, IdentificationDocumentType__c = types);
+        void saveIdentificationType(DocumentChecklistItem item, String identificationType) {
+            update new DocumentChecklistItem(Id = item.Id, IdentificationDocumentType__c = identificationType);
         }
 
         void deleteDocument(Id contentDocumentId) {
@@ -374,11 +401,12 @@ public with sharing class DocumentChecklistUploadController {
             update new DocumentChecklistItem(Id = item.Id, Status = status);
         }
 
-        // Moves the first file of the original item's extra items onto it and deletes that extra item, so the
-        // original (possibly required) item still holds a file. False when no extra item has a file.
+        // Moves the first file of the original item's extra items onto it, with the form of identification chosen for
+        // it, and deletes that extra item, so the original (possibly required) item still holds a file. False when no
+        // extra item has a file.
         Boolean promoteExtraFile(DocumentChecklistItem primary) {
             Map<Id, DocumentChecklistItem> extras = new Map<Id, DocumentChecklistItem>(
-                [SELECT Id FROM DocumentChecklistItem WHERE PrimaryChecklistItem__c = :primary.Id]);
+                [SELECT Id, IdentificationDocumentType__c FROM DocumentChecklistItem WHERE PrimaryChecklistItem__c = :primary.Id]);
             if (extras.isEmpty()) return false;
             List<ContentDocumentLink> links = linksFor(extras.keySet());
             if (links.isEmpty()) return false;
@@ -386,6 +414,8 @@ public with sharing class DocumentChecklistUploadController {
             delete new ContentDocumentLink(Id = first.Id);
             insert new ContentDocumentLink(ContentDocumentId = first.ContentDocumentId, LinkedEntityId = primary.Id,
                                            ShareType = first.ShareType, Visibility = first.Visibility);
+            update new DocumentChecklistItem(Id = primary.Id,
+                IdentificationDocumentType__c = extras.get(first.LinkedEntityId).IdentificationDocumentType__c);
             delete new DocumentChecklistItem(Id = first.LinkedEntityId);
             return true;
         }

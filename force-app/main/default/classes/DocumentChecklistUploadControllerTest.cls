@@ -14,7 +14,7 @@ private class DocumentChecklistUploadControllerTest {
 
     private static DocumentChecklistItem item(Id appId, String status) {
         DocumentCategory identity = [SELECT Id FROM DocumentCategory WHERE DeveloperName = 'Identity'];
-        DocumentChecklistItem d = new DocumentChecklistItem(Name = 'Passport Photo', ParentRecordId = appId,
+        DocumentChecklistItem d = new DocumentChecklistItem(Name = 'Photo of Applicant', ParentRecordId = appId,
             DocumentCategoryId = identity.Id, Status = status, IsRequired = true);
         insert d;
         return d;
@@ -43,7 +43,7 @@ private class DocumentChecklistUploadControllerTest {
         DocumentCategory payment = [SELECT Id FROM DocumentCategory WHERE DeveloperName = 'Payment'];
         DocumentCategory identity = [SELECT Id FROM DocumentCategory WHERE DeveloperName = 'Identity'];
         DocumentChecklistItem receipt = new DocumentChecklistItem(Name = 'Payment Receipt', ParentRecordId = app.Id, DocumentCategoryId = payment.Id, Status = 'New');
-        DocumentChecklistItem photo = new DocumentChecklistItem(Name = 'Passport Photo', ParentRecordId = app.Id, DocumentCategoryId = identity.Id, Status = 'New', IsRequired = true);
+        DocumentChecklistItem photo = new DocumentChecklistItem(Name = 'Photo of Applicant', ParentRecordId = app.Id, DocumentCategoryId = identity.Id, Status = 'New', IsRequired = true);
         DocumentChecklistItem other = new DocumentChecklistItem(Name = 'Letter', ParentRecordId = app.Id, Status = 'New', IsSentToBoard__c = true);
         insert new List<DocumentChecklistItem>{ receipt, photo, other };
         insert new ContentVersion(Title = 'photo', PathOnClient = 'photo.png', VersionData = Blob.valueOf('x'), FirstPublishLocationId = photo.Id);
@@ -84,7 +84,7 @@ private class DocumentChecklistUploadControllerTest {
 
         Assert.areEqual(slot, again, 'An empty extra item is reused');
         DocumentChecklistItem extra = [SELECT Name, IsRequired, Status, PrimaryChecklistItem__c, DocumentCategoryId FROM DocumentChecklistItem WHERE Id = :slot];
-        Assert.areEqual('Passport Photo', extra.Name);
+        Assert.areEqual('Photo of Applicant', extra.Name);
         Assert.isFalse(extra.IsRequired, 'Extra items are optional');
         Assert.areEqual('New', extra.Status);
         Assert.areEqual(String.valueOf(photo.Id), extra.PrimaryChecklistItem__c);
@@ -293,56 +293,90 @@ private class DocumentChecklistUploadControllerTest {
         Assert.isTrue(find(items, photo.Id).identificationChoices.isEmpty(), 'Other rows ask nothing');
     }
 
+    private static String saved(Id itemId) {
+        return [SELECT IdentificationDocumentType__c FROM DocumentChecklistItem WHERE Id = :itemId].IdentificationDocumentType__c;
+    }
+
+    private static String refusal(Id itemId, String identificationType) {
+        try {
+            DocumentChecklistUploadController.setIdentificationType(itemId, identificationType);
+        } catch (AuraHandledException e) {
+            return e.getMessage();
+        }
+        return null;
+    }
+
     @isTest
-    static void choosingMoreThanOneIdentificationIsSaved() {
+    static void eachFileOnAnIdentificationRowKeepsItsOwnForm() {
         IndividualApplication app = application();
         DocumentChecklistItem id = identificationItem(app.Id, 'IdentificationDocument');
 
         Test.startTest();
-        DocumentChecklistUploadController.setIdentificationTypes(id.Id, new List<String>{ 'Passport', 'MilitaryId' });
+        DocumentChecklistUploadController.setIdentificationType(id.Id, 'DriversLicenseOrStateId');
+        attach(id.Id, 'license', null);
+        Id slot = DocumentChecklistUploadController.addFileSlot(id.Id);
+        DocumentChecklistUploadController.setIdentificationType(slot, 'Passport');
+        attach(slot, 'passport', null);
         Test.stopTest();
 
-        String saved = [SELECT IdentificationDocumentType__c FROM DocumentChecklistItem WHERE Id = :id.Id].IdentificationDocumentType__c;
-        Assert.isTrue(saved.contains('Passport') && saved.contains('MilitaryId'), 'Both choices are kept: ' + saved);
+        Assert.areEqual('DriversLicenseOrStateId', saved(id.Id), 'The original item is the license');
+        Assert.areEqual('Passport', saved(slot), 'The extra item is the passport');
+        List<DocumentChecklistUploadController.Item> items = DocumentChecklistUploadController.getItems(app.Id, null, null);
+        Assert.areEqual('Passport', find(items, slot).identificationType);
+        Assert.isFalse(find(items, slot).identificationChoices.isEmpty(), 'Extra items offer the choices too');
+        Assert.isNull(find(items, id.Id).identificationProblem, 'Every file has its form: ' + find(items, id.Id).identificationProblem);
     }
 
     @isTest
-    static void aBirthCertificateIsRefusedOutsideStudentRegistrationAndTheLastChoiceStaysWhileAFileIsThere() {
+    static void aBirthCertificateIsRefusedOutsideStudentRegistrationAndAFormIsRequired() {
         IndividualApplication app = application();
         DocumentChecklistItem id = identificationItem(app.Id, 'IdentificationDocument');
-        String refused;
-        try {
-            DocumentChecklistUploadController.setIdentificationTypes(id.Id, new List<String>{ 'BirthCertificate' });
-        } catch (AuraHandledException e) {
-            refused = e.getMessage();
-        }
-        Assert.isNotNull(refused, 'A birth certificate is not offered to adults');
-
-        DocumentChecklistUploadController.setIdentificationTypes(id.Id, new List<String>{ 'Passport' });
-        attach(id.Id, 'passport', null);
-        String kept;
-        try {
-            DocumentChecklistUploadController.setIdentificationTypes(id.Id, new List<String>());
-        } catch (AuraHandledException e) {
-            kept = e.getMessage();
-        }
-        Assert.isNotNull(kept, 'With a file uploaded, at least one form of identification stays chosen');
+        Assert.isNotNull(refusal(id.Id, 'BirthCertificate'), 'A birth certificate is not offered to adults');
+        Assert.isNotNull(refusal(id.Id, ''), 'A file needs its form of identification');
+        Assert.isNull(refusal(id.Id, 'Passport'));
     }
 
     @isTest
-    static void aStudentsIdentificationMustShowTheirDateOfBirth() {
+    static void aFileWithoutItsFormStopsTheApplicant() {
+        IndividualApplication app = application();
+        DocumentChecklistItem id = identificationItem(app.Id, 'IdentificationDocument');
+        attach(id.Id, 'unknown', null);
+
+        String problem = find(DocumentChecklistUploadController.getItems(app.Id, null, null), id.Id).identificationProblem;
+        Assert.isTrue(problem != null && problem.contains('choose which identification'), 'Problem: ' + problem);
+    }
+
+    @isTest
+    static void aStudentsFilesMustShowTheirDateOfBirth() {
         IndividualApplication app = application();
         DocumentChecklistItem id = identificationItem(app.Id, 'StudentIdentificationDocument');
-        String refused;
-        try {
-            DocumentChecklistUploadController.setIdentificationTypes(id.Id, new List<String>{ 'SocialSecurityCard' });
-        } catch (AuraHandledException e) {
-            refused = e.getMessage();
-        }
-        Assert.isTrue(refused != null && refused.contains('date of birth'), 'A Social Security card alone is refused: ' + refused);
+        DocumentChecklistUploadController.setIdentificationType(id.Id, 'SocialSecurityCard');
+        attach(id.Id, 'card', null);
 
-        DocumentChecklistUploadController.setIdentificationTypes(id.Id, new List<String>{ 'SocialSecurityCard', 'BirthCertificate' });
-        String saved = [SELECT IdentificationDocumentType__c FROM DocumentChecklistItem WHERE Id = :id.Id].IdentificationDocumentType__c;
-        Assert.isTrue(saved.contains('BirthCertificate'), 'With a birth certificate it is accepted: ' + saved);
+        String problem = find(DocumentChecklistUploadController.getItems(app.Id, null, null), id.Id).identificationProblem;
+        Assert.isTrue(problem != null && problem.contains('date of birth'), 'A Social Security card alone stops the applicant: ' + problem);
+
+        Id slot = DocumentChecklistUploadController.addFileSlot(id.Id);
+        DocumentChecklistUploadController.setIdentificationType(slot, 'BirthCertificate');
+        attach(slot, 'birth', null);
+        problem = find(DocumentChecklistUploadController.getItems(app.Id, null, null), id.Id).identificationProblem;
+        Assert.isNull(problem, 'With a birth certificate the student can continue: ' + problem);
+    }
+
+    @isTest
+    static void removingTheOriginalIdentificationFileKeepsTheMovedFilesForm() {
+        IndividualApplication app = application();
+        DocumentChecklistItem id = identificationItem(app.Id, 'IdentificationDocument');
+        DocumentChecklistUploadController.setIdentificationType(id.Id, 'DriversLicenseOrStateId');
+        Id license = attach(id.Id, 'license', null);
+        Id slot = DocumentChecklistUploadController.addFileSlot(id.Id);
+        DocumentChecklistUploadController.setIdentificationType(slot, 'Passport');
+        attach(slot, 'passport', null);
+
+        Test.startTest();
+        DocumentChecklistUploadController.removeFile(id.Id, license);
+        Test.stopTest();
+
+        Assert.areEqual('Passport', saved(id.Id), 'The passport moved to the original item with its form');
     }
 }

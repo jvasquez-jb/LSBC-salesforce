@@ -17,6 +17,8 @@
 .lsbc-link_danger { color: #8C2D1F; font-weight: 600; }
 .lsbc-add { margin-top: .5rem; font-weight: 600; }
 .lsbc-slot + .lsbc-slot { margin-top: .75rem; }
+.lsbc-slot__type { display: block; margin-bottom: .5rem; }
+.lsbc-file__type { min-width: 15rem; }
 .lsbc-slot .lsbc-link { display: block; margin-top: .25rem; }
 .lsbc-row__upload { flex: 0 0 auto; }
 .lsbc-badge { display: inline-block; margin-left: .5rem; padding: 0 .5rem; border-radius: 1rem; font-size: .75rem; font-weight: 600; background: #F3F3F3; color: #3E3E3C; vertical-align: middle; }

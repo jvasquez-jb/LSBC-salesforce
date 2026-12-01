@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>DocumentTypeName__c</fullName>
-    <description>The document type's label, such as Photo of Applicant. Shown in checklist lists on application, violation, exam and course offering pages, where the Document Type lookup shows the type's API name instead.</description>
+    <description>The document type's label, such as Photo of Applicant. On an Identification item it adds the identification the file is, such as Identification: Passport. Shown in checklist lists on application, violation, exam and course offering pages, where the Document Type lookup shows the type's API name instead.</description>
     <externalId>false</externalId>
-    <formula>DocumentType.MasterLabel</formula>
+    <formula>DocumentType.MasterLabel &amp;
+IF(ISBLANK(IdentificationDocumentType__c), "",
+  ": " &amp; MID(
+IF(INCLUDES(IdentificationDocumentType__c, "DriversLicenseOrStateId"), ", Driver&apos;s License or State ID", "") &amp;
+IF(INCLUDES(IdentificationDocumentType__c, "Passport"), ", Passport", "") &amp;
+IF(INCLUDES(IdentificationDocumentType__c, "SocialSecurityCard"), ", Social Security Card", "") &amp;
+IF(INCLUDES(IdentificationDocumentType__c, "MilitaryId"), ", Military ID", "") &amp;
+IF(INCLUDES(IdentificationDocumentType__c, "BirthCertificate"), ", Birth Certificate", ""),
+  3, 255))</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
-    <inlineHelpText>The kind of document, from Document Type.</inlineHelpText>
+    <inlineHelpText>The kind of document, from Document Type. Identification items add the identification the file is.</inlineHelpText>
     <label>Document Type Name</label>
     <required>false</required>
     <trackTrending>false</trackTrending>

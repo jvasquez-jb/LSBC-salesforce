@@ -20,11 +20,6 @@
                                 <p lwc:if={row.instruction} class="lsbc-row__instruction">{row.instruction}</p>
                                 <p class={row.statusClass}>{row.statusText}</p>
                                 <p lwc:if={row.isReturned} class="lsbc-row__returned">Board's note: {row.comments}</p>
-                                <lightning-checkbox-group lwc:if={row.asksIdentification} class="lsbc-id-choice"
-                                    name={row.id} data-id={row.id} label="Which identification are you uploading? Choose one or more."
-                                    options={row.identificationChoices} value={row.identificationTypes}
-                                    disabled={row.identificationLocked} onchange={handleIdentificationChange}>
-                                </lightning-checkbox-group>
                                 <ul lwc:if={row.hasFiles} class="lsbc-files" aria-label="Files">
                                     <template for:each={row.files} for:item="file">
                                         <li key={file.key} class="lsbc-file">
@@ -36,6 +31,11 @@
                                             </template>
                                             <template lwc:else>
                                                 <span class="lsbc-file__name">{file.name}</span>
+                                                <lightning-combobox lwc:if={file.asksType} class="lsbc-file__type"
+                                                    label={file.typeLabel} variant="label-hidden" placeholder="Which identification is this?"
+                                                    options={file.typeOptions} value={file.typeValue} disabled={file.typeLocked}
+                                                    data-id={file.itemId} onchange={handleTypeChange}>
+                                                </lightning-combobox>
                                                 <button lwc:if={file.canRemove} type="button" class="lsbc-link" data-key={file.key}
                                                     aria-label={file.removeAlt} onclick={handleRemoveClick}>{file.removeLabel}</button>
                                             </template>
@@ -48,12 +48,16 @@
                             <div lwc:if={row.hasSlots} class="lsbc-row__upload">
                                 <template for:each={row.slots} for:item="slot">
                                     <div key={slot.itemId} class="lsbc-slot">
+                                        <lightning-radio-group lwc:if={slot.asksType} class="lsbc-slot__type" name={slot.itemId}
+                                            label="Which identification is this file?" options={slot.typeOptions}
+                                            value={slot.typeValue} data-id={slot.itemId} onchange={handleTypeChange}>
+                                        </lightning-radio-group>
                                         <lightning-file-upload
                                             label={slot.label}
                                             variant="label-hidden"
                                             record-id={slot.itemId}
                                             accept={acceptedFormats}
-                                            disabled={row.needsIdentification}
+                                            disabled={slot.needsType}
                                             data-id={slot.itemId}
                                             onuploadfinished={handleUploadFinished}>
                                         </lightning-file-upload>

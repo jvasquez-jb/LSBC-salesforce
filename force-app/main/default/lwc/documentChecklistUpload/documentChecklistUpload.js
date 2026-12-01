@@ -4,7 +4,7 @@ import getItems from '@salesforce/apex/DocumentChecklistUploadController.getItem
 import addFileSlot from '@salesforce/apex/DocumentChecklistUploadController.addFileSlot';
 import removeFile from '@salesforce/apex/DocumentChecklistUploadController.removeFile';
 import checkUploadedFile from '@salesforce/apex/DocumentChecklistUploadController.checkUploadedFile';
-import setIdentificationTypes from '@salesforce/apex/DocumentChecklistUploadController.setIdentificationTypes';
+import setIdentificationType from '@salesforce/apex/DocumentChecklistUploadController.setIdentificationType';
 import ALLOWED_TYPES from '@salesforce/label/c.DocumentUploadAllowedTypes';
 
 // Display wording for each checklist status. Only presentation: the flow owns every status change.
@@ -51,6 +51,14 @@ export default class DocumentChecklistUpload extends LightningElement {
 
     get noItemsMessage() {
         return !this.loading && !this.errorMessage && !this.hasItems ? 'There are no documents to upload for this application.' : undefined;
+    }
+
+    // Flow calls this on Next. The server decides what is wrong with an Identification row (a file without its form of
+    // identification, or a student's files that don't show the date of birth); the screen only stops and says so.
+    @api
+    validate() {
+        const problems = (this.items || []).map((item) => item.identificationProblem).filter((p) => p);
+        return problems.length ? { isValid: false, errorMessage: problems.join(' ') } : { isValid: true };
     }
 
     get showSpinner() {
@@ -120,6 +128,11 @@ export default class DocumentChecklistUpload extends LightningElement {
         const anyFile = hasFile(item) || extraItems.some(hasFile);
         const sentToBoard = item.isSentToBoard && !this.allowSentToBoard && item.status === 'New' && !anyFile;
         const returned = item.status === 'Rejected';
+        // Identification rows: each file (each item) is one form of identification, chosen before its upload box opens
+        // and changeable beside the file until the Board accepts the document.
+        const typeOptions = item.identificationChoices || [];
+        const asksType = typeOptions.length > 0;
+        const typeLocked = item.status === 'Accepted';
 
         // Every file in the row, from the original item first, then its extra items. Whether a file can be removed is
         // decided by the server (own uploads for portal users, any file for staff, never once accepted).
@@ -133,6 +146,11 @@ export default class DocumentChecklistUpload extends LightningElement {
                     contentDocumentId: f.contentDocumentId,
                     name: f.name,
                     canRemove: f.canRemove,
+                    asksType,
+                    typeOptions,
+                    typeValue: i.identificationType,
+                    typeLocked,
+                    typeLabel: 'Which identification is ' + f.name + '?',
                     removeLabel: returned ? 'Replace file' : 'Remove',
                     removeAlt: (returned ? 'Replace ' : 'Remove ') + f.name,
                     confirming: this.confirmKey === key,
@@ -144,9 +162,13 @@ export default class DocumentChecklistUpload extends LightningElement {
         // Upload boxes: the original item while it has no file (New or Returned), and each empty extra item, which
         // also has Cancel. A Pending or Accepted item already holds its file, even when the portal user can't see it.
         const slots = [];
-        if (OPEN.has(item.status) && !hasFile(item)) slots.push({ itemId: item.id, label: item.name, isExtra: false });
+        const slot = (i, label, isExtra) => ({
+            itemId: i.id, label, isExtra, asksType, typeOptions, typeValue: i.identificationType,
+            needsType: asksType && !i.identificationType
+        });
+        if (OPEN.has(item.status) && !hasFile(item)) slots.push(slot(item, item.name, false));
         extraItems.forEach((i) => {
-            if (OPEN.has(i.status) && !hasFile(i)) slots.push({ itemId: i.id, label: item.name + ' (another file)', isExtra: true });
+            if (OPEN.has(i.status) && !hasFile(i)) slots.push(slot(i, item.name + ' (another file)', true));
         });
 
         return {
@@ -161,11 +183,7 @@ export default class DocumentChecklistUpload extends LightningElement {
             slots,
             hasSlots: slots.length > 0,
             // Add another file: offered once the row holds a file, while no empty extra box is already showing.
-            canAddFile: item.canAddFile && !slots.some((s) => s.isExtra),
-            // Identification rows: the upload box opens once at least one form of identification is chosen.
-            asksIdentification: (item.identificationChoices || []).length > 0,
-            needsIdentification: (item.identificationChoices || []).length > 0 && !(item.identificationTypes || []).length,
-            identificationLocked: !OPEN.has(item.status) && item.status !== 'Pending'
+            canAddFile: item.canAddFile && !slots.some((s) => s.isExtra)
         };
     }
 
@@ -179,13 +197,18 @@ export default class DocumentChecklistUpload extends LightningElement {
         await this.run(() => checkUploadedFile({ itemId, contentDocumentId: file && file.documentId }), ids);
     }
 
-    async handleIdentificationChange(event) {
+    // The form of identification for one file: chosen in its upload box, or changed beside the uploaded file.
+    async handleTypeChange(event) {
         const itemId = event.target.dataset.id;
-        await this.run(() => setIdentificationTypes({ itemId, types: event.detail.value }));
+        await this.run(() => setIdentificationType({ itemId, identificationType: event.detail.value }));
     }
 
     async handleAddFile(event) {
-        await this.run(() => addFileSlot({ itemId: event.currentTarget.dataset.id }));
+        const itemId = event.currentTarget.dataset.id;
+        // addFileSlot returns the new item's Id, which is not a message for the person.
+        await this.run(async () => {
+            await addFileSlot({ itemId });
+        });
     }
 
     handleRemoveClick(event) {
