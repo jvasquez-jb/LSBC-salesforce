@@ -1303,7 +1303,8 @@ The applicant picks the language; no one approves it.
   translates its own text (buttons, date pickers, address fields). Translation Workbench and end-user languages are on
   (`settings/Language`).
 - **What stays in English.** Data: licence type names, statuses and other picklist values shown from records, fee
-  names, document names and instructions from the checklist templates, Board documents. Staff screens and everything
+  names, document names and instructions from the checklist templates, and the Board documents' PDFs (their titles are
+  translated: each CMS Document has a Spanish and Vietnamese version with the same PDF, `translations.py cms`). Staff screens and everything
   saved for staff (staff notes, case descriptions) stay English.
 - **The sheet.** All portal text is one sheet, `data/translations/PortalText.csv` (Key, English, Spanish, Vietnamese),
   kept by `scripts/generators/translations.py`: `extract` after any portal flow, label, page or menu change (changed
@@ -2140,3 +2141,4 @@ the source.
 | 1 Dec 2026 | Reciprocity and Student Enrollment (LSBC): "Last grade or level completed" offers 10th Grade and above only and is required (the 10th-grade requirement), on the Foreign path and for every enrolled student; the Military path no longer asks the felony question (`FelonyConviction__c` kept for earlier applications). |
 | 1 Dec 2026 | Portal languages (3.7): the certification and no-show statements, headings and exam names forms pass to shared subflows move to 18 custom labels, so they show in Spanish and Vietnamese. |
 | 1 Dec 2026 | Temporary permit with reciprocity (LSBC): the Regular reciprocity path asks whether the applicant also wants a temporary permit; Yes creates a Temporary Permit application whose Parent Individual Application (`ParentApplicationId`) is the reciprocity application, with its own Temporary Permit fee from the Fee Schedule, paid in the same payment. The standalone Temporary Permit form asks for the reciprocity application it belongs to (one permit per reciprocity application). A temporary permit renews on the portal Renew form for its initial fee (row Temporary Permit), at most twice (`BusinessLicense.RenewalCount__c`; `EligibilityPermit` V2 constant `MaxTemporaryRenewals` 2). |
+| 1 Dec 2026 | Board Documents and Publications in Spanish and Vietnamese (3.7): the CMS workspace has both languages; each document's title is translated (same PDF until LSBC sends translated ones), loaded by `translations.py cms`; the cards' "PDF download" tag is translated. |

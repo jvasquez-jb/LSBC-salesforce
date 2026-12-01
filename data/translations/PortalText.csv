@@ -1866,6 +1866,7 @@ Site.1aaa3c58-0373-4185-9025-eaa24288eff4.richTextValue,"<div class=""lsbc-wrap"
   </section>
 
 </div>"
+Site.7702d3ae-7640-45d2-9186-8cb8940d36ba.config.eyebrowText,PDF download,Descarga en PDF,Tải PDF
 Site.83076612-e9a9-442a-bcb4-a66b2fa20e20.richTextValue,"<!-- Home page body (one HTML block under the hero). Styled in theme.css -->
 <div class=""lsbc-wrap"">
 
@@ -2134,3 +2135,10 @@ Menu.Default_User_Profile_Menu.Settings,Settings,Configuración,Cài đặt
 Menu.Default_User_Profile_Menu.My School,My School,Mi escuela,Trường của tôi
 Menu.Default_User_Profile_Menu.My Businesses,My Businesses,Mis negocios,Cơ sở kinh doanh của tôi
 Menu.Default_User_Profile_Menu.Log Out,Log Out,Cerrar sesión,Đăng xuất
+CMS.board-meeting-agenda-doc.title,Board meeting agenda posted,Agenda de la reunión de la Junta publicada,Đã đăng chương trình họp Hội đồng
+CMS.board-meeting-minutes-doc.title,Minutes from the last Board meeting,Acta de la última reunión de la Junta,Biên bản cuộc họp Hội đồng gần nhất
+CMS.salon-sanitation-reminders-doc.title,Sanitation reminders for salons,Recordatorios de higiene para salones,Lưu ý vệ sinh dành cho tiệm
+CMS.instructor-continuing-education-doc.title,Plan your continuing education hours,Planifique sus horas de educación continua,Lên kế hoạch giờ giáo dục thường xuyên
+CMS.school-publications-doc.title,School publications: student hours and forms,Publicaciones escolares: horas de estudiantes y formularios,Ấn phẩm của trường: giờ học viên và mẫu đơn
+CMS.trends-in-the-chair-doc.title,Trends in the chair this season,Tendencias de la temporada en el salón,Xu hướng làm đẹp mùa này
+CMS.uat-board-document.title,UAT Board document,Documento de la Junta (UAT),Tài liệu Hội đồng (UAT)

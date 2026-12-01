@@ -427,7 +427,11 @@ Still open:
   `enableGuestFileAccess` (Jonathan, 19 Nov 2026). A card's title opens the PDF itself in a new tab: the tile
   layout's `defaultLinksOverrides` sets `title.linkURL` to `{!CurrentItem.source.url}` (the site prefixes `/LPI`). The
   Document Detail page (`/cms-document`) shows only the title: the standard detail component can't show a Document's
-  file. Old News items and collection are unused leftovers.
+  file. Old News items and collection are unused leftovers. Spanish and Vietnamese (1 Dec 2026): the workspace has both languages (added by
+  Jonathan in its Settings); each Document gets a variant per language with the translated title and the same PDF, from
+  `translations.py cms` (sheet rows `CMS.<url name>.title`; variants via `POST /connect/cms/contents/variants` with
+  `managedContentKeyOrId` = the content key, not the 18-character id; then publish). The cards' "PDF download" tag is
+  inside the collection's `config`: its rendition carries the whole config as a JSON string.
 - Application Type (`IndividualApplication`/`BusinessLicenseApplication.ApplicationType`, one shared standard picklist)
   takes new values only in Setup: a deploy that lists them in the field file succeeds but ignores them. Add them on
   the field's classic page (`/setup/ui/picklist_masteredit.jsp?tid=0iT&pt=386`, record type boxes unticked), then

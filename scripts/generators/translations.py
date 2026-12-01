@@ -16,6 +16,9 @@ Translation Workbench files from it.
            experiences/LSBC_LPI1; pass a retrieved copy's folder to deploy from it) as each component's renditions,
            the form Experience Builder's Import Translation saves. Run it again after portaltheme.py or any page
            change, since rewriting a component drops its renditions.
+  cms      adds the Board documents' titles (CMS Documents in the LSBC Portal Content workspace) to the sheet, then
+           writes a Spanish and a Vietnamese version of each translated one, same PDF, and publishes them. Data, not
+           metadata: run it in each org.
   menus    loads the menu items' translations into the org (NavigationMenuItemLocalization records, data, not
            metadata), for both the draft and the published menu. Run it after any navigation menu deploy (a deploy
            recreates the items) and in production after the site is deployed.
@@ -31,7 +34,7 @@ labels instead, so they are covered), picklist values, and data such as licence 
 Translations in the org are only ever added or replaced: a row removed from the sheet leaves its old translation in
 Setup (Translation Workbench) until someone clears it there, and it is shown only if the English text is still in use.
 
-Run: python3 -I scripts/generators/translations.py extract|build|site [bundle dir]|menus [target org]|check
+Run: python3 -I scripts/generators/translations.py extract|build|site [bundle dir]|menus [target org]|cms [target org]|check
 """
 import csv
 import glob
@@ -132,6 +135,17 @@ def site_components(site_dir):
                 stack.extend(node)
 
 
+# A CMS collection's card tag ("PDF download") sits inside its config attribute.
+EYEBROW = 'config.eyebrowText'
+
+
+def collection_eyebrow(attrs):
+    cfg = attrs.get('config')
+    if isinstance(cfg, dict):
+        return ((cfg.get('itemLayoutDefinition') or {}).get('attributes') or {}).get('eyebrowText')
+    return None
+
+
 def site_rows(site_dir=SITE):
     out, seen = [], set()
     for _, _, comp in site_components(site_dir):
@@ -143,6 +157,9 @@ def site_rows(site_dir=SITE):
             if isinstance(text, str) and needs_translation(re.sub(r'<!--.*?-->', '', text, flags=re.S)) and key not in seen:
                 seen.add(key)
                 out.append((key, text))
+        eyebrow = collection_eyebrow(attrs)
+        if eyebrow and needs_translation(eyebrow):
+            out.append((f'Site.{comp["id"]}.{EYEBROW}', eyebrow))
     return out
 
 
@@ -188,7 +205,9 @@ def extract():
             r = {'Key': key, 'English': english, 'Spanish': '', 'Vietnamese': ''}
             changed += 1
         rows.append(r)
-    removed = len(set(old) - {k for k, _ in current})
+    # The Board documents' rows come from the org (translations.py cms), not from metadata: keep them.
+    rows += [r for k, r in old.items() if k.startswith('CMS.')]
+    removed = len(set(old) - {k for k, _ in current} - {k for k in old if k.startswith('CMS.')})
     write_sheet(rows)
     print(f'{len(rows)} rows: {added} new, {changed} changed (translations cleared), {removed} removed')
 
@@ -306,7 +325,12 @@ def site(site_dir=SITE):
                       or not any(x.get('id') == (comp.get('renditionMap') or {}).get(c) for c in LANGS.values())]
         rmap = {k: v for k, v in (comp.get('renditionMap') or {}).items() if k not in LANGS.values()}
         for col, code in LANGS.items():
-            values = {a: r[col] for a, r in wanted.items() if r[col] and attrs.get(a) == r['English']}
+            values = {a: r[col] for a, r in wanted.items() if a != EYEBROW and r[col] and attrs.get(a) == r['English']}
+            eb = wanted.get(EYEBROW)
+            if eb and eb[col] and collection_eyebrow(attrs) == eb['English']:
+                cfg = json.loads(json.dumps(attrs['config']))
+                cfg['itemLayoutDefinition']['attributes']['eyebrowText'] = eb[col]
+                values['config'] = json.dumps(cfg, ensure_ascii=False)  # rendition values are text
             if not values:
                 continue
             rid = str(uuid.uuid5(uuid.NAMESPACE_URL, f'lsbc-portal/rendition/{comp["id"]}/{code}'))
@@ -366,6 +390,84 @@ def menus(org=None):
     print(f'{n} menu item translations written')
 
 
+CMS_SPACE = 'LSBC Portal Content'
+
+
+def cms(org=None):
+    """The Board documents (CMS Documents in the LSBC Portal Content workspace): adds each document's title to the sheet
+    (CMS.<url name>.title, translations blank), then gives every translated document a Spanish and a Vietnamese version
+    with the translated title and the same PDF, and publishes them. The workspace needs Spanish and Vietnamese
+    (Experience Workspaces > Content Management > the workspace's Settings > Languages)."""
+    recs = sf(['data', 'query', '-q', 'SELECT Language, Name, UrlName, ManagedContent.ContentKey, '
+               'ManagedContent.ContentTypeFullyQualifiedName, ManagedContent.AuthoredManagedContentSpace.Name '
+               'FROM ManagedContentVariant'], org)['records']
+    docs = {}
+    for v in recs:
+        mc = v.get('ManagedContent') or {}
+        space = (mc.get('AuthoredManagedContentSpace') or {}).get('Name')
+        if mc.get('ContentTypeFullyQualifiedName') != 'sfdc_cms__document' or space != CMS_SPACE:
+            continue
+        d = docs.setdefault(mc['ContentKey'], {'langs': {}})
+        d['langs'][v['Language']] = v['Name']
+        if v['Language'] == 'en_US':
+            d['url'], d['title'] = v['UrlName'], v['Name']
+    rows = read_sheet()
+    have = {r['Key']: r for r in rows}
+    added = 0
+    for key, d in docs.items():
+        k = f'CMS.{d["url"]}.title'
+        if k not in have:
+            row = {'Key': k, 'English': d['title'], 'Spanish': '', 'Vietnamese': ''}
+            rows.append(row)
+            have[k] = row
+            added += 1
+        elif have[k]['English'] != d['title']:
+            have[k].update({'English': d['title'], 'Spanish': '', 'Vietnamese': ''})
+    write_sheet(rows)
+    written = []
+    for key, d in docs.items():
+        r = have[f'CMS.{d["url"]}.title']
+        for col, code in LANGS.items():
+            if not r[col] or d['langs'].get(code) == r[col]:
+                continue
+            body = {'title': r[col], 'contentBody': media_body(key, org)}
+            if code in d['langs']:
+                res = rest(f'/connect/cms/contents/variants/{variant_id(key, code, org)}', 'PUT', body, org)
+            else:
+                res = rest('/connect/cms/contents/variants', 'POST', dict(body, managedContentKeyOrId=key, language=code), org)
+            if isinstance(res, list):
+                raise SystemExit(f'{d["url"]} ({code}): {res}')
+            written.append(res['managedContentId'])
+    if written:
+        ids = sorted(set(written))
+        res = rest('/connect/cms/contents/publish', 'POST', {'contentIds': ids, 'description': 'Spanish and Vietnamese titles'}, org)
+        print('published', str(res)[:150])
+    print(f'{len(docs)} documents: {added} new rows in the sheet, {len(written)} language versions written')
+
+
+def rest(path, method='GET', body=None, org=None):
+    cmd = ['sf', 'api', 'request', 'rest', '/services/data/v66.0' + path, '--method', method]
+    if body is not None:
+        cmd += ['--body', json.dumps(body)]
+    if org:
+        cmd += ['--target-org', org]
+    out = subprocess.run(cmd, capture_output=True, text=True).stdout
+    return json.loads(out or '{}')
+
+
+def media_body(key, org):
+    """The English version's PDF, reused by the other languages."""
+    vid = variant_id(key, 'en_US', org)
+    res = rest(f'/connect/cms/contents/variants/{vid}', org=org)
+    src = res['contentBody']['sfdc_cms:media']['source']
+    return {'sfdc_cms:media': {'source': {'type': src['type'], 'ref': src['ref']}}}
+
+
+def variant_id(key, code, org):
+    recs = sf(['data', 'query', '-q', f"SELECT Id FROM ManagedContentVariant WHERE ManagedContent.ContentKey = '{key}' AND Language = '{code}'"], org)['records']
+    return recs[0]['Id']
+
+
 def check():
     rows = read_sheet()
     for col in LANGS:
@@ -379,6 +481,8 @@ if __name__ == '__main__':
     command = sys.argv[1] if len(sys.argv) > 1 else 'check'
     if command == 'site':
         site(sys.argv[2] if len(sys.argv) > 2 else SITE)
+    elif command == 'cms':
+        cms(sys.argv[2] if len(sys.argv) > 2 else None)
     elif command == 'menus':
         menus(sys.argv[2] if len(sys.argv) > 2 else None)
     else:
