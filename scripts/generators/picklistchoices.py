@@ -13,6 +13,17 @@ forT_<Field>Value formula that hands the logic the English label again. The fiel
 Values here must match the field's picklist. When a value is added to one of these fields, add it here, rerun this
 script, then choicevalues.py and translations.py extract and build.
 
+Two record lists are converted the same way: the licence types on Look Up a License and the programs on Find a
+School. A record choice set shows record names, which no translation reaches. Their choices store the English record
+name, and a lookup by that name (RECORD_LOOKUPS) finds the record the search filters on, so the Ids stay out of the
+flow and it works in every org. A licence type or training course added, renamed or retired in the org must be
+changed here too (a choice whose name no record has finds nothing).
+
+Look Up a License's results show the licence type and status through the same translated choices: forT_TypeNameShown
+and forT_StatusShown (RESULT_TEXT) swap the English name or status for the choice of that name (a choice resource in a
+formula gives its label in the page's language), and the result line uses them. Statuses have choices of their own
+(LICENSE_STATUSES), on no screen; a status or type not listed shows in English.
+
 Not converted: state and parish lists (names, the same in every language) and staff-only flows.
 
 Run: python3 -I scripts/generators/picklistchoices.py   (safe to rerun: a converted choice set is gone)
@@ -37,12 +48,48 @@ EDUCATION = [(v, v) for v in ['8th Grade', '9th Grade', '10th Grade', '11th Grad
 COMPLAINT = [(v, v) for v in ['Unlicensed Practice', 'Unprofessional Conduct', 'Sanitation', 'Injury or Infection',
                               'Service Dispute', 'Other']]
 
+# Record names, as in the org (RegulatoryAuthorizationType.Name; TrnCourse.Name without Continuing Education).
+LICENSE_TYPES = [(v, v) for v in [
+    'Alternative Hair Design Facility', 'Alternative Hair Design Permit', 'Booth Rental Permit', 'Cosmetologist',
+    'Cosmetology Instructor', 'Esthetician', 'Esthetician Instructor', 'Make-up Application', 'Manager', 'Manicurist',
+    'Manicurist Instructor', 'Microdermabrasion', 'Military Permit', 'Salon', 'School', 'Shampoo Assistant',
+    'Student Registration', 'Temporary Permit', 'Threading Facility', 'Threading Permit']]
+PROGRAMS = [(v, v) for v in [
+    'Advanced Training', 'Alternative Hair Design', 'Cosmetology', 'Esthetician', 'Make-up Application', 'Manicurist',
+    'Manicurist Esthetician', 'Microdermabrasion', 'Shampoo Assistant', 'Teacher']]
+
 CONVERT = {
     'ScreenFlowIndividualApplicationReciprocity': {'choice_YesNo': YES_NO},
     'SubflowApplicantDetails': {'choice_Gender': GENDER},
     'SubflowAccommodationRequest': {'choice_Accommodations': ACCOMMODATIONS},
     'SubflowSchoolsAttended': {'choice_EducationLevel': EDUCATION},
     'ScreenFlowCasePublicComplaint': {'choice_ComplaintType': COMPLAINT},
+    'ScreenFlowBusinessLicensePublicSearch': {'choice_LicenseType': LICENSE_TYPES},
+    'ScreenFlowAccountSchoolDirectory': {'choice_Program': PROGRAMS},
+}
+
+# Licence statuses a public search can show (Draft is never shown).
+LICENSE_STATUSES = [(v, v) for v in ['Active', 'Expired', 'Inactive', 'Revoked', 'Retired', 'Deceased', 'Verified']]
+
+# flow: [(formula, English text expression, choice prefix, values, line formula to use it in, expression replaced)]
+RESULT_TEXT = {
+    'ScreenFlowBusinessLicensePublicSearch': [
+        ('forT_TypeNameShown', '{!varT_TypeName}', 'choice_LicenseType', LICENSE_TYPES, 'forT_Row', '{!varT_TypeName}'),
+        ('forT_StatusShown', 'TEXT({!LoopThroughLicenses.Status})', 'choice_LicenseStatus', LICENSE_STATUSES,
+         'forT_Row', 'TEXT({!LoopThroughLicenses.Status})'),
+    ],
+}
+
+# flow: (screen field, object, new lookup, its label, decision rule that led to the search, search lookup, its filter)
+# The new lookup sits between the rule and the search and finds the record by the chosen English name; the search then
+# filters on the lookup's Id. choicevalues.py moves the lookup's filter from the field to forT_<Field>Value.
+RECORD_LOOKUPS = {
+    'ScreenFlowBusinessLicensePublicSearch': ('S_LicenseType', 'RegulatoryAuthorizationType', 'GetChosenLicenseType',
+                                              'Get Chosen License Type', 'TypeChosen', 'GetLicensesByHolderAndType',
+                                              'RegulatoryAuthorizationTypeId'),
+    'ScreenFlowAccountSchoolDirectory': ('S_Program', 'TrnCourse', 'GetChosenTrainingCourse',
+                                         'Get Chosen Training Course', 'Program', 'GetProgramOfferings',
+                                         'CourseNameId'),
 }
 
 # Top-level flow elements that come after <choices> in a flow file.
@@ -107,9 +154,84 @@ def convert(api, sets):
                     count += 1
         print(f'{api}: {set_name} -> {len(names)} choices, {count} screen fields')
         changed = True
+    if api in RECORD_LOOKUPS:
+        changed |= add_record_lookup(root, *RECORD_LOOKUPS[api])
+    for spec in RESULT_TEXT.get(api, []):
+        changed |= add_result_text(root, *spec)
     if changed:
         body = ET.tostring(root, encoding='unicode', short_empty_elements=False)
         open(path, 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n' + body + '\n')
+
+
+def add_choices(root, prefix, values):
+    """Adds the choices not already in the flow, after its last choice."""
+    have = {c.findtext(Q('name')) for c in root.findall(Q('choices'))}
+    at = max(i for i, k in enumerate(root) if k.tag == Q('choices')) + 1
+    for value, label in values:
+        n = choice_name(prefix, label)
+        if n in have:
+            continue
+        c = ET.Element(Q('choices'))
+        sub(c, 'name', n)
+        sub(c, 'choiceText', label)
+        sub(c, 'dataType', 'String')
+        sub(sub(c, 'value'), 'stringValue', value)
+        root.insert(at, c)
+        at += 1
+
+
+def add_result_text(root, name, english, prefix, values, line, old):
+    """A formula that shows an English value through the choice of that name, used in the result line."""
+    if any(f.findtext(Q('name')) == name for f in root.findall(Q('formulas'))):
+        return False
+    add_choices(root, prefix, values)
+    cases = ', '.join(f'"{v}", {{!{choice_name(prefix, l)}}}' for v, l in values)
+    f = ET.Element(Q('formulas'))
+    sub(f, 'name', name)
+    sub(f, 'description', 'The value shown in the results, in the language the portal is shown in (the choice of that '
+                          'name). A value without a choice shows in English.')
+    sub(f, 'dataType', 'String')
+    sub(f, 'expression', f'CASE({english}, {cases}, {english})')
+    first = next(i for i, k in enumerate(root) if k.tag == Q('formulas'))
+    root.insert(first, f)
+    row = next(x for x in root.findall(Q('formulas')) if x.findtext(Q('name')) == line)
+    expr = row.find(Q('expression'))
+    assert old in expr.text, (line, old)
+    expr.text = expr.text.replace(old, '{!' + name + '}')
+    print(f'  {name}: {line} shows {english} translated')
+    return True
+
+
+def add_record_lookup(root, field, obj, name, label, rule_name, search, search_field):
+    """Puts a lookup by the chosen name between the decision rule and the search. False if it is already there."""
+    if any(l.findtext(Q('name')) == name for l in root.findall(Q('recordLookups'))):
+        return False
+    rule = next(r for r in root.iter(Q('rules')) if r.findtext(Q('name')) == rule_name)
+    rule.find(Q('connector')).find(Q('targetReference')).text = name
+    look = ET.Element(Q('recordLookups'))
+    sub(look, 'name', name)
+    sub(look, 'label', label)
+    sub(look, 'locationX', '0')
+    sub(look, 'locationY', '0')
+    sub(look, 'assignNullValuesIfNoRecordsFound', 'false')
+    sub(sub(look, 'connector'), 'targetReference', search)
+    sub(look, 'filterLogic', 'and')
+    f = sub(look, 'filters')
+    sub(f, 'field', 'Name')
+    sub(f, 'operator', 'EqualTo')
+    sub(sub(f, 'value'), 'elementReference', field)
+    sub(look, 'getFirstRecordOnly', 'true')
+    sub(look, 'object', obj)
+    sub(look, 'queriedFields', 'Id')
+    sub(look, 'storeOutputAutomatically', 'true')
+    first = next(i for i, k in enumerate(root) if k.tag == Q('recordLookups'))
+    root.insert(first, look)
+    target = next(l for l in root.findall(Q('recordLookups')) if l.findtext(Q('name')) == search)
+    for flt in target.findall(Q('filters')):
+        if flt.findtext(Q('field')) == search_field:
+            flt.find(Q('value')).find(Q('elementReference')).text = name + '.Id'
+    print(f'  {name}: finds {obj} by the chosen name for {search}')
+    return True
 
 
 if __name__ == '__main__':

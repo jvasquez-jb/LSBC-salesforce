@@ -906,6 +906,46 @@
     </flowDefinitions>
     <flowDefinitions>
         <flows>
+            <choices>
+                <choiceText>Capacitación avanzada</choiceText>
+                <name>choice_ProgramAdvancedTraining</name>
+            </choices>
+            <choices>
+                <choiceText>Diseño alternativo del cabello</choiceText>
+                <name>choice_ProgramAlternativeHairDesign</name>
+            </choices>
+            <choices>
+                <choiceText>Cosmetología</choiceText>
+                <name>choice_ProgramCosmetology</name>
+            </choices>
+            <choices>
+                <choiceText>Esteticista</choiceText>
+                <name>choice_ProgramEsthetician</name>
+            </choices>
+            <choices>
+                <choiceText>Aplicación de maquillaje</choiceText>
+                <name>choice_ProgramMakeUpApplication</name>
+            </choices>
+            <choices>
+                <choiceText>Manicurista</choiceText>
+                <name>choice_ProgramManicurist</name>
+            </choices>
+            <choices>
+                <choiceText>Manicurista esteticista</choiceText>
+                <name>choice_ProgramManicuristEsthetician</name>
+            </choices>
+            <choices>
+                <choiceText>Microdermoabrasión</choiceText>
+                <name>choice_ProgramMicrodermabrasion</name>
+            </choices>
+            <choices>
+                <choiceText>Asistente de lavado de cabello</choiceText>
+                <name>choice_ProgramShampooAssistant</name>
+            </choices>
+            <choices>
+                <choiceText>Maestro(a)</choiceText>
+                <name>choice_ProgramTeacher</name>
+            </choices>
             <screens>
                 <name>Results</name>
                 <nextOrFinishButtonLabel>Nueva búsqueda</nextOrFinishButtonLabel>
@@ -1414,6 +1454,114 @@
     </flowDefinitions>
     <flowDefinitions>
         <flows>
+            <choices>
+                <choiceText>Activa</choiceText>
+                <name>choice_LicenseStatusActive</name>
+            </choices>
+            <choices>
+                <choiceText>Fallecido(a)</choiceText>
+                <name>choice_LicenseStatusDeceased</name>
+            </choices>
+            <choices>
+                <choiceText>Vencida</choiceText>
+                <name>choice_LicenseStatusExpired</name>
+            </choices>
+            <choices>
+                <choiceText>Inactiva</choiceText>
+                <name>choice_LicenseStatusInactive</name>
+            </choices>
+            <choices>
+                <choiceText>Retirada</choiceText>
+                <name>choice_LicenseStatusRetired</name>
+            </choices>
+            <choices>
+                <choiceText>Revocada</choiceText>
+                <name>choice_LicenseStatusRevoked</name>
+            </choices>
+            <choices>
+                <choiceText>Verificada</choiceText>
+                <name>choice_LicenseStatusVerified</name>
+            </choices>
+            <choices>
+                <choiceText>Establecimiento de diseño alternativo del cabello</choiceText>
+                <name>choice_LicenseTypeAlternativeHairDesignFacility</name>
+            </choices>
+            <choices>
+                <choiceText>Permiso de diseño alternativo del cabello</choiceText>
+                <name>choice_LicenseTypeAlternativeHairDesignPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Permiso de arrendamiento de cabina</choiceText>
+                <name>choice_LicenseTypeBoothRentalPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Cosmetólogo(a)</choiceText>
+                <name>choice_LicenseTypeCosmetologist</name>
+            </choices>
+            <choices>
+                <choiceText>Instructor(a) de cosmetología</choiceText>
+                <name>choice_LicenseTypeCosmetologyInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Esteticista</choiceText>
+                <name>choice_LicenseTypeEsthetician</name>
+            </choices>
+            <choices>
+                <choiceText>Instructor(a) de estética</choiceText>
+                <name>choice_LicenseTypeEstheticianInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Aplicación de maquillaje</choiceText>
+                <name>choice_LicenseTypeMakeUpApplication</name>
+            </choices>
+            <choices>
+                <choiceText>Gerente</choiceText>
+                <name>choice_LicenseTypeManager</name>
+            </choices>
+            <choices>
+                <choiceText>Manicurista</choiceText>
+                <name>choice_LicenseTypeManicurist</name>
+            </choices>
+            <choices>
+                <choiceText>Instructor(a) de manicura</choiceText>
+                <name>choice_LicenseTypeManicuristInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Microdermoabrasión</choiceText>
+                <name>choice_LicenseTypeMicrodermabrasion</name>
+            </choices>
+            <choices>
+                <choiceText>Permiso militar</choiceText>
+                <name>choice_LicenseTypeMilitaryPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Salón</choiceText>
+                <name>choice_LicenseTypeSalon</name>
+            </choices>
+            <choices>
+                <choiceText>Escuela</choiceText>
+                <name>choice_LicenseTypeSchool</name>
+            </choices>
+            <choices>
+                <choiceText>Asistente de lavado de cabello</choiceText>
+                <name>choice_LicenseTypeShampooAssistant</name>
+            </choices>
+            <choices>
+                <choiceText>Registro de estudiante</choiceText>
+                <name>choice_LicenseTypeStudentRegistration</name>
+            </choices>
+            <choices>
+                <choiceText>Permiso temporal</choiceText>
+                <name>choice_LicenseTypeTemporaryPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Establecimiento de threading</choiceText>
+                <name>choice_LicenseTypeThreadingFacility</name>
+            </choices>
+            <choices>
+                <choiceText>Permiso de threading</choiceText>
+                <name>choice_LicenseTypeThreadingPermit</name>
+            </choices>
             <screens>
                 <fields>
                     <fieldText>&lt;p&gt;Escriba un número de licencia o un nombre para buscar.&lt;/p&gt;</fieldText>

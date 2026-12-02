@@ -1321,7 +1321,10 @@ The applicant picks the language; no one approves it.
   saves. The portal choices that need translating (Yes/No on Reciprocity, Gender, Accommodations, Education Level,
   Complaint Type) are the flow's own choices instead, English label and the picklist's API value as stored value,
   written by `scripts/generators/picklistchoices.py`; their labels are translated with the flow. The fields' picklist
-  values stay English. State and parish lists stay picklist choice sets: names, the same in every language ("Outside
+  values stay English. The License type list on Look Up a License and the Program list on Find a School were record
+  lists (record names can't be translated); they are flow choices too, storing the English record name, and the search
+  finds the licence type or training course by that name. A licence type or training course added or renamed in the
+  org must be added to the script. The search results show the licence type and status through the same translated choices (statuses have choices of their own). State and parish lists stay picklist choice sets: names, the same in every language ("Outside
   the United States" and "Out of state" show in English).
 - **Platform limits met.** A translation must be under 1,000 characters, so long display texts are split into parts
   (`RQ_ThreadingPart2`, `SC_ChecklistPart2`, `MS_Forms`). Text templates in screen flows can't be translated, so
@@ -2149,4 +2152,4 @@ the source.
 | 1 Dec 2026 | Portal languages (3.7): the certification and no-show statements, headings and exam names forms pass to shared subflows move to 18 custom labels, so they show in Spanish and Vietnamese. |
 | 1 Dec 2026 | Temporary permit with reciprocity (LSBC): the Regular reciprocity path asks whether the applicant also wants a temporary permit; Yes creates a Temporary Permit application whose Parent Individual Application (`ParentApplicationId`) is the reciprocity application, with its own Temporary Permit fee from the Fee Schedule, paid in the same payment. The standalone Temporary Permit form asks for the reciprocity application it belongs to (one permit per reciprocity application). A temporary permit renews on the portal Renew form for its initial fee (row Temporary Permit), at most twice (`BusinessLicense.RenewalCount__c`; `EligibilityPermit` V2 constant `MaxTemporaryRenewals` 2). |
 | 1 Dec 2026 | Board Documents and Publications in Spanish and Vietnamese (3.7): the CMS workspace has both languages; each document's title is translated (same PDF until LSBC sends translated ones), loaded by `translations.py cms`; the cards' "PDF download" tag is translated. |
-| 2 Dec 2026 | Portal picklist options in Spanish and Vietnamese (3.7): Reciprocity's Yes/No answers, Gender, Accommodations, Education Level and Complaint Type become flow choices (`picklistchoices.py`) translated with their flows; a translated picklist value would have reached the forms' logic in Spanish. Field picklist values, states and parishes stay English. |
+| 2 Dec 2026 | Portal picklist options in Spanish and Vietnamese (3.7): Reciprocity's Yes/No answers, Gender, Accommodations, Education Level and Complaint Type become flow choices (`picklistchoices.py`) translated with their flows; a translated picklist value would have reached the forms' logic in Spanish. Field picklist values, states and parishes stay English. Look Up a License's License type and Find a School's Program lists are flow choices too, found by English record name; the licence search results show type and status translated. |

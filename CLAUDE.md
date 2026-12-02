@@ -481,7 +481,7 @@ Still open:
   data, rerun after any menu deploy). A translated radio or checkbox hands the flow its *translated* label: after any
   portal flow change run `choicevalues.py` (`forT_<Field>Value` = English label; logic and saved values use it; visibility
   compares with the choice resource), then `translations.py extract`. A picklist choice set does the same once the field's values are translated ("Sí", tested 2 Dec 2026), so portal choices that
-  need translating are flow choices (`picklistchoices.py`, rerun before `choicevalues.py`); never translate a field's picklist values. Never put English text a user sees in a flow
+  need translating are flow choices (`picklistchoices.py`, rerun before `choicevalues.py`); never translate a field's picklist values. Record lists (Look Up a License's licence types, Find a School's programs) are flow choices too, storing the English name and found by name: a new or renamed licence type or training course goes in that script. Look Up a License's results show type and status through those choices (`RESULT_TEXT`; a choice in a formula gives its translated label). Never put English text a user sees in a flow
   formula, a subflow input (certification, no-show statement, heading: Translation Workbench doesn't translate those) or an
   Apex/LWC string: use a custom label (`{!$Label.X}`, or `$Label.X` as a subflow input's element reference). `schoolforms.py`
   swaps a display input's English for the label with that exact value (`label_ref`) and stops if none exists; its `page()`
