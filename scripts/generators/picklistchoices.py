@@ -13,8 +13,8 @@ forT_<Field>Value formula that hands the logic the English label again. The fiel
 Values here must match the field's picklist. When a value is added to one of these fields, add it here, rerun this
 script, then choicevalues.py and translations.py extract and build.
 
-Two record lists are converted the same way: the licence types on Look Up a License and the programs on Find a
-School. A record choice set shows record names, which no translation reaches. Their choices store the English record
+Record lists are converted the same way: the licence types on Look Up a License and in the out-of-state licences step
+(Reciprocity, Temporary Permit), and the programs on Find a School. A record choice set shows record names, which no translation reaches. Their choices store the English record
 name, and a lookup by that name (RECORD_LOOKUPS) finds the record the search filters on, so the Ids stay out of the
 flow and it works in every org. A licence type or training course added, renamed or retired in the org must be
 changed here too (a choice whose name no record has finds nothing).
@@ -36,7 +36,7 @@ BASE = 'force-app/main/default/flows'
 
 # (stored value, English label). The label is the API value, which the forms save (the field is restricted).
 YES_NO = [('Yes', 'Yes'), ('No', 'No')]
-GENDER = [('Male', 'Male'), ('Female', 'Female'), ('Nonbinary', 'Nonbinary'), ('Not Listed', 'Not Listed')]
+GENDER = [('Male', 'Male'), ('Female', 'Female')]  # Male and Female only, as on the printed forms (Erin and William, 2 Dec 2026)
 ACCOMMODATIONS = [('Accessible Testing Site', 'Accessible Testing Site'), ('Braille', 'Braille'),
                   ('Reader for Visual Impairment', 'Reader for Visual Impairment'),
                   ('Reader for Learning Disability', 'Reader for Learning Disability'),
@@ -58,6 +58,11 @@ PROGRAMS = [(v, v) for v in [
     'Advanced Training', 'Alternative Hair Design', 'Cosmetology', 'Esthetician', 'Make-up Application', 'Manicurist',
     'Manicurist Esthetician', 'Microdermabrasion', 'Shampoo Assistant', 'Teacher']]
 
+# Out-of-state licences (Reciprocity, Temporary Permit): licence types in category License, without businesses,
+# Manager and Student Registration.
+OUT_OF_STATE_TYPES = [(v, v) for v in ['Cosmetologist', 'Cosmetology Instructor', 'Esthetician', 'Esthetician Instructor',
+                                       'Manicurist', 'Manicurist Instructor']]
+
 CONVERT = {
     'ScreenFlowIndividualApplicationReciprocity': {'choice_YesNo': YES_NO},
     'SubflowApplicantDetails': {'choice_Gender': GENDER},
@@ -66,6 +71,7 @@ CONVERT = {
     'ScreenFlowCasePublicComplaint': {'choice_ComplaintType': COMPLAINT},
     'ScreenFlowBusinessLicensePublicSearch': {'choice_LicenseType': LICENSE_TYPES},
     'ScreenFlowAccountSchoolDirectory': {'choice_Program': PROGRAMS},
+    'SubflowOutOfStateLicenses': {'choice_LicenseType': OUT_OF_STATE_TYPES},
 }
 
 # Licence statuses a public search can show (Draft is never shown).
@@ -80,16 +86,28 @@ RESULT_TEXT = {
     ],
 }
 
-# flow: (screen field, object, new lookup, its label, decision rule that led to the search, search lookup, its filter)
-# The new lookup sits between the rule and the search and finds the record by the chosen English name; the search then
-# filters on the lookup's Id. choicevalues.py moves the lookup's filter from the field to forT_<Field>Value.
+# flow: (screen field, object, new lookup, its label, element it goes in front of, [(element, field) that use its Id])
+# The new lookup finds the record by the chosen English name; every connector to the element it goes in front of now
+# leads to it, and the listed filters or field assignments take its Id instead of the screen field. choicevalues.py
+# moves the lookup's filter from the field to forT_<Field>Value.
 RECORD_LOOKUPS = {
     'ScreenFlowBusinessLicensePublicSearch': ('S_LicenseType', 'RegulatoryAuthorizationType', 'GetChosenLicenseType',
-                                              'Get Chosen License Type', 'TypeChosen', 'GetLicensesByHolderAndType',
-                                              'RegulatoryAuthorizationTypeId'),
+                                              'Get Chosen License Type', 'GetLicensesByHolderAndType',
+                                              [('GetLicensesByHolderAndType', 'RegulatoryAuthorizationTypeId')]),
     'ScreenFlowAccountSchoolDirectory': ('S_Program', 'TrnCourse', 'GetChosenTrainingCourse',
-                                         'Get Chosen Training Course', 'Program', 'GetProgramOfferings',
-                                         'CourseNameId'),
+                                         'Get Chosen Training Course', 'GetProgramOfferings',
+                                         [('GetProgramOfferings', 'CourseNameId')]),
+    'SubflowOutOfStateLicenses': ('L_LicenseType', 'RegulatoryAuthorizationType', 'GetChosenLicenseType',
+                                  'Get Chosen License Type', 'GetSameLicense',
+                                  [('CreateOutOfStateLicense', 'RegulatoryAuthorizationTypeId'),
+                                   ('UpdateOutOfStateLicense', 'RegulatoryAuthorizationTypeId')]),
+}
+
+# A dropdown whose default came in as a record Id: flow: (screen field, object, Id variable, new lookup, its label).
+# The lookup runs first and the default becomes the record's English name, the chosen choice's stored value.
+DEFAULT_LOOKUPS = {
+    'SubflowOutOfStateLicenses': ('L_LicenseType', 'RegulatoryAuthorizationType', 'varT_DefaultLicenseTypeId',
+                                  'GetDefaultLicenseType', 'Get Default License Type'),
 }
 
 # Top-level flow elements that come after <choices> in a flow file.
@@ -156,6 +174,8 @@ def convert(api, sets):
         changed = True
     if api in RECORD_LOOKUPS:
         changed |= add_record_lookup(root, *RECORD_LOOKUPS[api])
+    if api in DEFAULT_LOOKUPS:
+        changed |= add_default_lookup(root, *DEFAULT_LOOKUPS[api])
     for spec in RESULT_TEXT.get(api, []):
         changed |= add_result_text(root, *spec)
     if changed:
@@ -202,35 +222,67 @@ def add_result_text(root, name, english, prefix, values, line, old):
     return True
 
 
-def add_record_lookup(root, field, obj, name, label, rule_name, search, search_field):
-    """Puts a lookup by the chosen name between the decision rule and the search. False if it is already there."""
-    if any(l.findtext(Q('name')) == name for l in root.findall(Q('recordLookups'))):
-        return False
-    rule = next(r for r in root.iter(Q('rules')) if r.findtext(Q('name')) == rule_name)
-    rule.find(Q('connector')).find(Q('targetReference')).text = name
+def lookup_element(name, label, obj, field, value_ref, target):
     look = ET.Element(Q('recordLookups'))
     sub(look, 'name', name)
     sub(look, 'label', label)
     sub(look, 'locationX', '0')
     sub(look, 'locationY', '0')
     sub(look, 'assignNullValuesIfNoRecordsFound', 'false')
-    sub(sub(look, 'connector'), 'targetReference', search)
+    sub(sub(look, 'connector'), 'targetReference', target)
     sub(look, 'filterLogic', 'and')
     f = sub(look, 'filters')
-    sub(f, 'field', 'Name')
+    sub(f, 'field', field)
     sub(f, 'operator', 'EqualTo')
-    sub(sub(f, 'value'), 'elementReference', field)
+    sub(sub(f, 'value'), 'elementReference', value_ref)
     sub(look, 'getFirstRecordOnly', 'true')
     sub(look, 'object', obj)
     sub(look, 'queriedFields', 'Id')
+    if field == 'Id':
+        sub(look, 'queriedFields', 'Name')
     sub(look, 'storeOutputAutomatically', 'true')
-    first = next(i for i, k in enumerate(root) if k.tag == Q('recordLookups'))
+    return look
+
+
+def insert_lookup(root, look):
+    first = next((i for i, k in enumerate(root) if k.tag == Q('recordLookups')), None)
+    if first is None:
+        first = next(i for i, k in enumerate(root) if k.tag.split('}')[1] in AFTER_CHOICES[AFTER_CHOICES.index('recordLookups'):])
     root.insert(first, look)
-    target = next(l for l in root.findall(Q('recordLookups')) if l.findtext(Q('name')) == search)
-    for flt in target.findall(Q('filters')):
-        if flt.findtext(Q('field')) == search_field:
-            flt.find(Q('value')).find(Q('elementReference')).text = name + '.Id'
-    print(f'  {name}: finds {obj} by the chosen name for {search}')
+
+
+def has_lookup(root, name):
+    return any(l.findtext(Q('name')) == name for l in root.findall(Q('recordLookups')))
+
+
+def add_record_lookup(root, field, obj, name, label, before, uses):
+    """Puts a lookup by the chosen name in front of `before`; `uses` take its Id. False if it is already there."""
+    if has_lookup(root, name):
+        return False
+    for t in root.iter(Q('targetReference')):
+        if t.text == before:
+            t.text = name
+    insert_lookup(root, lookup_element(name, label, obj, 'Name', field, before))
+    for el_name, el_field in uses:
+        el = next(e for e in root if e.findtext(Q('name')) == el_name)
+        for item in list(el.findall(Q('filters'))) + list(el.findall(Q('inputAssignments'))):
+            if item.findtext(Q('field')) == el_field:
+                item.find(Q('value')).find(Q('elementReference')).text = name + '.Id'
+    print(f'  {name}: finds {obj} by the chosen name, before {before}')
+    return True
+
+
+def add_default_lookup(root, field, obj, id_var, name, label):
+    """Runs a lookup of the default record first and defaults the dropdown to its English name."""
+    if has_lookup(root, name):
+        return False
+    start = root.find(Q('start')).find(Q('connector')).find(Q('targetReference'))
+    insert_lookup(root, lookup_element(name, label, obj, 'Id', id_var, start.text))
+    start.text = name
+    for fl in root.iter(Q('fields')):
+        if fl.findtext(Q('name')) == field:
+            fl.find(Q('defaultValue')).find(Q('elementReference')).text = name + '.Name'
+    print(f'  {name}: {field} defaults to the name of {id_var}')
     return True
 
 
