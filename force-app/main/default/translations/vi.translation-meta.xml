@@ -193,7 +193,7 @@
         <name>PortalRenewalBoardWillContact</name>
     </customLabels>
     <customLabels>
-        <label>{0}: bản sao của giấy phép này đã được cấp trong kỳ gia hạn hiện tại, và mỗi kỳ gia hạn chỉ được cấp một bản. Hãy gọi Hội đồng nếu quý vị cần giúp đỡ.</label>
+        <label>{0}: bản sao của giấy phép này đã được cấp hoặc được yêu cầu trong kỳ gia hạn hiện tại, và mỗi kỳ gia hạn chỉ được cấp một bản. Hãy gọi Hội đồng nếu quý vị cần giúp đỡ.</label>
         <name>PortalRenewalDuplicateRefused</name>
     </customLabels>
     <customLabels>

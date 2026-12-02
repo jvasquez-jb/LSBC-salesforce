@@ -678,7 +678,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Renewal Duplicate Refused</shortDescription>
-        <value>{0}: a duplicate of this license was already issued in its current renewal period, and only one is allowed per renewal period. Call the Board if you need help.</value>
+        <value>{0}: a duplicate of this license was already issued or requested in its current renewal period, and only one is allowed per renewal period. Call the Board if you need help.</value>
     </labels>
     <labels>
         <fullName>PortalResumeSubmittedNote</fullName>

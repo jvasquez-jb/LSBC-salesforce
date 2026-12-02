@@ -193,7 +193,7 @@
         <name>PortalRenewalBoardWillContact</name>
     </customLabels>
     <customLabels>
-        <label>{0}: ya se emitió una licencia duplicada de esta licencia en su período de renovación actual, y solo se permite una por período de renovación. Llame a la Junta si necesita ayuda.</label>
+        <label>{0}: ya se emitió o se solicitó una licencia duplicada de esta licencia en su período de renovación actual, y solo se permite una por período de renovación. Llame a la Junta si necesita ayuda.</label>
         <name>PortalRenewalDuplicateRefused</name>
     </customLabels>
     <customLabels>
