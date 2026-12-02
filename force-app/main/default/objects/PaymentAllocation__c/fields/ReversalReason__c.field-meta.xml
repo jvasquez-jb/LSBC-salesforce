@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ReversalReason__c</fullName>
+    <description>Why money was taken back off a fee item, for example a fee charged in error or a withdrawn application. Set by the Reverse Allocation action on the reversing (negative) allocation.</description>
+    <inlineHelpText>Why this money was taken off the fee and returned to the payment.</inlineHelpText>
+    <label>Reversal Reason</label>
+    <required>false</required>
+    <type>TextArea</type>
+    <trackHistory>true</trackHistory>
+</CustomField>

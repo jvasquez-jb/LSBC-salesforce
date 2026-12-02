@@ -1,6 +1,278 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
+        <fullName>PortalCaptchaRequired</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Captcha Required</shortDescription>
+        <value>Tick the "I'm not a robot" box before you certify.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearDefault</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear Default</shortDescription>
+        <value>Call the Board at 225-756-3404, Monday to Friday, 8:00 AM to 4:00 PM Central, to find out how to clear this hold.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldNameWithheld</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold Name Withheld</shortDescription>
+        <value>Hold set by the Board</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearInPersonVerificationRequired</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear InPersonVerificationRequired</shortDescription>
+        <value>Visit the Board office at 11622 Sunbelt Court, Baton Rouge, with your photo ID and the original documents, so staff can check them in person.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearNameChangeProofPending</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear NameChangeProofPending</shortDescription>
+        <value>Send proof of your new name, such as a marriage certificate, divorce decree or court order. The hold ends once staff accept it.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode01</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode01</shortDescription>
+        <value>A payment to the Board was returned by your bank. Call the Board to repay it; the hold ends once it is repaid.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode02</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode02</shortDescription>
+        <value>The Board received a notice of student loan default. Contact the lender or agency that sent it; the hold ends when the Board receives their release.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode03</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode03</shortDescription>
+        <value>Send the Board a current surety bond for the school.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode04</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode04</shortDescription>
+        <value>The school must report the remaining hours. The hold ends when the hours reach the program minimum.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode05</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode05</shortDescription>
+        <value>Renew your cosmetology license.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode06</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode06</shortDescription>
+        <value>Renew or obtain a current cosmetologist, esthetician or manicurist license.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode07</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode07</shortDescription>
+        <value>Renew your cosmetology license.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode08</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode08</shortDescription>
+        <value>Pass the required examination. Ask your school or the Board how to schedule a retake.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode09</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode09</shortDescription>
+        <value>Renew or obtain a current esthetician license.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode10</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode10</shortDescription>
+        <value>Send the Board the outstanding inspection report.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode11</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode11</shortDescription>
+        <value>Call the Board to finish a transaction that could not be completed.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode12</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode12</shortDescription>
+        <value>Resolve the violation recorded against you, including any fee owed. Call the Board for details.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode13</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode13</shortDescription>
+        <value>Send the Board proof of your education, such as a transcript or diploma.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode15</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode15</shortDescription>
+        <value>Take and pass the restoration examination.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode16</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode16</shortDescription>
+        <value>Make sure a licensed manager works at the shop, and tell the Board who it is.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode17</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode17</shortDescription>
+        <value>Take the required examination.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode18</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode18</shortDescription>
+        <value>Mail sent to you was returned. Update your mailing address with Change My Address, with proof of the new address.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode19</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode19</shortDescription>
+        <value>Your school must send the Board your termination papers.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode20</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode20</shortDescription>
+        <value>No hours have been reported for 180 days. Your school must register you again and report your hours.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode21</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode21</shortDescription>
+        <value>Pay the past-due fee shown on your Fees page.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode22</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode22</shortDescription>
+        <value>Send the Board a copy of your Social Security card.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode27</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode27</shortDescription>
+        <value>The Board received a notice of unpaid child support. Contact the agency that sent it; the hold ends when the Board receives their release.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode28</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode28</shortDescription>
+        <value>Pay the fee ordered by the Board. Call the Board for the amount.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode31</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode31</shortDescription>
+        <value>Take and pass the restoration examination.</value>
+    </labels>
+    <labels>
+        <fullName>PortalHoldHowToClearStopCode32</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hold How To Clear StopCode32</shortDescription>
+        <value>Pay the late fee charged on your returned payment.</value>
+    </labels>
+    <labels>
+        <fullName>NoReplyEmailAddress</fullName>
+        <categories>Email</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No Reply Email Address</shortDescription>
+        <value>noreply-sandbox@lsbc.louisiana.gov</value>
+    </labels>
+    <labels>
+        <fullName>LetterheadMailingAddress</fullName>
+        <categories>Letters</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Letterhead Mailing Address</shortDescription>
+        <value>11622 Sunbelt Court, Baton Rouge, Louisiana 70809</value>
+    </labels>
+    <labels>
+        <fullName>LetterheadPhone</fullName>
+        <categories>Letters</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Letterhead Phone</shortDescription>
+        <value>225-756-3404</value>
+    </labels>
+    <labels>
+        <fullName>LetterheadWebsite</fullName>
+        <categories>Letters</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Letterhead Website</shortDescription>
+        <value>lsbc.louisiana.gov</value>
+    </labels>
+    <labels>
         <fullName>LicenseGovernorName</fullName>
         <categories>Licenses</categories>
         <language>en_US</language>
@@ -886,7 +1158,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Contractual Fees Attestation</shortDescription>
-        <value>I certify, as the school owner or authorized school personnel, the section of the Certification of Contractual Fees chosen above for this student, and that the notarized original is uploaded with this form.</value>
+        <value>I certify, as the school owner or authorized school personnel, the section of the Certification of Contractual Fees chosen above for this student.</value>
     </labels>
     <labels>
         <fullName>PortalExamApplicationNoShowStatement</fullName>
@@ -982,7 +1254,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Relinquish Hours Attestation</shortDescription>
-        <value>I certify, as the school's representative, that the student signed the notarized letter uploaded with this form, relinquishing the hours shown.</value>
+        <value>I certify, as the school's representative, that the student signed a letter relinquishing the hours shown, and that the signed letter is kept on file at the school.</value>
     </labels>
     <labels>
         <fullName>PortalTerminationAttestation</fullName>

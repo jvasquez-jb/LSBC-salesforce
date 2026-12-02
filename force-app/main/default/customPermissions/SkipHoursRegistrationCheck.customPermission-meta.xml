@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Lets a new hours entry be saved for a student who has no student registration. Only for loading hours from CLOSE, where older students may have hours from before registration was enforced. Held by the LSBC Data Migration permission set; no desk holds it.</description>
+    <isLicensed>false</isLicensed>
+    <label>Skip Hours Registration Check</label>
+</CustomPermission>

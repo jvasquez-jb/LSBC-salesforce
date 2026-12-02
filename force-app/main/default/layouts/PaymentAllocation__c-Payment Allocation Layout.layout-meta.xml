@@ -26,6 +26,14 @@
                 <behavior>Readonly</behavior>
                 <field>Name</field>
             </layoutItems>
+                    <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>ReversedAllocation__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>ReversalReason__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns/>
         <style>TwoColumnsTopToBottom</style>
@@ -62,6 +70,13 @@
         <fields>Payment__c</fields>
         <fields>Amount__c</fields>
     </miniLayout>
+    <relatedLists>
+        <fields>NAME</fields>
+        <fields>Amount__c</fields>
+        <fields>ReversalReason__c</fields>
+        <fields>CREATED_DATE</fields>
+        <relatedList>PaymentAllocation__c.ReversedAllocation__c</relatedList>
+    </relatedLists>
     <relatedLists>
         <relatedList>RelatedFileList</relatedList>
     </relatedLists>

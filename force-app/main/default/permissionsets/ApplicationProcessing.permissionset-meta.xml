@@ -153,11 +153,6 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>IndividualApplication.FelonyConviction__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable>
         <field>IndividualApplication.FridayHours__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -199,11 +194,6 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>IndividualApplication.LicenseByApprenticeship__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable>
-        <field>IndividualApplication.LicenseObtainedByFraud__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

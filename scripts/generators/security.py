@@ -78,7 +78,7 @@ RESTRICTED = {
     'PersonDisability.Accommodations__c': ('AccommodationAccess', True),
 }
 for f in ('RefundAmount__c', 'RefundCheckNumber__c', 'RefundRequestedBy__c', 'RefundRequestedByUser__c', 'RefundRequestedDate__c',
-          'RefundStatus__c', 'RefundVerifiedBy__c', 'RefundVerifiedDate__c', 'RefundedDate__c'):
+          'RefundStatus__c', 'RefundVerifiedBy__c', 'RefundVerifiedDate__c', 'RefundedDate__c', 'PreviousRefundsAmount__c'):
     RESTRICTED['Payment__c.' + f] = ('RefundProcessing', False)  # only the Refund flow sets them
 # Read on one object needs read on another (Salesforce rejects the set otherwise).
 DEPENDS = {'BusinessLicenseApplication': ['RegulatoryAuthorizationType'],
@@ -148,6 +148,7 @@ PAGES = {}
 FLOWS = {
     'PaymentEntry': ['ScreenFlowAccountRecordPayment', 'ScreenFlowRegulatoryTransactionFeeItemChangeYear'],
     'RefundProcessing': ['ScreenFlowPaymentRefund'],
+    'AllocationReversal': ['ScreenFlowPaymentAllocationReverse'],
     'ApplicationProcessing': ['ScreenFlowIndividualApplicationDecide', 'ScreenFlowBusinessLicenseApplicationDecide',
                               'ScreenFlowLetterGenerate', 'ScreenFlowAccountNewApplication',
                               'ScreenFlowIndividualApplicationNewLicensure',
@@ -168,6 +169,7 @@ LABELS = {
     'InspectionWork': 'Inspection Work', 'ReportsRead': 'Reports Read',
     'ReferenceDataMaintenance': 'Reference Data Maintenance',
     'ConfidentialComplainantAccess': 'Confidential Complainant Access',
+    'AllocationReversal': 'Allocation Reversal',
 }
 DESK_LABELS = {
     'ExecutiveDirector': 'Executive Director', 'ComplianceOfficer': 'Compliance Officer', 'Finance': 'Finance',

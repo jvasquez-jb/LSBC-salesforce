@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Sent by Decide when staff refuse an individual application (Denied). Merges the application number and the reason staff entered. Edit the wording here; keep the merge fields.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Application Refusal Individual</name>
+    <relatedEntityType>IndividualApplication</relatedEntityType>
+    <style>none</style>
+    <subject>Your application {{{IndividualApplication.Name}}} was denied</subject>
+    <type>custom</type>
+    <uiType>SFX</uiType>
+</EmailTemplate>

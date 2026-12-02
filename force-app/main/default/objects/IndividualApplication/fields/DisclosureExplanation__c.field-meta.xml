@@ -4,7 +4,7 @@
     <length>2000</length>
     <type>LongTextArea</type>
     <visibleLines>4</visibleLines>
-    <description>The applicant's explanation of any Yes answer to the disclosure questions: prior license action, felony conviction or license obtained by fraud.</description>
+    <description>The applicant's explanation of a Yes answer to the prior license action question (a license, certification or registration suspended, revoked or denied in any state).</description>
     <inlineHelpText>Required when any disclosure question is answered Yes.</inlineHelpText>
     <label>Disclosure Explanation</label>
 </CustomField>

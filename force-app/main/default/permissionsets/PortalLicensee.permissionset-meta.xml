@@ -161,11 +161,6 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>IndividualApplication.FelonyConviction__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable>
         <field>IndividualApplication.IsCertified__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -182,11 +177,6 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>IndividualApplication.LicenseByApprenticeship__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable>
-        <field>IndividualApplication.LicenseObtainedByFraud__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -254,6 +244,14 @@
         <field>RegulatoryTrxnFee.TotalFeeAmount</field>
         <readable>true</readable>
     </fieldPermissions>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>ScreenFlowPaymentPortalList</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>ScreenFlowAccountPortalHolds</flow>
+    </flowAccesses>
     <flowAccesses>
         <enabled>true</enabled>
         <flow>ScreenFlowAccountSchoolDirectory</flow>

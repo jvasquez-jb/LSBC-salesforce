@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IsReporterConfidentialKeptUntilResolved</fullName>
+    <active>true</active>
+    <description>A complaint keeps its complainant confidential until its status is Resolved, after the investigation is complete. Record Complaint creates every complaint confidential.</description>
+    <errorConditionFormula>NOT(IsReporterConfidential) &amp;&amp; NOT(ISPICKVAL(Status, &quot;Resolved&quot;))</errorConditionFormula>
+    <errorDisplayField>IsReporterConfidential</errorDisplayField>
+    <errorMessage>A complainant stays confidential until the complaint is Resolved. Untick it only after the investigation is complete.</errorMessage>
+</ValidationRule>

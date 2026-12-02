@@ -292,8 +292,8 @@
         "referenceId": "NotarizedTeacherStatement"
       },
       "DeveloperName": "NotarizedTeacherStatement",
-      "MasterLabel": "Notarized Teacher Statement",
-      "Description": "A notarized statement from each registered teacher agreeing to teach at the school.",
+      "MasterLabel": "Teacher Statement",
+      "Description": "A signed statement from each registered teacher agreeing to teach at the school. It does not need to be notarized: the portal certification takes its place.",
       "IsActive": true,
       "Language": "en_US"
     },
@@ -403,7 +403,7 @@
       },
       "DeveloperName": "CertificationOfContractualFees",
       "MasterLabel": "Certification of Contractual Fees",
-      "Description": "The school's notarized certification that a student has, or has not, paid all contractual fees. Needed before a student is scheduled for examination or transfers.",
+      "Description": "The school certification that a student has, or has not, paid all contractual fees. Needed before a student is scheduled for examination or transfers. Filed on the portal with the Contractual Fees form; no notarization.",
       "IsActive": true,
       "Language": "en_US"
     },
@@ -425,7 +425,7 @@
       },
       "DeveloperName": "NotarizedRelinquishLetter",
       "MasterLabel": "Notarized Letter to Relinquish Hours",
-      "Description": "A student's notarized letter giving up hours earned at a school.",
+      "Description": "Retired 2 Dec 2026: the School Administrator now certifies on the Relinquish Hours form that the student signed the paper letter kept at the school, so no letter is uploaded.",
       "IsActive": true,
       "Language": "en_US"
     }

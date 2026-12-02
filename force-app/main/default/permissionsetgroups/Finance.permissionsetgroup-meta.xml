@@ -4,6 +4,7 @@
     <hasActivationRequired>false</hasActivationRequired>
     <label>Finance</label>
     <mutingPermissionSets>FinanceMuting</mutingPermissionSets>
+    <permissionSets>AllocationReversal</permissionSets>
     <permissionSets>LicensingRead</permissionSets>
     <permissionSets>LicensingReadExtra</permissionSets>
     <permissionSets>PaymentEntry</permissionSets>

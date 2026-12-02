@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IsComplainantConfidential__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Ticked on every new case, so a complainant's name and contact details are treated as confidential from the start. Record Complaint copies it to the Public Complaint. Staff may untick it only once the case is closed, after the investigation is complete. While ticked, only staff who may view confidential complainants see the complainant's details on the case.</description>
+    <inlineHelpText>Ticked by default. Untick only after the case is closed and the complainant may be named.</inlineHelpText>
+    <label>Complainant Confidential</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Checkbox</type>
+</CustomField>

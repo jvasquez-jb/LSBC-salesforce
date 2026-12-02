@@ -5,6 +5,8 @@
         <members>DocumentChecklistUploadControllerTest</members>
         <members>DocumentFileCheck</members>
         <members>DocumentFileCheckTest</members>
+        <members>GuestCaptchaVerification</members>
+        <members>GuestCaptchaVerificationTest</members>
         <members>LetterPdfController</members>
         <members>LetterPdfControllerTest</members>
         <members>LetterPdfSaveAction</members>
@@ -17,6 +19,7 @@
         <name>ApexClass</name>
     </types>
     <types>
+        <members>GuestCaptcha</members>
         <members>LetterPdf</members>
         <members>LicensePdf</members>
         <name>ApexPage</name>
@@ -147,6 +150,7 @@
         <members>Case.ComplaintType__c</members>
         <members>Case.ContactId</members>
         <members>Case.IncidentDate__c</members>
+        <members>Case.IsComplainantConfidential__c</members>
         <members>Case.Origin</members>
         <members>Case.OwnerId</members>
         <members>Case.Priority</members>
@@ -166,6 +170,8 @@
         <members>Contact.HomeParish__c</members>
         <members>Contact.LegacyCertificationNumber__c</members>
         <members>Contact.MaidenName__c</members>
+        <members>Contact.PortalSignUpDate__c</members>
+        <members>Contact.PortalSignUpPath__c</members>
         <members>Contact.SocialSecurityCardReceived__c</members>
         <members>Contact.SocialSecurityNumber__c</members>
         <members>CourseOffering.ApprovedHours__c</members>
@@ -221,7 +227,6 @@
         <members>IndividualApplication.EnrolledDate__c</members>
         <members>IndividualApplication.EvaluationAgency__c</members>
         <members>IndividualApplication.Exams__c</members>
-        <members>IndividualApplication.FelonyConviction__c</members>
         <members>IndividualApplication.FridayHours__c</members>
         <members>IndividualApplication.HasNonTransferableLicenseType__c</members>
         <members>IndividualApplication.InPersonVerifiedBy__c</members>
@@ -230,7 +235,6 @@
         <members>IndividualApplication.IsCertified__c</members>
         <members>IndividualApplication.IsLouisianaResident__c</members>
         <members>IndividualApplication.LicenseByApprenticeship__c</members>
-        <members>IndividualApplication.LicenseObtainedByFraud__c</members>
         <members>IndividualApplication.LicenseTypeId</members>
         <members>IndividualApplication.MondayHours__c</members>
         <members>IndividualApplication.NoShowFeeAcknowledged__c</members>
@@ -260,6 +264,8 @@
         <members>PaymentAllocation__c.FeeItem__c</members>
         <members>PaymentAllocation__c.ForYear__c</members>
         <members>PaymentAllocation__c.Payment__c</members>
+        <members>PaymentAllocation__c.ReversalReason__c</members>
+        <members>PaymentAllocation__c.ReversedAllocation__c</members>
         <members>Payment__c.Account__c</members>
         <members>Payment__c.Amount__c</members>
         <members>Payment__c.AppliedAmount__c</members>
@@ -268,6 +274,7 @@
         <members>Payment__c.ExternalReference__c</members>
         <members>Payment__c.Method__c</members>
         <members>Payment__c.PayerName__c</members>
+        <members>Payment__c.PreviousRefundsAmount__c</members>
         <members>Payment__c.ReceivedDate__c</members>
         <members>Payment__c.RefundAmount__c</members>
         <members>Payment__c.RefundCheckNumber__c</members>
@@ -339,6 +346,8 @@
         <members>PublicComplaint.SourceType</members>
         <members>PublicComplaint.Status</members>
         <members>PublicComplaint.Subject</members>
+        <members>ReCaptchaSetting__mdt.SecretKey__c</members>
+        <members>ReCaptchaSetting__mdt.SiteKey__c</members>
         <members>RecordAlert.Description</members>
         <members>RecordAlert.EffectiveDate</members>
         <members>RecordAlert.IsActive</members>
@@ -416,7 +425,11 @@
         <members>DocumentUploadFileLimit</members>
         <members>DocumentUploadMaxMegabytes</members>
         <members>ElavonPaymentUrl</members>
+        <members>LetterheadMailingAddress</members>
+        <members>LetterheadPhone</members>
+        <members>LetterheadWebsite</members>
         <members>LicenseGovernorName</members>
+        <members>NoReplyEmailAddress</members>
         <members>PortalActivityHoursAttestation</members>
         <members>PortalAffidavitSchoolHeading</members>
         <members>PortalApplicationsColumnApplication</members>
@@ -430,6 +443,7 @@
         <members>PortalApplicationsReturnedToYou</members>
         <members>PortalApplicationsSeeLetter</members>
         <members>PortalApplicationsSubmittedHeader</members>
+        <members>PortalCaptchaRequired</members>
         <members>PortalContractualFeesAttestation</members>
         <members>PortalExamApplicationAttestation</members>
         <members>PortalExamApplicationNoShowStatement</members>
@@ -439,6 +453,35 @@
         <members>PortalFeesDue</members>
         <members>PortalFeesFee</members>
         <members>PortalFeesPartlyPaid</members>
+        <members>PortalHoldHowToClearDefault</members>
+        <members>PortalHoldHowToClearInPersonVerificationRequired</members>
+        <members>PortalHoldHowToClearNameChangeProofPending</members>
+        <members>PortalHoldHowToClearStopCode01</members>
+        <members>PortalHoldHowToClearStopCode02</members>
+        <members>PortalHoldHowToClearStopCode03</members>
+        <members>PortalHoldHowToClearStopCode04</members>
+        <members>PortalHoldHowToClearStopCode05</members>
+        <members>PortalHoldHowToClearStopCode06</members>
+        <members>PortalHoldHowToClearStopCode07</members>
+        <members>PortalHoldHowToClearStopCode08</members>
+        <members>PortalHoldHowToClearStopCode09</members>
+        <members>PortalHoldHowToClearStopCode10</members>
+        <members>PortalHoldHowToClearStopCode11</members>
+        <members>PortalHoldHowToClearStopCode12</members>
+        <members>PortalHoldHowToClearStopCode13</members>
+        <members>PortalHoldHowToClearStopCode15</members>
+        <members>PortalHoldHowToClearStopCode16</members>
+        <members>PortalHoldHowToClearStopCode17</members>
+        <members>PortalHoldHowToClearStopCode18</members>
+        <members>PortalHoldHowToClearStopCode19</members>
+        <members>PortalHoldHowToClearStopCode20</members>
+        <members>PortalHoldHowToClearStopCode21</members>
+        <members>PortalHoldHowToClearStopCode22</members>
+        <members>PortalHoldHowToClearStopCode27</members>
+        <members>PortalHoldHowToClearStopCode28</members>
+        <members>PortalHoldHowToClearStopCode31</members>
+        <members>PortalHoldHowToClearStopCode32</members>
+        <members>PortalHoldNameWithheld</members>
         <members>PortalInstructorRosterAttestation</members>
         <members>PortalLanguageCode</members>
         <members>PortalNoShowStatement</members>
@@ -547,6 +590,7 @@
         <members>LetterTemplate.BalanceDue</members>
         <members>LetterTemplate.ReturnLetter</members>
         <members>LetterTemplate.ReturnedPayment</members>
+        <members>ReCaptchaSetting.Default</members>
         <name>CustomMetadata</name>
     </types>
     <types>
@@ -566,6 +610,7 @@
         <members>PaymentAllocation__c</members>
         <members>Payment__c</members>
         <members>PersonExamination</members>
+        <members>ReCaptchaSetting__mdt</members>
         <members>RecordAlert</members>
         <members>RegulatoryAuthorizationType</members>
         <members>RegulatoryTrxnFee</members>
@@ -577,6 +622,7 @@
         <members>PortalBusinessOwner</members>
         <members>PortalLicensee</members>
         <members>PortalSchoolAdministrator</members>
+        <members>SkipHoursRegistrationCheck</members>
         <members>ViewAccommodationDocuments</members>
         <members>ViewConfidentialComplainant</members>
         <name>CustomPermission</name>
@@ -663,6 +709,8 @@
         <members>LSBCPortalEmails/PortalChangePassword</members>
         <members>LSBCPortalEmails/PortalForgotPassword</members>
         <members>LSBCPortalEmails/PortalWelcome</members>
+        <members>unfiled$public/ApplicationRefusalBusiness</members>
+        <members>unfiled$public/ApplicationRefusalIndividual</members>
         <members>unfiled$public/CaseComplaintAcknowledgement</members>
         <members>unfiled$public/CaseInquiryAcknowledgement</members>
         <name>EmailTemplate</name>
@@ -743,6 +791,7 @@
         <members>RecordTriggerTaskBeforeDelete</members>
         <members>RecordTriggerTrainingCourseParticipantAfterSave</members>
         <members>RecordTriggerTrainingCourseParticipantBeforeDelete</members>
+        <members>RecordTriggerTrainingCourseParticipantBeforeSave</members>
         <members>RecordTriggerUserAfterSave</members>
         <members>RegulatoryTransactionFeeScheduleOverdueFees</members>
         <members>ScreenFlowAccountAddStopCode</members>
@@ -751,6 +800,7 @@
         <members>ScreenFlowAccountMySchool</members>
         <members>ScreenFlowAccountNewApplication</members>
         <members>ScreenFlowAccountPersonLanguages</members>
+        <members>ScreenFlowAccountPortalHolds</members>
         <members>ScreenFlowAccountPortalRegistration</members>
         <members>ScreenFlowAccountRecordPayment</members>
         <members>ScreenFlowAccountSchoolDirectory</members>
@@ -785,6 +835,8 @@
         <members>ScreenFlowIndividualApplicationTemporaryPermit</members>
         <members>ScreenFlowIndividualApplicationThreadingPermit</members>
         <members>ScreenFlowLetterGenerate</members>
+        <members>ScreenFlowPaymentAllocationReverse</members>
+        <members>ScreenFlowPaymentPortalList</members>
         <members>ScreenFlowPaymentRefund</members>
         <members>ScreenFlowRecordAlertEndStopCode</members>
         <members>ScreenFlowRegulatoryTransactionFeeItemChangeYear</members>
@@ -871,9 +923,11 @@
     </types>
     <types>
         <members>documentChecklistUpload</members>
+        <members>guestCaptcha</members>
         <name>LightningComponentBundle</name>
     </types>
     <types>
+        <members>Account.NewToBoardSignUpsLast30Days</members>
         <members>BusinessLicense.LicensesReadyToPrint</members>
         <members>BusinessLicenseApplication.ApplicationsAwaitingReview</members>
         <members>DocumentChecklistItem.DocumentsFlaggedForReview</members>
@@ -930,6 +984,7 @@
     <types>
         <members>AccommodationAccess</members>
         <members>AccommodationAccessExtra</members>
+        <members>AllocationReversal</members>
         <members>ApplicationProcessing</members>
         <members>ApplicationProcessingExtra</members>
         <members>BondsAndApprovals</members>
@@ -1009,6 +1064,7 @@
         <members>IndividualApplication.PlaceOnHold</members>
         <members>IndividualApplication.ReleaseHold</members>
         <members>IndividualApplication.UploadDocuments</members>
+        <members>PaymentAllocation__c.ReverseAllocation</members>
         <members>Payment__c.Refund</members>
         <members>RecordAlert.EndStopCode</members>
         <members>RegulatoryTrxnFeeItem.ChangeYear</members>
@@ -1064,6 +1120,10 @@
         <name>RecordType</name>
     </types>
     <types>
+        <members>GoogleRecaptcha</members>
+        <name>RemoteSiteSetting</name>
+    </types>
+    <types>
         <members>LSBCFinance/</members>
         <members>LSBCFinance/Overpayments</members>
         <members>LSBCFinance/PaymentsAppliedByLicenseYear</members>
@@ -1075,6 +1135,7 @@
         <members>LSBCOperations/FeesPastDue</members>
         <members>LSBCOperations/IndividualApplicationsAwaitingReview</members>
         <members>LSBCOperations/LicensesReadyToPrint</members>
+        <members>LSBCOperations/NewToBoardSignUpsLast30Days</members>
         <members>LSBCOperations/OpenStopCodesByCategory</members>
         <members>LSBCOperations/ReturnedApplicationsByReason</members>
         <name>Report</name>
@@ -1382,6 +1443,7 @@
         <members>BusinessLicenseApplication.StatusFinalOnlyThroughDecide</members>
         <members>BusinessLicenseApplication.StatusLeaveOnHoldOnlyThroughVerification</members>
         <members>BusinessLicenseApplication.StatusOnHoldOnlyThroughPlaceOnHold</members>
+        <members>Case.IsComplainantConfidentialKeptUntilClosed</members>
         <members>DocumentChecklistItem.StatusEditOnlyThroughPrimaryItem</members>
         <members>DocumentChecklistItem.StatusEditOnlyWithAccommodationAccess</members>
         <members>Event.SubjectDescriptionEditOnlyByCreator</members>
@@ -1389,10 +1451,12 @@
         <members>IndividualApplication.StatusLeaveOnHoldOnlyThroughVerification</members>
         <members>IndividualApplication.StatusOnHoldOnlyThroughPlaceOnHold</members>
         <members>PaymentAllocation__c.FeeItemRequired</members>
+        <members>PaymentAllocation__c.ReversalReasonRequiredReversedAllocation</members>
         <members>Payment__c.AmountMinAppliedAmount</members>
         <members>Payment__c.RefundAmountMaxUnappliedAmount</members>
         <members>Payment__c.RefundCheckNumberRequiredRefunded</members>
         <members>Payment__c.RefundVerifiedByNotRequestedBy</members>
+        <members>PublicComplaint.IsReporterConfidentialKeptUntilResolved</members>
         <members>RecordAlert.IsActiveEndRequiresValidUntilDate</members>
         <members>RecordAlert.SnoozeUntilDateNotAllowed</members>
         <members>RecordAlert.ValidUntilDateNotBeforeEffectiveDate</members>

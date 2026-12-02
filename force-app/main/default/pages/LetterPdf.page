@@ -21,8 +21,8 @@
             <td width="80"><img src="{!$Resource.PortalSeal}" width="68" height="68"/></td>
             <td>
                 <div class="board">Louisiana State Board of Cosmetology</div>
-                <div class="boardline">[Board mailing address]</div>
-                <div class="boardline">[Board phone] &#183; [Board website]</div>
+                <div class="boardline"><apex:outputText value="{!$Label.LetterheadMailingAddress}"/></div>
+                <div class="boardline"><apex:outputText value="{!$Label.LetterheadPhone}"/> &#183; <apex:outputText value="{!$Label.LetterheadWebsite}"/></div>
             </td>
         </tr>
     </table>

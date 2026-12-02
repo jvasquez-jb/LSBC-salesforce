@@ -24,7 +24,7 @@
     <referrerPolicyOriginWhenCrossOrigin>true</referrerPolicyOriginWhenCrossOrigin>
     <selfRegPage>CommunitiesSelfReg</selfRegPage>
     <siteAdmin>jvasquez@journeyblazers.com.laprod</siteAdmin>
-    <siteGuestRecordDefaultOwner>jvasquez@journeyblazers.com.laprod</siteGuestRecordDefaultOwner>
+    <siteGuestRecordDefaultOwner>lsbc.automation@lsbcpartial.sandbox</siteGuestRecordDefaultOwner>
     <siteType>ChatterNetwork</siteType>
     <urlPathPrefix>LPI</urlPathPrefix>
 </CustomSite>

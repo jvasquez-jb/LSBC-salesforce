@@ -50,6 +50,17 @@
           "renderPriority": "NEUTRAL",
           "renditionMap": {},
           "type": "component"
+        },
+        {
+          "componentAttributes": {
+            "flowArguments": "",
+            "flowName": "ScreenFlowPaymentPortalList"
+          },
+          "componentName": "forceCommunity:flowCommunity",
+          "id": "5bbc96e6-be49-4780-8066-8e7cbb354470",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
         }
       ],
       "id": "42056e0b-2d82-4505-91f8-3f7136d4ed16",

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ReversalReasonRequiredReversedAllocation</fullName>
+    <active>true</active>
+    <description>A reversing allocation (one that names the allocation it reverses) must say why the money came off the fee.</description>
+    <errorConditionFormula>NOT(ISBLANK(ReversedAllocation__c)) &amp;&amp; ISBLANK(ReversalReason__c)</errorConditionFormula>
+    <errorDisplayField>ReversalReason__c</errorDisplayField>
+    <errorMessage>Enter the reason this money is taken off the fee.</errorMessage>
+</ValidationRule>

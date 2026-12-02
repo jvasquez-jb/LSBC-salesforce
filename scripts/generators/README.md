@@ -12,6 +12,9 @@ generated files stay consistent. Run with `python3 -I` from the repo root.
 | `flowlib.py` | Shared helpers for the flow generators below | (imported) |
 | `recordpayment.py` | `ScreenFlowAccountRecordPayment` | `python3 -I scripts/generators/recordpayment.py force-app/main/default/flows` |
 | `refund.py` | `ScreenFlowPaymentRefund` | as above |
+| `reverseallocation.py` | `ScreenFlowPaymentAllocationReverse` (Reverse Allocation on a payment allocation, Finance only) | as above, then `security.py` |
+| `portalholds.py` | `ScreenFlowAccountPortalHolds` (portal My Holds on My Applications and Licenses; how-to-clear labels `PortalHoldHowToClear<Category>`) | as above |
+| `portalpayments.py` | `ScreenFlowPaymentPortalList` (portal My Payments on the Fees page) | as above |
 | `letter.py` | `ScreenFlowLetterGenerate` | as above |
 | `decide.py` | `ScreenFlowIndividualApplicationDecide` and `ScreenFlowBusinessLicenseApplicationDecide` | as above |
 | `endstop.py` | `ScreenFlowRecordAlertEndStopCode` | as above |

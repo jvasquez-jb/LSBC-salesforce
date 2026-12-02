@@ -3,6 +3,10 @@
     <custom>true</custom>
     <description>Guest (public) user of the LSBC portal. Grants no object or field access: the public search and complaint flows run in system context and are granted to this profile one by one.</description>
     <classAccesses>
+        <apexClass>GuestCaptchaVerification</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>PortalUserRegistration</apexClass>
         <enabled>true</enabled>
     </classAccesses>
@@ -194,5 +198,9 @@
         <enabled>false</enabled>
         <name>UseWebLink</name>
     </userPermissions>
+    <pageAccesses>
+        <apexPage>GuestCaptcha</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
     <userLicense>Guest User License</userLicense>
 </Profile>

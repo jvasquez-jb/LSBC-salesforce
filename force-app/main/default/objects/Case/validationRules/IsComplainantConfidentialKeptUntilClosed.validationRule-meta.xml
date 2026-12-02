@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IsComplainantConfidentialKeptUntilClosed</fullName>
+    <active>true</active>
+    <description>A complaint case keeps its complainant confidential until the case is closed, after the investigation is complete. Every case starts with Complainant Confidential ticked.</description>
+    <errorConditionFormula>ISPICKVAL(Type, &quot;Complaint&quot;) &amp;&amp; NOT(IsComplainantConfidential__c) &amp;&amp; NOT(IsClosed)</errorConditionFormula>
+    <errorDisplayField>IsComplainantConfidential__c</errorDisplayField>
+    <errorMessage>A complainant stays confidential until the case is closed. Untick Complainant Confidential only after the investigation is complete and the case is closed.</errorMessage>
+</ValidationRule>

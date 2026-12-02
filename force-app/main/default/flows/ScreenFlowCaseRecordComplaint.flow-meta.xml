@@ -258,7 +258,7 @@
             <label>Yes</label>
         </rules>
     </decisions>
-    <description>Runs from the Record Complaint action on a Case. Staff confirm the complaint details (complaint type and incident date are pre-filled from the Case when the public complaint form set them), the establishment and practitioner it is about, and the complainant (pre-filled from the sender of the email or form). It creates a Public Complaint linked to the Case, adds the establishment, practitioner and known complainant as participants, sets the Case Type to Complaint, saves the confirmed complaint type and incident date on the Case, sets the Case's Account to the establishment (or practitioner) the complaint is about (so New Violation on the Case cites it; the complainant stays the Case's Contact), and moves the Case from the General Inquiries queue to Complaint Intake. A Case can have only one complaint. If any step fails, nothing is saved.</description>
+    <description>Runs from the Record Complaint action on a Case. Staff confirm the complaint details (complaint type and incident date are pre-filled from the Case when the public complaint form set them), the establishment and practitioner it is about, and the complainant (pre-filled from the sender of the email or form). It creates a Public Complaint linked to the Case, adds the establishment, practitioner and known complainant as participants, sets the Case Type to Complaint, saves the confirmed complaint type and incident date on the Case, sets the Case's Account to the establishment (or practitioner) the complaint is about (so New Violation on the Case cites it; the complainant stays the Case's Contact), and moves the Case from the General Inquiries queue to Complaint Intake. A Case can have only one complaint. If any step fails, nothing is saved. Every complaint is created confidential: staff may untick it on the Public Complaint only once it is Resolved.</description>
     <dynamicChoiceSets>
         <name>pickChoice_ComplaintType</name>
         <dataType>Picklist</dataType>
@@ -277,12 +277,6 @@
         <description>The Case's new Account: the establishment the complaint is about, else the practitioner, else the Case's current Account.</description>
         <dataType>String</dataType>
         <expression>BLANKVALUE({!forT_ComplaintAccountId}, {!GetCase.AccountId})</expression>
-    </formulas>
-    <formulas>
-        <name>forB_AskedToStayConfidential</name>
-        <description>True when the complaint came from the portal&apos;s File a Complaint form before 20 Nov 2026 and the complainant asked to stay confidential: the form recorded the answer in the Case description. The form no longer offers it (complaints must be signed), so newer complaints never match. Pre-ticks Keep the complainant&apos;s identity confidential; staff can change it.</description>
-        <dataType>Boolean</dataType>
-        <expression>CONTAINS({!GetCase.Description}, &quot;Complainant asked to stay confidential: Yes&quot;)</expression>
     </formulas>
     <formulas>
         <name>forT_SenderName</name>
@@ -445,7 +439,7 @@
         <inputAssignments>
             <field>IsReporterConfidential</field>
             <value>
-                <elementReference>RC_KeepConfidential</elementReference>
+                <booleanValue>true</booleanValue>
             </value>
         </inputAssignments>
         <object>PublicComplaint</object>
@@ -640,6 +634,12 @@
                 <elementReference>recordId</elementReference>
             </value>
         </filters>
+        <inputAssignments>
+            <field>IsComplainantConfidential__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
         <inputAssignments>
             <field>Type</field>
             <value>
@@ -845,16 +845,6 @@
             <fieldText>Complainant is a</fieldText>
             <fieldType>DropdownBox</fieldType>
             <isRequired>false</isRequired>
-        </fields>
-        <fields>
-            <name>RC_KeepConfidential</name>
-            <dataType>Boolean</dataType>
-            <defaultValue>
-                <elementReference>forB_AskedToStayConfidential</elementReference>
-            </defaultValue>
-            <fieldText>Keep the complainant’s identity confidential</fieldText>
-            <fieldType>InputField</fieldType>
-            <isRequired>true</isRequired>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>

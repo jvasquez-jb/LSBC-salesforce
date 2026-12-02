@@ -1,0 +1,81 @@
+# Guest complaint form: security review for OTS
+
+Prepared 2 Dec 2026 by the build team for the Office of Technology Services (OTS), before the LSBC portal is published (April 2027).
+It covers the portal's **File a Complaint** form, the only page where someone who is not logged in can create a record.
+It describes the LSBC-Partial sandbox as built; production is deployed from the same metadata.
+
+## Summary
+
+- A visitor who is not logged in can create **one Case** per submission, and nothing else. They can't read, change or delete any record.
+- The guest profile grants **no object access and no field access**. The form runs as a flow in system context, which writes only the fields listed below.
+- After saving, the form shows the visitor the **Case number only**. Nothing else is read back.
+- **Google reCAPTCHA** is checked on Salesforce's servers before the Case is saved. The keys are configuration held by LSBC or OTS; they are not in code.
+- Complaints must be signed (typed name and certification). Every new complaint is treated as confidential until the investigation is complete.
+
+## 1. The guest user and profile
+
+| Item | Value |
+|---|---|
+| Site | LSBC LPI (Experience Cloud, Aura), path `/LPI` |
+| Guest profile | `LSBC LPI Profile` |
+| Object permissions | None |
+| Field permissions | None readable or editable |
+| User permissions | None enabled |
+| Apex classes | `PortalUserRegistration` (Sign Up), `GuestCaptchaVerification` (reCAPTCHA check) |
+| Visualforce pages | `GuestCaptcha` (shows the reCAPTCHA box) |
+| Flows the guest may run | File a Complaint (`ScreenFlowCasePublicComplaint`), Sign Up (`ScreenFlowAccountPortalRegistration`), Look Up a License (`ScreenFlowBusinessLicensePublicSearch`), Find a School (`ScreenFlowAccountSchoolDirectory`), CE providers list (`ScreenFlowAccreditationCEProviderList`) |
+
+Each of those flows is set to "restrict access to enabled profiles or permission sets" and is granted to this profile by name.
+Only File a Complaint and Sign Up create records. The others only read public licence and school information.
+
+## 2. What File a Complaint creates
+
+The flow runs in system context without sharing, because the guest profile has no access of its own. It creates exactly one Case:
+
+| Case field | Value |
+|---|---|
+| Origin | Web (fixed) |
+| Type | Complaint (fixed) |
+| Owner | The Complaint Intake queue (fixed) |
+| Complainant Confidential | Ticked (fixed default) |
+| Subject | Built by the flow from the business or person complained about |
+| Complaint Type, Incident Date | The visitor's choices |
+| Description | The visitor's complaint, followed by their certification (typed name and time, Louisiana time) |
+| Web Name, Web Email, Web Phone | The visitor's name, email and phone (name and email required) |
+
+The visitor can't choose the owner, record type, status or any other field. No Contact, Account, Public Complaint or file is created: staff create the Public Complaint later with Record Complaint, once they have triaged the Case.
+
+## 3. What the visitor can read back
+
+After saving, the flow reads the new Case's `Id` and `CaseNumber` and shows the Case number on the confirmation screen.
+It reads no other record and no other field. If the save fails, the visitor sees a generic message with the Board's phone number; the system error is not shown.
+
+## 4. Sharing
+
+- Case org-wide default: **Private**. Guest users get no sharing rules and no sharing sets.
+- The new Case belongs to the Complaint Intake queue, whose members are the complaint desks (Compliance Officer, Front Desk Supervisor, Front Desk, Problem Desk, Program Manager, Inspector).
+- The complainant's name and contact details are shown on the Case page only to holders of View Confidential Complainant (Executive Director, Compliance Officer, Program Manager, admins), until the case is closed and staff untick Complainant Confidential. The complainant's typed name is also in the Description (certification line), which the complaint desks see.
+
+## 5. Spam protection: reCAPTCHA
+
+| Part | What it does |
+|---|---|
+| `guestCaptcha` (Lightning web component on the form's last screen) | Frames the `GuestCaptcha` page and receives the answer token. It accepts messages only from the portal's own origin. It holds no logic: Certify is refused until a token is present |
+| `GuestCaptcha` (Visualforce page) | Loads Google's reCAPTCHA v2 script and shows the "I'm not a robot" box in the page language |
+| `GuestCaptchaVerification` (Apex) | Called by the flow just before the Case is created. It posts the token and the secret key to `https://www.google.com/recaptcha/api/siteverify` (remote site setting `GoogleRecaptcha`) and returns true only if Google confirms it. If the check fails or Google can't be reached, nothing is saved and the visitor is sent back to try again |
+| `ReCaptcha Setting` (protected custom metadata, record Default) | Holds the site key and secret key. **Keys are outstanding**: LSBC or OTS create them on a state Google account and an administrator enters them in Setup. Until then the form refuses every complaint. The sandbox uses Google's published test keys, which always pass |
+
+Because the token is checked on the server in the same transaction that creates the Case, a script that calls the flow without a real browser answer creates nothing.
+
+## 6. Volume and rate limits
+
+- **reCAPTCHA**: each Case needs a fresh, single-use token from a person ticking the box.
+- **Salesforce**: guest traffic is subject to the site's standard limits. Experience Cloud page views count against the org's monthly page-view allowance, and guest requests are rate-limited by Salesforce. Each submission is one flow interview with one Apex callout and one record insert, well inside per-transaction limits.
+- **Size**: text inputs are bounded by their Case fields (Description 32,000 characters). No files can be uploaded on this form.
+- **Monitoring**: staff see every web complaint in the Complaint Intake queue (Case list views, Origin Web). A burst of junk Cases would be visible there. An administrator can switch the form off at once by removing the flow from the guest profile's flow access.
+
+## 7. Questions for OTS
+
+1. Will OTS (or LSBC) create the reCAPTCHA v2 ("I'm not a robot" checkbox) keys on a state Google account for the production domain, and send them to LSBC's administrator to enter in Setup?
+2. Is anything else required before a public form may create records, for example a privacy notice on the form or a retention period for web complaints?
+3. Should the production portal domain be added to an OTS allow list, or does Google's reCAPTCHA need a firewall exception on the state network for staff testing?

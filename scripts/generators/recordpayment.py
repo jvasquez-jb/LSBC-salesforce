@@ -131,6 +131,11 @@ els['dynamicChoiceSets'].append('<dynamicChoiceSets><name>choice_Method</name><d
 # ---- variables
 var('recordId', 'String', 'The account (person or business) that sent the payment. Named recordId because the quick action passes the record under that name.', inp=True)
 var('varT_FeeIds', 'String', 'The Ids of the account\'s open fees.', coll=True)
+var('varT_PayerIds', 'String', 'The accounts whose open fees this payment can pay: the account itself and, for a school, its students (Student Registration applications on its course offerings).', coll=True)
+var('varT_OfferingIds', 'String', 'A school\'s course offerings.', coll=True)
+var('varT_HeldApplicationIds', 'String', 'Applications left unpaid because their documents are outstanding, one Id after each semicolon.', default=STR(''))
+var('varR_Task', 'SObject', 'One outstanding-documents task being built.', obj='Task')
+var('varR_Tasks', 'SObject', 'Outstanding-documents tasks, one per application left unpaid, created with the payment.', coll=True, obj='Task')
 var('varC_Remaining', 'Currency', 'How much of the payment is still to be applied as staff go through the fee items.', scale=2, default=NUM(0))
 var('varC_ItemAllocated', 'Currency', 'What is already paid on the fee item being shown, from earlier payments that were not returned.', scale=2, default=NUM(0))
 var('varR_Allocation', 'SObject', 'One allocation being built.', obj='PaymentAllocation__c')
@@ -160,6 +165,14 @@ formula('forT_FeeParent', 'String', 'IF(ISBLANK({!forT_FeeParentName}), "", " (f
         'The record the fee is for, such as the application number, shown next to each fee item.')
 formula('forT_FeeParentName', 'String', 'BLANKVALUE({!GetFeeIndividualApplication.Name}, BLANKVALUE({!GetFeeBusinessApplication.Name}, BLANKVALUE({!GetFeeViolation.Name}, {!GetFeeLicense.Name})))',
         'The name of the record the fee is for: an application, violation or license.')
+formula('forT_FeeOwedBy', 'String', 'IF({!LoopThroughFeeItems.RegulatoryTrxnFee.AccountId} = {!recordId}, "", "<br/>Owed by: <b>" & {!GetFeePayer.Name} & "</b>")',
+        'For a school\'s check, the student who owes the fee; nothing when the account paying owes it.')
+formula('forB_IsApplicationFee', 'Boolean', 'NOT(ISBLANK({!GetFeeIndividualApplication.Id}))', 'True when the fee is for an individual application.')
+formula('forB_ApplicationAlreadyHeld', 'Boolean', 'CONTAINS(";" & {!varT_HeldApplicationIds}, ";" & {!GetFeeIndividualApplication.Id})',
+        'True when an outstanding-documents task is already being made for this application.')
+formula('forT_TaskDescription', 'String', '"A payment of " & TEXT({!RP_Amount}) & " received " & TEXT({!RP_ReceivedDate}) & IF(ISBLANK({!RP_Number}), "", " (check or transaction " & {!RP_Number} & ")") & " covered this application, but its share was left unapplied because documents are outstanding. Ask the applicant or school for updated documentation, then apply the unapplied money to the fee with Record Payment\'s payment, or refund it."',
+        'What the outstanding-documents task tells staff.')
+formula('forD_TaskDue', 'Date', '{!$Flow.CurrentDate} + 5', 'Outstanding-documents tasks are due in five days.')
 formula('forT_Year', 'String', 'IF(ISBLANK({!LoopThroughFeeItems.ForYear__c}), "", " (" & {!LoopThroughFeeItems.ForYear__c} & ")")',
         'The fee item\'s license year in brackets, or nothing when it has none.')
 
@@ -178,9 +191,24 @@ screen('RecordPayment', 'Record Payment', [
     inp('RP_PayerName', 'String', 'Payer name', help='Only when someone other than the account holder paid, as named on the check.'),
 ], 'SetRemaining')
 assignment('SetRemaining', 'Set Remaining to Payment Amount',
-           [('varC_Remaining', 'Assign', REF('RP_Amount'))], 'GetOpenFees')
+           [('varC_Remaining', 'Assign', REF('RP_Amount')), ('varT_PayerIds', 'Add', REF('recordId'))], 'GetSchoolOfferings')
+# A school's check can pay its students' fees: the students are the accounts of Student Registration applications on
+# the school's course offerings (as the school forms find them). Any other account pays only its own fees.
+lookup('GetSchoolOfferings', 'Get School Course Offerings', 'CourseOffering', [('School__c', 'EqualTo', REF('recordId'))], ['Id'], 'IsItASchool', sort=None)
+decision('IsItASchool', 'Is It a School With Course Offerings?',
+         [('School', 'Yes', [cond('GetSchoolOfferings', 'IsEmpty', BOOL(False))], 'LoopThroughOfferings', 'and')], 'GetOpenFees')
+loop('LoopThroughOfferings', 'Loop Through Course Offerings', 'GetSchoolOfferings', 'AddOfferingId', 'GetRegistrationRecordType')
+assignment('AddOfferingId', 'Add Offering Id', [('varT_OfferingIds', 'Add', REF('LoopThroughOfferings.Id'))], 'LoopThroughOfferings')
+lookup('GetRegistrationRecordType', 'Get Student Registration Record Type', 'RecordType',
+       [('SobjectType', 'EqualTo', STR('IndividualApplication')), ('DeveloperName', 'EqualTo', STR('StudentRegistration'))], ['Id'],
+       'GetSchoolRegistrations', first=True, sort=None)
+lookup('GetSchoolRegistrations', 'Get School Student Registrations', 'IndividualApplication',
+       [('RecordTypeId', 'EqualTo', REF('GetRegistrationRecordType.Id')), ('CourseOffering__c', 'In', REF('varT_OfferingIds'))],
+       ['Id', 'AccountId'], 'LoopThroughRegistrations', sort=None)
+loop('LoopThroughRegistrations', 'Loop Through Registrations', 'GetSchoolRegistrations', 'AddStudentAccount', 'GetOpenFees')
+assignment('AddStudentAccount', 'Add Student to Payer Ids', [('varT_PayerIds', 'Add', REF('LoopThroughRegistrations.AccountId'))], 'LoopThroughRegistrations')
 lookup('GetOpenFees', 'Get Open Fees', 'RegulatoryTrxnFee',
-       [('AccountId', 'EqualTo', REF('recordId')), ('Status', 'EqualTo', STR('DUE')), ('Status', 'EqualTo', STR('PARTIALLY_PAID'))],
+       [('AccountId', 'In', REF('varT_PayerIds')), ('Status', 'EqualTo', STR('DUE')), ('Status', 'EqualTo', STR('PARTIALLY_PAID'))],
        ['Id'], 'AreThereOpenFees', logic='1 AND (2 OR 3)')
 decision('AreThereOpenFees', 'Are There Open Fees?',
          [('Open', 'Yes', [cond('GetOpenFees', 'IsEmpty', BOOL(False))], 'LoopThroughFees', 'and')], 'CheckAndSave')
@@ -211,15 +239,36 @@ decision('IsThereSomethingToApply', 'Is There Something to Apply to This Item?',
 for nm, lb, obj, nxt in [('GetFeeIndividualApplication', 'Get Fee Individual Application', 'IndividualApplication', 'GetFeeBusinessApplication'),
                          ('GetFeeBusinessApplication', 'Get Fee Business Application', 'BusinessLicenseApplication', 'GetFeeViolation'),
                          ('GetFeeViolation', 'Get Fee Violation', 'RegulatoryCodeViolation', 'GetFeeLicense'),
-                         ('GetFeeLicense', 'Get Fee License', 'BusinessLicense', 'ApplyToFeeItem')]:
+                         ('GetFeeLicense', 'Get Fee License', 'BusinessLicense', 'GetFeePayer')]:
     lookup(nm, lb, obj, [('Id', 'EqualTo', REF('LoopThroughFeeItems.RegulatoryTrxnFee.ParentRecordId'))], ['Id', 'Name'], nxt, first=True, sort=None)
+lookup('GetFeePayer', 'Get Fee Payer', 'Account', [('Id', 'EqualTo', REF('LoopThroughFeeItems.RegulatoryTrxnFee.AccountId'))], ['Id', 'Name'],
+       'ApplyToFeeItem', first=True, sort=None)
 screen('ApplyToFeeItem', 'Apply to Fee Item', [
-    display('AFI_Item', '<p><b>{!LoopThroughFeeItems.Name}{!forT_Year}</b></p><p>Fee {!LoopThroughFeeItems.RegulatoryTrxnFee.Name}: {!LoopThroughFeeItems.RegulatoryTrxnFee.Description}{!forT_FeeParent}</p><p>Still owed: <b>{!forC_Outstanding}</b><br/>Left on the payment to apply: <b>{!varC_Remaining}</b></p>'),
+    display('AFI_Item', '<p><b>{!LoopThroughFeeItems.Name}{!forT_Year}</b></p><p>Fee {!LoopThroughFeeItems.RegulatoryTrxnFee.Name}: {!LoopThroughFeeItems.RegulatoryTrxnFee.Description}{!forT_FeeParent}{!forT_FeeOwedBy}</p><p>Still owed: <b>{!forC_Outstanding}</b><br/>Left on the payment to apply: <b>{!varC_Remaining}</b></p>'),
     inp('AFI_Amount', 'Currency', 'Apply to this item', required=True, scale=2, default=REF('forC_Suggested'), reset=True,
         help='Enter 0 to leave this item unpaid.',
-        rule=('Enter an amount from 0 up to what the item still owes and what is left on the payment.',
-              '{!AFI_Amount} >= 0 && {!AFI_Amount} <= {!forC_Suggested}')),
-], 'WasAnythingApplied')
+        rule=('Enter an amount from 0 up to what the item still owes and what is left on the payment, or 0 when documents are outstanding.',
+              '{!AFI_Amount} >= 0 && {!AFI_Amount} <= {!forC_Suggested} && (NOT({!AFI_DocumentsOutstanding}) || {!AFI_Amount} = 0)')),
+    inp('AFI_DocumentsOutstanding', 'Boolean', 'Documents are outstanding: leave this application unpaid and create a task to ask for updated documentation',
+        required=True, default=BOOL(False), reset=True, vis=cond('forB_IsApplicationFee', 'EqualTo', BOOL(True)),
+        help='For a check that covers several applications when one has a problem: its share stays unapplied on the payment, and a task on the application reminds staff to reach out. Enter 0 above.'),
+], 'AreDocumentsOutstanding')
+decision('AreDocumentsOutstanding', 'Are Documents Outstanding?',
+         [('Outstanding', 'Yes', [cond('AFI_DocumentsOutstanding', 'EqualTo', BOOL(True))], 'IsTheApplicationAlreadyHeld', 'and')], 'WasAnythingApplied')
+decision('IsTheApplicationAlreadyHeld', 'Is a Task Already Being Made for This Application?',
+         [('Held', 'Yes', [cond('forB_ApplicationAlreadyHeld', 'EqualTo', BOOL(True))], 'LoopThroughFeeItems', 'and')], 'AddOutstandingTask')
+assignment('AddOutstandingTask', 'Add Outstanding Documents Task', [
+    ('varR_Task.Subject', 'Assign', STR('Outstanding documents: request updated documentation')),
+    ('varR_Task.WhatId', 'Assign', REF('GetFeeIndividualApplication.Id')),
+    ('varR_Task.OwnerId', 'Assign', REF('$User.Id')),
+    ('varR_Task.ActivityDate', 'Assign', REF('forD_TaskDue')),
+    ('varR_Task.Status', 'Assign', STR('Not Started')),
+    ('varR_Task.Priority', 'Assign', STR('Normal')),
+    ('varR_Task.Description', 'Assign', REF('forT_TaskDescription')),
+    ('varR_Tasks', 'Add', REF('varR_Task')),
+    ('varT_HeldApplicationIds', 'Add', STR(';')),
+    ('varT_HeldApplicationIds', 'Add', REF('GetFeeIndividualApplication.Id')),
+], 'LoopThroughFeeItems')
 decision('WasAnythingApplied', 'Was Anything Applied to This Item?',
          [('Applied', 'Yes', [cond('AFI_Amount', 'GreaterThan', NUM(0))], 'AddAllocation', 'and')], 'LoopThroughFeeItems')
 assignment('AddAllocation', 'Add Allocation for This Item', [
@@ -232,7 +281,7 @@ assignment('AddAllocation', 'Add Allocation for This Item', [
 ], 'LoopThroughFeeItems')
 
 screen('CheckAndSave', 'Check and Save', [
-    display('CS_Summary', '<p>Payment of <b>{!RP_Amount}</b> received {!RP_ReceivedDate}.</p><p>Applied to fees: <b>{!forC_Applied}</b><br/>Left unapplied: <b>{!varC_Remaining}</b></p><p>Choose Save to record it. To change anything, close this window and start again.</p>'),
+    display('CS_Summary', '<p>Payment of <b>{!RP_Amount}</b> received {!RP_ReceivedDate}.</p><p>Applied to fees: <b>{!forC_Applied}</b><br/>Left unapplied: <b>{!varC_Remaining}</b></p><p>Applications left unpaid because documents are outstanding get a task to ask for updated documentation.</p><p>Choose Save to record it. To change anything, close this window and start again.</p>'),
 ], 'CreatePayment', next_label='Save')
 create_one('CreatePayment', 'Create Payment', 'Payment__c', [
     ('Account__c', REF('recordId')),
@@ -250,7 +299,10 @@ assignment('SetAllocationPayment', 'Set Payment on Allocation', [
     ('varR_AllocationToCreate.Payment__c', 'Assign', REF('CreatePayment')),
     ('varR_AllocationsToCreate', 'Add', REF('varR_AllocationToCreate')),
 ], 'LoopThroughAllocationsToCreate')
-create_many('CreateAllocations', 'Create Payment Allocations', 'varR_AllocationsToCreate', 'GetReceiptDocumentType', 'CouldNotRecordPayment')
+create_many('CreateAllocations', 'Create Payment Allocations', 'varR_AllocationsToCreate', 'AreThereOutstandingTasks', 'CouldNotRecordPayment')
+decision('AreThereOutstandingTasks', 'Are There Outstanding Documents Tasks?',
+         [('Tasks', 'Yes', [cond('varR_Tasks', 'IsEmpty', BOOL(False))], 'CreateOutstandingTasks', 'and')], 'GetReceiptDocumentType')
+create_many('CreateOutstandingTasks', 'Create Outstanding Documents Tasks', 'varR_Tasks', 'GetReceiptDocumentType', 'CouldNotRecordPayment')
 
 # ---- Payment receipts: a mailed or counter payment that settles an application's fees also settles its Payment Receipt
 # checklist item, so the portal stops asking the applicant to upload a receipt. The payment is linked to the first
@@ -315,7 +367,7 @@ desc = ('Records a payment that came in by mail or at the counter (check, money 
         'from the Record Payment action on the account. Staff enter the payment, then go through each of the account\'s open fee items, oldest first, '
         'and apply part of it; each item offers what it still owes, after earlier payments that were not returned. Anything not applied stays on the payment '
         'as unapplied. The payment and its allocations are saved together at the end, and the fees\' Amount Paid and Status then update through the payment '
-        'allocation trigger. Online (Elavon) payments are recorded automatically when staff accept the receipt, not here. When the payment leaves nothing Due or Partially Paid on an application (and on the others certified with it), the application\'s open Payment Receipt checklist item is marked Accepted, so the portal stops asking for a receipt; the payment is first linked to that item, so accepting it records no second (Card) payment.')
+        'allocation trigger. On a school, the open fees of the school\'s students (Student Registration applications on its course offerings) are listed too, so one school check can pay many students; staff can mark an application\'s documents as outstanding, which leaves its share unapplied on the payment and creates a task on the application to ask for updated documentation. Online (Elavon) payments are recorded automatically when staff accept the receipt, not here. When the payment leaves nothing Due or Partially Paid on an application (and on the others certified with it), the application\'s open Payment Receipt checklist item is marked Accepted, so the portal stops asking for a receipt; the payment is first linked to that item, so accepting it records no second (Card) payment.')
 
 order = ['assignments', 'choices', 'decisions', 'dynamicChoiceSets']
 head = ('<?xml version="1.0" encoding="UTF-8"?>\n<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'

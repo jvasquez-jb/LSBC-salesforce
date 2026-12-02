@@ -76,6 +76,14 @@
                 <behavior>Edit</behavior>
                 <field>PersonEmail</field>
             </layoutItems>
+                    <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>PortalSignUpPath__pc</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>PortalSignUpDate__pc</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>

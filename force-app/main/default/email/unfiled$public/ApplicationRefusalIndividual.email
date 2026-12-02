@@ -1,0 +1,5 @@
+<p>Dear {{{Recipient.Name}}},</p>
+<p>The Louisiana State Board of Cosmetology has reviewed your application {{{IndividualApplication.Name}}}. We are not able to approve it.</p>
+<p><b>Reason:</b> {{{IndividualApplication.DecisionReason__c}}}</p>
+<p>Any unpaid fees on this application have been canceled. If you have questions, or believe this decision is wrong, call the Board at 225-756-3404, Monday to Friday, 8:00 AM to 4:00 PM Central, or write to us at 11622 Sunbelt Court, Baton Rouge, Louisiana 70809.</p>
+<p>Louisiana State Board of Cosmetology</p>

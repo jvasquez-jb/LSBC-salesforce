@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Takes money already applied to a fee back off it, with a reason, returning it to the payment's unapplied amount so it can be refunded. Finance only.</description>
+    <flowDefinition>ScreenFlowPaymentAllocationReverse</flowDefinition>
+    <label>Reverse Allocation</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

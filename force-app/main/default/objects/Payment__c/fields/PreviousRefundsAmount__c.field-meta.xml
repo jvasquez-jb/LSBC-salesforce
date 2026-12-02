@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PreviousRefundsAmount__c</fullName>
+    <description>Total of the refunds already finished on this payment before the current one. When staff start another refund after one is Refunded, the Refund action adds the finished refund here and clears the refund fields for the new request. Field history keeps each earlier refund's check number and dates.</description>
+    <inlineHelpText>Refunds already finished on this payment, before the current refund.</inlineHelpText>
+    <label>Previous Refunds</label>
+    <precision>16</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <type>Currency</type>
+    <trackHistory>true</trackHistory>
+</CustomField>

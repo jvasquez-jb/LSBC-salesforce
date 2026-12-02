@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Sent by Decide when staff refuse a business license application (Canceled). Merges the application number and the reason staff entered. Edit the wording here; keep the merge fields.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Application Refusal Business</name>
+    <relatedEntityType>BusinessLicenseApplication</relatedEntityType>
+    <style>none</style>
+    <subject>Your application {{{BusinessLicenseApplication.Name}}} was not approved</subject>
+    <type>custom</type>
+    <uiType>SFX</uiType>
+</EmailTemplate>

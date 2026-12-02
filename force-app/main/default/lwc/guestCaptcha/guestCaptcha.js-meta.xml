@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Guest reCAPTCHA</masterLabel>
+    <description>Flow screen: Google's reCAPTCHA box (the Visualforce page GuestCaptcha, framed) for forms guests use without logging in. Returns the answer token; the flow checks it with the Verify reCAPTCHA action before saving. Holds no logic of its own.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="pagePath" type="String" label="Page Path" role="inputOnly" default="/LPI/apex/GuestCaptcha" description="The site path of the GuestCaptcha Visualforce page."/>
+            <property name="requiredMessage" type="String" label="Required Message" role="inputOnly" description="Shown when Next is pressed before the box is ticked. Pass a custom label so it translates."/>
+            <property name="token" type="String" label="Token" role="outputOnly" description="The reCAPTCHA answer token, for the Verify reCAPTCHA action."/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

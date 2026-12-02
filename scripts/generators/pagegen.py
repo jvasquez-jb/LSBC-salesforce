@@ -56,8 +56,9 @@ PAGES = {
    ['Payment__c.Refund', 'Edit'],
    [('Allocations', [('Allocations__r', None)])]),
  'PaymentAllocation__c': ('Payment Allocation Record Page',
-   'Staff view of one share of a payment applied to a fee line. Deleting it re-totals the fee it paid.',
-   ['Edit', 'Delete'], []),
+   'Staff view of one share of a payment applied to a fee line. Deleting it re-totals the fee it paid. Reverse Allocation (Finance) takes it back off the fee with a reason.',
+   ['PaymentAllocation__c.ReverseAllocation', 'Edit', 'Delete'],
+   [('Reversals', [('Reversals__r', None)])]),
  'RegulatoryCodeViolation': ('Regulatory Code Violation Record Page',
    'Staff view of a violation: who is cited, its fee and its documents.',
    ['Edit'],
@@ -183,7 +184,12 @@ class Page:
 # Public Complaint: the complainant shows only when the complaint isn't confidential or the user may see it.
 SECTION_RULES = {
     # Case: the requested address shows only on an Address Change case.
-    'Case': {'Address Change': ('1', [('{!Record.Type}', 'Address Change')])},
+    'Case': {'Address Change': ('1', [('{!Record.Type}', 'Address Change')]),
+             # The complainant shows unless the complaint is confidential; holders of View Confidential Complainant
+             # always see it, and a case that isn't a complaint shows it as usual.
+             'Complainant': ('1 OR 2 OR 3', [('{!Record.IsComplainantConfidential__c}', 'false'),
+                                             ('{!$Permission.CustomPermission.ViewConfidentialComplainant}', 'true'),
+                                             ('{!Record.Type}', 'NE', 'Complaint')])},
     'PublicComplaint': {'Complainant': ('1 OR 2', [('{!Record.IsReporterConfidential}', 'false'),
                                                    ('{!$Permission.CustomPermission.ViewConfidentialComplainant}', 'true')])},
 }
@@ -259,9 +265,10 @@ def layout_sections(p, obj):
         comp = p.comp('flexipage:fieldSection', [('columns', cols_facet), ('horizontalAlignment', 'false'), ('label', label)])
         rule = SECTION_RULES.get(obj, {}).get(label)
         if rule:
+            # A criterion is (left, right), meaning EQUAL, or (left, operator, right).
             crit = ''.join('                    <criteria>\n'
-                           f'                        <leftValue>{escape(l)}</leftValue>\n                        <operator>EQUAL</operator>\n'
-                           f'                        <rightValue>{r}</rightValue>\n                    </criteria>\n' for l, r in rule[1])
+                           f'                        <leftValue>{escape(c[0])}</leftValue>\n                        <operator>{"EQUAL" if len(c) == 2 else c[1]}</operator>\n'
+                           f'                        <rightValue>{c[-1]}</rightValue>\n                    </criteria>\n' for c in rule[1])
             bf = f'                    <booleanFilter>{rule[0]}</booleanFilter>\n' if len(rule[1]) > 1 else ''
             vis = f'                <visibilityRule>\n{bf}{crit}                </visibilityRule>\n'
             comp = comp.replace('            </componentInstance>\n', vis + '            </componentInstance>\n', 1)

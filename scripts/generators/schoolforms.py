@@ -600,10 +600,11 @@ def contractual_fees(outdir):
              'Screen Flow: Individual Application Contractual Fees. The Board\'s Certification of Contractual Fees, filed by a '
              'School Administrator for one of the school\'s students: Section I, the student has paid all contractual fees, or '
              'Section II, the student entered a contract on or after 21 August 1992 and has not paid them all. Sets Contractual '
-             'Fees Status on the student\'s latest registration and asks for the notarized original as a checklist item there.')
+             'Fees Status on the student\'s latest registration. The portal certification takes the place of the notarized original '
+             '(Board, 2 Dec 2026), so no document is asked for.')
     student_start(f, 'Certification of Contractual Fees', '<p><b>CERTIFICATION OF CONTRACTUAL FEES</b></p><p>Section I or II must be '
-                  'completed by the school owner or authorized school personnel. The official signature must be notarized: upload '
-                  'the notarized form on a later screen.</p>', 'CreateDraft')
+                  'completed by the school owner or authorized school personnel. Your certification at the end of this form takes the '
+                  'place of the notarized signature.</p>', 'CreateDraft')
     draft(f, 'Certification of Contractual Fees', 'IndividualApplication', 'WhichSection')
     # The section wording shows from the radio itself: a formula isn't recalculated while the screen is open. A radio
     # returns its choice's label, so both the label and the stored value are tested.
@@ -621,16 +622,15 @@ def contractual_fees(outdir):
                 'Louisiana State Board of Cosmetology within 10 days of said payment. I understand that the above-named individual '
                 'will not be eligible for examination or transfer in the state of Louisiana until all contractual fees have been '
                 'paid and I have submitted the required certification.</p>', vis_if('WS_Section', 'EqualTo', 'Not Paid', 'or', [('WS_Section', 'EqualTo', SECTION_II)])),
-    ], 'Documents')
+    ], 'Certification')
     f.formula('forT_ContractualFeesStatus', 'String', 'IF(OR({!WS_Section} = "Not Paid", CONTAINS({!WS_Section}, "non-payment")), "Not Paid", "Paid")',
               'Paid for Section I, Not Paid for Section II.')
-    documents(f, 'Documents', 'Contractual Fees', 'Certification')
     certify(f, 'Certification', 'I certify, as the school owner or authorized school personnel, the section of the Certification of '
-            'Contractual Fees chosen above for this student, and that the notarized original is uploaded with this form.', 'SetContractualFeesStatus')
+            'Contractual Fees chosen above for this student.', 'SetContractualFeesStatus')
     f.update('SetContractualFeesStatus', 'Set Contractual Fees Status', 'IndividualApplication', 'GetRegistration.Id',
              [('ContractualFeesStatus__c', '=forT_ContractualFeesStatus')], 'TransferDraft', 'CouldNotSave')
     finish(f, '=GetRegistration.Id')
-    done(f, 'The certification has been filed', 'The Board has recorded the contractual fees status for {!forT_StudentName} and will review the notarized form.')
+    done(f, 'The certification has been filed', 'The Board has recorded the contractual fees status for {!forT_StudentName}.')
     f.write(outdir, 'GetRunningUser')
 
 
@@ -676,11 +676,12 @@ def transfer_hours(outdir):
 
 def relinquish_hours(outdir):
     f = Flow('ScreenFlowTrainingCourseParticipantRelinquishHours', 'Relinquish Hours',
-             'Screen Flow: Training Course Participant Relinquish Hours. The Board\'s Notarized Letter to Relinquish Hours, filed by a '
+             'Screen Flow: Training Course Participant Relinquish Hours. The Board\'s Letter to Relinquish Hours, filed by a '
              'School Administrator for a student giving up hours earned at the school: the course and the hours. Creates a '
-             'Relinquished hours entry (a negative number of hours) and asks for the student\'s notarized letter.')
-    student_start(f, 'Relinquish Hours', '<p><b>NOTARIZED LETTER TO RELINQUISH HOURS</b></p><p>The student\'s signed and notarized '
-                  'letter is uploaded on a later screen.</p>', 'CreateDraft')
+             'Relinquished hours entry (a negative number of hours). The School Administrator certifies that the student signed the '
+             'paper letter, which the school keeps on file; this takes the place of notarization (Board, 2 Dec 2026).')
+    student_start(f, 'Relinquish Hours', '<p><b>LETTER TO RELINQUISH HOURS</b></p><p>The student signs the paper letter, which the '
+                  'school keeps on file. You certify that they signed it at the end of this form; it doesn\'t need to be notarized.</p>', 'CreateDraft')
     draft(f, 'Relinquish Hours', 'IndividualApplication', 'Hours')
     f.collection_choices('choice_Courses', 'GetCourseOfferings', 'CourseOffering', 'Name')
     f.screen('Hours', 'Hours Relinquished', [
@@ -688,16 +689,15 @@ def relinquish_hours(outdir):
                 'obtained at <b>{!GetSchool.Name}</b>, an approved school of the State Board of Cosmetology.</p>'),
         inp('H_Hours', 'Number', 'Hours relinquished', required=True, scale=1, rule=('Enter a number of hours greater than 0.', '{!H_Hours} > 0')),
         radio('H_Course', 'Course curriculum (cosmetology, manicurist, esthetician, etc.)', ['choice_Courses']),
-    ], 'Documents')
-    documents(f, 'Documents', 'Relinquish Hours', 'Certification')
-    certify(f, 'Certification', 'I certify, as the school\'s representative, that the student signed the notarized letter uploaded '
-            'with this form, relinquishing the hours shown.', 'CreateRelinquishedEntry')
+    ], 'Certification')
+    certify(f, 'Certification', 'I certify, as the school\'s representative, that the student signed a letter relinquishing the hours '
+            'shown, and that the signed letter is kept on file at the school.', 'CreateRelinquishedEntry')
     f.formula('forN_Relinquished', 'Number', '0 - {!H_Hours}', 'Relinquished hours are recorded as a negative number.', scale=1)
     f.create('CreateRelinquishedEntry', 'Create Relinquished Hours Entry', 'TrainingCourseParticipant', [
         ('ContactId', '=GetStudent.PersonContactId'), ('CourseOfferingId', '=H_Course'), ('EntryType__c', 'Relinquished'),
         ('ReceivedDate__c', '=$Flow.CurrentDate'), ('TotalHours', '=forN_Relinquished')], 'TransferDraft', 'CouldNotSave')
     finish(f, '=GetRegistration.Id')
-    done(f, 'The letter has been filed', 'The Board will take {!H_Hours} hours off {!forT_StudentName}\'s record once the notarized letter is checked.')
+    done(f, 'The letter has been filed', 'The Board has taken {!H_Hours} hours off {!forT_StudentName}\'s record.')
     f.write(outdir, 'GetRunningUser')
 
 
@@ -1118,7 +1118,8 @@ def listing(f, name, coll, line_expr, desc, nxt, var):
 def my_school(outdir):
     f = Flow('ScreenFlowAccountMySchool', 'My School',
              'Screen Flow: Account My School. The School Administrator\'s home on the portal: the school\'s licenses, its students '
-             '(Student Registration applications on the school\'s course offerings, with status) and links to the school forms. '
+             '(Student Registration applications on the school\'s course offerings, with status), the unpaid fees on those '
+             'applications (the fees stay the student\'s; the school pays them at the end of the form it files, Board, 2 Dec 2026) and links to the school forms. '
              'Read only; runs in system context, showing only the schools the signed-in person administers.', disclaimer=False)
     school_start(f, 'My School', 'GetSchool')
     f.screen('ChooseSchool', 'My School', [radio('CS_School', 'School', ['choice_Schools'])], 'GetSchool', back=False, pause=False)
@@ -1136,11 +1137,13 @@ def my_school(outdir):
              ['Id', 'Name', 'ApplicationType', 'Status', 'AccountId'], 'LoopThroughRegistrations', sort='CreatedDate', desc=True)
     f.var('varT_StudentIds', 'String', 'The students with applications.', coll=True)
     f.loop('LoopThroughRegistrations', 'Loop Through Student Applications', 'GetRegistrations', 'AddStudentId', 'GetStudentAccounts')
-    f.assign('AddStudentId', 'Add Student Id', [('varT_StudentIds', 'Add', '=LoopThroughRegistrations.AccountId')], 'LoopThroughRegistrations')
+    f.var('varT_ApplicationIds', 'String', 'The student applications.', coll=True)
+    f.assign('AddStudentId', 'Add Student Id', [('varT_StudentIds', 'Add', '=LoopThroughRegistrations.AccountId'),
+                                                ('varT_ApplicationIds', 'Add', '=LoopThroughRegistrations.Id')], 'LoopThroughRegistrations')
     f.lookup('GetStudentAccounts', 'Get Students', 'Account', [('Id', 'In', '=varT_StudentIds')], ['Id', 'Name'], 'ListStudents', sort='Name')
     f.var('varT_StudentsHtml', 'String', 'The student applications, as a list.')
     f.var('varT_StudentName', 'String', 'The student on the application being listed.')
-    f.loop('ListStudents', 'Loop Through Student Applications to List', 'GetRegistrations', 'FindStudentName', 'School')
+    f.loop('ListStudents', 'Loop Through Student Applications to List', 'GetRegistrations', 'FindStudentName', 'GetStudentFees')
     f.loop('FindStudentName', 'Loop Through Students', 'GetStudentAccounts', 'IsItThisStudent', 'AddListStudentsLine')
     f.decide('IsItThisStudent', 'Is It This Application\'s Student?', [('ThisStudent', 'Yes', [('FindStudentName.Id', 'EqualTo', '=ListStudents.AccountId')], 'SetStudentName', 'and')],
              'FindStudentName')
@@ -1148,10 +1151,25 @@ def my_school(outdir):
     f.formula('forT_ListStudentsLine', 'String', '"<li>" & {!varT_StudentName} & ": " & TEXT({!ListStudents.ApplicationType}) & " (" & {!ListStudents.Name} & "), " & TEXT({!ListStudents.Status}) & "</li>"',
               'One line of student applications.')
     f.assign('AddListStudentsLine', 'Add Student Application Line', [('varT_StudentsHtml', 'Add', '=forT_ListStudentsLine')], 'ListStudents')
+    # Unpaid fees on the students' applications: shown here, paid at the end of the form the school files.
+    f.lookup('GetStudentFees', 'Get Unpaid Student Fees', 'RegulatoryTrxnFee',
+             [('ParentRecordId', 'In', '=varT_ApplicationIds'), ('Status', 'EqualTo', 'DUE'), ('Status', 'EqualTo', 'PARTIALLY_PAID')],
+             ['Id', 'Name', 'Description', 'TotalFeeAmount', 'AmountPaid__c', 'AccountId'], 'ListFees', sort='CreatedDate', logic='1 AND (2 OR 3)')
+    f.var('varT_FeesHtml', 'String', 'The unpaid student fees, as a list.')
+    f.var('varT_FeeStudentName', 'String', 'The student who owes the fee being listed.')
+    f.loop('ListFees', 'Loop Through Unpaid Student Fees', 'GetStudentFees', 'FindFeeStudent', 'School')
+    f.loop('FindFeeStudent', 'Loop Through Students for the Fee', 'GetStudentAccounts', 'IsItThisFeesStudent', 'AddListFeesLine')
+    f.decide('IsItThisFeesStudent', 'Is It This Fee\'s Student?', [('FeeStudent', 'Yes', [('FindFeeStudent.Id', 'EqualTo', '=ListFees.AccountId')], 'SetFeeStudentName', 'and')],
+             'FindFeeStudent')
+    f.assign('SetFeeStudentName', 'Set Fee Student Name', [('varT_FeeStudentName', 'Assign', '=FindFeeStudent.Name')], 'FindFeeStudent')
+    f.formula('forT_ListFeesLine', 'String', '"<li>" & {!varT_FeeStudentName} & ": " & {!ListFees.Description} & " (" & {!ListFees.Name} & "), $" & '
+              'TEXT({!ListFees.TotalFeeAmount} - BLANKVALUE({!ListFees.AmountPaid__c}, 0)) & "</li>"', 'One line of unpaid student fees.')
+    f.assign('AddListFeesLine', 'Add Unpaid Fee Line', [('varT_FeesHtml', 'Add', '=forT_ListFeesLine')], 'ListFees')
     links = ''.join(f'<li><a target="_self" href="/LPI/s/{u}">{e(t)}</a></li>' for u, t in FORM_LINKS)
     f.screen('School', 'My School', [display('MS_Body',
              '<h2>{!GetSchool.Name}</h2><p><b>Licenses</b></p><ul>{!varT_LicensesHtml}</ul>'
              '<p><b>Student applications</b> (newest first)</p><ul>{!varT_StudentsHtml}</ul>'
+             '<p><b>Unpaid student fees</b> (the school pays them at the end of the form it files)</p><ul>{!varT_FeesHtml}</ul>'
              '<p><b>Last instructor roster:</b> {!GetSchool.LastInstructorRosterQuarter__c}</p>'),
              # The forms list is its own display text: a translated display text must stay under 1,000 characters.
              display('MS_Forms', f'<p><b>School forms</b></p><ul>{links}</ul>')], None, back=True, pause=False, next_label='Done')
@@ -1265,7 +1283,7 @@ if __name__ == '__main__':
     page('transferHours', 'Transfer Hours', 'transfer-hours',
          'Report hours a student brings from a school in another state.', 'ScreenFlowTrainingCourseParticipantTransferHours')
     page('relinquishHours', 'Relinquish Hours', 'relinquish-hours',
-         'File a student\'s notarized letter giving up hours earned at your school.', 'ScreenFlowTrainingCourseParticipantRelinquishHours')
+         'File a student\'s letter giving up hours earned at your school.', 'ScreenFlowTrainingCourseParticipantRelinquishHours')
     page('noticeOfTermination', 'Notice of Termination', 'notice-of-termination',
          'Tell the Board a student or instructor in training has stopped attending.', 'ScreenFlowTrainingCourseParticipantTermination')
     page('activityHours', 'Field Trips, Workshops, Shows and Community Service', 'activity-hours',

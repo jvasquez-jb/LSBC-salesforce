@@ -103,10 +103,8 @@ system context with sharing and only for the desks whose blocks grant them. Fiel
 and the staff Home page (19) were built by the demo-feedback session. Also built (`f7749da`): the refund verifier must differ from the requester (`Payment__c.RefundRequestedByUser__c`, rule `RefundVerifiedByNotRequestedBy`); confidential complainants show only to holders of `ViewConfidentialComplainant` (permission set `ConfidentialComplainantAccess`: Executive Director, Compliance Officer, Program Manager, admins), through field sections on the Public Complaint page (`SECTION_RULES` in `pagegen.py`). Administrators get every gated staff flow through `PublicSectorAccessAdminPSL`. A Public Sector-licensed set can't hold custom permissions either, and it silently drops Payment, Payment
 Allocation, Certification Number Counter, Fee Product, Record Alert and Document Checklist Item (deploy succeeds,
 permissions missing): the generator puts those in an unlicensed `<Block>Extra` set in the same groups (`NON_PSL`).
-A set's licence can't be removed once created. Tim Owens' user (System Administrator) is a desk test user while he
-is away: profile LSBC Standard User, role FrontDesk, group FrontDesk, Public Sector Access licence; his
-`LSBCDataMigration` assignment was removed. Restore: System Administrator profile, role SystemAdministrator,
-`LSBCDataMigration`, remove the FrontDesk group and the three licences (Public Sector Access, Document Checklist, Industry Service Excellence). Check access with `UserRecordAccess` and the
+A set's licence can't be removed once created. Tim Owens' user is deactivated (2 Dec 2026): its Salesforce licence went to the LSBC Automation user, so
+`desk_access.py` needs another test user (it was his, as a FrontDesk desk user). Check access with `UserRecordAccess` and the
 group's `ObjectPermissions` (via `PermissionSetAssignment.PermissionSetId`). A checklist item takes its access
 from its parent application, so the accommodation documentation item is hidden in the screens instead: its page's
 details and Files show only with `ViewAccommodationDocuments`, and validation rule `StatusEditOnlyWithAccommodationAccess` stops
@@ -232,10 +230,9 @@ Still open:
   first record (same save: same `LastModifiedDate`; schedules: same window), sorted by Id, and only
   that record's run syncs. Flow can't filter `Id` with "less than". The sync subflow also ends
   duplicate open holds, keeping the oldest.
-- The org time zone is America/Los_Angeles (Pacific), not Louisiana's Central. A scheduled flow's
-  start time is read in org time: the stop code schedules run 00:30–01:00 Pacific (02:30–03:00
-  Louisiana), so `TODAY()` is the same date in both zones. Whether to switch the org to
-  America/Chicago is Jonathan's call: it changes what "today" means everywhere.
+- The org time zone is America/Chicago (Central), Louisiana's own (agreed 2 Dec 2026; production does the same, cutover
+  checklist). A scheduled flow's start time is read in org time: the schedules run 00:30–01:30 Central, so `TODAY()` is the
+  Louisiana date. Users' own time zones are Central too.
 - UAT test data (from the 16–17 Nov 2026 end-to-end run): brand-new records created on screen, named
   `UAT <Area> <Role>` (UAT Stop …, UAT Fees …, UAT Staff …, UAT Signup …, UAT Portal …, UAT Rules …, UAT Page …,
   UAT Completion Student, UATTest New/Second Applicant). The UAT doc's "Test records" and "Set up your test records"
@@ -495,3 +492,23 @@ Still open:
   not our pages or menus.
 - Staff app LSBC Licensing: image is content asset `LSBCSeal2026` (a deploy can't add a version to an existing
   asset, so new images get a new asset), header colour `#091580`.
+- LSBC Automation (`lsbc.automation@lsbcpartial.sandbox`, 2 Dec 2026): a system user on a full Salesforce licence, role
+  SystemAdministrator, the admin group's permission sets (all but CRM Analytics, whose Data Pipelines licence is used up) and
+  Action Plans. It is the site's guest record default owner (`siteGuestRecordDefaultOwner` in `sites/LSBC_LPI.site-meta.xml`,
+  sandbox username: change it for production) and should be the Default Workflow User (Setup > Process Automation Settings; no
+  metadata type). Nobody logs in as it. An integration licence can't hold these licences or own Public Sector records.
+- Decisions of 2 Dec 2026 (stories in `docs/stories/2026-12-02-decisions.md`, cutover steps in `docs/cutover/`):
+  complaints start confidential (`Case.IsComplainantConfidential__c`; untick only when Closed / Resolved); File a Complaint has
+  Google reCAPTCHA (`guestCaptcha` LWC, `GuestCaptcha` page, `GuestCaptchaVerification` Apex, protected `ReCaptchaSetting__mdt`
+  record Default kept **blank in the repo**: the sandbox has Google's test keys deployed from a scratch copy, the real keys come
+  from LSBC/OTS; never commit keys); refusal emails from Decide use the Lightning templates `ApplicationRefusalIndividual` /
+  `Business` (public unfiled folder; Lightning templates can't go in the classic `LSBCPortalEmails` folder) and sender label
+  `NoReplyEmailAddress`; Reverse Allocation (`reverseallocation.py`, Finance only via matrix block `AllocationReversal`) and
+  repeat refunds (`PreviousRefundsAmount__c`); Record Payment on a school lists its students' fees and can leave an application
+  unpaid with an outstanding-documents task; portal My Holds (`portalholds.py`, labels `PortalHoldHowToClear<Category>`) and
+  My Payments (`portalpayments.py`, Fees page); new hours entries need a student registration
+  (`RecordTriggerTrainingCourseParticipantBeforeSave`, skipped with custom permission `SkipHoursRegistrationCheck`);
+  sign-up path on `Contact.PortalSignUpPath__c`; own addresses read only on applications (`SubflowApplicantDetails`).
+  `FelonyConviction__c` and `LicenseObtainedByFraud__c` are out of the repo; deleting them from the org
+  (`manifest/destructiveChangesPost-2026-12-02.xml`) waits for two paused reciprocity drafts. Deleting old flow versions
+  through the Tooling API needs curl with the access token (`sf api request rest --method DELETE` fails).

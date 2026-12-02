@@ -153,6 +153,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .js-dynamic-collection button svg, .js-dynamic-collection .slds-button__icon { fill: var(--lsbc-ink) !important; }
 
 /* Need more help: two columns under a rubric */
+.lsbc-table { width: 100%; border-collapse: collapse; margin: 0 0 1.5rem; font: 400 0.9375rem/1.5 var(--lsbc-sans); }
+.lsbc-table th, .lsbc-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--lsbc-rule); vertical-align: top; }
+.lsbc-table th { font-weight: 600; color: var(--lsbc-ink); }
+.lsbc-mission { max-width: 46rem; margin: 0 auto 96px; text-align: center; }
+.lsbc-mission p { margin: 0 0 24px; font: 400 1.125rem/1.7 var(--lsbc-sans); color: var(--lsbc-ink); }
+.lsbc-mission ul { margin: 0; padding: 0; list-style: none; text-align: left; }
+.lsbc-mission li { margin: 0; padding: 16px 0; border-top: 1px solid var(--lsbc-rule); font: 400 1rem/1.6 var(--lsbc-sans); color: var(--lsbc-ink); }
 .lsbc-help { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 0 0 96px; }
 .lsbc-help__item { text-align: center; padding: 8px 24px; }
 .lsbc-help__item + .lsbc-help__item { border-left: 1px solid var(--lsbc-rule); }
@@ -163,7 +170,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* ---------- Footer: black, white logo, uppercase link columns (Vogue) ---------- */
 .lsbc-footer { background: #000000; color: #FFFFFF; padding: 72px 0 40px; font-family: var(--lsbc-sans); }
-.lsbc-footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; }
+.lsbc-footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; }
 .lsbc-footer__wordmark { width: 230px; display: block; margin: 0 0 20px; }
 .lsbc-footer__about { margin: 0 0 28px; max-width: 30rem; font: 400 1rem/1.6 var(--lsbc-sans); color: #E6E6E6; }
 .lsbc-footer__seal { width: 72px; height: 72px; display: block; }
@@ -247,6 +254,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .lsbc-promo { flex-direction: column; text-align: center; gap: 16px; margin-bottom: 48px; }
   .lsbc-stories { grid-template-columns: 1fr; gap: 32px; margin-bottom: 56px; }
   .lsbc-help { grid-template-columns: 1fr; gap: 32px; margin-bottom: 64px; }
+  .lsbc-mission { margin-bottom: 64px; }
   .lsbc-help__item + .lsbc-help__item { border-left: 0; border-top: 1px solid var(--lsbc-rule); padding-top: 32px; }
   .lsbc-footer { padding: 48px 0 32px; }
   .lsbc-footer__grid { grid-template-columns: 1fr 1fr; gap: 36px 24px; }

@@ -65,7 +65,11 @@
         <name>PortalApplicationsSubmittedHeader</name>
     </customLabels>
     <customLabels>
-        <label>Tôi xác nhận, với tư cách là chủ trường hoặc nhân viên được trường ủy quyền, phần Xác nhận học phí theo hợp đồng đã chọn ở trên cho học viên này, và bản gốc có công chứng được tải lên cùng mẫu đơn này.</label>
+        <label>Hãy đánh dấu ô “Tôi không phải là người máy” trước khi xác nhận.</label>
+        <name>PortalCaptchaRequired</name>
+    </customLabels>
+    <customLabels>
+        <label>Tôi xác nhận, với tư cách là chủ trường hoặc nhân viên được trường ủy quyền, phần Xác nhận học phí theo hợp đồng đã chọn ở trên cho học viên này.</label>
         <name>PortalContractualFeesAttestation</name>
     </customLabels>
     <customLabels>
@@ -99,6 +103,122 @@
     <customLabels>
         <label>Đã thanh toán một phần, còn {0} phải trả</label>
         <name>PortalFeesPartlyPaid</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy gọi Hội đồng theo số 225-756-3404, từ Thứ Hai đến Thứ Sáu, 8:00 sáng đến 4:00 chiều giờ miền Trung, để biết cách gỡ lệnh giữ này.</label>
+        <name>PortalHoldHowToClearDefault</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy đến văn phòng Hội đồng tại 11622 Sunbelt Court, Baton Rouge, mang theo giấy tờ tùy thân có ảnh và các giấy tờ gốc để nhân viên kiểm tra trực tiếp.</label>
+        <name>PortalHoldHowToClearInPersonVerificationRequired</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy gửi bằng chứng về tên mới của quý vị, chẳng hạn giấy đăng ký kết hôn, phán quyết ly hôn hoặc lệnh của tòa án. Lệnh giữ kết thúc khi nhân viên chấp nhận bằng chứng.</label>
+        <name>PortalHoldHowToClearNameChangeProofPending</name>
+    </customLabels>
+    <customLabels>
+        <label>Ngân hàng của quý vị đã trả lại một khoản thanh toán cho Hội đồng. Hãy gọi Hội đồng để thanh toán lại; lệnh giữ kết thúc khi khoản này được thanh toán.</label>
+        <name>PortalHoldHowToClearStopCode01</name>
+    </customLabels>
+    <customLabels>
+        <label>Hội đồng đã nhận được thông báo vỡ nợ khoản vay sinh viên. Hãy liên hệ với bên cho vay hoặc cơ quan đã gửi thông báo; lệnh giữ kết thúc khi Hội đồng nhận được văn bản giải tỏa của họ.</label>
+        <name>PortalHoldHowToClearStopCode02</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy gửi cho Hội đồng một bảo lãnh (surety bond) còn hiệu lực cho trường.</label>
+        <name>PortalHoldHowToClearStopCode03</name>
+    </customLabels>
+    <customLabels>
+        <label>Trường phải báo cáo số giờ còn lại. Lệnh giữ kết thúc khi số giờ đạt mức tối thiểu của chương trình.</label>
+        <name>PortalHoldHowToClearStopCode04</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy gia hạn giấy phép thẩm mỹ của quý vị.</label>
+        <name>PortalHoldHowToClearStopCode05</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy gia hạn hoặc lấy giấy phép thợ thẩm mỹ, chuyên viên chăm sóc da hoặc thợ làm móng còn hiệu lực.</label>
+        <name>PortalHoldHowToClearStopCode06</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy gia hạn giấy phép thẩm mỹ của quý vị.</label>
+        <name>PortalHoldHowToClearStopCode07</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy thi đậu kỳ thi bắt buộc. Hãy hỏi trường hoặc Hội đồng cách đăng ký thi lại.</label>
+        <name>PortalHoldHowToClearStopCode08</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy gia hạn hoặc lấy giấy phép chuyên viên chăm sóc da còn hiệu lực.</label>
+        <name>PortalHoldHowToClearStopCode09</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy gửi cho Hội đồng báo cáo kiểm tra còn thiếu.</label>
+        <name>PortalHoldHowToClearStopCode10</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy gọi Hội đồng để hoàn tất một giao dịch chưa thể hoàn thành.</label>
+        <name>PortalHoldHowToClearStopCode11</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy giải quyết vi phạm đã ghi nhận đối với quý vị, kể cả mọi khoản phí còn nợ. Hãy gọi Hội đồng để biết chi tiết.</label>
+        <name>PortalHoldHowToClearStopCode12</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy gửi cho Hội đồng bằng chứng về học vấn của quý vị, chẳng hạn bảng điểm hoặc văn bằng.</label>
+        <name>PortalHoldHowToClearStopCode13</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy dự thi và đậu kỳ thi khôi phục.</label>
+        <name>PortalHoldHowToClearStopCode15</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy bảo đảm có một quản lý có giấy phép làm việc tại tiệm và cho Hội đồng biết người đó là ai.</label>
+        <name>PortalHoldHowToClearStopCode16</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy dự kỳ thi bắt buộc.</label>
+        <name>PortalHoldHowToClearStopCode17</name>
+    </customLabels>
+    <customLabels>
+        <label>Thư gửi cho quý vị đã bị trả lại. Hãy cập nhật địa chỉ gửi thư bằng mục Đổi địa chỉ của tôi, kèm bằng chứng về địa chỉ mới.</label>
+        <name>PortalHoldHowToClearStopCode18</name>
+    </customLabels>
+    <customLabels>
+        <label>Trường của quý vị phải gửi cho Hội đồng giấy tờ chấm dứt học của quý vị.</label>
+        <name>PortalHoldHowToClearStopCode19</name>
+    </customLabels>
+    <customLabels>
+        <label>Không có giờ học nào được báo cáo trong 180 ngày. Trường của quý vị phải đăng ký lại cho quý vị và báo cáo số giờ học.</label>
+        <name>PortalHoldHowToClearStopCode20</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy thanh toán khoản phí quá hạn hiển thị trên trang Phí của quý vị.</label>
+        <name>PortalHoldHowToClearStopCode21</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy gửi cho Hội đồng bản sao thẻ An sinh Xã hội của quý vị.</label>
+        <name>PortalHoldHowToClearStopCode22</name>
+    </customLabels>
+    <customLabels>
+        <label>Hội đồng đã nhận được thông báo chưa trả tiền cấp dưỡng con. Hãy liên hệ với cơ quan đã gửi thông báo; lệnh giữ kết thúc khi Hội đồng nhận được văn bản giải tỏa của họ.</label>
+        <name>PortalHoldHowToClearStopCode27</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy thanh toán khoản phí do Hội đồng yêu cầu. Hãy gọi Hội đồng để biết số tiền.</label>
+        <name>PortalHoldHowToClearStopCode28</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy dự thi và đậu kỳ thi khôi phục.</label>
+        <name>PortalHoldHowToClearStopCode31</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy thanh toán khoản phí trễ hạn tính trên khoản thanh toán bị trả lại của quý vị.</label>
+        <name>PortalHoldHowToClearStopCode32</name>
+    </customLabels>
+    <customLabels>
+        <label>Lệnh giữ do Hội đồng đặt</label>
+        <name>PortalHoldNameWithheld</name>
     </customLabels>
     <customLabels>
         <label>Tôi xác nhận rằng danh sách này liệt kê các giảng viên giảng dạy tại trường trong quý được nêu.</label>
@@ -181,7 +301,7 @@
         <name>PortalRegistrationFailed</name>
     </customLabels>
     <customLabels>
-        <label>Tôi xác nhận, với tư cách là đại diện của trường, rằng học viên đã ký thư có công chứng được tải lên cùng mẫu đơn này, từ bỏ số giờ đã nêu.</label>
+        <label>Tôi xác nhận, với tư cách là đại diện của trường, rằng học viên đã ký thư từ bỏ số giờ đã nêu và thư có chữ ký được lưu tại trường.</label>
         <name>PortalRelinquishHoursAttestation</name>
     </customLabels>
     <customLabels>
@@ -648,7 +768,7 @@
             </screens>
             <screens>
                 <fields>
-                    <fieldText>&lt;h2&gt;{!GetSchool.Name}&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Giấy phép&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;{!varT_LicensesHtml}&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Đơn của học viên&lt;/b&gt; (mới nhất trước)&lt;/p&gt;&lt;ul&gt;{!varT_StudentsHtml}&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Danh sách giảng viên gần nhất:&lt;/b&gt; {!GetSchool.LastInstructorRosterQuarter__c}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;{!GetSchool.Name}&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Giấy phép&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;{!varT_LicensesHtml}&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Đơn của học viên&lt;/b&gt; (mới nhất trước)&lt;/p&gt;&lt;ul&gt;{!varT_StudentsHtml}&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Phí chưa thanh toán của học viên&lt;/b&gt; (trường thanh toán các khoản này ở cuối mẫu đơn trường nộp)&lt;/p&gt;&lt;ul&gt;{!varT_FeesHtml}&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Danh sách giảng viên gần nhất:&lt;/b&gt; {!GetSchool.LastInstructorRosterQuarter__c}&lt;/p&gt;</fieldText>
                     <name>MS_Body</name>
                 </fields>
                 <fields>
@@ -660,6 +780,18 @@
             </screens>
         </flows>
         <fullName>ScreenFlowAccountMySchool</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Lệnh giữ đối với giấy phép của quý vị&lt;/h2&gt;&lt;p&gt;Lệnh giữ khiến giấy phép không được in và gửi qua bưu điện. Giấy phép vẫn có hiệu lực trong thời gian lệnh giữ còn mở. Hãy làm theo hướng dẫn của từng lệnh giữ bên dưới; Hội đồng sẽ kết thúc lệnh giữ khi vấn đề được giải quyết.&lt;/p&gt;&lt;ul&gt;{!varT_Rows}&lt;/ul&gt;</fieldText>
+                    <name>MH_Holds</name>
+                </fields>
+                <name>ShowHolds</name>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowAccountPortalHolds</fullName>
     </flowDefinitions>
     <flowDefinitions>
         <flows>
@@ -1210,7 +1342,7 @@
                     <name>SC_Checklist</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;p&gt;6. Nộp bản sao hợp đồng thuê nếu tài sản/tòa nhà sẽ được thuê.&lt;/p&gt;&lt;p&gt;7. Nộp báo cáo của thanh tra an toàn phòng cháy địa phương xác nhận đã đáp ứng các yêu cầu về an toàn phòng cháy.&lt;/p&gt;&lt;p&gt;8. Nộp bản cam kết có công chứng của từng giáo viên đã đăng ký sẽ được tuyển dụng.&lt;/p&gt;&lt;p&gt;9. Nộp bản sao chương trình giảng dạy dự kiến, lịch học hằng ngày của khóa học, và bản sao đúng với bản chính của hợp đồng ghi danh học viên dự kiến để Hội đồng chấp thuận.&lt;/p&gt;&lt;p&gt;10. Nộp Bảo lãnh (Surety Bond) trị giá $30,000 cho Tiểu bang Louisiana hưởng.&lt;/p&gt;&lt;p&gt;11. Nộp lệ phí kiểm tra cuối cùng $300.00.&lt;/p&gt;&lt;p&gt;12. Nộp lệ phí nộp đơn mở trường mới $340.00.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;6. Nộp bản sao hợp đồng thuê nếu tài sản/tòa nhà sẽ được thuê.&lt;/p&gt;&lt;p&gt;7. Nộp báo cáo của thanh tra an toàn phòng cháy địa phương xác nhận đã đáp ứng các yêu cầu về an toàn phòng cháy.&lt;/p&gt;&lt;p&gt;8. Nộp bản cam kết có chữ ký của từng giáo viên đã đăng ký sẽ được tuyển dụng (không cần công chứng).&lt;/p&gt;&lt;p&gt;9. Nộp bản sao chương trình giảng dạy dự kiến, lịch học hằng ngày của khóa học, và bản sao đúng với bản chính của hợp đồng ghi danh học viên dự kiến để Hội đồng chấp thuận.&lt;/p&gt;&lt;p&gt;10. Nộp Bảo lãnh (Surety Bond) trị giá $30,000 cho Tiểu bang Louisiana hưởng.&lt;/p&gt;&lt;p&gt;11. Nộp lệ phí kiểm tra cuối cùng $300.00.&lt;/p&gt;&lt;p&gt;12. Nộp lệ phí nộp đơn mở trường mới $340.00.&lt;/p&gt;</fieldText>
                     <name>SC_ChecklistPart2</name>
                 </fields>
                 <fields>
@@ -1686,6 +1818,14 @@
                 <name>choice_ComplaintTypeUnprofessionalConduct</name>
             </choices>
             <screens>
+                <backButtonLabel>Quay lại</backButtonLabel>
+                <fields>
+                    <fieldText>&lt;p&gt;Chúng tôi không thể xác nhận rằng khiếu nại này do một người gửi, nên khiếu nại chưa được gửi. Hãy quay lại, đánh dấu lại ô “Tôi không phải là người máy” và xác nhận.&lt;/p&gt;</fieldText>
+                    <name>CNV_Message</name>
+                </fields>
+                <name>CaptchaNotVerified</name>
+            </screens>
+            <screens>
                 <fields>
                     <fieldText>Tôi xác nhận rằng mọi thông tin tôi đã cung cấp là đúng sự thật và chính xác.</fieldText>
                     <name>C_Certify</name>
@@ -1962,7 +2102,7 @@
             </choices>
             <screens>
                 <fields>
-                    <fieldText>&lt;p&gt;&lt;b&gt;XÁC NHẬN HỌC PHÍ THEO HỢP ĐỒNG&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Phần I hoặc II phải do chủ trường hoặc nhân viên được trường ủy quyền điền. Chữ ký chính thức phải được công chứng: quý vị tải lên mẫu đơn đã công chứng ở màn hình sau.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;b&gt;XÁC NHẬN HỌC PHÍ THEO HỢP ĐỒNG&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Chủ trường hoặc nhân viên được trường ủy quyền phải hoàn tất Phần I hoặc Phần II. Xác nhận của quý vị ở cuối mẫu đơn này thay cho chữ ký có công chứng.&lt;/p&gt;</fieldText>
                     <name>CS_Intro</name>
                 </fields>
                 <fields>
@@ -2028,7 +2168,7 @@
                     <name>SUB_BackToMyApplications</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;h2&gt;Giấy xác nhận đã được nộp&lt;/h2&gt;&lt;p&gt;Hội đồng đã ghi nhận tình trạng học phí theo hợp đồng của {!forT_StudentName} và sẽ xem xét mẫu đơn đã công chứng.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Bản xác nhận đã được nộp&lt;/h2&gt;&lt;p&gt;Hội đồng đã ghi nhận tình trạng học phí theo hợp đồng của {!forT_StudentName}.&lt;/p&gt;</fieldText>
                     <name>SUB_Message</name>
                 </fields>
                 <name>Submitted</name>
@@ -2492,11 +2632,6 @@
                 <fields>
                     <fieldText>Giải trình (nếu quý vị trả lời CÓ)</fieldText>
                     <name>QM_Explanation</name>
-                </fields>
-                <fields>
-                    <fieldText>Quý vị đã từng lấy hoặc cố gắng lấy giấy chứng nhận đăng ký (giấy phép) bằng cách gian lận chưa?</fieldText>
-                    <helpText>Nếu câu trả lời là CÓ, quý vị hãy đính kèm giải trình và hồ sơ cho thấy quý vị đã hoàn thành các nghĩa vụ theo lệnh của tòa án.</helpText>
-                    <name>QM_Fraud</name>
                 </fields>
                 <fields>
                     <fieldText>Quý vị có từng bị đình chỉ, thu hồi hoặc từ chối giấy phép, chứng nhận hoặc đăng ký tại bất kỳ tiểu bang nào không?</fieldText>
@@ -3339,6 +3474,18 @@
     </flowDefinitions>
     <flowDefinitions>
         <flows>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Các khoản thanh toán đã nhận&lt;/h2&gt;&lt;p&gt;Các khoản thanh toán Hội đồng đã ghi nhận cho quý vị và doanh nghiệp của quý vị, khoản mới nhất ở cuối. Số tiền chưa áp dụng vào khoản phí nào được giữ làm tín dụng cho đến khi Hội đồng áp dụng hoặc hoàn trả.&lt;/p&gt;&lt;table class="lsbc-table"&gt;&lt;tr&gt;&lt;th&gt;Ngày nhận&lt;/th&gt;&lt;th&gt;Người trả&lt;/th&gt;&lt;th&gt;Số tiền&lt;/th&gt;&lt;th&gt;Phương thức&lt;/th&gt;&lt;th&gt;Đã áp dụng vào phí&lt;/th&gt;&lt;th&gt;Tín dụng&lt;/th&gt;&lt;th&gt;Trạng thái&lt;/th&gt;&lt;/tr&gt;{!varT_Rows}&lt;/table&gt;</fieldText>
+                    <name>MP_Payments</name>
+                </fields>
+                <name>ShowPayments</name>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowPaymentPortalList</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
             <choices>
                 <choiceText>Phục vụ cộng đồng (CS)</choiceText>
                 <name>choice_CommunityService</name>
@@ -3471,7 +3618,7 @@
         <flows>
             <screens>
                 <fields>
-                    <fieldText>&lt;p&gt;&lt;b&gt;THƯ CÓ CÔNG CHỨNG XIN TỪ BỎ GIỜ HỌC&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Thư đã ký và công chứng của học viên được tải lên ở màn hình sau.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;b&gt;THƯ TỪ BỎ GIỜ HỌC&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Học viên ký thư bằng giấy và trường lưu giữ thư này. Quý vị xác nhận rằng học viên đã ký ở cuối mẫu đơn này; thư không cần công chứng.&lt;/p&gt;</fieldText>
                     <name>CS_Intro</name>
                 </fields>
                 <fields>
@@ -3557,7 +3704,7 @@
                     <name>SUB_BackToMyApplications</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;h2&gt;Thư đã được nộp&lt;/h2&gt;&lt;p&gt;Hội đồng sẽ trừ {!H_Hours} giờ khỏi hồ sơ của {!forT_StudentName} sau khi kiểm tra thư có công chứng.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Thư đã được nộp&lt;/h2&gt;&lt;p&gt;Hội đồng đã trừ {!H_Hours} giờ khỏi hồ sơ của {!forT_StudentName}.&lt;/p&gt;</fieldText>
                     <name>SUB_Message</name>
                 </fields>
                 <name>Submitted</name>
@@ -3921,14 +4068,6 @@
                 <choiceText>Nam</choiceText>
                 <name>choice_GenderMale</name>
             </choices>
-            <choices>
-                <choiceText>Phi nhị giới</choiceText>
-                <name>choice_GenderNonbinary</name>
-            </choices>
-            <choices>
-                <choiceText>Không có trong danh sách</choiceText>
-                <name>choice_GenderNotListed</name>
-            </choices>
             <screens>
                 <fields>
                     <inputParameters>
@@ -3938,6 +4077,10 @@
                         </value>
                     </inputParameters>
                     <name>AD_Address</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Địa chỉ gửi thư hiện tại&lt;/b&gt;&lt;br/&gt;{!GetApplicantAccount.PersonMailingStreet}&lt;br/&gt;{!GetApplicantAccount.PersonMailingCity}, {!GetApplicantAccount.PersonMailingState} {!GetApplicantAccount.PersonMailingPostalCode}&lt;br/&gt;{!GetApplicantAccount.PersonMailingCountry}&lt;/p&gt;&lt;p&gt;Không thể thay đổi địa chỉ của quý vị trong đơn. Để thay đổi, hãy gửi yêu cầu đổi địa chỉ bằng mục &lt;a href="/LPI/s/change-address" target="_self"&gt;Đổi địa chỉ của tôi&lt;/a&gt;. Hội đồng sẽ cập nhật hồ sơ của quý vị sau khi nhân viên kiểm tra bằng chứng về địa chỉ.&lt;/p&gt;</fieldText>
+                    <name>AD_AddressOnFile</name>
                 </fields>
                 <fields>
                     <fieldText>Địa chỉ email cá nhân của người nộp đơn</fieldText>
@@ -4081,6 +4224,30 @@
     </flowDefinitions>
     <flowDefinitions>
         <flows>
+            <choices>
+                <choiceText>Chuyên viên thẩm mỹ</choiceText>
+                <name>choice_LicenseTypeCosmetologist</name>
+            </choices>
+            <choices>
+                <choiceText>Giảng viên thẩm mỹ</choiceText>
+                <name>choice_LicenseTypeCosmetologyInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Chuyên viên chăm sóc da</choiceText>
+                <name>choice_LicenseTypeEsthetician</name>
+            </choices>
+            <choices>
+                <choiceText>Giảng viên chăm sóc da</choiceText>
+                <name>choice_LicenseTypeEstheticianInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Thợ làm móng</choiceText>
+                <name>choice_LicenseTypeManicurist</name>
+            </choices>
+            <choices>
+                <choiceText>Giảng viên làm móng</choiceText>
+                <name>choice_LicenseTypeManicuristInstructor</name>
+            </choices>
             <choices>
                 <choiceText>Không</choiceText>
                 <name>choice_No</name>

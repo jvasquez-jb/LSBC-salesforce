@@ -194,16 +194,20 @@ with expired licences because nothing checks — see `BR-02`, code 6.
 `DM-04` `[SETTLED]` **DOE status is a rules input, not a label.** Values: Seeking approval,
 Not seeking approval, Rogue. A student from a rogue school cannot be registered at all.
 
-`DM-05` `[PROPOSED]` **Maiden name is stored** and used as a secondary match key at portal
+`DM-05` `[SETTLED]` **Maiden name is stored** and used as a secondary match key at portal
 registration. A licensee who married since their last renewal is the classic duplicate case.
 
-`DM-06` `[PROPOSED]` **Legacy certification number is stored** as a second match key for any
+`DM-06` `[SETTLED]` **Legacy certification number is stored** as a second match key for any
 later migration. CLOSE carries `Old Certification#` predating current numbering.
 
-`DM-07` `[OPEN]` CLOSE stores **race and sex** on the applicant record. Confirm whether race
+**Decided 2 Dec 2026 (Erin and William).** Both stay match keys, as built (`DM-05`, `DM-06`).
+
+`DM-07` `[SETTLED]` CLOSE stores **race and sex** on the applicant record. Confirm whether race
 is still collected and what for. If it migrates it needs field-level restriction from day one.
 Shield is in Phase 1 (`SEC-03`) but is not provisioned until January 15 (`SEC-03a`), and a picklist
 cannot be encrypted, so field access is its main protection either way. See `OPEN-13`.
+
+**Decided 2 Dec 2026 (Erin and William).** Race is not collected or migrated: it is in no field, portal form, page layout or migration mapping. Applicants choose Male or Female on the portal forms (optional, as on the printed forms; `PT-20`). Jonathan clarified the same day that sex is not loaded from CLOSE and the Gender field (`PersonGenderIdentity`) is not restricted by desk; a client question confirms this with Erin, as the agreed answer had been "migrate sex, visible only to licensing staff".
 
 ### 1.2 Applications and licensure
 
@@ -348,6 +352,8 @@ Applied Previously, Applied and Amt Left, with line items of Code, Description, 
 Amount. A receipt is not tied to one fee: money sits unapplied and is allocated across several
 fees and several licence years.
 
+**Not decided on 2 Dec 2026:** the 13,212 unpaid CLOSE charges ($487,682) go to the Board meeting. Nothing is written off and no due dates are added (`OPEN-56`).
+
 Evidence from three independent desks:
 
 - A school sends one cheque for twenty students; one bad application should not reject the batch.
@@ -397,6 +403,11 @@ hold at day 16.
 `Payment__c` therefore carries a refund status — requested, verified, refunded — and a cheque
 number, rather than a second record. `PaymentAllocation__c` is unchanged: a refund allocates
 against the fee item it reverses, in the licence year it was originally applied to.
+
+**Decided 2 Dec 2026 (Erin and William).** Two additions (`OPEN-43` closed):
+
+- **Reverse Allocation** (Screen Flow: Payment Allocation Reverse, Finance only through permission set `AllocationReversal`): on a payment allocation, Finance enters a required reason and the flow writes a negative allocation for the same amount, fee item, payment and licence year, linked to the original (`ReversalReason__c`, `ReversedAllocation__c`; rule `ReversalReasonRequiredReversedAllocation`). The fee re-totals (Amount Paid, Status) and the money returns to the payment's unapplied amount; staff then run Refund as usual. An allocation is reversed at most once, and a reversal or refund can't be reversed.
+- **Repeat refunds:** once a refund is Refunded and unapplied money remains, Refund offers another. The finished refund is added to `Payment__c.PreviousRefundsAmount__c` (field history keeps each check number and date) and the refund fields take the new request. Unapplied Amount and `RefundAmountMaxUnappliedAmount` subtract earlier refunds; the payment shows Refunded once all of it is refunded.
 
 The accounting entry is a fourth step, performed in QuickBooks, and sits outside this platform.
 
@@ -586,6 +597,8 @@ ability for staff to set and clear a hold — not automation.
 values. With code 32, CLOSE has thirty-two codes; without these three the alert list is twenty-nine,
 which is what is built (ahead of confirmation).
 
+**Not decided on 2 Dec 2026.** Codes 23, 25 and 26 stay as licence statuses, as built, and are not extended.
+
 `BR-05` `[SETTLED]` **Stop-code inputs are extensible to an inspection-violation source** so a
 later phase needs no redesign.
 
@@ -602,6 +615,8 @@ Each licence type has its own renewal and late fee code: `AC` and `AH` for a cos
 `DF` booth renter, `DI` and `DL` salon, `EH` and `EI` manager, `FD` school renewal. `FH` is the school
 late fee, charged as failure to timely renew. `PO` is not a renewal fee: it is the violation fine for a
 school (`PP` operator, `PN` shop, `PS` instructor). `PB` overpayment, `BY` miscellaneous, `PE` list.
+
+**Decided 2 Dec 2026 (Erin and William).** **Changing a fee:** the Executive Director or Program Manager sends the new amount and its start date to the admin, who adds a new `FeeSchedule` decision matrix version (never an edit to the active one, `OPEN-52`) and updates the Fee Product together. No build; the admin guide carries the steps.
 
 | Rule | Code | Behaviour |
 |---|---|---|
@@ -686,9 +701,11 @@ avoided because names change and are mistyped. The platform load follows the sam
 hours before the registration is entered. This is the root cause of the name and identifier
 mismatches handled by the problem desk each month.
 
-`BR-11b` `[PROPOSED]` **Schools register students immediately on enrolment, before hours accrue.**
+`BR-11b` `[SETTLED]` **Schools register students immediately on enrolment, before hours accrue.**
 Aligned in session. If the platform enforces this it is a process change for schools, not only a
 validation rule, and should be presented as such.
+
+**Decided 2 Dec 2026 (Erin and William).** Enforced: Record-Trigger: Training Course Participant Before Save refuses a new hours entry for a student with no Student Registration application other than Denied or Canceled. Continuing education attendance is not checked, and the CLOSE migration skips the check (custom permission `SkipHoursRegistrationCheck` in `LSBCDataMigration`). The school forms already start from the school's registered students. Schools are told before the school portal opens (cutover checklist; `OPEN-24` closed).
 
 `BR-12` `[SETTLED]` **A copy of the social security card is mandatory** and tracked as a Yes/No
 field. EIN and TIN are refused. A foreign student must obtain a physical card before registering,
@@ -784,6 +801,8 @@ licensed manager.** An owner present less than 80 per cent of the time must have
 Enforcement is on the honour system today. Stop code 16 is the platform equivalent.
 
 `BR-23` `[SETTLED]` **Reciprocity paths** — four under one record type:
+
+**Decided 2 Dec 2026 (Erin and William).** No reciprocity form asks the felony or fraud questions. The military form's fraud question is removed (it kept the prior licence action question and the explanation box); `FelonyConviction__c` and `LicenseObtainedByFraud__c` are out of the build. No rule, report or checklist item used them. Deleting them from LSBC-Partial waits for two saved reciprocity drafts to be discarded.
 
 | Path | Requirements |
 |---|---|
@@ -908,6 +927,12 @@ turning on according to the roles they hold.
 | School Administrator | Student registration, rosters, hours reporting, school forms, the school's own licence |
 | Business Owner / Manager | The establishment's licence, renewals and violations |
 
+**Decided 2 Dec 2026 (Erin and William).** Licensees see their holds and their fees on the portal:
+
+- **Holds** (My Holds, on My Applications and Licenses): each open hold on the signed-in person and on businesses they are Owner, Manager or School Administrator of, with who it is on and what to do to clear it (one custom label per stop code category, `PortalHoldHowToClear...`, translated). Never staff notes. Portal users get no Record Alert access: the flow runs in system context and reads only the category, holder and date. Legal and investigative holds (codes 14, 24, 29, 30) show as "Hold set by the Board" with the Board's phone number. The wording is a draft for LSBC to review.
+- **Fees and payments** (Fees page): their unpaid fees, as before, and a new Payments received list (My Payments) of the payments recorded for them and their businesses, with applied amount and credit. Read only; portal users keep read-only access to fees and none to payments.
+- **School fees:** a School Administrator does not see or pay student fees on a Fees page. The fees stay the student's, show on My School (Unpaid student fees), and the school pays them at the end of the form it files.
+
 `PT-02` `[SETTLED]` Access to a business account that is not the user's own follows the person's Account
 Contact Relation. The `OPEN-11` spike (19 Nov 2026) found that a sharing set can map a portal user to their
 related accounts (`Contact.RelatedAccount`) without code, but can't filter by the relation's role: a Booth
@@ -954,12 +979,14 @@ education (diploma, transcript, GED or HiSET).
 `PT-06` `[SETTLED]` **One photo replaces two.** Two are required today because one goes in the
 paper folder and one travels with testing paperwork. One upload serves both.
 
-`PT-07` `[OPEN]` **Bulk payment allocation.** Schools send one cheque for many students. Today
+`PT-07` `[SETTLED]` **Bulk payment allocation.** Schools send one cheque for many students. Today
 one bad application rejects the whole stack and costs nearly a month. Partial application requires
 a deposit line to attach to several registrations and settle independently. `DM-18a` has since
 extended the ledger to every fee, but bulk allocation is still not built: Record Payment applies a
 payment to one account's fees, and a school's cheque covers twenty students' accounts. It still
 depends on the decision about cheques in `OPEN-02`.
+
+**Decided 2 Dec 2026 (Erin and William).** Built in Record Payment: on a school, staff see the open fees of the school's students (Student Registration applications on its course offerings) as well as the school's own, each showing who owes it, and apply one check across them. For an application whose documents are outstanding, staff tick "Documents are outstanding" and apply nothing: its share stays unapplied credit on the payment, and a task "Outstanding documents: request updated documentation" is created on that application for the person recording the payment, due in five days. No new object. Whether checks continue after cutover is still `OPEN-02`.
 
 ### 3.3 Registration and identity
 
@@ -988,11 +1015,18 @@ The social security number may be stored in Salesforce, encrypted and hidden, bu
 as an external lookup key. That distinction is the whole point of the design: the identifier the
 public types is a licence number, not a personal identifier.
 
+**Decided 2 Dec 2026 (Erin and William).** **New-to-Board sign-ups are not approved by staff.** Staff monitor them instead: the Sign Up flow records how each person signed up (`Contact.PortalSignUpPath__c`: License Lookup or New to the Board) and when (`PortalSignUpDate__c`), with no Apex change, and the licensing desk reviews the report and Account list view New-to-Board Sign-ups (Last 30 Days). License lookup sign-ups are not listed. **Guest record owner:** production needs a user with a role as the site's guest record default owner. Erin agreed to a named licensing supervisor; LSBC has none, so the cutover checklist asks Erin to name one or accept the LSBC Automation system user, which the sandbox uses.
+
 `PT-09a` `[SETTLED]` **Capture a mobile number at registration**, to support text messaging in a
 later phase. Required on both Sign Up paths since 1 Dec 2026 (Jonathan): a 10-digit number, placeholder
 `(225) 555-0100`; the email box shows `name@example.com` (the standard Phone and Email screen components).
 
 `PT-09b` `[SETTLED]` **A rejection sends an automated email** explaining the reason.
+Built 2 Dec 2026: when Decide refuses an application, it emails the reason from the verified no-reply address
+(custom label `NoReplyEmailAddress`: `noreply-sandbox@lsbc.louisiana.gov` in the sandbox, `noreply@lsbc.louisiana.gov`
+in production) with an email template William can edit: Application Refusal Individual (to the person) or Application
+Refusal Business (to the applicant contact, else the primary owner). With no recipient or email, staff are told to send a
+letter. Sign Up's emails use the same sender.
 
 `PT-22` `[SETTLED]` **Search is standard Salesforce search.** The Board has decided to use what
 the platform provides rather than build around it.
@@ -1023,12 +1057,16 @@ city.
 rather than referring to state guidance generally. It applies to our components and to every PDF
 LSBC moves across, which remains LSBC's content to remediate.
 
+**Decided 2 Dec 2026 (Erin and William).** Office hours show on every portal page (footer) and under "Need more help?" on the home page: Monday to Friday, 8:00 AM to 4:00 PM Central, closed on major holidays. At LSBC's request the home page also carries the agency's commitment to accessibility and its goals (Our commitment), and the footer a Follow us link to the Board's Facebook page. Logo files are partly received: Erin still owes the vector files and written permission to use the 2026 seal. **Not decided on 2 Dec 2026:** PDF remediation, and the addresses of the accessibility statement and privacy policy.
+
 `PT-13` `[OPEN]` **What the public search holds at go-live depends on the production load.** The
 CLOSE-backed search at lsbc.louisiana.gov stops working when CLOSE retires. The build team has
 loaded CLOSE's current licences into the sandbox (section 7), so a production load would fill the
 search. Two things stand in the way. Whether that load is in scope, and at what volume, is not agreed
 (`OPEN-05`, `OPEN-53`). Migrated licences now carry their holder's number where CLOSE has one that
 can be used (`OPEN-40`, below); search by name works for everyone.
+
+**Not decided on 2 Dec 2026.** The public licence search approach at go-live stays open.
 
 `PT-14` `[SETTLED]` **Licence numbers belong to the person** (William, 18 Nov 2026). CLOSE gives each
 person one number, `APPLICANTS.OLD_CERT_NBR_NUM`: the next value of a counter followed by the birth
@@ -1089,7 +1127,9 @@ Setup without a deployment: a heading, a body with merge fields (`{{Name}}`, `{{
 applies to. There is no character limit. A Visualforce page renders the PDF because the org has no
 internal Document Generation runtime; its Apex only lays the letter out. Four starter letters (return,
 balance due, returned payment, affidavit certification) carry placeholder wording, and the
-letterhead's address, phone and website are placeholders, both until LSBC supplies them.
+letterhead's address, phone and website were placeholders until 2 Dec 2026.
+
+**Decided 2 Dec 2026 (Erin and William).** The letterhead shows, under the Board's name, the mailing address payments go to, the main phone line and the website, without fax: 11622 Sunbelt Court, Baton Rouge, Louisiana 70809; 225-756-3404; lsbc.louisiana.gov. The values are custom labels (`LetterheadMailingAddress`, `LetterheadPhone`, `LetterheadWebsite`) the admin can change. The Visualforce letters stay for go-live, with no Document Generation licence. The letter wording is still open.
 
 `PT-17` `[SETTLED]` **Name change at renewal sets a stop code** requiring proof before printing —
 deliberately, so the licensee is not charged a $25 duplicate fee later. Preserve as designed.
@@ -1175,6 +1215,8 @@ added after it was returned counts as a new upload.
 `PT-20` `[SETTLED]` **The form inventory, from LSBC's own register.** Fourteen numbered documents
 with a named owner against each, plus four process areas without forms.
 
+**Decided 2 Dec 2026 (Erin and William).** Portal forms offer only Male and Female for gender, as the printed forms do; the question stays optional. The standard picklist's other values stay in the org for other uses. On every portal application the applicant's own mailing address is shown read only, with a link to Change My Address (which stays mailing-address only, with proof); staff and schools entering a student can still type it, and a new salon's or school's address stays editable.
+
 | Ref | Form | Owner |
 |---|---|---|
 | LSBC-001 | Threading / alternative hair design facility application | Programme manager |
@@ -1219,8 +1261,12 @@ typed name — built once as a reusable screen. No electronic signature product.
 > **Confirmed by LSBC, November 2026:** a certification checkbox that the applicant has checked
 > the information is correct, in place of DocuSign or any other e-signature. Every signature line
 > on the paper forms becomes this step, showing the form's own attestation wording. Forms with no
-> signature line get it too. A notarised form is still uploaded, unless the Board accepts the
-> certification step in its place (client question).
+> signature line get it too.
+
+**Decided 2 Dec 2026 (Erin and William).** The portal certification replaces notarization (`OPEN-44` closed). The Contractual Fees and Relinquish Hours
+forms ask for no notarized upload; on Relinquish Hours the School Administrator certifies that the student signed the paper
+letter, which the school keeps. The new school application asks for a signed, not notarized, statement from each teacher
+(document type Teacher Statement). The checklist templates that said "notarized" were replaced.
 
 `PT-23` `[SETTLED]` **Portal forms match LSBC's paper PDFs** (in `docs/`): the same sections in
 the same order, labels and choices as printed, attestations verbatim, enclosures as checklist
@@ -1332,6 +1378,8 @@ The applicant picks the language; no one approves it.
   translated text in a formula comes from a custom label. Text a form passes to a shared subflow (certification
   statements, no-show statements, headings, exam names) isn't translated either, so it is a custom label too (1 Dec 2026).
 
+**Decided 2 Dec 2026 (Erin and William).** Licence type names, statuses, stop code names and document names stay in English on the Spanish and Vietnamese portal: they are the official titles. A translated Board document PDF is attached to that language's variant of the CMS document. A Spanish-speaking and a Vietnamese-speaking staff member run the UAT language scripts, reading the legal statements closely.
+
 ## 4. Case management and violations — Week 10
 
 **As built (Phase 4).** A violation raises its own fee and, through the Phase 3 stop code rules,
@@ -1372,6 +1420,8 @@ back to a saved form). The certification is added to the Case description in Lou
 Address; there is no anonymous or confidential option on the form. Staff can still mark a complainant confidential
 in Record Complaint.
 
+**Decided 2 Dec 2026 (Erin and William).** **Complaints start confidential.** Every complaint Case is created with Complainant Confidential ticked (`Case.IsComplainantConfidential__c`, default on), and Record Complaint creates every Public Complaint confidential, with no option. Staff may untick it only after the investigation is complete: rule `IsComplainantConfidentialKeptUntilClosed` (complaint Case not closed) and `IsReporterConfidentialKeptUntilResolved` (Public Complaint not Resolved). The Case page's Complainant section (contact, web name, email, phone) shows only to holders of View Confidential Complainant while it is ticked; the complainant's typed name is still in the Description's certification line (client question). **Mailboxes:** `noreply-sandbox@` and `support-sandbox@lsbc.louisiana.gov` are verified; the no-reply address sends refusal and Sign Up emails. **Not decided on 2 Dec 2026:** the acknowledgement wording, complaint types and sub-types, noreply forwarding, and OTS's DKIM, SPF and mailbox forwarding.
+
 `CM-02` `[SETTLED]` **Violations are captured in Phase 1** against the establishment Account and
 the practitioner. Regulatory Code carries the statute, the standard Violation Type object the
 category (its records, not a picklist, with an Other record that requires an explanation),
@@ -1390,6 +1440,8 @@ violation and set the hold, then send a file — names, addresses, licensing his
 to the contracted prosecuting attorney, who drafts the hearing notice and any consent agreement.
 Notices go by certified **and** regular post. Appeals go to the 19th Judicial District Court, rarely.
 
+**Not decided on 2 Dec 2026.** The referral process, with violation categories and billing (`CM-02`, `CM-03`), stays open.
+
 `CM-06` `[SETTLED]` **Consent-agreement penalties are not a fee until the board votes.** Funds are
 entered only after board approval.
 
@@ -1402,6 +1454,7 @@ reach production only if that load goes ahead (`OPEN-05`). The cases themselves 
 ---
 
 ## 5. Security, cutover and training — Weeks 11 to 12
+
 
 ### 5.1 Security model
 
@@ -1437,6 +1490,8 @@ options — public read/write, public read-only, and private with sharing rules 
 private. Front desk staff and other groups must not be able to see or change every record. Users
 are segmented into named groups such as front desk and reviewer, and access is granted outward
 from there rather than restricted inward from open.
+
+**Decided 2 Dec 2026 (Erin and William).** Real CLOSE data stays in LSBC-Partial for the build, limited to the named build team, and is masked or reloaded before UAT users get access (cutover checklist; `OPEN-54` closed). Active users on 2 Dec 2026: the build team (Jonathan Vasquez, Lila Logue, Manasvi Iyengar), William Bunch and the LSBC Automation system user.
 
 `SEC-01b` `[SETTLED]` **The org is dedicated to the Board.** It is not shared with other
 Louisiana boards such as pharmacy or home inspectors. No cross-board data separation is required.
@@ -1530,6 +1585,12 @@ to, in system context without sharing. Creating records as a guest needs a large
 guest can create and read back, spam and volume limits, and the guest profile's object access. That review
 has not been done; it is `OPEN-58`, needed before the portal is published.
 
+**Decided 2 Dec 2026 (Erin and William).** The form stays open to guests, creating only a Case, with Google reCAPTCHA checked on Salesforce's servers
+before the Case is saved (component `guestCaptcha`, Visualforce page `GuestCaptcha`, Apex `GuestCaptchaVerification`, protected
+custom metadata `ReCaptcha Setting` for the keys, remote site `GoogleRecaptcha`). **The keys are outstanding:** LSBC or OTS create
+them on a state Google account and the admin enters them in Setup; until then the form refuses every complaint (the sandbox uses
+Google's test keys). The review for OTS is written (`docs/security/guest-complaint-review.md`); `OPEN-58` stays open for OTS's acceptance.
+
 `SEC-08` `[SETTLED]` **Accommodation data is health information**, and the Board has already made
 a written confidentiality commitment on the form: the information and any supporting documentation
 will not be shared with any outside source without the applicant's express written permission.
@@ -1580,6 +1641,13 @@ LSBC Salesforce Admin Guide. For the January 27 staff go-live with the portal un
 enter paper applications with New Application and record mailed payments with Record Payment
 (`PT-15`). Data load templates and a separate cutover runbook were left out of Phase 6 by
 decision; the Deployment Manifest is the deployment runbook.
+
+**Decided 2 Dec 2026 (Erin and William).** The portal publishes in **April 2027**, with Board UAT finished by mid-March (`OPEN-01`). The settings and users around the
+deployment are in `docs/cutover/production-cutover-checklist.md`: the org time zone America/Chicago (LSBC-Partial is already Central;
+schedules run 00:30 to 01:30 Central, so nothing date-driven shifts) and each user's time zone; the site guest record owner (needed from
+Erin); the LSBC Automation system user, which owns guest-created records and Action Plans records and is the Default Workflow User;
+**three Action Plans seats** in production (William, Erin and the LSBC Automation user), for the Phase 7 order with the automation user's
+own Salesforce licence; the reCAPTCHA keys; and masking or reloading sandbox data before UAT users get access.
 
 ---
 
@@ -1778,6 +1846,8 @@ mobile app on the existing stack. Field Service is a separate managed package wi
 and data model, justified by scheduling optimisation across many inspectors or strong offline
 needs. The Carahsoft quote carries eleven Field Service licences. See `OPEN-10`.
 
+**Not decided on 2 Dec 2026.** The inspection product stays open.
+
 ### 7.2 Interfaces not in scope
 
 | System | State |
@@ -1852,42 +1922,42 @@ more than leaving a door open.
 
 | # | Item | Why it matters | Needed by |
 |---|---|---|---|
-| `OPEN-02` | Cheques and money orders after cutover | The Board must keep accepting them for now — card payment is recent and older licensees rely on paper. Phasing them out goes to the December board meeting. Until then the manual lane is built | December board meeting |
-| `OPEN-38` | Freelance and mobile operators | Mobile salons, disability permits and 30-day temporary permits must file monthly itineraries or client rosters. Freelance operators without a fixed salon are a tracking gap the rules do not close. Needs board rules or legislation | Board, later phase |
-| `OPEN-05` | The migration volume | Licence records are in scope up to an agreed volume. The figure has not been set. The sandbox now holds 40,234 licences and much more besides (section 7) | Immediate |
-| `OPEN-06` | Extent of the website content move | Agendas, minutes, directories, the rules book and FAQs all go past what has been confirmed | Immediate |
-| `OPEN-13` | Race and sex on the applicant record | A protected category. Still collected? Migrating? What access model? | Erin |
+| `OPEN-02` | Cheques and money orders after cutover | The Board must keep accepting them for now — card payment is recent and older licensees rely on paper. Phasing them out goes to the December board meeting. Until then the manual lane is built Not decided on 2 Dec 2026. | December board meeting |
+| `OPEN-38` | Freelance and mobile operators | Mobile salons, disability permits and 30-day temporary permits must file monthly itineraries or client rosters. Freelance operators without a fixed salon are a tracking gap the rules do not close. Needs board rules or legislation Not decided on 2 Dec 2026. | Board, later phase |
+| `OPEN-05` | The migration volume | Licence records are in scope up to an agreed volume. The figure has not been set. The sandbox now holds 40,234 licences and much more besides (section 7) Not decided on 2 Dec 2026. | Immediate |
 | `OPEN-15` | Two stop-code files | Partial files received. A regular and a revised version exist — which is authoritative? | William |
 | `OPEN-19` | Sealed certifications | Whether a scanned certification is acceptable, or the sealed original must be kept | Stephanie |
-| `OPEN-20` | Renewal reminders | Half of renewals arrive late and late fees are income. A policy decision for the Board | Before backlog lock |
 | `OPEN-21` | Remaining retention periods | Deposits three years. Cheques are given as one year here but about three years in section 6.1 — confirm which. Other document types sit with compliance | Compliance |
-| `OPEN-22` | Knowledge base in or out | Half of all calls are students asking about scores — the largest single deflection target | Before backlog lock |
-| `OPEN-24` | Enforcing registration on enrolment | Aligned in session. Enforcing it is a process change for schools, not only a validation rule | Before Week 7 |
 | `OPEN-26` | The no-show fee | A $25 fee exists in policy but is not systematically enforced. Should the platform apply it? | Deborah |
-| `OPEN-28` | Automatic cleanup orders | Recorded in distributed notes as agreed. It is inspections functionality and out of scope | Immediate |
 | `OPEN-29` | The $55 renewal amount | The mailroom sorts renewal payments by amount. Nobody has explained $55 | Kiwan |
 | `OPEN-30` | The records list request | A paid request for lists, fulfilled by IT. A product with a fee that appears nowhere in the design | Kiwan |
-| `OPEN-31` | The staff wish list | Submitted previously and not located. May carry expectations not captured anywhere | The group |
 | `OPEN-33` | The card service charge | Applies to card payments, raising a $525 restoration to roughly $540. All card payments, or only at the counter? | Carnita or the front desk |
 | `OPEN-40` | The rest of the licence numbers | Settled 19 Nov 2026 with `PT-14` except one point: people's and establishments' CLOSE numbers are loaded, the nine-digit ones included (generated, not SSNs, William). Still asked of William: what the two digits after 77 in CLOSE's salon numbers are (new numbers use a plain counter above the highest CLOSE number), and the last values of both CLOSE counters at cutover | Before the production load |
-| `OPEN-43` | Refunding money already applied to a fee | Refund covers only money not applied to a fee. Staff would take money off a fee by hand first, with no record of why (`DM-18b`) | Staff go-live |
-| `OPEN-44` | Notarised forms and the certification step | Will the Board accept the portal's certification (checkbox, typed name, time) in place of notarisation, for example the contractual fees certificate (`BR-03a`, `PT-19`)? | Portal publish |
-| `OPEN-45` | LSBC mailboxes and sending addresses | Email-to-Case needs LSBC's complaint and inquiry mailboxes forwarded by OTS, and acknowledgements and portal emails need a verified LSBC sender, with DKIM and SPF (`CM-01`, `PT-09b`) | Staff go-live |
-| `OPEN-46` | Letter wording and letterhead | The four letters use placeholder wording and a placeholder letterhead (`PT-16`) | Staff go-live |
+| `OPEN-45` | LSBC mailboxes and sending addresses | Email-to-Case needs LSBC's complaint and inquiry mailboxes forwarded by OTS, and acknowledgements and portal emails need a verified LSBC sender, with DKIM and SPF (`CM-01`, `PT-09b`) The sandbox no-reply and support addresses are verified (2 Dec 2026); noreply forwarding, DKIM and SPF are not decided | Staff go-live |
+| `OPEN-46` | Letter wording and letterhead | The letterhead is settled (2 Dec 2026: mailing address, phone and website, no fax; `PT-16`). The four letters' wording is still placeholder | Staff go-live |
 | `OPEN-48` | The printed licence layout | Built from LSBC's scan (17 Nov 2026); alignment is confirmed only by printing on blank stock, which LSBC is mailing (`PT-16`) | Staff go-live |
 | `OPEN-57` | Portal add-on licences | Rule calls and logins are settled (30 Nov 2026, from LSBC's order and Salesforce): each staff seat brings 6,000 rule calls a year, so LSBC has 30,000 prepaid to 14 Oct 2027 and another 120,000 from 15 Jan 2027; going over is billed, not stopped, and rules stay in the rules engine. Logins are 11,000 a month from 15 Jan 2027 (132,000 a year). Still open: the four portal add-on licences (Public Sector community access, licensing portal app, rules community runtime, Document Checklist) have 100 seats each and sign-up fails past the 100th portal user; confirm they rise with the January logins or are bought separately | Account Executive, before the portal is published |
-| `OPEN-58` | Guest complaint security review | File a Complaint lets a guest create a Case, in system context (`SEC-07`, `CM-01`); staff create the Public Complaint later. The review a guest create needs (what the guest profile can create and read back, spam and volume limits) has not been done | Build team, before the portal is published |
+| `OPEN-58` | Guest complaint security review | File a Complaint lets a guest create a Case, in system context (`SEC-07`, `CM-01`); staff create the Public Complaint later. The review a guest create needs (what the guest profile can create and read back, spam and volume limits) has not been done Erin and William agreed on 2 Dec 2026 to keep the form with reCAPTCHA; the review is written for OTS (`docs/security/guest-complaint-review.md`) and the reCAPTCHA keys are outstanding | Build team, before the portal is published |
 | `OPEN-59` | Record Alert seats | Staff see stop codes as Record Alerts only with the Industry Service Excellence licence; until then every desk uses the read-only Stop Codes tab (20 Nov 2026). Confirm the licence is needed (Salesforce's Record Alerts documentation doesn't say) and whether the seats are on the Carahsoft quote; if not, a contract change | Account Executive, before staff go-live |
 | `OPEN-60` | Three school form questions | The School Forms are built (19 Nov 2026) on the build team's assumptions: the School Administrator certifies that the student signed where the paper has the student's signature; a student registration has no end date; a Notice of Termination doesn't ask for the paper student licence back. The Board confirms or changes each (`PT-05`, `PT-21`) | December board meeting |
 | `OPEN-53` | Scope: migration and the payment ledger | Migration is listed out of scope, but the build team has loaded CLOSE data (section 7). That load is more than licence records: it includes three years of finance history, 120,554 payments with 173,806 allocations, in the custom ledger. The ledger itself grew from violations to every fee (`DM-18a`). Both need a change order or an agreed reading of the SOW | Project manager, before this document goes to LSBC |
-| `OPEN-54` | Real data in the sandbox | Real CLOSE data has been in LSBC-Partial since 10 Nov. Security is built (19 Nov) but every sandbox user is still a System Administrator until Phase 7, and Shield arrives in January. Confirm who may log in, and that offshore resources have no access to agency data | Project manager, immediate |
-| `OPEN-56` | Unpaid CLOSE balances and printing | Non Payment needs a due date, and the 13,212 migrated balances ($487,682) have none, so they hold nothing at go-live. CLOSE has 63 Non Payment holds open; Salesforce has 2, so licences CLOSE holds for non-payment will print. A policy choice for LSBC and finance, not a data fix: which balances, if any, should hold printing, and from what due date (`DM-18`, `BR-02`) | Staff go-live |
+| `OPEN-56` | Unpaid CLOSE balances and printing | Non Payment needs a due date, and the 13,212 migrated balances ($487,682) have none, so they hold nothing at go-live. CLOSE has 63 Non Payment holds open; Salesforce has 2, so licences CLOSE holds for non-payment will print. A policy choice for LSBC and finance, not a data fix: which balances, if any, should hold printing, and from what due date (`DM-18`, `BR-02`) Not decided on 2 Dec 2026. | Staff go-live |
 
 ### Settled
 
 | # | Item | Where it landed |
 |---|---|---|
-| `OPEN-01` | Cutover shape | Phased. Staff in January. The portal is built on the original schedule but published in March or April after renewal season closes |
+| `OPEN-06` | Extent of the website content move | No website content moves in Phase 1. The content stays on lsbc.louisiana.gov and the portal links to it (Erin and William, 2 Dec 2026) |
+| `OPEN-13` | Race and sex on the applicant record | Race is not collected or migrated. Applicants choose Male or Female (optional); sex is not loaded from CLOSE (2 Dec 2026, `DM-07`; Erin to confirm the clarification) |
+| `OPEN-20` | Renewal reminders | Dropped: no renewal reminders (Erin and William, 2 Dec 2026). None existed to switch off |
+| `OPEN-22` | Knowledge base in or out | Out of Phase 1. The top questions go on Forms & Resources (Erin and William, 2 Dec 2026) |
+| `OPEN-24` | Enforcing registration on enrolment | Enforced: a new hours entry is refused for a student with no student registration; schools are told before the school portal opens (2 Dec 2026, `BR-11b`) |
+| `OPEN-28` | Automatic cleanup orders | Out of Phase 1; cleanup orders come with inspections in Phase 2 (Erin and William, 2 Dec 2026) |
+| `OPEN-31` | The staff wish list | Dropped (Erin and William, 2 Dec 2026) |
+| `OPEN-43` | Refunding money already applied to a fee | Finance reverses an allocation with a reason (Reverse Allocation), then refunds as usual; a payment can be refunded again while unapplied money remains (2 Dec 2026, `DM-18b`) |
+| `OPEN-44` | Notarised forms and the certification step | The portal certification replaces notarization: no notarized uploads on Contractual Fees, Relinquish Hours or the teacher statement (2 Dec 2026, `PT-19`) |
+| `OPEN-54` | Real data in the sandbox | Real data stays in LSBC-Partial for the named build team; masked or reloaded before UAT users get access (Erin and William, 2 Dec 2026, `SEC-01a`) |
+| `OPEN-01` | Cutover shape | Phased. Staff in January. The portal is published in April 2027, with Board UAT finished by mid-March (Erin and William, 2 Dec 2026) |
 | `OPEN-04` | Temporary permits | A $50 event permit for an out-of-state licensee, valid 30 days, renewable once before testing |
 | `OPEN-52` | History of rule changes | A rule change is a new expression set version, deployed on its own with the next rank; the old version stays, so LSBC's administrator sees the history in Expression Set Builder (Salesforce Support and a sandbox test, 19 Nov 2026) |
 | `OPEN-51` | Encrypting the date of birth | Salesforce confirmed on 19 Nov 2026 that Shield can't encrypt the standard `Birthdate`. The date of birth moved to the custom `Contact.DateOfBirth__c`, encrypted probabilistically; the standard field is emptied and off the layouts |
@@ -1905,7 +1975,7 @@ more than leaving a door open.
 | `OPEN-36` | Portal sign-up | Settled with `OPEN-09` — licence number, then name and ZIP; people new to the Board sign up with name, date of birth and contact details |
 | `OPEN-27` | Operator licence renewal cycle | Annual, by legislative requirement. A three-year lapse triggers a restoration examination |
 | `OPEN-32` | `ApplicationForm` as primary or secondary | Secondary. It is grant-and-benefit shaped — Lead, Opportunity, Budget and Program lookups, a scoring model, no licence type or licence link. The two application objects stay primary |
-| `OPEN-37` | Holds attach to the holder, not the licence | Accepted. One `RecordAlert` per person or establishment, checked by the print routine. To be shown to the Board for feedback; a change would mean a custom lookup from `RecordAlert` to `BusinessLicense` |
+| `OPEN-37` | Holds attach to the holder, not the licence | Accepted and confirmed by Erin and William, 2 Dec 2026: one `RecordAlert` per person or establishment, checked by the print routine |
 | `OPEN-03` | Open stop codes at go-live | Answered by the load: CLOSE's open staff-set holds, the live administrative holds among them, came across as stop codes in the sandbox (1,555). They reach production with the production load (`OPEN-05`) |
 | `OPEN-14` | The Seminar module | It holds seminar names, dates and attendance, not providers. The 58 seminars and 3,899 attendances are loaded as continuing education (`DM-16`). Providers are `OPEN-49` |
 | `OPEN-50` | Booth renter base licence | Any current operator licence: cosmetologist, esthetician or manicurist (LSBC, 12 Nov 2026). Code 6 follows it (`BR-02`, `DM-03`) |
@@ -1918,15 +1988,14 @@ more than leaving a door open.
 | `OPEN-47` | Counting affidavits | The first affidavit ever is free, $15 per licence after that, and CLOSE comments mark earlier ones. Code 87 is discontinued (12 Nov 2026, `BR-26`, `BR-07`) |
 | `OPEN-39` | Complaint intake | `PublicComplaint` carries the complaint, `Case` carries the work, `ComplaintCase` joins them. It beats `Case` with record types on anonymity, categorisation, intake channel and board reporting |
 
-**The shape of what remains.** Thirty open. The LSBC Client Questions document tracks over a
+**The shape of what remains.** Twenty open after the decisions of 2 Dec 2026. The LSBC Client Questions document tracks over a
 hundred smaller configuration questions; those that change scope, go-live or the data are listed here.
 
-**Two are for the project manager before this document goes to LSBC:** `OPEN-53`, migration and the
-payment ledger as scope, and `OPEN-54`, real data in a sandbox where everyone is still an administrator. `OPEN-05`, the
-migration volume, goes with them.
+**One is for the project manager before this document goes to LSBC:** `OPEN-53`, migration and the
+payment ledger as scope. `OPEN-05`, the migration volume, goes with it (not decided on 2 Dec 2026).
 
 **Two must be confirmed before the portal is published:** `OPEN-57`, the portal add-on licence
-seats, and `OPEN-58`, the guest complaint security review. `OPEN-44`, notarised forms, is needed by then too.
+seats, and `OPEN-58`, OTS's acceptance of the guest complaint review, with the reCAPTCHA keys.
 
 **One is a licence question with a contract side:** `OPEN-59`, the Industry Service Excellence seats Record
 Alerts need, for the Account Executive before staff go-live.
@@ -1934,12 +2003,12 @@ Alerts need, for the Account Executive before staff go-live.
 **Three school form questions go to the December board meeting:** `OPEN-60`.
 
 **Two are with the Board and have dates:** `OPEN-02`, cheques and money orders, at the December
-board meeting; and `OPEN-38`, freelance operators without a fixed salon, which needs board rules or
+board meeting (not decided on 2 Dec 2026); and `OPEN-38`, freelance operators without a fixed salon, which needs board rules or
 legislation.
 
-**Several decide the production load and what the public sees:** `OPEN-56` unpaid CLOSE balances that hold nothing, and `OPEN-06` website scope.
+**One decides the production load:** `OPEN-56`, unpaid CLOSE balances that hold nothing, which goes to the Board meeting (not decided on 2 Dec 2026).
 
-**Several are needed for staff go-live on January 27:** `OPEN-43`, `OPEN-45`, `OPEN-46`, `OPEN-48` and
+**Several are needed for staff go-live on January 27:** `OPEN-45`, `OPEN-46`, `OPEN-48` and
 `OPEN-59`.
 
 **The rest are configuration detail**, each with a named owner who has already been asked.
@@ -2154,3 +2223,4 @@ the source.
 | 1 Dec 2026 | Temporary permit with reciprocity (LSBC): the Regular reciprocity path asks whether the applicant also wants a temporary permit; Yes creates a Temporary Permit application whose Parent Individual Application (`ParentApplicationId`) is the reciprocity application, with its own Temporary Permit fee from the Fee Schedule, paid in the same payment. The standalone Temporary Permit form asks for the reciprocity application it belongs to (one permit per reciprocity application). A temporary permit renews on the portal Renew form for its initial fee (row Temporary Permit), at most twice (`BusinessLicense.RenewalCount__c`; `EligibilityPermit` V2 constant `MaxTemporaryRenewals` 2). |
 | 1 Dec 2026 | Board Documents and Publications in Spanish and Vietnamese (3.7): the CMS workspace has both languages; each document's title is translated (same PDF until LSBC sends translated ones), loaded by `translations.py cms`; the cards' "PDF download" tag is translated. |
 | 2 Dec 2026 | Portal picklist options in Spanish and Vietnamese (3.7): Reciprocity's Yes/No answers, Gender, Accommodations, Education Level and Complaint Type become flow choices (`picklistchoices.py`) translated with their flows; a translated picklist value would have reached the forms' logic in Spanish. Field picklist values, states and parishes stay English. Look Up a License's License type and Find a School's Program lists are flow choices too, found by English record name; the licence search results show type and status translated. The out-of-state licences step's License type list too (its default, passed in as an Id, is looked up to its name). |
+| 2 Dec 2026 | Decided by Erin and William: 41 client questions settled, built and tested in LSBC-Partial. Complaints start confidential until the investigation is complete (`Case.IsComplainantConfidential__c`, two rules, Record Complaint always confidential; `CM-01`). File a Complaint keeps guest access with Google reCAPTCHA checked on the server (`guestCaptcha`, `GuestCaptcha`, `GuestCaptchaVerification`, protected `ReCaptcha Setting`; keys outstanding) and a review for OTS (`SEC-07`, `OPEN-58`). Decide emails the refusal reason from the no-reply address (`PT-09b`). Felony and fraud questions removed (`BR-23`). Applicants' own addresses read only on applications. Certification replaces notarization (`PT-19`, `OPEN-44`). Gender Male or Female (`PT-20`). Record Payment splits a school check across students with an outstanding-documents task (`PT-07`); Reverse Allocation for Finance and repeat refunds (`DM-18b`, `OPEN-43`); fee change process (`BR-07`). Portal: My Holds and My Payments, student fees on My School (`PT-01`); office hours, Our commitment and Facebook (`PT-12`); new-to-Board sign-ups tracked for review (`PT-09`); hours need a student registration (`OPEN-24`, `BR-11b`). Race not collected and sex not migrated (`DM-07`, `OPEN-13`); `DM-05`, `DM-06` settled. Letterhead (`PT-16`). LSBC Automation system user; three Action Plans seats; org time zone Central and cutover checklist (5.2). Design only: `OPEN-01` (April 2027), `OPEN-06`, `OPEN-20`, `OPEN-22`, `OPEN-28`, `OPEN-31`, `OPEN-54`, `PT-03`. Not decided on 2 Dec 2026: `DM-18`/`OPEN-56`, `OPEN-02`, `OPEN-05`, `PT-13`, `BR-04`, `OPEN-38` and the other items left open in section 8. |

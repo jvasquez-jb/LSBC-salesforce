@@ -478,6 +478,16 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
+        <field>Contact.PortalSignUpDate__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Contact.PortalSignUpPath__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>Contact.ReportsToId</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -618,11 +628,6 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>IndividualApplication.FelonyConviction__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>false</editable>
         <field>IndividualApplication.FridayHours__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -664,11 +669,6 @@
     <fieldPermissions>
         <editable>false</editable>
         <field>IndividualApplication.LicenseByApprenticeship__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>false</editable>
-        <field>IndividualApplication.LicenseObtainedByFraud__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PortalSignUpPath__c</fullName>
+    <description>How the person signed up for a portal login: by looking up a license they hold, or as someone new to the Board (name, date of birth and contact details). Set by the Sign Up flow. The licensing desk reviews new-to-the-Board sign-ups with the report New-to-Board Sign-ups (Last 30 Days).</description>
+    <inlineHelpText>How this person signed up for the portal. Set by the Sign Up form.</inlineHelpText>
+    <label>Portal Sign-Up Path</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>License Lookup</fullName>
+                <default>false</default>
+                <label>License Lookup</label>
+            </value>
+            <value>
+                <fullName>New to the Board</fullName>
+                <default>false</default>
+                <label>New to the Board</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

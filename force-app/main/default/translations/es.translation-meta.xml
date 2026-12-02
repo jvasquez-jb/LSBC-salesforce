@@ -65,7 +65,11 @@
         <name>PortalApplicationsSubmittedHeader</name>
     </customLabels>
     <customLabels>
-        <label>Certifico, como propietario de la escuela o personal autorizado de la escuela, la sección de la Certificación de tarifas contractuales elegida arriba para este estudiante, y que el original notariado se sube con este formulario.</label>
+        <label>Marque la casilla «No soy un robot» antes de certificar.</label>
+        <name>PortalCaptchaRequired</name>
+    </customLabels>
+    <customLabels>
+        <label>Certifico, como propietario de la escuela o personal autorizado de la escuela, la sección de la Certificación de tarifas contractuales elegida arriba para este estudiante.</label>
         <name>PortalContractualFeesAttestation</name>
     </customLabels>
     <customLabels>
@@ -99,6 +103,122 @@
     <customLabels>
         <label>Pagada en parte, faltan {0} por pagar</label>
         <name>PortalFeesPartlyPaid</name>
+    </customLabels>
+    <customLabels>
+        <label>Llame a la Junta al 225-756-3404, de lunes a viernes, de 8:00 a. m. a 4:00 p. m., hora del Centro, para saber cómo levantar esta retención.</label>
+        <name>PortalHoldHowToClearDefault</name>
+    </customLabels>
+    <customLabels>
+        <label>Visite la oficina de la Junta en 11622 Sunbelt Court, Baton Rouge, con su identificación con foto y los documentos originales, para que el personal los revise en persona.</label>
+        <name>PortalHoldHowToClearInPersonVerificationRequired</name>
+    </customLabels>
+    <customLabels>
+        <label>Envíe un comprobante de su nuevo nombre, como un certificado de matrimonio, una sentencia de divorcio o una orden judicial. La retención termina cuando el personal lo acepta.</label>
+        <name>PortalHoldHowToClearNameChangeProofPending</name>
+    </customLabels>
+    <customLabels>
+        <label>Su banco devolvió un pago hecho a la Junta. Llame a la Junta para reembolsarlo; la retención termina cuando se haya pagado.</label>
+        <name>PortalHoldHowToClearStopCode01</name>
+    </customLabels>
+    <customLabels>
+        <label>La Junta recibió un aviso de incumplimiento de un préstamo estudiantil. Comuníquese con el prestamista o la agencia que lo envió; la retención termina cuando la Junta recibe su liberación.</label>
+        <name>PortalHoldHowToClearStopCode02</name>
+    </customLabels>
+    <customLabels>
+        <label>Envíe a la Junta una fianza de garantía vigente para la escuela.</label>
+        <name>PortalHoldHowToClearStopCode03</name>
+    </customLabels>
+    <customLabels>
+        <label>La escuela debe informar las horas restantes. La retención termina cuando las horas alcanzan el mínimo del programa.</label>
+        <name>PortalHoldHowToClearStopCode04</name>
+    </customLabels>
+    <customLabels>
+        <label>Renueve su licencia de cosmetología.</label>
+        <name>PortalHoldHowToClearStopCode05</name>
+    </customLabels>
+    <customLabels>
+        <label>Renueve u obtenga una licencia vigente de cosmetólogo, esteticista o manicurista.</label>
+        <name>PortalHoldHowToClearStopCode06</name>
+    </customLabels>
+    <customLabels>
+        <label>Renueve su licencia de cosmetología.</label>
+        <name>PortalHoldHowToClearStopCode07</name>
+    </customLabels>
+    <customLabels>
+        <label>Apruebe el examen requerido. Pregunte a su escuela o a la Junta cómo programar otro intento.</label>
+        <name>PortalHoldHowToClearStopCode08</name>
+    </customLabels>
+    <customLabels>
+        <label>Renueve u obtenga una licencia vigente de esteticista.</label>
+        <name>PortalHoldHowToClearStopCode09</name>
+    </customLabels>
+    <customLabels>
+        <label>Envíe a la Junta el informe de inspección pendiente.</label>
+        <name>PortalHoldHowToClearStopCode10</name>
+    </customLabels>
+    <customLabels>
+        <label>Llame a la Junta para terminar una transacción que no se pudo completar.</label>
+        <name>PortalHoldHowToClearStopCode11</name>
+    </customLabels>
+    <customLabels>
+        <label>Resuelva la infracción registrada en su contra, incluido cualquier cargo adeudado. Llame a la Junta para obtener más detalles.</label>
+        <name>PortalHoldHowToClearStopCode12</name>
+    </customLabels>
+    <customLabels>
+        <label>Envíe a la Junta un comprobante de su educación, como un expediente académico o un diploma.</label>
+        <name>PortalHoldHowToClearStopCode13</name>
+    </customLabels>
+    <customLabels>
+        <label>Presente y apruebe el examen de restauración.</label>
+        <name>PortalHoldHowToClearStopCode15</name>
+    </customLabels>
+    <customLabels>
+        <label>Asegúrese de que un gerente con licencia trabaje en el establecimiento e informe a la Junta quién es.</label>
+        <name>PortalHoldHowToClearStopCode16</name>
+    </customLabels>
+    <customLabels>
+        <label>Presente el examen requerido.</label>
+        <name>PortalHoldHowToClearStopCode17</name>
+    </customLabels>
+    <customLabels>
+        <label>El correo que se le envió fue devuelto. Actualice su dirección postal con Cambiar mi dirección, con un comprobante de la nueva dirección.</label>
+        <name>PortalHoldHowToClearStopCode18</name>
+    </customLabels>
+    <customLabels>
+        <label>Su escuela debe enviar a la Junta sus documentos de terminación.</label>
+        <name>PortalHoldHowToClearStopCode19</name>
+    </customLabels>
+    <customLabels>
+        <label>No se han informado horas en 180 días. Su escuela debe inscribirlo de nuevo e informar sus horas.</label>
+        <name>PortalHoldHowToClearStopCode20</name>
+    </customLabels>
+    <customLabels>
+        <label>Pague el cargo vencido que aparece en su página de Cargos.</label>
+        <name>PortalHoldHowToClearStopCode21</name>
+    </customLabels>
+    <customLabels>
+        <label>Envíe a la Junta una copia de su tarjeta de Seguro Social.</label>
+        <name>PortalHoldHowToClearStopCode22</name>
+    </customLabels>
+    <customLabels>
+        <label>La Junta recibió un aviso de manutención infantil impaga. Comuníquese con la agencia que lo envió; la retención termina cuando la Junta recibe su liberación.</label>
+        <name>PortalHoldHowToClearStopCode27</name>
+    </customLabels>
+    <customLabels>
+        <label>Pague el cargo ordenado por la Junta. Llame a la Junta para saber el monto.</label>
+        <name>PortalHoldHowToClearStopCode28</name>
+    </customLabels>
+    <customLabels>
+        <label>Presente y apruebe el examen de restauración.</label>
+        <name>PortalHoldHowToClearStopCode31</name>
+    </customLabels>
+    <customLabels>
+        <label>Pague el cargo por pago tardío que se cobró sobre su pago devuelto.</label>
+        <name>PortalHoldHowToClearStopCode32</name>
+    </customLabels>
+    <customLabels>
+        <label>Retención establecida por la Junta</label>
+        <name>PortalHoldNameWithheld</name>
     </customLabels>
     <customLabels>
         <label>Certifico que esta lista incluye a los instructores que enseñan en la escuela durante el trimestre indicado.</label>
@@ -181,7 +301,7 @@
         <name>PortalRegistrationFailed</name>
     </customLabels>
     <customLabels>
-        <label>Certifico, como representante de la escuela, que el estudiante firmó la carta notariada que se sube con este formulario, renunciando a las horas indicadas.</label>
+        <label>Certifico, como representante de la escuela, que el estudiante firmó una carta renunciando a las horas indicadas y que la carta firmada se guarda en los archivos de la escuela.</label>
         <name>PortalRelinquishHoursAttestation</name>
     </customLabels>
     <customLabels>
@@ -648,7 +768,7 @@
             </screens>
             <screens>
                 <fields>
-                    <fieldText>&lt;h2&gt;{!GetSchool.Name}&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Licencias&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;{!varT_LicensesHtml}&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Solicitudes de estudiantes&lt;/b&gt; (las más recientes primero)&lt;/p&gt;&lt;ul&gt;{!varT_StudentsHtml}&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Última lista de instructores:&lt;/b&gt; {!GetSchool.LastInstructorRosterQuarter__c}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;{!GetSchool.Name}&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Licencias&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;{!varT_LicensesHtml}&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Solicitudes de estudiantes&lt;/b&gt; (las más recientes primero)&lt;/p&gt;&lt;ul&gt;{!varT_StudentsHtml}&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Cargos impagos de estudiantes&lt;/b&gt; (la escuela los paga al final del formulario que presenta)&lt;/p&gt;&lt;ul&gt;{!varT_FeesHtml}&lt;/ul&gt;&lt;p&gt;&lt;b&gt;Última lista de instructores:&lt;/b&gt; {!GetSchool.LastInstructorRosterQuarter__c}&lt;/p&gt;</fieldText>
                     <name>MS_Body</name>
                 </fields>
                 <fields>
@@ -660,6 +780,18 @@
             </screens>
         </flows>
         <fullName>ScreenFlowAccountMySchool</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Retenciones sobre su licencia&lt;/h2&gt;&lt;p&gt;Una retención impide que una licencia se imprima y se envíe por correo. La licencia sigue siendo válida mientras la retención esté abierta. Haga lo que indica cada retención a continuación; la Junta termina la retención cuando se haya resuelto.&lt;/p&gt;&lt;ul&gt;{!varT_Rows}&lt;/ul&gt;</fieldText>
+                    <name>MH_Holds</name>
+                </fields>
+                <name>ShowHolds</name>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowAccountPortalHolds</fullName>
     </flowDefinitions>
     <flowDefinitions>
         <flows>
@@ -1210,7 +1342,7 @@
                     <name>SC_Checklist</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;p&gt;6. Presente una copia del contrato de arrendamiento si la propiedad o el edificio se va a arrendar.&lt;/p&gt;&lt;p&gt;7. Presente un informe del inspector local de seguridad contra incendios que indique que se han cumplido los requisitos de seguridad contra incendios.&lt;/p&gt;&lt;p&gt;8. Presente una declaración notariada de cada maestro registrado que se vaya a contratar.&lt;/p&gt;&lt;p&gt;9. Presente una copia del plan o planes de estudio propuestos, el horario diario del curso de estudio y una copia fiel del contrato de inscripción de estudiantes propuesto para la aprobación de la Junta.&lt;/p&gt;&lt;p&gt;10. Presente una fianza de garantía (Surety Bond) por un monto de $30,000 a favor del Estado de Luisiana.&lt;/p&gt;&lt;p&gt;11. Presente la tarifa de inspección final de $300.00.&lt;/p&gt;&lt;p&gt;12. Presente la tarifa de solicitud de escuela nueva de $340.00.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;6. Presente una copia del contrato de arrendamiento si la propiedad o el edificio se va a arrendar.&lt;/p&gt;&lt;p&gt;7. Presente un informe del inspector local de seguridad contra incendios que indique que se han cumplido los requisitos de seguridad contra incendios.&lt;/p&gt;&lt;p&gt;8. Presente una declaración firmada de cada maestro registrado que se vaya a contratar (no es necesario notariarla).&lt;/p&gt;&lt;p&gt;9. Presente una copia del plan o planes de estudio propuestos, el horario diario del curso de estudio y una copia fiel del contrato de inscripción de estudiantes propuesto para la aprobación de la Junta.&lt;/p&gt;&lt;p&gt;10. Presente una fianza de garantía (Surety Bond) por un monto de $30,000 a favor del Estado de Luisiana.&lt;/p&gt;&lt;p&gt;11. Presente la tarifa de inspección final de $300.00.&lt;/p&gt;&lt;p&gt;12. Presente la tarifa de solicitud de escuela nueva de $340.00.&lt;/p&gt;</fieldText>
                     <name>SC_ChecklistPart2</name>
                 </fields>
                 <fields>
@@ -1686,6 +1818,14 @@
                 <name>choice_ComplaintTypeUnprofessionalConduct</name>
             </choices>
             <screens>
+                <backButtonLabel>Atrás</backButtonLabel>
+                <fields>
+                    <fieldText>&lt;p&gt;No pudimos confirmar que una persona envió esta queja, por lo que no se envió. Regrese, vuelva a marcar la casilla «No soy un robot» y certifique.&lt;/p&gt;</fieldText>
+                    <name>CNV_Message</name>
+                </fields>
+                <name>CaptchaNotVerified</name>
+            </screens>
+            <screens>
                 <fields>
                     <fieldText>Certifico que toda la información que he proporcionado es verdadera y correcta.</fieldText>
                     <name>C_Certify</name>
@@ -1962,7 +2102,7 @@
             </choices>
             <screens>
                 <fields>
-                    <fieldText>&lt;p&gt;&lt;b&gt;CERTIFICACIÓN DE TARIFAS CONTRACTUALES&lt;/b&gt;&lt;/p&gt;&lt;p&gt;La Sección I o II debe ser completada por el propietario de la escuela o por personal autorizado de la escuela. La firma oficial debe estar notariada: suba el formulario notariado en una pantalla posterior.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;b&gt;CERTIFICACIÓN DE TARIFAS CONTRACTUALES&lt;/b&gt;&lt;/p&gt;&lt;p&gt;El propietario de la escuela o el personal autorizado de la escuela debe completar la Sección I o II. Su certificación al final de este formulario reemplaza la firma notariada.&lt;/p&gt;</fieldText>
                     <name>CS_Intro</name>
                 </fields>
                 <fields>
@@ -2028,7 +2168,7 @@
                     <name>SUB_BackToMyApplications</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;h2&gt;La certificación ha sido presentada&lt;/h2&gt;&lt;p&gt;La Junta registró el estado de las tarifas contractuales de {!forT_StudentName} y revisará el formulario notariado.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Se presentó la certificación&lt;/h2&gt;&lt;p&gt;La Junta registró el estado de las tarifas contractuales de {!forT_StudentName}.&lt;/p&gt;</fieldText>
                     <name>SUB_Message</name>
                 </fields>
                 <name>Submitted</name>
@@ -2492,11 +2632,6 @@
                 <fields>
                     <fieldText>Explicación (si respondió SÍ)</fieldText>
                     <name>QM_Explanation</name>
-                </fields>
-                <fields>
-                    <fieldText>¿Ha obtenido o intentado obtener un certificado de registro (licencia) mediante fraude?</fieldText>
-                    <helpText>Si la respuesta es SÍ, adjunte una explicación y documentos que demuestren que cumplió con las obligaciones ordenadas por el tribunal.</helpText>
-                    <name>QM_Fraud</name>
                 </fields>
                 <fields>
                     <fieldText>¿Le han suspendido, revocado o denegado una licencia, certificación o registro en algún estado?</fieldText>
@@ -3339,6 +3474,18 @@
     </flowDefinitions>
     <flowDefinitions>
         <flows>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Pagos recibidos&lt;/h2&gt;&lt;p&gt;Pagos que la Junta ha registrado para usted y sus negocios, del más antiguo al más reciente. El dinero que no se aplica a un cargo queda como crédito hasta que la Junta lo aplique o lo reembolse.&lt;/p&gt;&lt;table class="lsbc-table"&gt;&lt;tr&gt;&lt;th&gt;Recibido&lt;/th&gt;&lt;th&gt;Pagado por&lt;/th&gt;&lt;th&gt;Monto&lt;/th&gt;&lt;th&gt;Método&lt;/th&gt;&lt;th&gt;Aplicado a cargos&lt;/th&gt;&lt;th&gt;Crédito&lt;/th&gt;&lt;th&gt;Estado&lt;/th&gt;&lt;/tr&gt;{!varT_Rows}&lt;/table&gt;</fieldText>
+                    <name>MP_Payments</name>
+                </fields>
+                <name>ShowPayments</name>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowPaymentPortalList</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
             <choices>
                 <choiceText>Servicio comunitario (CS)</choiceText>
                 <name>choice_CommunityService</name>
@@ -3471,7 +3618,7 @@
         <flows>
             <screens>
                 <fields>
-                    <fieldText>&lt;p&gt;&lt;b&gt;CARTA NOTARIADA DE RENUNCIA A HORAS&lt;/b&gt;&lt;/p&gt;&lt;p&gt;La carta firmada y notariada del estudiante se sube en una pantalla posterior.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;b&gt;CARTA DE RENUNCIA A HORAS&lt;/b&gt;&lt;/p&gt;&lt;p&gt;El estudiante firma la carta en papel, que la escuela guarda en sus archivos. Usted certifica que la firmó al final de este formulario; no es necesario notariarla.&lt;/p&gt;</fieldText>
                     <name>CS_Intro</name>
                 </fields>
                 <fields>
@@ -3557,7 +3704,7 @@
                     <name>SUB_BackToMyApplications</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;h2&gt;La carta ha sido presentada&lt;/h2&gt;&lt;p&gt;La Junta restará {!H_Hours} horas del registro de {!forT_StudentName} una vez que verifique la carta notariada.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Se presentó la carta&lt;/h2&gt;&lt;p&gt;La Junta restó {!H_Hours} horas del registro de {!forT_StudentName}.&lt;/p&gt;</fieldText>
                     <name>SUB_Message</name>
                 </fields>
                 <name>Submitted</name>
@@ -3921,14 +4068,6 @@
                 <choiceText>Masculino</choiceText>
                 <name>choice_GenderMale</name>
             </choices>
-            <choices>
-                <choiceText>No binario</choiceText>
-                <name>choice_GenderNonbinary</name>
-            </choices>
-            <choices>
-                <choiceText>No aparece en la lista</choiceText>
-                <name>choice_GenderNotListed</name>
-            </choices>
             <screens>
                 <fields>
                     <inputParameters>
@@ -3938,6 +4077,10 @@
                         </value>
                     </inputParameters>
                     <name>AD_Address</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Dirección postal actual&lt;/b&gt;&lt;br/&gt;{!GetApplicantAccount.PersonMailingStreet}&lt;br/&gt;{!GetApplicantAccount.PersonMailingCity}, {!GetApplicantAccount.PersonMailingState} {!GetApplicantAccount.PersonMailingPostalCode}&lt;br/&gt;{!GetApplicantAccount.PersonMailingCountry}&lt;/p&gt;&lt;p&gt;Su dirección no se puede cambiar en una solicitud. Para cambiarla, presente una solicitud de cambio de dirección con &lt;a href="/LPI/s/change-address" target="_self"&gt;Cambiar mi dirección&lt;/a&gt;. La Junta actualiza su registro cuando el personal revisa su comprobante de domicilio.&lt;/p&gt;</fieldText>
+                    <name>AD_AddressOnFile</name>
                 </fields>
                 <fields>
                     <fieldText>Correo electrónico personal del solicitante</fieldText>
@@ -4081,6 +4224,30 @@
     </flowDefinitions>
     <flowDefinitions>
         <flows>
+            <choices>
+                <choiceText>Cosmetólogo(a)</choiceText>
+                <name>choice_LicenseTypeCosmetologist</name>
+            </choices>
+            <choices>
+                <choiceText>Instructor(a) de cosmetología</choiceText>
+                <name>choice_LicenseTypeCosmetologyInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Esteticista</choiceText>
+                <name>choice_LicenseTypeEsthetician</name>
+            </choices>
+            <choices>
+                <choiceText>Instructor(a) de estética</choiceText>
+                <name>choice_LicenseTypeEstheticianInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Manicurista</choiceText>
+                <name>choice_LicenseTypeManicurist</name>
+            </choices>
+            <choices>
+                <choiceText>Instructor(a) de manicura</choiceText>
+                <name>choice_LicenseTypeManicuristInstructor</name>
+            </choices>
             <choices>
                 <choiceText>No</choiceText>
                 <name>choice_No</name>

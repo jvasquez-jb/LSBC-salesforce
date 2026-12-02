@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>ACCOUNT.NAME</field>
+    </columns>
+    <columns>
+        <field>Contact.PortalSignUpDate__c</field>
+    </columns>
+    <columns>
+        <field>PC_ADDRESS2_CITY</field>
+    </columns>
+    <columns>
+        <field>PC_ADDRESS2_STATE_CODE</field>
+    </columns>
+    <columns>
+        <field>CREATED_DATE</field>
+    </columns>
+    <description>People who signed up for a portal login in the last 30 days as someone new to the Board (no Louisiana license looked up), newest first, for the licensing desk to review. Sign-ups by license lookup are not listed.</description>
+    <filter>
+        <criteriaItems>
+            <column>Contact.PortalSignUpPath__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>equals</operator>
+            <value>New to the Board</value>
+        </criteriaItems>
+    </filter>
+    <format>Tabular</format>
+    <name>New-to-Board Sign-ups (Last 30 Days)</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>AccountList</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <sortColumn>Contact.PortalSignUpDate__c</sortColumn>
+    <sortOrder>Desc</sortOrder>
+    <timeFrameFilter>
+        <dateColumn>Contact.PortalSignUpDate__c</dateColumn>
+        <interval>INTERVAL_LAST30</interval>
+    </timeFrameFilter>
+</Report>

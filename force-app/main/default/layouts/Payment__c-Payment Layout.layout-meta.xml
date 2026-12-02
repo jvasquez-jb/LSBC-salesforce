@@ -82,6 +82,10 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
+                <field>PreviousRefundsAmount__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
                 <field>RefundRequestedBy__c</field>
             </layoutItems>
             <layoutItems>

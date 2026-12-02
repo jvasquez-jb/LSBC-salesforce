@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ReversedAllocation__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>On a reversing (negative) allocation, the allocation it takes back. Set by the Reverse Allocation action, which also uses it to stop the same money being reversed twice.</description>
+    <inlineHelpText>The allocation this one reverses.</inlineHelpText>
+    <label>Reversed Allocation</label>
+    <referenceTo>PaymentAllocation__c</referenceTo>
+    <relationshipLabel>Reversals</relationshipLabel>
+    <relationshipName>Reversals</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+    <trackHistory>true</trackHistory>
+</CustomField>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Reverse Allocation: take money already applied to a fee back off it, with a reason, so it can be refunded. Finance only. No object access of its own: the action runs in system context. Given to: Finance.</description>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>ScreenFlowPaymentAllocationReverse</flow>
+    </flowAccesses>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Allocation Reversal</label>
+</PermissionSet>

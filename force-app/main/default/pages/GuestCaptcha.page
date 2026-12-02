@@ -1,0 +1,20 @@
+<apex:page controller="GuestCaptchaVerification" showHeader="false" sidebar="false" standardStylesheets="false" applyHtmlTag="false" applyBodyTag="false" docType="html-5.0">
+<!-- Shows Google's reCAPTCHA box inside the File a Complaint form (framed by the guestCaptcha component) and sends the
+     answer token to the page that framed it, on the same site only. The site key comes from custom metadata
+     ReCaptchaSetting__mdt. hl is the page language (en_US, es or vi), so the box speaks the portal's language. -->
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <script src="https://www.google.com/recaptcha/api.js?hl={!URLENCODE($CurrentPage.parameters.hl)}" async="async" defer="defer"></script>
+    <script>
+        function lsbcSend(token) { parent.postMessage({ lsbcCaptcha: true, token: token }, window.location.origin); }
+        function lsbcSolved(token) { lsbcSend(token); }
+        function lsbcExpired() { lsbcSend(''); }
+    </script>
+    <style>body { margin: 0; background: transparent; }</style>
+</head>
+<body>
+    <div class="g-recaptcha" data-sitekey="{!siteKey}" data-callback="lsbcSolved" data-expired-callback="lsbcExpired"></div>
+</body>
+</html>
+</apex:page>

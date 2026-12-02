@@ -112,7 +112,8 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
               'The review summary shown above the decision.')
 
     F.lookup('GetApplication', 'Get Application', obj, [('Id', 'EqualTo', REF('recordId'))],
-             ['Id', 'Name', 'Status', 'AccountId', 'LicenseTypeId', 'LicensePermitNameId', 'ApplicationType', 'IsCertified__c'], 'IsItAlreadyDecided', first=True, sort=None)
+             ['Id', 'Name', 'Status', 'AccountId', 'LicenseTypeId', 'LicensePermitNameId', 'ApplicationType', 'IsCertified__c']
+             + ([] if is_person else ['ApplicantId', 'PrimaryOwnerId']), 'IsItAlreadyDecided', first=True, sort=None)
     already = [cond('GetApplication.Status', 'EqualTo', STR('Approved')), cond('GetApplication.Status', 'EqualTo', STR(refuse_status))]
     if not is_person:
         already.append(cond('GetApplication.Status', 'EqualTo', STR('Approved with Conditions')))
@@ -276,16 +277,42 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
     update('SaveRefusal', f'Set Application to {refuse_status}', 'recordId', obj, [
         ('DecisionReason__c', REF('DA_Reason')), ('Status', STR(refuse_status))], 'AreThereFeesToCancel', 'CouldNotSaveDecision')
     F.decision('AreThereFeesToCancel', 'Are There Fees to Cancel?', [
-        ('FeesToCancel', 'Yes', [cond('varN_UnpaidFees', 'GreaterThan', NUM(0))], 'CancelUnpaidFees', 'and')], 'Refused')
+        ('FeesToCancel', 'Yes', [cond('varN_UnpaidFees', 'GreaterThan', NUM(0))], 'CancelUnpaidFees', 'and')], 'GetRefusalTemplate')
     els['recordUpdates'].append(
         f'<recordUpdates><name>CancelUnpaidFees</name><description>The application is {refuse_status.lower()}, so its fees still Due or Partially Paid are canceled: they are no longer owed.</description>'
-        f'<label>Set Unpaid Fees to Canceled</label>{loc()}{conn("Refused")}{conn("CouldNotSaveDecision", "faultConnector")}<filterLogic>1 AND (2 OR 3)</filterLogic>'
+        f'<label>Set Unpaid Fees to Canceled</label>{loc()}{conn("GetRefusalTemplate")}{conn("CouldNotSaveDecision", "faultConnector")}<filterLogic>1 AND (2 OR 3)</filterLogic>'
         '<filters><field>ParentRecordId</field><operator>EqualTo</operator><value><elementReference>recordId</elementReference></value></filters>'
         '<filters><field>Status</field><operator>EqualTo</operator><value><stringValue>DUE</stringValue></value></filters>'
         '<filters><field>Status</field><operator>EqualTo</operator><value><stringValue>PARTIALLY_PAID</stringValue></value></filters>'
         '<inputAssignments><field>Status</field><value><stringValue>CANCELED</stringValue></value></inputAssignments><object>RegulatoryTrxnFee</object></recordUpdates>')
+    # The refusal email: the applicant gets the reason from the no-reply address, through an email template the
+    # admin can edit (Application Refusal Individual / Business). A business application goes to its applicant
+    # contact, else its primary owner. With no recipient or email, staff are told to let the applicant know.
+    kind = 'Individual' if is_person else 'Business'
+    F.lookup('GetRefusalTemplate', 'Get Refusal Email Template', 'EmailTemplate',
+             [('DeveloperName', 'EqualTo', STR(f'ApplicationRefusal{kind}'))], ['Id'], 'GetRefusalRecipient', first=True, sort=None)
+    if is_person:
+        F.lookup('GetRefusalRecipient', 'Get Refusal Recipient', 'Contact',
+                 [('AccountId', 'EqualTo', REF('GetApplication.AccountId')), ('IsPersonAccount', 'EqualTo', BOOL(True))],
+                 ['Id', 'Email'], 'CanTheRefusalBeEmailed', first=True, sort=None)
+    else:
+        F.formula('forT_RefusalRecipientId', 'String', 'BLANKVALUE({!GetApplication.ApplicantId}, {!GetApplication.PrimaryOwnerId})',
+                  'Who the refusal email goes to: the applicant contact, else the primary owner.')
+        F.lookup('GetRefusalRecipient', 'Get Refusal Recipient', 'Contact',
+                 [('Id', 'EqualTo', REF('forT_RefusalRecipientId'))], ['Id', 'Email'], 'CanTheRefusalBeEmailed', first=True, sort=None)
+    F.decision('CanTheRefusalBeEmailed', 'Can the Refusal Be Emailed?', [
+        ('CanEmail', 'Yes', [cond('GetRefusalTemplate', 'IsNull', BOOL(False)), cond('GetRefusalRecipient', 'IsNull', BOOL(False)),
+                             cond('GetRefusalRecipient.Email', 'IsBlank', BOOL(False))], 'SendRefusalEmail', 'and')], 'RefusedNotEmailed')
+    action('SendRefusalEmail', 'Send Refusal Email', 'emailSimple', 'emailSimple', [
+        ('emailTemplateId', REF('GetRefusalTemplate.Id')), ('recipientId', REF('GetRefusalRecipient.Id')),
+        ('relatedRecordId', REF('recordId')), ('senderType', STR('OrgWideEmailAddress')),
+        ('senderAddress', REF('$Label.NoReplyEmailAddress')), ('logEmailOnSend', BOOL(True))], 'Refused', 'RefusedNotEmailed')
     F.screen('Refused', refuse_status, [
-        F.display('RF_Message', f'<p><b>{{!GetApplication.Name}} is {refuse_status.lower()}.</b> The reason is saved on the application, and its unpaid fees are canceled.</p>'),
+        F.display('RF_Message', f'<p><b>{{!GetApplication.Name}} is {refuse_status.lower()}.</b> The reason is saved on the application, its unpaid fees are canceled, and the applicant has been emailed the reason.</p>'),
+    ], None, next_label='Done')
+    F.screen('RefusedNotEmailed', f'{refuse_status}, Not Emailed', [
+        F.display('RFNE_Message', f'<p><b>{{!GetApplication.Name}} is {refuse_status.lower()}.</b> The reason is saved on the application and its unpaid fees are canceled.</p>'
+                  '<p>The applicant could not be emailed (no email address on file, or the email failed). Let them know another way, for example with a letter.</p>'),
     ], None, next_label='Done')
     F.screen('NotReady', 'Not Ready to Approve', [
         F.display('NR_Message', '<p><b>This application can\'t be approved yet.</b> Approve is available only when the application is certified, every required document is accepted and the fees are paid.</p>{!forT_Summary}'),
@@ -307,7 +334,9 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
             f' from License Expiration Date; approving a renewal moves the '
             f'existing license\'s expiration on and adds one to its renewal count; approving a duplicate records the date on the license as its Last Duplicate Date. Either way the license is marked ready to print (its Printed Date is cleared, so a license printed earlier goes back in the print queue) and the application is Approved with today as its Approved Date. '
             + ('' if is_person else 'A business created on the portal still belongs to its applicant\'s login until approval; approving passes it to the staff member approving, and the applicant keeps access through their relationship to it (Subflow: Portal Business Access Sync). ')
-            + f'A return records the reason and can create the return letter; an application can also be {refusal_text}, with the reason saved and its unpaid fees set to Canceled.')
+            + f'A return records the reason and can create the return letter; an application can also be {refusal_text}, with the reason saved, its unpaid fees set to Canceled, '
+            + ('and the applicant emailed the reason from the no-reply address with the Application Refusal Individual template.' if is_person else
+               'and the applicant (else the primary owner) emailed the reason from the no-reply address with the Application Refusal Business template.'))
     label = f'Screen Flow: {label_obj} Decide'
     head = ('<?xml version="1.0" encoding="UTF-8"?>\n<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
             '<apiVersion>66.0</apiVersion>')

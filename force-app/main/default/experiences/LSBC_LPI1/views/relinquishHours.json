@@ -9,7 +9,7 @@
       "components": [
         {
           "componentAttributes": {
-            "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Relinquish Hours</h1>\n<p class=\"lsbc-page-intro\">File a student's notarized letter giving up hours earned at your school.</p>"
+            "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Relinquish Hours</h1>\n<p class=\"lsbc-page-intro\">File a student's letter giving up hours earned at your school.</p>"
           },
           "componentName": "forceCommunity:richTextInline",
           "id": "42f3f4ff-e999-5233-bc4c-550dfc59c052",
@@ -24,7 +24,7 @@
               "id": "8cfa1b02-a94e-5799-8717-e00328eb6f2f",
               "renditionValue": {
                 "componentAttributes": {
-                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Renuncia a horas</h1>\n<p class=\"lsbc-page-intro\">Presente la carta notariada de un estudiante que renuncia a horas obtenidas en su escuela.</p>"
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Renuncia a horas</h1>\n<p class=\"lsbc-page-intro\">Presente la carta de un estudiante que renuncia a horas obtenidas en su escuela.</p>"
                 }
               },
               "type": "renditionComponent"
@@ -33,7 +33,7 @@
               "id": "553cf7a7-bd68-55d1-b655-9c1cf1960aab",
               "renditionValue": {
                 "componentAttributes": {
-                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Từ bỏ giờ học</h1>\n<p class=\"lsbc-page-intro\">Nộp thư có công chứng của học viên về việc từ bỏ số giờ đã đạt được tại trường quý vị.</p>"
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Từ bỏ giờ học</h1>\n<p class=\"lsbc-page-intro\">Nộp thư của học viên về việc từ bỏ số giờ đã đạt được tại trường quý vị.</p>"
                 }
               },
               "type": "renditionComponent"

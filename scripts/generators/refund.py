@@ -33,13 +33,17 @@ var('varC_Blank', 'Currency', 'Left empty; used to clear an amount.', scale=2)
 choice('choice_Verify', 'Verify the refund', 'Verify')
 choice('choice_Cancel', 'Cancel the request', 'Cancel')
 
-formula('forC_Refundable', 'Currency', '{!GetPayment.Amount__c} - BLANKVALUE({!GetPayment.AppliedAmount__c}, 0)',
-        'What can be refunded: the payment less what is applied to fees.', scale=2)
+formula('forC_Refundable', 'Currency', '{!GetPayment.Amount__c} - BLANKVALUE({!GetPayment.AppliedAmount__c}, 0) - BLANKVALUE({!GetPayment.PreviousRefundsAmount__c}, 0)'
+        ' - IF(TEXT({!GetPayment.RefundStatus__c}) = "Refunded", BLANKVALUE({!GetPayment.RefundAmount__c}, 0), 0)',
+        'What can be refunded: the payment less what is applied to fees and less the refunds already finished.', scale=2)
+formula('forC_PreviousAfterRefund', 'Currency', 'BLANKVALUE({!GetPayment.PreviousRefundsAmount__c}, 0) + BLANKVALUE({!GetPayment.RefundAmount__c}, 0)',
+        'Previous Refunds once the finished refund is added to it, when another refund is started.', scale=2)
+formula('forC_PreviousRefunds', 'Currency', 'BLANKVALUE({!GetPayment.PreviousRefundsAmount__c}, 0)', 'Earlier finished refunds, shown as money.', scale=2)
 
 formula('forC_Amount', 'Currency', '{!GetPayment.Amount__c}', 'The payment amount, shown as money.', scale=2)
 formula('forC_RefundAmount', 'Currency', '{!GetPayment.RefundAmount__c}', 'The refund amount, shown as money.', scale=2)
-formula('forT_StatusAfterRefund', 'String', 'IF({!GetPayment.RefundAmount__c} >= {!GetPayment.Amount__c}, "Refunded", TEXT({!GetPayment.Status__c}))',
-        'The payment status once the refund is entered: Refunded only when the whole payment was refunded; after a partial refund the payment keeps its status, because part of it still stands.')
+formula('forT_StatusAfterRefund', 'String', 'IF({!GetPayment.RefundAmount__c} + BLANKVALUE({!GetPayment.PreviousRefundsAmount__c}, 0) >= {!GetPayment.Amount__c}, "Refunded", TEXT({!GetPayment.Status__c}))',
+        'The payment status once the refund is entered: Refunded only when the whole payment has been refunded, counting earlier refunds; after a partial refund the payment keeps its status, because part of it still stands.')
 
 # $User.Id can come as the 15-character Id while the lookup holds 18, so a plain "equals" never matched and the
 # validation rule's raw error showed instead: compare the first 15 characters.
@@ -49,13 +53,13 @@ formula('forB_IsTheRequester', 'Boolean', 'LEFT({!GetPayment.RefundRequestedByUs
 lookup('GetPayment', 'Get Payment', 'Payment__c', [('Id', 'EqualTo', REF('recordId'))],
        ['Id', 'Name', 'Amount__c', 'AppliedAmount__c', 'Status__c', 'RefundStatus__c', 'RefundAmount__c',
         'RefundRequestedBy__c', 'RefundRequestedByUser__c', 'RefundRequestedDate__c', 'RefundVerifiedDate__c', 'RefundCheckNumber__c',
-        'RefundedDate__c'],
+        'RefundedDate__c', 'PreviousRefundsAmount__c'],
        'WhatStepIsTheRefundAt', first=True, sort=None)
 
 decision('WhatStepIsTheRefundAt', 'What Step Is the Refund At?', [
     ('Requested', 'Requested', [cond('GetPayment.RefundStatus__c', 'EqualTo', STR('Requested'))], 'VerifyRefund', 'and'),
     ('Verified', 'Verified', [cond('GetPayment.RefundStatus__c', 'EqualTo', STR('Verified'))], 'EnterRefund', 'and'),
-    ('Refunded', 'Refunded', [cond('GetPayment.RefundStatus__c', 'EqualTo', STR('Refunded'))], 'AlreadyRefunded', 'and'),
+    ('Refunded', 'Refunded', [cond('GetPayment.RefundStatus__c', 'EqualTo', STR('Refunded'))], 'CanAnotherRefundStart', 'and'),
 ], 'CanThePaymentBeRefunded', default_label='Not Started')
 
 decision('CanThePaymentBeRefunded', 'Can the Payment Be Refunded?', [
@@ -77,6 +81,33 @@ update('SaveRequest', 'Set Refund to Requested', [
     ('RefundRequestedByUser__c', REF('$User.Id')),
     ('RefundRequestedDate__c', REF('$Flow.CurrentDate')),
     ('RefundStatus__c', STR('Requested')),
+], None, 'CouldNotSaveRefund')
+
+# Another refund once the last one is finished, while unapplied money remains: the finished refund moves into
+# Previous Refunds (field history keeps its check number and dates) and the refund fields take the new request.
+decision('CanAnotherRefundStart', 'Can Another Refund Start?', [
+    ('ReturnedPayment', 'Returned', [cond('GetPayment.Status__c', 'EqualTo', STR('Returned'))], 'AlreadyRefunded', 'and'),
+    ('MoneyLeft', 'Unapplied Money Left', [cond('forC_Refundable', 'GreaterThan', NUM(0))], 'RequestAnotherRefund', 'and'),
+], 'AlreadyRefunded', default_label='Nothing Left')
+screen('RequestAnotherRefund', 'Request Another Refund', [
+    display('RAR_Intro', '<p>Payment {!GetPayment.Name}: <b>{!forC_Amount}</b>. The last refund is finished: <b>{!forC_RefundAmount}</b> on check {!GetPayment.RefundCheckNumber__c}, {!GetPayment.RefundedDate__c}.</p><p><b>{!forC_Refundable}</b> is still not applied to any fee and can be refunded. To request another refund, enter it below; the front desk verifies it as usual. Otherwise close this window.</p>'),
+    inp('RAR_Amount', 'Currency', 'Refund amount', required=True, scale=2, default=REF('forC_Refundable'),
+        rule=("The refund must be more than zero and can't be more than the unapplied amount.",
+              '{!RAR_Amount} > 0 && {!RAR_Amount} <= {!forC_Refundable}')),
+    inp('RAR_Department', 'String', 'Requested by (department)', required=True,
+        help='The department asking for the refund, for example Front Desk or Renewals.'),
+], 'SaveAnotherRequest', next_label='Request Refund')
+update('SaveAnotherRequest', 'Set Another Refund to Requested', [
+    ('PreviousRefundsAmount__c', REF('forC_PreviousAfterRefund')),
+    ('RefundAmount__c', REF('RAR_Amount')),
+    ('RefundRequestedBy__c', REF('RAR_Department')),
+    ('RefundRequestedByUser__c', REF('$User.Id')),
+    ('RefundRequestedDate__c', REF('$Flow.CurrentDate')),
+    ('RefundStatus__c', STR('Requested')),
+    ('RefundVerifiedBy__c', REF('varT_Blank')),
+    ('RefundVerifiedDate__c', REF('varD_Blank')),
+    ('RefundCheckNumber__c', REF('varT_Blank')),
+    ('RefundedDate__c', REF('varD_Blank')),
 ], None, 'CouldNotSaveRefund')
 
 screen('VerifyRefund', 'Verify Refund', [
@@ -120,10 +151,10 @@ screen('VerifierIsRequester', 'Someone Else Must Verify', [
     display('VIR_Message', '<p>You requested this refund, so someone else must verify it. Nothing changed.</p>'),
 ], None, next_label='Done')
 screen('AlreadyRefunded', 'Already Refunded', [
-    display('AR_Message', '<p>This refund is complete: <b>{!forC_RefundAmount}</b> was sent on check {!GetPayment.RefundCheckNumber__c} on {!GetPayment.RefundedDate__c}.</p>'),
+    display('AR_Message', '<p>This refund is complete: <b>{!forC_RefundAmount}</b> was sent on check {!GetPayment.RefundCheckNumber__c} on {!GetPayment.RefundedDate__c}. Earlier refunds on this payment: {!forC_PreviousRefunds}.</p><p>Nothing more can be refunded: the rest of the payment is applied to fees.</p>'),
 ], None, next_label='Done')
 screen('NothingToRefund', 'Nothing to Refund', [
-    display('NTR_Message', "<p>All of this payment is applied to fees, so there is nothing to refund. To refund money that is already applied, take it off the fee first.</p>"),
+    display('NTR_Message', "<p>All of this payment is applied to fees, so there is nothing to refund. To refund money that is already applied, Finance takes it off the fee first with Reverse Allocation on the payment allocation.</p>"),
 ], None, next_label='Done')
 screen('CannotRefundReturned', 'Cannot Refund a Returned Payment', [
     display('CRRP_Message', '<p>This payment was returned (for example, a bounced check), so there is no money to refund.</p>'),
@@ -135,7 +166,8 @@ screen('CouldNotSaveRefund', 'Could Not Save Refund', [
 desc = ('Moves a refund on a payment through its three steps, from the Refund action on the payment. With no refund yet, staff request one: '
         'the amount (up to what is not applied to fees) and the requesting department. A requested refund is verified, or cancelled, by someone other than the person who requested it. '
         'A verified refund is entered once the check is issued, with the check number and date; the payment then shows Refunded and its unapplied '
-        'amount drops by the refund. A returned payment, or one fully applied to fees, cannot be refunded here.')
+        'amount drops by the refund. Once a refund is finished, another can be requested while unapplied money remains: the finished refund is added to Previous Refunds and the refund fields are cleared for the new one. '
+        'A returned payment, or one fully applied to fees, cannot be refunded here.')
 
 head = ('<?xml version="1.0" encoding="UTF-8"?>\n<Flow xmlns="http://soap.sforce.com/2006/04/metadata">'
         '<apiVersion>66.0</apiVersion>')

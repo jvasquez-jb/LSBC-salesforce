@@ -1,0 +1,8 @@
+<template>
+    <div class="lsbc-captcha">
+        <iframe src={frameSrc} title="reCAPTCHA" class="lsbc-captcha__frame" scrolling="no"></iframe>
+        <template lwc:if={showError}>
+            <p class="slds-text-color_error" role="alert">{requiredMessage}</p>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <availableInTouch>false</availableInTouch>
+    <confirmationTokenRequired>false</confirmationTokenRequired>
+    <description>Google reCAPTCHA box for the portal File a Complaint form, framed by the guestCaptcha component. Guests need access to it (LSBC LPI Profile).</description>
+    <label>GuestCaptcha</label>
+</ApexPage>
