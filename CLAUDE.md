@@ -495,7 +495,7 @@ Still open:
 - LSBC Automation (`lsbc.automation@lsbcpartial.sandbox`, 2 Dec 2026): a system user on a full Salesforce licence, role
   SystemAdministrator, the admin group's permission sets (all but CRM Analytics, whose Data Pipelines licence is used up) and
   Action Plans. It is the site's guest record default owner (`siteGuestRecordDefaultOwner` in `sites/LSBC_LPI.site-meta.xml`,
-  sandbox username: change it for production) and should be the Default Workflow User (Setup > Process Automation Settings; no
+  sandbox username: change it for production) and is the Default Workflow User (Setup > Process Automation Settings, set by Jonathan 2 Dec 2026; no
   metadata type). Nobody logs in as it. An integration licence can't hold these licences or own Public Sector records.
 - Decisions of 2 Dec 2026 (stories in `docs/stories/2026-12-02-decisions.md`, cutover steps in `docs/cutover/`):
   complaints start confidential (`Case.IsComplainantConfidential__c`; untick only when Closed / Resolved); File a Complaint has
@@ -509,6 +509,7 @@ Still open:
   My Payments (`portalpayments.py`, Fees page); new hours entries need a student registration
   (`RecordTriggerTrainingCourseParticipantBeforeSave`, skipped with custom permission `SkipHoursRegistrationCheck`);
   sign-up path on `Contact.PortalSignUpPath__c`; own addresses read only on applications (`SubflowApplicantDetails`).
-  `FelonyConviction__c` and `LicenseObtainedByFraud__c` are out of the repo; deleting them from the org
-  (`manifest/destructiveChangesPost-2026-12-02.xml`) waits for two paused reciprocity drafts. Deleting old flow versions
+  `FelonyConviction__c` and `LicenseObtainedByFraud__c` are deleted (LSBC-Partial, 2 Dec 2026, after discarding three saved
+  reciprocity drafts and the old flow versions they held; `manifest/destructiveChangesPost-2026-12-02.xml` for any org that still
+  has them). A field referenced by an old flow version, or a version held by a paused interview, can't be deleted. Deleting old flow versions
   through the Tooling API needs curl with the access token (`sf api request rest --method DELETE` fails).

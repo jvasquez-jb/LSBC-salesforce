@@ -54,7 +54,7 @@ Tested: deploy; templates and sender exist. Not sent end to end, to avoid emaili
 - **Given** a military reciprocity applicant, **when** they reach the disclosure screen, **then** only the prior license action question and the explanation box show.
 
 Built: fraud question removed from the military form; `FelonyConviction__c` and `LicenseObtainedByFraud__c` removed from the layout, permission sets and repo. No rule, report or checklist item used them.
-Not done: deleting the two fields from the org is blocked by two saved reciprocity drafts (one is William's, saved 24 Nov). `manifest/destructiveChangesPost-2026-12-02.xml` deletes them once the drafts are discarded.
+Both fields were deleted from LSBC-Partial after the three saved reciprocity drafts that held them were discarded (Jonathan's go-ahead). `manifest/destructiveChangesPost-2026-12-02.xml` deletes them in any other org that has them.
 
 ### Address read-only on applications
 **As** LSBC, **I want** the address to be read only on an applicant's own application, with a link to Change My Address, **so that** address changes go through the proof-of-address process.

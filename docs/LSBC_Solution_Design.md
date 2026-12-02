@@ -802,7 +802,7 @@ Enforcement is on the honour system today. Stop code 16 is the platform equivale
 
 `BR-23` `[SETTLED]` **Reciprocity paths** — four under one record type:
 
-**Decided 2 Dec 2026 (Erin and William).** No reciprocity form asks the felony or fraud questions. The military form's fraud question is removed (it kept the prior licence action question and the explanation box); `FelonyConviction__c` and `LicenseObtainedByFraud__c` are out of the build. No rule, report or checklist item used them. Deleting them from LSBC-Partial waits for two saved reciprocity drafts to be discarded.
+**Decided 2 Dec 2026 (Erin and William).** No reciprocity form asks the felony or fraud questions. The military form's fraud question is removed (it kept the prior licence action question and the explanation box); `FelonyConviction__c` and `LicenseObtainedByFraud__c` are out of the build. No rule, report or checklist item used them; both were deleted from LSBC-Partial on 2 Dec 2026.
 
 | Path | Requirements |
 |---|---|
