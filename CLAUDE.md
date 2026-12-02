@@ -213,8 +213,10 @@ Still open:
   with Is Blank (or a trimmed formula), never Is Null. Radio buttons reject Is Blank; Is Null works there.
 - State and Country picklists are on. Screen addresses use the standard Address component
   (`flowruntime:address`, `required` input for the asterisks), which shows Country and State dropdowns but
-  outputs and takes *names* (`Louisiana`, `United States`): write them to the name fields (`PersonMailingState`,
-  `ShippingCountry`), never the `…Code` fields (restricted picklist error). Saving a state without a country fails.
+  takes *names* as defaults (`Louisiana`, `United States`). Its `country`/`province` outputs are names in the page's
+  language ("Estados Unidos" in Spanish, which the name field refuses), so save `countryCode`/`provinceCode` (`US`,
+  `LA`) to the `…Code` fields (`PersonMailingCountryCode`, `ShippingStateCode`) and compare `countryCode` in formulas
+  (1 Dec 2026). Never write a name into a `…Code` field (restricted picklist error). Saving a state without a country fails.
   In the browser driver, open its dropdowns with focus + ArrowDown; a click doesn't open State.
 - A radio button with a fixed default resets when its screen is reached again through a connector,
   even with "remember values". An error screen that sends the user back uses the real Back button

@@ -61,7 +61,7 @@ def subflow(name, label, flow, inputs, nxt, outputs=()):
 
 def address_field(name, label):
     rule = ('Enter a 5-digit ZIP code (or ZIP+4).',
-            f'OR({{!{name}.country}} <> "United States", REGEX(TRIM({{!{name}.postalCode}}), "\\\\d{{5}}(-\\\\d{{4}})?"))')
+            f'OR({{!{name}.countryCode}} <> "US", REGEX(TRIM({{!{name}.postalCode}}), "\\\\d{{5}}(-\\\\d{{4}})?"))')
     return (f'<fields><name>{name}</name><extensionName>flowruntime:address</extensionName><fieldType>ComponentInstance</fieldType>'
             f'<inputParameters><name>required</name><value><booleanValue>true</booleanValue></value></inputParameters>'
             f'<inputParameters><name>addressLabel</name><value><stringValue>{e(label)}</stringValue></value></inputParameters>'
@@ -214,8 +214,8 @@ F.create_one('CreateCase', 'Create Address Change Case', 'Case', [
     ('Subject', STR('Address change request')), ('Description', REF('forT_Description')),
     ('OwnerId', REF('GetGeneralInquiriesQueue.Id')),
     ('RequestedStreet__c', REF('NA_Address.street')), ('RequestedCity__c', REF('NA_Address.city')),
-    ('RequestedState__c', REF('NA_Address.province')), ('RequestedPostalCode__c', REF('NA_Address.postalCode')),
-    ('RequestedCountry__c', REF('NA_Address.country'))], 'TransferDraft', 'CouldNotSubmit')
+    ('RequestedState__c', REF('NA_Address.provinceCode')), ('RequestedPostalCode__c', REF('NA_Address.postalCode')),
+    ('RequestedCountry__c', REF('NA_Address.countryCode'))], 'TransferDraft', 'CouldNotSubmit')
 subflow('TransferDraft', 'Transfer Draft Documents', 'SubflowPreliminaryApplicationTransfer', [
     ('varT_PreliminaryApplicationId', REF('CreateDraft')), ('varT_ApplicationId', REF('CreateCase'))], 'DeleteDraft')
 delete_one('DeleteDraft', 'Delete Draft', 'CreateDraft', 'PreliminaryApplicationRef', 'Submitted',
@@ -267,7 +267,7 @@ F.screen('ConfirmChange', 'Confirm Change', [
           rule=('Check the proof of address before applying the change.', '{!CC_ProofChecked}')),
 ], 'UpdatePerson', next_label='Apply Address Change')
 update('UpdatePerson', 'Set Mailing Address', 'GetPerson.Id', 'Account',
-       [(f'PersonMailing{a}', REF(f'GetCase.Requested{a}__c')) for a in ADDR], 'CloseCase', 'CouldNotApply')
+       [(f'PersonMailing{a}' + ('Code' if a in ('State', 'Country') else ''), REF(f'GetCase.Requested{a}__c')) for a in ADDR], 'CloseCase', 'CouldNotApply')
 update('CloseCase', 'Set Applied Date and Close Case', 'recordId', 'Case', [
     ('AddressChangeAppliedDate__c', REF('$Flow.CurrentDate')), ('Status', STR('Closed'))], 'IsThereAProofToAccept', 'CouldNotApply')
 F.decision('IsThereAProofToAccept', 'Is There a Proof of Address to Accept?', [

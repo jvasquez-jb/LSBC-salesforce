@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>RequestedState__c</fullName>
-    <description>The state of the address a licensee asked to change to, as its full name (for example Louisiana), from the portal address change form. Set by the form, not edited by hand.</description>
+    <description>The state of the address a licensee asked to change to, as its two-letter code (for example LA), from the portal address change form, which gives the code in any portal language. Set by the form, not edited by hand.</description>
     <externalId>false</externalId>
-    <inlineHelpText>The new state the licensee asked for.</inlineHelpText>
+    <inlineHelpText>The new state the licensee asked for, as a code (LA).</inlineHelpText>
     <label>Requested State</label>
     <length>80</length>
     <required>false</required>
