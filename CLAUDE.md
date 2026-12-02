@@ -480,7 +480,8 @@ Still open:
   Workbench files, `site <bundle>` → component renditions in the site bundle, `menus` → `NavigationMenuItemLocalization`
   data, rerun after any menu deploy). A translated radio or checkbox hands the flow its *translated* label: after any
   portal flow change run `choicevalues.py` (`forT_<Field>Value` = English label; logic and saved values use it; visibility
-  compares with the choice resource), then `translations.py extract`. Never put English text a user sees in a flow
+  compares with the choice resource), then `translations.py extract`. A picklist choice set does the same once the field's values are translated ("Sí", tested 2 Dec 2026), so portal choices that
+  need translating are flow choices (`picklistchoices.py`, rerun before `choicevalues.py`); never translate a field's picklist values. Never put English text a user sees in a flow
   formula, a subflow input (certification, no-show statement, heading: Translation Workbench doesn't translate those) or an
   Apex/LWC string: use a custom label (`{!$Label.X}`, or `$Label.X` as a subflow input's element reference). `schoolforms.py`
   swaps a display input's English for the label with that exact value (`label_ref`) and stops if none exists; its `page()`

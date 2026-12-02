@@ -1513,6 +1513,30 @@
     </flowDefinitions>
     <flowDefinitions>
         <flows>
+            <choices>
+                <choiceText>Lesión o infección</choiceText>
+                <name>choice_ComplaintTypeInjuryOrInfection</name>
+            </choices>
+            <choices>
+                <choiceText>Otro</choiceText>
+                <name>choice_ComplaintTypeOther</name>
+            </choices>
+            <choices>
+                <choiceText>Higiene y sanidad</choiceText>
+                <name>choice_ComplaintTypeSanitation</name>
+            </choices>
+            <choices>
+                <choiceText>Desacuerdo sobre un servicio</choiceText>
+                <name>choice_ComplaintTypeServiceDispute</name>
+            </choices>
+            <choices>
+                <choiceText>Ejercicio sin licencia</choiceText>
+                <name>choice_ComplaintTypeUnlicensedPractice</name>
+            </choices>
+            <choices>
+                <choiceText>Conducta no profesional</choiceText>
+                <name>choice_ComplaintTypeUnprofessionalConduct</name>
+            </choices>
             <screens>
                 <fields>
                     <fieldText>Certifico que toda la información que he proporcionado es verdadera y correcta.</fieldText>
@@ -2165,6 +2189,14 @@
             <choices>
                 <choiceText>Vietnamita</choiceText>
                 <name>choice_Vietnamese</name>
+            </choices>
+            <choices>
+                <choiceText>No</choiceText>
+                <name>choice_YesNoNo</name>
+            </choices>
+            <choices>
+                <choiceText>Sí</choiceText>
+                <name>choice_YesNoYes</name>
             </choices>
             <screens>
                 <fields>
@@ -3642,6 +3674,46 @@
     <flowDefinitions>
         <flows>
             <choices>
+                <choiceText>Lugar de examen accesible</choiceText>
+                <name>choice_AccommodationsAccessibleTestingSite</name>
+            </choices>
+            <choices>
+                <choiceText>Braille</choiceText>
+                <name>choice_AccommodationsBraille</name>
+            </choices>
+            <choices>
+                <choiceText>Tiempo doble</choiceText>
+                <name>choice_AccommodationsDoubleTime</name>
+            </choices>
+            <choices>
+                <choiceText>Examen en letra grande</choiceText>
+                <name>choice_AccommodationsLargePrintTest</name>
+            </choices>
+            <choices>
+                <choiceText>Otro</choiceText>
+                <name>choice_AccommodationsOther</name>
+            </choices>
+            <choices>
+                <choiceText>Lector por discapacidad de aprendizaje</choiceText>
+                <name>choice_AccommodationsReaderForLearningDisability</name>
+            </choices>
+            <choices>
+                <choiceText>Lector por discapacidad visual</choiceText>
+                <name>choice_AccommodationsReaderForVisualImpairment</name>
+            </choices>
+            <choices>
+                <choiceText>Área de examen separada</choiceText>
+                <name>choice_AccommodationsSeparateTestingArea</name>
+            </choices>
+            <choices>
+                <choiceText>Intérprete de lengua de señas</choiceText>
+                <name>choice_AccommodationsSignLanguageInterpreter</name>
+            </choices>
+            <choices>
+                <choiceText>Tiempo y medio</choiceText>
+                <name>choice_AccommodationsTimeAndAHalf</name>
+            </choices>
+            <choices>
                 <choiceText>No</choiceText>
                 <name>choice_No</name>
             </choices>
@@ -3693,6 +3765,22 @@
     </flowDefinitions>
     <flowDefinitions>
         <flows>
+            <choices>
+                <choiceText>Femenino</choiceText>
+                <name>choice_GenderFemale</name>
+            </choices>
+            <choices>
+                <choiceText>Masculino</choiceText>
+                <name>choice_GenderMale</name>
+            </choices>
+            <choices>
+                <choiceText>No binario</choiceText>
+                <name>choice_GenderNonbinary</name>
+            </choices>
+            <choices>
+                <choiceText>No aparece en la lista</choiceText>
+                <name>choice_GenderNotListed</name>
+            </choices>
             <screens>
                 <fields>
                     <inputParameters>
@@ -3919,6 +4007,34 @@
     </flowDefinitions>
     <flowDefinitions>
         <flows>
+            <choices>
+                <choiceText>10.º grado</choiceText>
+                <name>choice_EducationLevel10thGrade</name>
+            </choices>
+            <choices>
+                <choiceText>11.º grado</choiceText>
+                <name>choice_EducationLevel11thGrade</name>
+            </choices>
+            <choices>
+                <choiceText>12.º grado</choiceText>
+                <name>choice_EducationLevel12thGrade</name>
+            </choices>
+            <choices>
+                <choiceText>8.º grado</choiceText>
+                <name>choice_EducationLevel8thGrade</name>
+            </choices>
+            <choices>
+                <choiceText>9.º grado</choiceText>
+                <name>choice_EducationLevel9thGrade</name>
+            </choices>
+            <choices>
+                <choiceText>GED (equivalencia de la escuela secundaria)</choiceText>
+                <name>choice_EducationLevelGED</name>
+            </choices>
+            <choices>
+                <choiceText>Diploma de escuela secundaria</choiceText>
+                <name>choice_EducationLevelHighSchoolDiploma</name>
+            </choices>
             <choices>
                 <choiceText>11.º grado</choiceText>
                 <name>choice_EleventhGrade</name>

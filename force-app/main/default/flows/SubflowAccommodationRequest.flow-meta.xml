@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>66.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
@@ -38,7 +38,7 @@
             <stringValue>Yes</stringValue>
         </value>
     </choices>
-    <decisions>
+    <choices><name>choice_AccommodationsAccessibleTestingSite</name><choiceText>Accessible Testing Site</choiceText><dataType>String</dataType><value><stringValue>Accessible Testing Site</stringValue></value></choices><choices><name>choice_AccommodationsBraille</name><choiceText>Braille</choiceText><dataType>String</dataType><value><stringValue>Braille</stringValue></value></choices><choices><name>choice_AccommodationsReaderForVisualImpairment</name><choiceText>Reader for Visual Impairment</choiceText><dataType>String</dataType><value><stringValue>Reader for Visual Impairment</stringValue></value></choices><choices><name>choice_AccommodationsReaderForLearningDisability</name><choiceText>Reader for Learning Disability</choiceText><dataType>String</dataType><value><stringValue>Reader for Learning Disability</stringValue></value></choices><choices><name>choice_AccommodationsSignLanguageInterpreter</name><choiceText>Sign Language Interpreter</choiceText><dataType>String</dataType><value><stringValue>Sign Language Interpreter</stringValue></value></choices><choices><name>choice_AccommodationsTimeAndAHalf</name><choiceText>Time and a Half</choiceText><dataType>String</dataType><value><stringValue>Time and a Half</stringValue></value></choices><choices><name>choice_AccommodationsDoubleTime</name><choiceText>Double Time</choiceText><dataType>String</dataType><value><stringValue>Double Time</stringValue></value></choices><choices><name>choice_AccommodationsSeparateTestingArea</name><choiceText>Separate Testing Area</choiceText><dataType>String</dataType><value><stringValue>Separate Testing Area</stringValue></value></choices><choices><name>choice_AccommodationsLargePrintTest</name><choiceText>Large Print Test</choiceText><dataType>String</dataType><value><stringValue>Large Print Test</stringValue></value></choices><choices><name>choice_AccommodationsOther</name><choiceText>Other</choiceText><dataType>String</dataType><value><stringValue>Other</stringValue></value></choices><decisions>
         <name>IsThereAnExistingRequest</name>
         <label>Is There an Existing Request?</label>
         <locationX>0</locationX>
@@ -183,16 +183,8 @@
         </rules>
     </decisions>
     <description>The Board's Accommodation Request Form, offered inside every exam application. Shows the Board's confidentiality statement and records the accommodations requested on a Person Disability record, one per form: coming back to the step or resuming updates the same record, and answering No after Yes deletes it with its documentation item and file. When an accommodation is requested, it adds a required Documentation for Disability Related Needs checklist item (Exam Accommodations category) to the form's draft, once, and shows its upload (Subflow: Document Checklist Upload). Applicants must upload it before they continue; staff entering a paper application can leave it for later. The item moves to the application at Certify with the other documents. Runs in system context because the details field is encrypted and not open to portal users.</description>
-    <dynamicChoiceSets>
-        <name>choice_Accommodations</name>
-        <dataType>Multipicklist</dataType>
-        <displayField xsi:nil="true"></displayField>
-        <object xsi:nil="true"></object>
-        <picklistField>Accommodations__c</picklistField>
-        <picklistObject>PersonDisability</picklistObject>
-    </dynamicChoiceSets>
     <environments>Default</environments>
-    <formulas><name>forT_ARNeedsAccommodationValue</name><description>The option chosen in AR_NeedsAccommodation, in English whatever language the portal is shown in. Logic and saved values use this; screens show the field itself.</description><dataType>String</dataType><expression>IF({!AR_NeedsAccommodation} = {!choice_No}, "No", IF({!AR_NeedsAccommodation} = {!choice_Yes}, "Yes", {!AR_NeedsAccommodation}))</expression></formulas><formulas>
+    <formulas><name>forT_ACCAccommodationsValue</name><description>The options ticked in ACC_Accommodations, in English whatever language the portal is shown in. Logic and saved values use this; screens show the field itself.</description><dataType>String</dataType><expression>SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!ACC_Accommodations}, {!choice_AccommodationsReaderForLearningDisability}, "Reader for Learning Disability"), {!choice_AccommodationsReaderForVisualImpairment}, "Reader for Visual Impairment"), {!choice_AccommodationsSignLanguageInterpreter}, "Sign Language Interpreter"), {!choice_AccommodationsAccessibleTestingSite}, "Accessible Testing Site"), {!choice_AccommodationsSeparateTestingArea}, "Separate Testing Area"), {!choice_AccommodationsLargePrintTest}, "Large Print Test"), {!choice_AccommodationsTimeAndAHalf}, "Time and a Half"), {!choice_AccommodationsDoubleTime}, "Double Time"), {!choice_AccommodationsBraille}, "Braille"), {!choice_AccommodationsOther}, "Other")</expression></formulas><formulas><name>forT_ARNeedsAccommodationValue</name><description>The option chosen in AR_NeedsAccommodation, in English whatever language the portal is shown in. Logic and saved values use this; screens show the field itself.</description><dataType>String</dataType><expression>IF({!AR_NeedsAccommodation} = {!choice_No}, "No", IF({!AR_NeedsAccommodation} = {!choice_Yes}, "Yes", {!AR_NeedsAccommodation}))</expression></formulas><formulas>
         <name>forT_RequestId</name>
         <description>The request recorded on this form: the one found from earlier, or the one just created.</description>
         <dataType>String</dataType>
@@ -241,7 +233,7 @@
         <inputAssignments>
             <field>Accommodations__c</field>
             <value>
-                <elementReference>ACC_Accommodations</elementReference>
+                <elementReference>forT_ACCAccommodationsValue</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -628,7 +620,7 @@
         <inputAssignments>
             <field>Accommodations__c</field>
             <value>
-                <elementReference>ACC_Accommodations</elementReference>
+                <elementReference>forT_ACCAccommodationsValue</elementReference>
             </value>
         </inputAssignments>
         <object>PersonDisability</object>
@@ -709,8 +701,7 @@
         </fields>
         <fields>
             <name>ACC_Accommodations</name>
-            <choiceReferences>choice_Accommodations</choiceReferences>
-            <dataType>String</dataType>
+            <choiceReferences>choice_AccommodationsAccessibleTestingSite</choiceReferences><choiceReferences>choice_AccommodationsBraille</choiceReferences><choiceReferences>choice_AccommodationsReaderForVisualImpairment</choiceReferences><choiceReferences>choice_AccommodationsReaderForLearningDisability</choiceReferences><choiceReferences>choice_AccommodationsSignLanguageInterpreter</choiceReferences><choiceReferences>choice_AccommodationsTimeAndAHalf</choiceReferences><choiceReferences>choice_AccommodationsDoubleTime</choiceReferences><choiceReferences>choice_AccommodationsSeparateTestingArea</choiceReferences><choiceReferences>choice_AccommodationsLargePrintTest</choiceReferences><choiceReferences>choice_AccommodationsOther</choiceReferences><dataType>String</dataType>
             <fieldText>Please check all that apply</fieldText>
             <fieldType>MultiSelectCheckboxes</fieldType>
             <isRequired>true</isRequired>
