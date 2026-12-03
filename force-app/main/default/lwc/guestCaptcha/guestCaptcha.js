@@ -18,6 +18,12 @@ export default class GuestCaptcha extends LightningElement {
     }
 
     connectedCallback() {
+        // A token is single-use and the box shows unticked again when the screen is shown again (Back, Try again), so a
+        // token kept from an earlier visit is cleared: the visitor must tick the box again.
+        if (this.token) {
+            this.token = '';
+            this.dispatchEvent(new FlowAttributeChangeEvent('token', ''));
+        }
         this.handleMessage = (event) => {
             if (event.origin !== window.location.origin || !event.data || event.data.lsbcCaptcha !== true) {
                 return;

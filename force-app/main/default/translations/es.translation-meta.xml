@@ -808,6 +808,30 @@
                 <name>choice_NewApplicant</name>
             </choices>
             <choices>
+                <choiceText>Solicitar un examen o mi primera licencia de Luisiana</choiceText>
+                <name>choice_ReasonExam</name>
+            </choices>
+            <choices>
+                <choiceText>Otra cosa</choiceText>
+                <name>choice_ReasonOther</name>
+            </choices>
+            <choices>
+                <choiceText>Solicitar un permiso temporal o de depilación con hilo</choiceText>
+                <name>choice_ReasonPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Solicitar una licencia de Luisiana porque tengo licencia en otro estado o país</choiceText>
+                <name>choice_ReasonReciprocity</name>
+            </choices>
+            <choices>
+                <choiceText>Abrir un salón, una tienda o un establecimiento</choiceText>
+                <name>choice_ReasonSalon</name>
+            </choices>
+            <choices>
+                <choiceText>Abrir una escuela, o administrarla como su administrador</choiceText>
+                <name>choice_ReasonSchool</name>
+            </choices>
+            <choices>
                 <choiceText>Español</choiceText>
                 <name>choice_Spanish</name>
             </choices>
@@ -822,6 +846,25 @@
                 </fields>
                 <name>AlreadyOnFile</name>
                 <nextOrFinishButtonLabel>Volver al registro</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/"&gt;Volver al inicio&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>AP_BackToHome</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;h2&gt;Su registro ya está en espera&lt;/h2&gt;&lt;p&gt;La Junta ya tiene un registro suyo y le enviará un correo electrónico cuando su acceso esté listo. No necesita registrarse de nuevo. Si no tiene noticias nuestras en dos días hábiles, llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>AP_Message</name>
+                </fields>
+                <name>AlreadyPending</name>
+            </screens>
+            <screens>
+                <backButtonLabel>Atrás</backButtonLabel>
+                <fields>
+                    <fieldText>&lt;p&gt;No pudimos confirmar que una persona envió este registro, por lo que no se envió. Regrese, vuelva a marcar la casilla «No soy un robot» y regístrese.&lt;/p&gt;</fieldText>
+                    <name>CNV_Message</name>
+                </fields>
+                <name>CaptchaNotVerified</name>
             </screens>
             <screens>
                 <fields>
@@ -889,7 +932,7 @@
                     <name>NA_FirstName</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;p&gt;Díganos quién es usted. Usará esta cuenta para presentar solicitudes, subir documentos y pagar en línea.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Díganos quién es. La Junta revisa cada registro nuevo y le enviará un correo electrónico cuando su acceso esté listo. Lo usará para presentar solicitudes, subir documentos y pagar en línea.&lt;/p&gt;</fieldText>
                     <name>NA_Intro</name>
                 </fields>
                 <fields>
@@ -913,8 +956,21 @@
                         <errorMessage>Ingrese un número de teléfono de 10 dígitos, por ejemplo (225) 555-0100.</errorMessage>
                     </validationRule>
                 </fields>
+                <fields>
+                    <fieldText>¿Para qué se está registrando?</fieldText>
+                    <helpText>Esto ayuda a la Junta a revisar su registro. Elija la opción más cercana.</helpText>
+                    <name>NA_Reason</name>
+                </fields>
+                <fields>
+                    <fieldText>Díganos para qué se está registrando</fieldText>
+                    <helpText>Por ejemplo, la licencia o el permiso que desea, o la escuela a la que asiste.</helpText>
+                    <name>NA_ReasonDetails</name>
+                    <validationRule>
+                        <errorMessage>Use 255 caracteres o menos.</errorMessage>
+                    </validationRule>
+                </fields>
                 <name>NewApplicant</name>
-                <nextOrFinishButtonLabel>Registrarse</nextOrFinishButtonLabel>
+                <nextOrFinishButtonLabel>Enviar solicitud de registro</nextOrFinishButtonLabel>
             </screens>
             <screens>
                 <fields>
@@ -922,7 +978,7 @@
                     <name>NANR_BackToHome</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;h2&gt;No pudimos crear su cuenta de acceso&lt;/h2&gt;&lt;p&gt;{!CreateNewApplicantUser.errorMessage}&lt;/p&gt;&lt;p&gt;Si esto sigue ocurriendo, llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;No pudimos recibir su registro&lt;/h2&gt;&lt;p&gt;{!$Label.PortalRegistrationEmailInUse}&lt;/p&gt;&lt;p&gt;Si esto sigue ocurriendo, llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
                     <name>NANR_Message</name>
                 </fields>
                 <name>NewApplicantNotRegistered</name>
@@ -933,7 +989,7 @@
                     <name>NAR_BackToHome</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;h2&gt;Revise su correo electrónico&lt;/h2&gt;&lt;p&gt;Su cuenta de acceso ha sido creada, {!forT_NewFirstName}. Enviamos un correo a &lt;b&gt;{!forT_NewEmail}&lt;/b&gt; con un enlace para crear su contraseña. Después use &lt;b&gt;Iniciar sesión&lt;/b&gt; en la parte superior de la página.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Gracias, recibimos su registro&lt;/h2&gt;&lt;p&gt;La Junta revisa cada registro nuevo, normalmente en un plazo de dos días hábiles. Cuando su acceso esté listo, enviaremos a &lt;b&gt;{!forT_NewEmail}&lt;/b&gt; un enlace para crear su contraseña. Luego use &lt;b&gt;Iniciar sesión&lt;/b&gt; en la parte superior de la página.&lt;/p&gt;&lt;p&gt;No necesita registrarse de nuevo. Si no tiene noticias nuestras en dos días hábiles, llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
                     <name>NAR_Message</name>
                 </fields>
                 <name>NewApplicantRegistered</name>

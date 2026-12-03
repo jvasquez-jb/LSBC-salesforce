@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PortalSignUpReason__c</fullName>
+    <description>What a person new to the Board said they are signing up to do, chosen on the Sign Up form, so staff reviewing the sign-up know what to expect. Set by the Sign Up flow; the portal shows these choices translated but saves the English value.</description>
+    <inlineHelpText>What the person said they are signing up to do. Set by the Sign Up form.</inlineHelpText>
+    <label>Portal Sign-Up Reason</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Apply for a license by reciprocity</fullName>
+                <default>false</default>
+                <label>Apply for a license by reciprocity</label>
+            </value>
+            <value>
+                <fullName>Apply for an exam or first license</fullName>
+                <default>false</default>
+                <label>Apply for an exam or first license</label>
+            </value>
+            <value>
+                <fullName>Apply for a permit</fullName>
+                <default>false</default>
+                <label>Apply for a permit</label>
+            </value>
+            <value>
+                <fullName>Open a salon or facility</fullName>
+                <default>false</default>
+                <label>Open a salon or facility</label>
+            </value>
+            <value>
+                <fullName>Open or manage a school</fullName>
+                <default>false</default>
+                <label>Open or manage a school</label>
+            </value>
+            <value>
+                <fullName>Something else</fullName>
+                <default>false</default>
+                <label>Something else</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

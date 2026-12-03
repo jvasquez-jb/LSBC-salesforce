@@ -149,6 +149,7 @@ FLOWS = {
     'PaymentEntry': ['ScreenFlowAccountRecordPayment', 'ScreenFlowRegulatoryTransactionFeeItemChangeYear'],
     'RefundProcessing': ['ScreenFlowPaymentRefund'],
     'AllocationReversal': ['ScreenFlowPaymentAllocationReverse'],
+    'PortalSignUpApproval': ['ScreenFlowAccountReviewPortalSignUp'],
     'ApplicationProcessing': ['ScreenFlowIndividualApplicationDecide', 'ScreenFlowBusinessLicenseApplicationDecide',
                               'ScreenFlowLetterGenerate', 'ScreenFlowAccountNewApplication',
                               'ScreenFlowIndividualApplicationNewLicensure',
@@ -170,6 +171,7 @@ LABELS = {
     'ReferenceDataMaintenance': 'Reference Data Maintenance',
     'ConfidentialComplainantAccess': 'Confidential Complainant Access',
     'AllocationReversal': 'Allocation Reversal',
+    'PortalSignUpApproval': 'Portal Sign-Up Approval',
 }
 DESK_LABELS = {
     'ExecutiveDirector': 'Executive Director', 'ComplianceOfficer': 'Compliance Officer', 'Finance': 'Finance',

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PortalSignUpDeclineReason__c</fullName>
+    <description>Why a portal sign-up was declined. Set by Review Portal Sign-Up. A sign-up declined as Not a real person or spam is deleted with its person account when nothing else is attached to it, so this value is mostly seen as Already on file or Other.</description>
+    <inlineHelpText>Why the portal sign-up was declined.</inlineHelpText>
+    <label>Portal Sign-Up Decline Reason</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Not a real person or spam</fullName>
+                <default>false</default>
+                <label>Not a real person or spam</label>
+            </value>
+            <value>
+                <fullName>Already on file</fullName>
+                <default>false</default>
+                <label>Already on file</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

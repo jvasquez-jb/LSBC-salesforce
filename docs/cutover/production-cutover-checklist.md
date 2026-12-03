@@ -20,12 +20,17 @@ Tick each item when done and note who did it.
 ## Settings to set in production
 
 - [ ] **Org time zone:** Setup > Company Information > Default Time Zone = (GMT-06:00) Central Standard Time (America/Chicago). Set it before any data load or scheduled flow is activated: every date rule and schedule reads "today" in this zone. Then set each user's time zone to America/Chicago.
-- [ ] **Site guest record default owner** (PT-09). People who sign up as new to the Board create a person account owned by the site's guest record default owner, and sign-up fails unless that user has a role. Erin agreed this should be a named licensing supervisor with a role, but LSBC has no licensing supervisor and no one has been named yet. **Needed from Erin:** the user to name, or agreement to use the LSBC Automation user (recommended; it is what the sandbox uses). Set it in Experience Builder > Settings > Guest User, or in the site metadata `siteGuestRecordDefaultOwner`.
+- [ ] **Site guest record default owner** (PT-09): the LSBC Automation user (Jonathan, 2 Dec 2026). People who sign up as new to the Board create a person account owned by this user, and sign-up fails unless it has a role. Change `siteGuestRecordDefaultOwner` in `sites/LSBC_LPI.site-meta.xml` to the production username before deploying, or set it in Experience Builder > Settings > Guest User.
 - [ ] **Default Workflow User:** Setup > Process Automation Settings > Default Workflow User = LSBC Automation (done in LSBC-Partial, 2 Dec 2026).
-- [ ] **reCAPTCHA keys:** LSBC or OTS create Google reCAPTCHA v2 ("I'm not a robot" checkbox) keys on a state Google account for the production portal domain. Enter them in Setup > Custom Metadata Types > ReCaptcha Setting > Default (Site Key, Secret Key). Until they are entered, File a Complaint refuses every complaint.
+- [ ] **reCAPTCHA keys:** LSBC or OTS create Google reCAPTCHA v2 ("I'm not a robot" checkbox) keys on a state Google account for the production portal domain. Enter them in Setup > Custom Metadata Types > ReCaptcha Setting > Default (Site Key, Secret Key). Until they are entered, File a Complaint refuses every complaint and Sign Up refuses every sign-up (both paths).
 - [ ] **No-reply sender:** verify `noreply@lsbc.louisiana.gov` as an organization-wide email address, and set the custom label `NoReplyEmailAddress` to it. The sandbox uses `noreply-sandbox@lsbc.louisiana.gov`.
 - [ ] **Letterhead:** check the labels `LetterheadMailingAddress`, `LetterheadPhone` and `LetterheadWebsite` against LSBC's current letterhead (sandbox values: 11622 Sunbelt Court, Baton Rouge, Louisiana 70809; 225-756-3404; lsbc.louisiana.gov; no fax).
 - [ ] **Account history tracking:** tick Home Parish, Certification Number and Maiden Name in Account > Set History Tracking (person fields can't be tracked through metadata).
+
+## Portal sign-up approval
+
+- [ ] **Assign Review Portal Sign-Up** to the Front Desk, Front Desk Supervisor and Program Manager users (it comes with their desk groups) and show them the list view New-to-Board Sign-ups Awaiting Approval on Home. New-to-Board applicants get no login until one of them approves.
+- [ ] **Turnaround wording** (`OPEN-61`): replace "usually within two business days" on the Sign Up screens if LSBC gives another promise.
 
 ## School communications
 

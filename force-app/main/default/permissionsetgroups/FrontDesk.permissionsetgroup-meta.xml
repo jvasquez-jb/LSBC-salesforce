@@ -14,6 +14,7 @@
     <permissionSets>PaymentEntry</permissionSets>
     <permissionSets>PaymentEntryExtra</permissionSets>
     <permissionSets>PeopleMaintenance</permissionSets>
+    <permissionSets>PortalSignUpApproval</permissionSets>
     <permissionSets>RefundProcessing</permissionSets>
     <permissionSets>force__DocumentChecklist</permissionSets>
     <permissionSets>force__IndustriesServiceExcellence</permissionSets>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Review Portal Sign-Up: approve or decline a portal sign-up from someone new to the Board (approving creates their portal login). No object access of its own: the action runs in system context. Given to: Front Desk Supervisor, Front Desk, Program Manager.</description>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>ScreenFlowAccountReviewPortalSignUp</flow>
+    </flowAccesses>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Portal Sign-Up Approval</label>
+</PermissionSet>

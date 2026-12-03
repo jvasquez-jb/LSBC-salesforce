@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Approves or declines a portal sign-up from someone new to the Board. Approving creates the person's portal login and emails them a link to set a password.</description>
+    <flowDefinition>ScreenFlowAccountReviewPortalSignUp</flowDefinition>
+    <label>Review Portal Sign-Up</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

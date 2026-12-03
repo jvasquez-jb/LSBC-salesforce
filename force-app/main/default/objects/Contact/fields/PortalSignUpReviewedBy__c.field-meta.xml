@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PortalSignUpReviewedBy__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The staff member who approved or declined this person's portal sign-up. Set by Review Portal Sign-Up.</description>
+    <inlineHelpText>Who approved or declined the portal sign-up.</inlineHelpText>
+    <label>Portal Sign-Up Reviewed By</label>
+    <referenceTo>User</referenceTo>
+    <relationshipName>PortalSignUpsReviewed</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

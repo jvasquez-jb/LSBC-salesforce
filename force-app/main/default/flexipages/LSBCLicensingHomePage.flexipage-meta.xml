@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Staff home in the LSBC Licensing app: applications awaiting review, licenses to print, this week&apos;s payments and the LSBC Operations dashboard, full width; open stop codes on the right. Lists show only records the user can see.</description>
+    <description>Staff home in the LSBC Licensing app: applications awaiting review, portal sign-ups to approve, licenses to print, this week&apos;s payments and the LSBC Operations dashboard; open stop codes on the right.</description>
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
@@ -52,6 +52,32 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:filterListCard</componentName>
                 <identifier>flexipage_filterListCard2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>enableInlineEdit</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>entityName</name>
+                    <value>Account</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>filterName</name>
+                    <value>NewToBoardSignUpsAwaitingApproval</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>hideActionBar</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>hideSearchBar</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:filterListCard</componentName>
+                <identifier>flexipage_filterListCard7</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>

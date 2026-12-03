@@ -1,7 +1,7 @@
 # Guest complaint form: security review for OTS
 
 Prepared 2 Dec 2026 by the build team for the Office of Technology Services (OTS), before the LSBC portal is published (April 2027).
-It covers the portal's **File a Complaint** form, the only page where someone who is not logged in can create a record.
+It covers the portal's **File a Complaint** form and, in section 8, **Sign Up**: the two pages where someone who is not logged in can create a record.
 It describes the LSBC-Partial sandbox as built; production is deployed from the same metadata.
 
 ## Summary
@@ -26,7 +26,7 @@ It describes the LSBC-Partial sandbox as built; production is deployed from the 
 | Flows the guest may run | File a Complaint (`ScreenFlowCasePublicComplaint`), Sign Up (`ScreenFlowAccountPortalRegistration`), Look Up a License (`ScreenFlowBusinessLicensePublicSearch`), Find a School (`ScreenFlowAccountSchoolDirectory`), CE providers list (`ScreenFlowAccreditationCEProviderList`) |
 
 Each of those flows is set to "restrict access to enabled profiles or permission sets" and is granted to this profile by name.
-Only File a Complaint and Sign Up create records. The others only read public licence and school information.
+Only File a Complaint and Sign Up create records (Sign Up: section 8). The others only read public licence and school information.
 
 ## 2. What File a Complaint creates
 
@@ -79,3 +79,14 @@ Because the token is checked on the server in the same transaction that creates 
 1. Will OTS (or LSBC) create the reCAPTCHA v2 ("I'm not a robot" checkbox) keys on a state Google account for the production domain, and send them to LSBC's administrator to enter in Setup?
 2. Is anything else required before a public form may create records, for example a privacy notice on the form or a retention period for web complaints?
 3. Should the production portal domain be added to an OTS allow list, or does Google's reCAPTCHA need a firewall exception on the state network for staff testing?
+
+
+## 8. Sign Up
+
+Added 2 Dec 2026, when LSBC asked for staff approval of new sign-ups.
+
+- **Both paths carry the same reCAPTCHA**, checked on the server before anything is read or saved.
+- **Licensee path:** the visitor's license number, last name and ZIP code must match an active Louisiana license on a person account. If they match, the flow saves the mobile number (and the email, if none is on file) and creates a portal login with Apex `PortalUserRegistration`. If not, nothing is created and the visitor is emailed what to check.
+- **New to the Board:** the flow creates **one person account** with no login. It is owned by the LSBC Automation system user and marked Portal Sign-Up Status Pending Approval. Its fields are name, date of birth, email, mobile, mailing address, portal language, and what the person is signing up to do. If a person with the same name and date of birth is already on file, or an email is already used as a username, nothing is created. Staff then review the sign-up: approving creates the login, and a spam decline deletes the account.
+- **What the visitor reads back:** only their own first name and email on the confirmation screen. Nothing about the matched person or anyone else is shown.
+- **Volume:** each new-to-Board submission needs a fresh reCAPTCHA answer and creates one account at most. Junk sign-ups wait in the staff list view New-to-Board Sign-ups Awaiting Approval, never get a login, and are deleted when declined as spam.

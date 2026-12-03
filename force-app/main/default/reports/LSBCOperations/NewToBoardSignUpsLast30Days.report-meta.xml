@@ -7,6 +7,15 @@
         <field>Contact.PortalSignUpDate__c</field>
     </columns>
     <columns>
+        <field>Contact.PortalSignUpStatus__c</field>
+    </columns>
+    <columns>
+        <field>Contact.PortalSignUpReason__c</field>
+    </columns>
+    <columns>
+        <field>Contact.PortalSignUpReviewedBy__c</field>
+    </columns>
+    <columns>
         <field>PC_ADDRESS2_CITY</field>
     </columns>
     <columns>
@@ -15,7 +24,7 @@
     <columns>
         <field>CREATED_DATE</field>
     </columns>
-    <description>People who signed up for a portal login in the last 30 days as someone new to the Board (no Louisiana license looked up), newest first, for the licensing desk to review. Sign-ups by license lookup are not listed.</description>
+    <description>People who signed up for a portal login in the last 30 days as new to the Board, newest first, with what they are signing up to do and whether staff approved or declined it. Spam sign-ups are deleted.</description>
     <filter>
         <criteriaItems>
             <column>Contact.PortalSignUpPath__c</column>

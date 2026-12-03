@@ -170,8 +170,15 @@
         <members>Contact.HomeParish__c</members>
         <members>Contact.LegacyCertificationNumber__c</members>
         <members>Contact.MaidenName__c</members>
+        <members>Contact.PortalLanguageRequested__c</members>
         <members>Contact.PortalSignUpDate__c</members>
+        <members>Contact.PortalSignUpDeclineReason__c</members>
         <members>Contact.PortalSignUpPath__c</members>
+        <members>Contact.PortalSignUpReasonDetails__c</members>
+        <members>Contact.PortalSignUpReason__c</members>
+        <members>Contact.PortalSignUpReviewedBy__c</members>
+        <members>Contact.PortalSignUpReviewedDate__c</members>
+        <members>Contact.PortalSignUpStatus__c</members>
         <members>Contact.SocialSecurityCardReceived__c</members>
         <members>Contact.SocialSecurityNumber__c</members>
         <members>CourseOffering.ApprovedHours__c</members>
@@ -803,6 +810,7 @@
         <members>ScreenFlowAccountPortalHolds</members>
         <members>ScreenFlowAccountPortalRegistration</members>
         <members>ScreenFlowAccountRecordPayment</members>
+        <members>ScreenFlowAccountReviewPortalSignUp</members>
         <members>ScreenFlowAccountSchoolDirectory</members>
         <members>ScreenFlowAccountStopCodes</members>
         <members>ScreenFlowAccreditationCEProviderList</members>
@@ -927,7 +935,7 @@
         <name>LightningComponentBundle</name>
     </types>
     <types>
-        <members>Account.NewToBoardSignUpsLast30Days</members>
+        <members>Account.NewToBoardSignUpsAwaitingApproval</members>
         <members>BusinessLicense.LicensesReadyToPrint</members>
         <members>BusinessLicenseApplication.ApplicationsAwaitingReview</members>
         <members>DocumentChecklistItem.DocumentsFlaggedForReview</members>
@@ -1004,6 +1012,7 @@
         <members>PaymentEntryExtra</members>
         <members>PeopleMaintenance</members>
         <members>PortalLicensee</members>
+        <members>PortalSignUpApproval</members>
         <members>PublicSectorAccessAdminPSL</members>
         <members>ReferenceDataMaintenance</members>
         <members>ReferenceDataMaintenanceExtra</members>
@@ -1051,6 +1060,7 @@
         <members>Account.NewViolationEstablishment</members>
         <members>Account.NewViolationPractitioner</members>
         <members>Account.RecordPayment</members>
+        <members>Account.ReviewPortalSignUp</members>
         <members>BusinessLicenseApplication.Decide</members>
         <members>BusinessLicenseApplication.GenerateLetter</members>
         <members>BusinessLicenseApplication.PlaceOnHold</members>

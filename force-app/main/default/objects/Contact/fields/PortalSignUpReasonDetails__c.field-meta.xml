@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PortalSignUpReasonDetails__c</fullName>
+    <description>Anything a person new to the Board added about why they are signing up (required when they chose Something else). Set by the Sign Up flow, in the words and language the person used.</description>
+    <inlineHelpText>What the person added about why they are signing up. Set by the Sign Up form.</inlineHelpText>
+    <label>Portal Sign-Up Reason Details</label>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

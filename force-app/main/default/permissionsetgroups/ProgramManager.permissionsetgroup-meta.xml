@@ -21,6 +21,7 @@
     <permissionSets>PaymentEntry</permissionSets>
     <permissionSets>PaymentEntryExtra</permissionSets>
     <permissionSets>PeopleMaintenance</permissionSets>
+    <permissionSets>PortalSignUpApproval</permissionSets>
     <permissionSets>ReferenceDataMaintenance</permissionSets>
     <permissionSets>ReferenceDataMaintenanceExtra</permissionSets>
     <permissionSets>ReportsRead</permissionSets>

@@ -101,7 +101,7 @@ PAGES = {
    ['Edit'], []),
  'Account': ('Account Record Page',
    'Staff view of a person or business: licenses, applications, fees and payments, stop codes, violations and Cases, and the course offerings of a school. Person and business accounts see the related lists that apply to them.',
-   ['Edit', ('Account.NewApplication', PERSON), 'Account.NewLicense', 'Account.RecordPayment', 'Account.GenerateLetter', 'Account.AddStopCode', ('Account.NewViolationPractitioner', PERSON), ('Account.NewViolationEstablishment', BUSINESS)],
+   ['Edit', ('Account.NewApplication', PERSON), 'Account.NewLicense', 'Account.RecordPayment', 'Account.GenerateLetter', 'Account.AddStopCode', ('Account.ReviewPortalSignUp', ('{!Record.PortalSignUpStatus__pc}', 'Pending Approval')), ('Account.NewViolationPractitioner', PERSON), ('Account.NewViolationEstablishment', BUSINESS)],
    [('Relationships', [('PersonAccountContactRelations', PERSON), ('AccountContactRelations', BUSINESS)]),
     ('Exams and Accommodations', [(('DYN', 'PersonPersonExamContact', 'Person Examinations', ['Name', 'Examination', 'ExaminationDate', 'AttemptNumber__c', 'Result'], ['New']), PERSON),
                                   (('DYN', 'PersonDisabilities', 'Accommodation Requests', ['Name', 'Status', 'Accommodations__c', 'IsAccommodationRequired'], ['New']), PERSON),

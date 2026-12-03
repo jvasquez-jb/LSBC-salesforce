@@ -267,10 +267,17 @@ Still open:
   To drive forms as a portal user, open the org's frontdoor URL, then
   `/servlet/servlet.su?oid=<org>&sunetworkid=<network>&sunetworkuserid=<user>` (Log in as). Screen inputs carry
   the flow field's API name in `name`. A local HTTP control server is blocked; use one-shot puppeteer scripts.
-- Sign up has two paths: a licensee (license number, last name, ZIP) or someone new to the Board
-  (name, date of birth, contact details; a person account is created unless one with the same name and
-  date of birth exists). Guest-created accounts belong to the site's guest record default owner, who must
-  have a role for the portal login to be created: in production that has to be an LSBC user with a role.
+- Sign up has two paths, both behind reCAPTCHA: a licensee (license number, last name, ZIP) gets a login at once;
+  someone new to the Board (what they are signing up to do, name, date of birth, contact details) gets a person
+  account with `PortalSignUpStatus__c` Pending Approval and **no login** (unless the same name and date of birth is
+  on file or the email is already a username). Staff approve or decline with Review Portal Sign-Up
+  (`ScreenFlowAccountReviewPortalSignUp`, `portalsignupreview.py`; block `PortalSignUpApproval`: Front Desk, Front
+  Desk Supervisor, Program Manager); approving calls `PortalUserRegistration`, which inserts the user directly
+  outside the portal (the portal's welcome email sends the password link), in its own transaction; a spam decline
+  deletes the account if nothing is attached (the flow runs without sharing for that). (LSBC via Jonathan, 2 Dec 2026.)
+  Guest-created accounts belong to the site's guest record default owner, the LSBC Automation user (must have a
+  role). A flow screen field's validation runs only when the field has a value: make a conditionally required box
+  visible only when needed and required, not a validation rule.
 - Portal users get the permission set group `PortalLicenseeAccess` (`PortalLicensee` +
   managed `force__DocumentChecklist`), assigned by `RecordTriggerUserAfterSave`. Without
   Document Checklist, a portal file upload to a checklist item fails ("insufficient access rights
@@ -508,7 +515,7 @@ Still open:
   unpaid with an outstanding-documents task; portal My Holds (`portalholds.py`, labels `PortalHoldHowToClear<Category>`) and
   My Payments (`portalpayments.py`, Fees page); new hours entries need a student registration
   (`RecordTriggerTrainingCourseParticipantBeforeSave`, skipped with custom permission `SkipHoursRegistrationCheck`);
-  sign-up path on `Contact.PortalSignUpPath__c`; own addresses read only on applications (`SubflowApplicantDetails`).
+  sign-up path on `Contact.PortalSignUpPath__c` (new-to-Board sign-ups then changed to staff approval, above); own addresses read only on applications (`SubflowApplicantDetails`).
   `FelonyConviction__c` and `LicenseObtainedByFraud__c` are deleted (LSBC-Partial, 2 Dec 2026, after discarding three saved
   reciprocity drafts and the old flow versions they held; `manifest/destructiveChangesPost-2026-12-02.xml` for any org that still
   has them). A field referenced by an old flow version, or a version held by a paused interview, can't be deleted. Deleting old flow versions

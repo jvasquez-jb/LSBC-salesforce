@@ -1,10 +1,14 @@
 /**
- * Creates the portal login for a licensee who has registered on the LSBC portal.
+ * Creates an LSBC portal login for a person account.
  *
- * Called from Screen Flow: Account Portal Registration after the flow has matched the visitor
- * to their person account (license number, last or maiden name, and ZIP code). Matching stays
- * in the flow; this class only does the one thing a guest-run flow can't: create the user.
- * Salesforce then emails the new user a link to set their password.
+ * Called from two places:
+ * - Screen Flow: Account Portal Registration (Sign Up), on the portal, after the flow has matched a
+ *   licensee to their person account (license number, last or maiden name, and ZIP code). Matching
+ *   stays in the flow; this class only does the one thing a guest-run flow can't: create the user.
+ * - Screen Flow: Account Review Portal Sign-Up, run by staff when they approve a sign-up from
+ *   someone new to the Board. Site.createExternalUser works only on the portal, so outside it the
+ *   user is inserted directly; the portal's welcome email then sends the set-password link.
+ * Either way Salesforce emails the new user a link to set their password.
  *
  * Licences and the Portal Licensee permission set are assigned afterwards by
  * Record-Trigger: User After Save, outside this transaction.
@@ -70,7 +74,12 @@ public without sharing class PortalUserRegistration {
             LanguageLocaleKey = languageFor(req.languageCode)
         );
         try {
-            res.userId = Site.createExternalUser(u, acc.Id, null, true);
+            if (Site.getSiteId() == null) {
+                insert u;
+                res.userId = u.Id;
+            } else {
+                res.userId = Site.createExternalUser(u, acc.Id, null, true);
+            }
             if (res.userId == null) {
                 res.errorMessage = System.Label.PortalRegistrationFailed;
             }

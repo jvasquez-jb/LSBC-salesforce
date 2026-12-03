@@ -1,6 +1,6 @@
 /**
- * Tests for PortalUserRegistration. Site.createExternalUser can't create users in a test, so
- * these cover the checks before it and that a failure comes back as a message, not an error.
+ * Tests for PortalUserRegistration. A test runs outside the portal, so it takes the staff path
+ * (the user is inserted directly, as when staff approve a sign-up); the checks before it are shared.
  */
 @IsTest
 private class PortalUserRegistrationTest {
@@ -61,5 +61,22 @@ private class PortalUserRegistrationTest {
         System.assertEquals('en_US', PortalUserRegistration.languageFor('en_US'));
         System.assertEquals('en_US', PortalUserRegistration.languageFor(null));
         System.assertEquals('en_US', PortalUserRegistration.languageFor('fr'));
+    }
+
+    @IsTest
+    static void createsTheLoginOutsideThePortal() {
+        Account a = personAccount();
+        String email = 'reg.approved.' + Crypto.getRandomInteger() + '@example.org';
+        PortalUserRegistration.Request r = request(a.Id, email);
+        r.languageCode = 'es';
+        List<PortalUserRegistration.Result> res;
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+            res = PortalUserRegistration.createPortalUsers(new List<PortalUserRegistration.Request>{ r });
+        }
+        System.assertNotEquals(null, res[0].userId, 'Error: ' + res[0].errorMessage);
+        User u = [SELECT ContactId, Username, LanguageLocaleKey FROM User WHERE Id = :res[0].userId];
+        System.assertEquals(a.PersonContactId, u.ContactId);
+        System.assertEquals(email, u.Username);
+        System.assertEquals('es', u.LanguageLocaleKey);
     }
 }

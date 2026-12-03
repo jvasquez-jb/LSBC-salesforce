@@ -135,14 +135,24 @@ Tested: published site as UAT Portal Licensee and StopCodeTest Registrant Two, E
 Built: `portaltheme.py` templates, translated. Tested on the published site in English and Spanish.
 
 ### PT-09: Guest record owner
-Added to `docs/cutover/production-cutover-checklist.md`. LSBC has no licensing supervisor, so the checklist asks Erin to name the user, or to use the LSBC Automation system user (recommended; the sandbox uses it).
+Decided (Jonathan, 2 Dec 2026): the LSBC Automation system user owns what guests create, in the sandbox and in production. The site's guest record default owner is set to it in `sites/LSBC_LPI.site-meta.xml` (deployed 2 Dec 2026; the earlier commit had not reached the org, so guest-created people had been owned by Jonathan).
 
-### PT-09: New-to-Board sign-ups
-- **Given** someone signs up as new to the Board, **when** their login is created, **then** Portal Sign-Up Path is New to the Board, with the time.
-- **Given** a licensee signs up by license lookup, **then** the path is License Lookup and they don't appear in the review list.
-- **Given** the licensing desk, **when** they open the report or Account list view New-to-Board Sign-ups (Last 30 Days), **then** they see those people.
+### PT-09: New-to-Board sign-ups need staff approval
+Changed the same day (LSBC, through Jonathan): staff approve each new-to-Board sign-up before any login is created, so spam doesn't get in or use up portal logins.
 
-Built: `Contact.PortalSignUpPath__c`, `Contact.PortalSignUpDate__c`, set by the Sign Up flow (no Apex change), report in LSBC Operations, list view.
+- **Given** a guest on Sign Up who chooses "No, I'm new to the Board", **when** the form opens, **then** it asks "What are you signing up to do?" (reciprocity, an exam or first license, a permit, a salon or facility, a school, something else) and, for Something else only, a required "Tell us what you are signing up for" box.
+- **Given** either Sign Up path, **when** the visitor submits without ticking "I'm not a robot", **then** nothing is sent; **when** Google can't confirm the answer, **then** they are sent back to tick it again.
+- **Given** a new-to-Board sign-up that passes, **then** a person account is created with Portal Sign-Up Status Pending Approval, the reason, details, portal language, path New to the Board and the time, owned by LSBC Automation, and **no login**; the screen says the Board will email them, usually within two business days.
+- **Given** a person with the same name and date of birth already Pending Approval, **when** they sign up again, **then** they are told their sign-up is already waiting and nothing is created.
+- **Given** an email already used as a username, **then** the sign-up is refused with the existing "email already used" message.
+- **Given** a Front Desk, Front Desk Supervisor or Program Manager user (or an admin), **when** they open Home or the list view New-to-Board Sign-ups Awaiting Approval, **then** they see pending sign-ups; the person page shows **Review Portal Sign-Up** only while the sign-up is pending.
+- **Given** Review Portal Sign-Up, **then** it shows the details given and anyone on file with the same name or email, and offers Approve, Decline: not a real person or spam, Decline: already on file, Decline: other reason (a message to the applicant is required for other reason).
+- **Given** Approve, **then** the portal login is created in the chosen language, the welcome email sends the set-password link, the PortalLicenseeAccess group follows within a minute, and the person shows Approved with reviewer, time and a completed task.
+- **Given** Decline as spam with nothing attached, **then** the person account is deleted and no email is sent; with an application, license, case, payment or business relation attached, it is kept as Declined.
+- **Given** any other decline, **then** the person is kept as Declined with the reason, a task holds the message, and the applicant is emailed in English.
+- **Given** a licensee sign-up, **then** nothing changes: the login is created at once.
+
+Built: Contact fields `PortalSignUpStatus__c`, `PortalSignUpReason__c`, `PortalSignUpReasonDetails__c`, `PortalLanguageRequested__c`, `PortalSignUpReviewedBy__c`, `PortalSignUpReviewedDate__c`, `PortalSignUpDeclineReason__c`; Sign Up flow changes (translated); `ScreenFlowAccountReviewPortalSignUp` (`scripts/generators/portalsignupreview.py`) and quick action `Account.ReviewPortalSignUp`; `PortalUserRegistration` creates the user directly outside the portal (test added); `guestCaptcha` asks for the box again when a screen is shown again; access matrix block `PortalSignUpApproval`; list view `NewToBoardSignUpsAwaitingApproval` (replaces the Last 30 Days list view; the report stays, with status and reason columns); staff Home card. Tested on the published site (guest) and as admin in LSBC-Partial: approve, spam delete, other decline with email, already waiting, Something else without details refused, licensee no-match with reCAPTCHA and Try again. Turnaround wording waits for LSBC (`OPEN-61`).
 
 ### School forms: School Administrator certification
 Already built that way (19 Nov 2026); Relinquish Hours now matches as well (see PT-19). No student signs on the portal.

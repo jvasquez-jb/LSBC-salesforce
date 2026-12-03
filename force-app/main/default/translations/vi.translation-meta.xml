@@ -808,6 +808,30 @@
                 <name>choice_NewApplicant</name>
             </choices>
             <choices>
+                <choiceText>Đăng ký thi, hoặc xin giấy phép Louisiana đầu tiên của tôi</choiceText>
+                <name>choice_ReasonExam</name>
+            </choices>
+            <choices>
+                <choiceText>Việc khác</choiceText>
+                <name>choice_ReasonOther</name>
+            </choices>
+            <choices>
+                <choiceText>Xin giấy phép tạm thời hoặc giấy phép se lông</choiceText>
+                <name>choice_ReasonPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Xin giấy phép Louisiana vì tôi đã có giấy phép ở tiểu bang hoặc quốc gia khác</choiceText>
+                <name>choice_ReasonReciprocity</name>
+            </choices>
+            <choices>
+                <choiceText>Mở tiệm, cửa hàng hoặc cơ sở</choiceText>
+                <name>choice_ReasonSalon</name>
+            </choices>
+            <choices>
+                <choiceText>Mở trường, hoặc quản lý trường với tư cách người quản trị</choiceText>
+                <name>choice_ReasonSchool</name>
+            </choices>
+            <choices>
                 <choiceText>Español</choiceText>
                 <name>choice_Spanish</name>
             </choices>
@@ -822,6 +846,25 @@
                 </fields>
                 <name>AlreadyOnFile</name>
                 <nextOrFinishButtonLabel>Quay lại đăng ký</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/"&gt;Quay lại Trang chủ&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>AP_BackToHome</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;h2&gt;Đăng ký của quý vị đang chờ xem xét&lt;/h2&gt;&lt;p&gt;Hội đồng đã có đăng ký của quý vị và sẽ gửi email khi tài khoản đăng nhập sẵn sàng. Quý vị không cần đăng ký lại. Nếu sau hai ngày làm việc quý vị chưa nhận được tin từ chúng tôi, hãy gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>AP_Message</name>
+                </fields>
+                <name>AlreadyPending</name>
+            </screens>
+            <screens>
+                <backButtonLabel>Quay lại</backButtonLabel>
+                <fields>
+                    <fieldText>&lt;p&gt;Chúng tôi không thể xác nhận rằng đăng ký này do một người gửi, nên đăng ký chưa được gửi. Hãy quay lại, đánh dấu lại ô “Tôi không phải là người máy” và đăng ký.&lt;/p&gt;</fieldText>
+                    <name>CNV_Message</name>
+                </fields>
+                <name>CaptchaNotVerified</name>
             </screens>
             <screens>
                 <fields>
@@ -889,7 +932,7 @@
                     <name>NA_FirstName</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;p&gt;Hãy cho chúng tôi biết quý vị là ai. Quý vị sẽ dùng thông tin đăng nhập này để nộp đơn, tải lên giấy tờ và thanh toán trực tuyến.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Hãy cho chúng tôi biết quý vị là ai. Hội đồng xem xét mọi đăng ký mới và sẽ gửi email cho quý vị khi tài khoản đăng nhập sẵn sàng. Quý vị sẽ dùng tài khoản này để nộp đơn, tải lên giấy tờ và thanh toán trực tuyến.&lt;/p&gt;</fieldText>
                     <name>NA_Intro</name>
                 </fields>
                 <fields>
@@ -913,8 +956,21 @@
                         <errorMessage>Vui lòng nhập số điện thoại 10 chữ số, ví dụ (225) 555-0100.</errorMessage>
                     </validationRule>
                 </fields>
+                <fields>
+                    <fieldText>Quý vị đăng ký để làm gì?</fieldText>
+                    <helpText>Điều này giúp Hội đồng xem xét đăng ký của quý vị. Hãy chọn mục gần đúng nhất.</helpText>
+                    <name>NA_Reason</name>
+                </fields>
+                <fields>
+                    <fieldText>Hãy cho chúng tôi biết quý vị đăng ký để làm gì</fieldText>
+                    <helpText>Ví dụ: giấy phép quý vị muốn xin, hoặc trường quý vị đang theo học.</helpText>
+                    <name>NA_ReasonDetails</name>
+                    <validationRule>
+                        <errorMessage>Tối đa 255 ký tự.</errorMessage>
+                    </validationRule>
+                </fields>
                 <name>NewApplicant</name>
-                <nextOrFinishButtonLabel>Đăng ký</nextOrFinishButtonLabel>
+                <nextOrFinishButtonLabel>Gửi yêu cầu đăng ký</nextOrFinishButtonLabel>
             </screens>
             <screens>
                 <fields>
@@ -922,7 +978,7 @@
                     <name>NANR_BackToHome</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;h2&gt;Chúng tôi không thể tạo thông tin đăng nhập cho quý vị&lt;/h2&gt;&lt;p&gt;{!CreateNewApplicantUser.errorMessage}&lt;/p&gt;&lt;p&gt;Nếu lỗi này cứ tiếp diễn, hãy gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Chúng tôi không thể nhận đăng ký của quý vị&lt;/h2&gt;&lt;p&gt;{!$Label.PortalRegistrationEmailInUse}&lt;/p&gt;&lt;p&gt;Nếu việc này tiếp tục xảy ra, hãy gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
                     <name>NANR_Message</name>
                 </fields>
                 <name>NewApplicantNotRegistered</name>
@@ -933,7 +989,7 @@
                     <name>NAR_BackToHome</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;h2&gt;Hãy kiểm tra email&lt;/h2&gt;&lt;p&gt;Thông tin đăng nhập của quý vị đã được tạo, {!forT_NewFirstName}. Chúng tôi đã gửi email đến &lt;b&gt;{!forT_NewEmail}&lt;/b&gt; kèm đường dẫn để đặt mật khẩu. Sau đó, hãy dùng &lt;b&gt;Đăng nhập&lt;/b&gt; ở đầu trang.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Cảm ơn quý vị, chúng tôi đã nhận được đăng ký&lt;/h2&gt;&lt;p&gt;Hội đồng xem xét mọi đăng ký mới, thường trong vòng hai ngày làm việc. Khi tài khoản đăng nhập sẵn sàng, chúng tôi sẽ gửi đến &lt;b&gt;{!forT_NewEmail}&lt;/b&gt; một đường dẫn để đặt mật khẩu. Sau đó hãy dùng &lt;b&gt;Đăng nhập&lt;/b&gt; ở đầu trang.&lt;/p&gt;&lt;p&gt;Quý vị không cần đăng ký lại. Nếu sau hai ngày làm việc quý vị chưa nhận được tin từ chúng tôi, hãy gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
                     <name>NAR_Message</name>
                 </fields>
                 <name>NewApplicantRegistered</name>
