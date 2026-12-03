@@ -90,7 +90,7 @@ you are working on before building, and section 9 for what the org actually prov
 | 4 | Cases and violations (section 4) | Done |
 | 5 | Portal (section 3) | Done. School Administrator and Business Owner forms wait for Phase 2 |
 | 6 | Staff tools, reports, cutover (PT-15–17, DM-18c, section 5) | Done. Staff app LSBC Licensing; access waits for Phase 2 |
-| 7 | Licences and staff users: Public Sector Access and Document Checklist seats for every staff user and the Default Workflow User, portal seats, real desk users. The open Client Questions, taken to the Board at Jonathan's December 2026 meeting | December 2026 to January 2027 (Jonathan, 19 Nov 2026). Doesn't block Phase 2 |
+| 7 | Licences and staff users: Public Sector Access and Document Checklist seats for every staff user and the Default Workflow User, real desk users; portal seats come with the 11,000 monthly logins from 15 Jan 2027 (check production counts then). The open Client Questions, taken to the Board at Jonathan's December 2026 meeting | December 2026 to January 2027 (Jonathan, 19 Nov 2026). Doesn't block Phase 2 |
 
 ### Phase 2 status
 
