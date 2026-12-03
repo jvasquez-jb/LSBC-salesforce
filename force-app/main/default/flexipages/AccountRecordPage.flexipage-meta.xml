@@ -11,6 +11,16 @@
                             <value>Edit</value>
                         </valueListItems>
                         <valueListItems>
+                            <value>Account.ReviewPortalSignUp</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!Record.PortalSignUpStatus__pc}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Pending Approval</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
                             <value>Account.NewApplication</value>
                             <visibilityRule>
                                 <criteria>
@@ -31,16 +41,6 @@
                         </valueListItems>
                         <valueListItems>
                             <value>Account.AddStopCode</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Account.ReviewPortalSignUp</value>
-                            <visibilityRule>
-                                <criteria>
-                                    <leftValue>{!Record.PortalSignUpStatus__pc}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>Pending Approval</rightValue>
-                                </criteria>
-                            </visibilityRule>
                         </valueListItems>
                         <valueListItems>
                             <value>Account.NewViolationPractitioner</value>

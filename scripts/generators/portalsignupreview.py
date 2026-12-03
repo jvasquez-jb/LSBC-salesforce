@@ -105,7 +105,7 @@ F.formula('forT_Decision', 'String',
           'IF({!R_Decision} = {!choice_DeclineOnFile}, "Already on file", IF({!R_Decision} = {!choice_DeclineOther}, "Other", ""))))',
           'The decision chosen, as a short value for the decisions below.')
 review = ('<p><b>{!GetPerson.Name}</b> signed up on {!GetPerson.PortalSignUpDate__pc} as new to the Board.</p>'
-          '<p><b>Signing up to:</b> {!GetPerson.PortalSignUpReason__pc}<br><b>Details:</b> {!GetPerson.PortalSignUpReasonDetails__pc}</p>'
+          '<p><b>Signing up to:</b> {!GetPerson.PortalSignUpReason__pc}{!forT_DetailsLine}</p>'
           '<p><b>Date of birth:</b> {!GetPerson.DateOfBirth__pc}<br><b>Email:</b> {!GetPerson.PersonEmail}<br>'
           '<b>Mobile:</b> {!GetPerson.PersonMobilePhone}<br><b>Mailing address:</b> {!GetPerson.PersonMailingStreet}, '
           '{!GetPerson.PersonMailingCity}, {!GetPerson.PersonMailingStateCode} {!GetPerson.PersonMailingPostalCode}<br>'
@@ -113,15 +113,20 @@ review = ('<p><b>{!GetPerson.Name}</b> signed up on {!GetPerson.PortalSignUpDate
 radio = ('<fields><name>R_Decision</name><choiceReferences>choice_Approve</choiceReferences><choiceReferences>choice_DeclineSpam</choiceReferences>'
          '<choiceReferences>choice_DeclineOnFile</choiceReferences><choiceReferences>choice_DeclineOther</choiceReferences>'
          '<dataType>String</dataType><fieldText>Decision</fieldText><fieldType>RadioButtons</fieldType><isRequired>true</isRequired></fields>')
-message = ('<fields><name>R_Message</name><fieldText>Message to the applicant</fieldText><fieldType>LargeTextArea</fieldType>'
-           '<helpText>Included in the email that tells them the sign-up was declined. Say what to do next, for example sign up with their '
-           'license number or call the Board.</helpText><isRequired>false</isRequired>'
-           '<validationRule><errorMessage>Write the reason for the applicant.</errorMessage>'
-           '<formulaExpression>OR({!R_Decision} &lt;&gt; {!choice_DeclineOther}, NOT(ISBLANK(TRIM({!R_Message}))))</formulaExpression></validationRule>'
-           '<visibilityRule><conditionLogic>or</conditionLogic>'
-           '<conditions><leftValueReference>R_Decision</leftValueReference><operator>EqualTo</operator><rightValue><elementReference>choice_DeclineOnFile</elementReference></rightValue></conditions>'
-           '<conditions><leftValueReference>R_Decision</leftValueReference><operator>EqualTo</operator><rightValue><elementReference>choice_DeclineOther</elementReference></rightValue></conditions>'
-           '</visibilityRule></fields>')
+# Two boxes, each shown for its decision: a screen field's validation runs only when the box has a value, so the message
+# for "other reason" is made required by showing a required box rather than by a validation rule.
+def message_box(name, choice_ref, required):
+    return (f'<fields><name>{name}</name><fieldText>Message to the applicant</fieldText><fieldType>LargeTextArea</fieldType>'
+            '<helpText>Included in the email that tells them the sign-up was declined. Say what to do next, for example sign up with their '
+            f'license number or call the Board.</helpText><isRequired>{"true" if required else "false"}</isRequired>'
+            '<visibilityRule><conditionLogic>and</conditionLogic>'
+            f'<conditions><leftValueReference>R_Decision</leftValueReference><operator>EqualTo</operator><rightValue><elementReference>{choice_ref}</elementReference></rightValue></conditions>'
+            '</visibilityRule></fields>')
+message = message_box('R_MessageOnFile', 'choice_DeclineOnFile', False) + message_box('R_MessageOther', 'choice_DeclineOther', True)
+F.formula('forT_Message', 'String', 'IF({!forT_Decision} = "Other", {!R_MessageOther}, IF({!forT_Decision} = "Already on file", {!R_MessageOnFile}, ""))',
+          'The message to the applicant from the box shown for the decision chosen.')
+F.formula('forT_DetailsLine', 'String', 'IF(ISBLANK({!GetPerson.PortalSignUpReasonDetails__pc}), "", "<br><b>Details:</b> " & {!GetPerson.PortalSignUpReasonDetails__pc})',
+          'The reason details line, left out when there are none.')
 F.screen('Review', 'Review Portal Sign-Up', [F.display('R_Details', review), radio, message], 'WhatIsTheDecision', next_label='Save Decision')
 
 F.decision('WhatIsTheDecision', 'What Is the Decision?', [
@@ -181,14 +186,14 @@ F.create_one('CreateDeclinedTask', 'Create Declined Task', 'Task', [
     ('WhatId', REF('recordId')), ('Subject', STR('Portal sign-up declined')), ('Status', STR('Completed')),
     ('ActivityDate', REF('$Flow.CurrentDate')), ('Description', REF('textT_TaskDescription'))], 'IsItSpam', 'IsItSpam')
 template('textT_TaskDescription', 'The declined task\'s description: the reason and any message sent.',
-         'Reason: {!forT_DeclineReason}\nMessage to the applicant: {!R_Message}', plain=True)
+         'Reason: {!forT_DeclineReason}\nMessage to the applicant: {!forT_Message}', plain=True)
 F.decision('IsItSpam', 'Is It Declined as Spam?', [
     ('DeclinedAsSpam', 'Yes', [cond('forT_Decision', 'EqualTo', STR('Spam'))], 'DeclinedKept', 'and')], 'SendDeclinedEmail')
 end('DeclinedKept', 'Declined and Kept', '<p>Declined as not a real person or spam. The person account was <b>not</b> deleted because records are '
     'attached to it (an application, license, case, payment or relation to a business). No email was sent.</p>')
 template('textT_DeclinedEmail', 'The email to an applicant whose sign-up was declined. English: emails stay in English.',
          'Hello {!GetPerson.FirstName},\n\nThe Louisiana State Board of Cosmetology could not approve your sign-up for the licensing portal.\n\n'
-         '{!R_Message}\n\nIf you have questions, please call the Board at 225-756-3404.\n\nLouisiana State Board of Cosmetology', plain=True)
+         '{!forT_Message}\n\nIf you have questions, please call the Board at 225-756-3404.\n\nLouisiana State Board of Cosmetology', plain=True)
 action('SendDeclinedEmail', 'Send Declined Email', 'emailSimple', 'emailSimple', [
     ('emailAddresses', REF('GetPerson.PersonEmail')), ('emailSubject', STR('Your LSBC portal sign-up')),
     ('emailBody', REF('textT_DeclinedEmail')), ('senderType', STR('OrgWideEmailAddress')), ('senderAddress', REF('$Label.NoReplyEmailAddress'))],

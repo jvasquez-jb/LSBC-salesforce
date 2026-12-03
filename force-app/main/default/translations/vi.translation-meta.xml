@@ -393,6 +393,10 @@
         <name>PortalSearchSchoolsFound</name>
     </customLabels>
     <customLabels>
+        <label>Hãy đánh dấu ô “Tôi không phải là người máy” trước khi gửi.</label>
+        <name>PortalSignUpCaptchaRequired</name>
+    </customLabels>
+    <customLabels>
         <label>18. Người nộp đơn tuyên thệ và xác nhận rằng đơn này đầy đủ và các câu trả lời nêu trên là đúng sự thật và chính xác theo hiểu biết tốt nhất của họ. Họ hiểu rằng họ phải đăng ký với Hội đồng Thẩm mỹ Tiểu bang Louisiana và sẽ được công nhận thời gian học tại trường theo Bộ luật Hành chính Louisiana 46:XXXI.715, và rằng vào thời điểm thi của Hội đồng Tiểu bang, nếu nhóm giám khảo xác định họ không thể hiểu, đọc và nói tiếng Anh, họ sẽ không được phép dự thi. 19-21. Chúng tôi xác nhận rằng đơn này đã được điền đầy đủ theo hiểu biết tốt nhất của chúng tôi, và người nộp đơn đã ký đơn giấy, được trường lưu giữ trong hồ sơ.</label>
         <name>PortalStudentEnrollmentAttestation</name>
     </customLabels>
@@ -978,7 +982,7 @@
                     <name>NANR_BackToHome</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;h2&gt;Chúng tôi không thể nhận đăng ký của quý vị&lt;/h2&gt;&lt;p&gt;{!$Label.PortalRegistrationEmailInUse}&lt;/p&gt;&lt;p&gt;Nếu việc này tiếp tục xảy ra, hãy gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Chúng tôi không thể nhận đăng ký của quý vị&lt;/h2&gt;&lt;p&gt;{!$Label.PortalRegistrationEmailInUse}&lt;/p&gt;</fieldText>
                     <name>NANR_Message</name>
                 </fields>
                 <name>NewApplicantNotRegistered</name>

@@ -393,6 +393,10 @@
         <name>PortalSearchSchoolsFound</name>
     </customLabels>
     <customLabels>
+        <label>Marque la casilla «No soy un robot» antes de enviar.</label>
+        <name>PortalSignUpCaptchaRequired</name>
+    </customLabels>
+    <customLabels>
         <label>18. El solicitante jura y afirma que esta solicitud está completa y que las respuestas indicadas arriba son verdaderas y correctas según su leal saber y entender. Entiende que debe estar registrado ante la Junta Estatal de Cosmetología de Luisiana y que se le acreditará la asistencia a la escuela conforme al Código Administrativo de Luisiana 46:XXXI.715, y que, al momento del examen de la Junta Estatal, si el equipo examinador determina que no puede entender, leer y hablar inglés, no se le permitirá presentar el examen. 19-21. Certificamos por este medio que esta solicitud se completó según nuestro leal saber y entender, y que el solicitante firmó la solicitud en papel, que la escuela conserva en sus archivos.</label>
         <name>PortalStudentEnrollmentAttestation</name>
     </customLabels>
@@ -978,7 +982,7 @@
                     <name>NANR_BackToHome</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;h2&gt;No pudimos recibir su registro&lt;/h2&gt;&lt;p&gt;{!$Label.PortalRegistrationEmailInUse}&lt;/p&gt;&lt;p&gt;Si esto sigue ocurriendo, llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;No pudimos recibir su registro&lt;/h2&gt;&lt;p&gt;{!$Label.PortalRegistrationEmailInUse}&lt;/p&gt;</fieldText>
                     <name>NANR_Message</name>
                 </fields>
                 <name>NewApplicantNotRegistered</name>

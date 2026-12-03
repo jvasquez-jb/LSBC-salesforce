@@ -532,6 +532,7 @@
         <members>PortalSearchNoSchoolsMatched</members>
         <members>PortalSearchSchoolFound</members>
         <members>PortalSearchSchoolsFound</members>
+        <members>PortalSignUpCaptchaRequired</members>
         <members>PortalStudentEnrollmentAttestation</members>
         <members>PortalStudentEnrollmentEducationHeading</members>
         <members>PortalTemporaryPermitAttestation</members>

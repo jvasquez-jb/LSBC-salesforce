@@ -9,6 +9,14 @@
         <value>Tick the "I'm not a robot" box before you certify.</value>
     </labels>
     <labels>
+        <fullName>PortalSignUpCaptchaRequired</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Sign Up Captcha Required</shortDescription>
+        <value>Tick the "I'm not a robot" box before you send.</value>
+    </labels>
+    <labels>
         <fullName>PortalHoldHowToClearDefault</fullName>
         <categories>Portal</categories>
         <language>en_US</language>
