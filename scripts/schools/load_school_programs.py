@@ -4,10 +4,12 @@ Source: data/schools/SchoolPrograms2026.csv, from the Board's 2026 list of licen
 (http://www.lsbc.louisiana.gov/Board/School/LSBCschools.pdf) with Deborah Johnson's answers of 16 Nov 2026
 (Ray J's second school at 1726 Wooddale Ct, the prison schools LCIW and LTCW, 500/600 read as 600, Blow Dry
 Technician at The Cosmetology Institute 1,000 hours until its 200-hour curriculum is approved).
+Louisiana Academy (550 East Laurel Street, Eunice) is on the printed list but left out: Deborah said on 16 Nov 2026 that it is
+closed (Client Questions).
 
 For each row:
 - finds the school by SalesforceName (its CLOSE name; RENAMES gives the new name, found under either), or creates it
-  as a School account when SalesforceName is blank (Louisiana Academy);
+  as a School account when SalesforceName is blank (none in the 2026 file);
 - sets Listed in Find a School (IsListedInFindASchool__c) from Listed (Y/N);
 - for each program column above 0, updates the school's offering of that program (Approved Hours, End Date cleared)
   or creates one named "<school> - <program>";

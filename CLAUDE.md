@@ -468,7 +468,7 @@ Still open:
   `python3 -I scripts/schools/load_school_programs.py [--target-org] [--dry-run]` (safe to rerun): one Course Offering per approved
   program with `ApprovedHours__c`; offerings the list doesn't approve get an End Date (date-time), never a delete. Find a School
   (`ScreenFlowAccountSchoolDirectory`, hand-maintained since its choice conversion) lists only schools with
-  `Account.IsListedInFindASchool__c` (load ticks the 46 public ones; Decide ticks it on a new School licence, code `SC`; staff untick
+  `Account.IsListedInFindASchool__c` (load ticks the 45 public ones; Louisiana Academy, on the printed list, is closed and left out; Decide ticks it on a new School licence, code `SC`; staff untick
   closed schools) and only current offerings with hours above 0. Its program choices show Instructor and Shampoo Permit for the
   courses `Teacher` and `Shampoo Assistant` (`forT_SProgramValue` returns the course name). Blow Dry Technician: licence type `BD`
   and Training Course (seed data), Fee Schedule V7 rows at $35 with no fee code yet. The exam application form's licence list follows
