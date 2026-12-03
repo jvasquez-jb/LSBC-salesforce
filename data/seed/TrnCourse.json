@@ -79,6 +79,14 @@
       },
       "Name": "Make-up Application",
       "Status": "Active"
+    },
+    {
+      "attributes": {
+        "type": "TrnCourse",
+        "referenceId": "CourseBlowDryTechnician"
+      },
+      "Name": "Blow Dry Technician",
+      "Status": "Active"
     }
   ]
 }

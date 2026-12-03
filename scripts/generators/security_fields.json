@@ -4,6 +4,7 @@
  "Account.CertificationNumber__c": true,
  "Account.Description": true,
  "Account.Industry": true,
+ "Account.IsListedInFindASchool__c": true,
  "Account.Jigsaw": true,
  "Account.LastInstructorRosterDate__c": true,
  "Account.LastInstructorRosterQuarter__c": true,

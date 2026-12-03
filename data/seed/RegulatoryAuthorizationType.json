@@ -260,6 +260,22 @@
       "ExpirationBasis__c": "From Issue Date",
       "RegulatoryAuthCode": "L",
       "Description": "A student's registration with the Board while enrolled at a school (the Student License, L number), issued when the school's Student Enrollment is approved. How long it lasts is a question for the Board, so it has no term yet."
+    },
+    {
+      "attributes": {
+        "type": "RegulatoryAuthorizationType",
+        "referenceId": "TypeBlowDryTechnician"
+      },
+      "Name": "Blow Dry Technician",
+      "RegulatoryAuthCategory": "License",
+      "ExpirationBasis__c": "Holders Birthday",
+      "TermLength__c": 12,
+      "DurationType": "Month",
+      "Program__c": "@CourseBlowDryTechnician",
+      "RequiresPracticalExam__c": true,
+      "RequiresStateExam__c": true,
+      "CompletionThresholdHours__c": 200,
+      "RegulatoryAuthCode": "BD"
     }
   ]
 }

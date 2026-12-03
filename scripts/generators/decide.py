@@ -234,7 +234,14 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
         ('PrintRequestedDate__c', REF('$Flow.CurrentDate')),
         ('RegulatoryAuthorizationTypeId', REF('GetApplication.LicenseTypeId')),
         ('Status', STR('Active')),
-    ], 'ApproveApplication', 'CouldNotSaveDecision')
+    ], 'ApproveApplication' if is_person else 'IsItANewSchoolLicense', 'CouldNotSaveDecision')
+    if not is_person:
+        # A newly licensed school appears on the portal's Find a School; staff untick the box when a school closes.
+        F.decision('IsItANewSchoolLicense', 'Is It a New School License?', [
+            ('NewSchool', 'Yes', [cond('GetLicenseType.RegulatoryAuthCode', 'EqualTo', STR('SC'))], 'SetListedInFindASchool', 'and')],
+            'ApproveApplication')
+        update('SetListedInFindASchool', 'Set Listed in Find a School to True', 'GetHolder.Id', 'Account', [
+            ('IsListedInFindASchool__c', BOOL(True))], 'ApproveApplication', 'CouldNotSaveDecision')
     F.decision('IsThereALicense', 'Is There a License to Print?', [
         ('HasLicense', 'Yes', [cond('GetApplication.LicensePermitNameId', 'IsNull', BOOL(False))], 'RequestPrint', 'and')], 'ApproveApplication')
     update('RequestPrint', 'Set Print Requested Date', 'GetApplication.LicensePermitNameId', 'BusinessLicense', [

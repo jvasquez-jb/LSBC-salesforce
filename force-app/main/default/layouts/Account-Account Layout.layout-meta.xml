@@ -31,6 +31,10 @@
                 <field>CertificationNumber__c</field>
             </layoutItems>
             <layoutItems>
+                <behavior>Edit</behavior>
+                <field>IsListedInFindASchool__c</field>
+            </layoutItems>
+            <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>PortalAccessSyncPending__c</field>
             </layoutItems>

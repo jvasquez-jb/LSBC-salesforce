@@ -71,6 +71,7 @@
     <types>
         <members>Account.BillingAddress</members>
         <members>Account.CertificationNumber__c</members>
+        <members>Account.IsListedInFindASchool__c</members>
         <members>Account.LastInstructorRosterDate__c</members>
         <members>Account.LastInstructorRosterQuarter__c</members>
         <members>Account.LegacyKey__c</members>

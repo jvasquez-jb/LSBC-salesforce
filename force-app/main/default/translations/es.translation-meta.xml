@@ -1099,12 +1099,12 @@
     <flowDefinitions>
         <flows>
             <choices>
-                <choiceText>Capacitación avanzada</choiceText>
-                <name>choice_ProgramAdvancedTraining</name>
-            </choices>
-            <choices>
                 <choiceText>Diseño alternativo del cabello</choiceText>
                 <name>choice_ProgramAlternativeHairDesign</name>
+            </choices>
+            <choices>
+                <choiceText>Técnico(a) de secado y peinado</choiceText>
+                <name>choice_ProgramBlowDryTechnician</name>
             </choices>
             <choices>
                 <choiceText>Cosmetología</choiceText>
@@ -1115,27 +1115,15 @@
                 <name>choice_ProgramEsthetician</name>
             </choices>
             <choices>
-                <choiceText>Aplicación de maquillaje</choiceText>
-                <name>choice_ProgramMakeUpApplication</name>
-            </choices>
-            <choices>
                 <choiceText>Manicurista</choiceText>
                 <name>choice_ProgramManicurist</name>
             </choices>
             <choices>
-                <choiceText>Manicurista esteticista</choiceText>
-                <name>choice_ProgramManicuristEsthetician</name>
-            </choices>
-            <choices>
-                <choiceText>Microdermoabrasión</choiceText>
-                <name>choice_ProgramMicrodermabrasion</name>
-            </choices>
-            <choices>
-                <choiceText>Asistente de lavado de cabello</choiceText>
+                <choiceText>Permiso de lavado de cabello</choiceText>
                 <name>choice_ProgramShampooAssistant</name>
             </choices>
             <choices>
-                <choiceText>Maestro(a)</choiceText>
+                <choiceText>Instructor(a)</choiceText>
                 <name>choice_ProgramTeacher</name>
             </choices>
             <screens>
@@ -1683,6 +1671,10 @@
                 <name>choice_LicenseTypeAlternativeHairDesignPermit</name>
             </choices>
             <choices>
+                <choiceText>Técnico(a) de secado y peinado</choiceText>
+                <name>choice_LicenseTypeBlowDryTechnician</name>
+            </choices>
+            <choices>
                 <choiceText>Permiso de arrendamiento de cabina</choiceText>
                 <name>choice_LicenseTypeBoothRentalPermit</name>
             </choices>
@@ -2036,6 +2028,10 @@
             <choices>
                 <choiceText>Permiso de diseño alternativo del cabello</choiceText>
                 <name>choice_LicenseTypeAlternativeHairDesignPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Técnico(a) de secado y peinado</choiceText>
+                <name>choice_LicenseTypeBlowDryTechnician</name>
             </choices>
             <choices>
                 <choiceText>Permiso de arrendamiento de cabina</choiceText>
@@ -2854,6 +2850,10 @@
             <choices>
                 <choiceText>Permiso de diseño alternativo del cabello</choiceText>
                 <name>choice_LicenseTypeAlternativeHairDesignPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Técnico(a) de secado y peinado</choiceText>
+                <name>choice_LicenseTypeBlowDryTechnician</name>
             </choices>
             <choices>
                 <choiceText>Permiso de arrendamiento de cabina</choiceText>

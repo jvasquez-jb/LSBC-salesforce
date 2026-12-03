@@ -1099,12 +1099,12 @@
     <flowDefinitions>
         <flows>
             <choices>
-                <choiceText>Đào tạo nâng cao</choiceText>
-                <name>choice_ProgramAdvancedTraining</name>
-            </choices>
-            <choices>
                 <choiceText>Thiết kế tóc thay thế</choiceText>
                 <name>choice_ProgramAlternativeHairDesign</name>
+            </choices>
+            <choices>
+                <choiceText>Kỹ thuật viên sấy tạo kiểu tóc</choiceText>
+                <name>choice_ProgramBlowDryTechnician</name>
             </choices>
             <choices>
                 <choiceText>Thẩm mỹ</choiceText>
@@ -1115,27 +1115,15 @@
                 <name>choice_ProgramEsthetician</name>
             </choices>
             <choices>
-                <choiceText>Trang điểm</choiceText>
-                <name>choice_ProgramMakeUpApplication</name>
-            </choices>
-            <choices>
                 <choiceText>Thợ làm móng</choiceText>
                 <name>choice_ProgramManicurist</name>
             </choices>
             <choices>
-                <choiceText>Thợ làm móng và chăm sóc da</choiceText>
-                <name>choice_ProgramManicuristEsthetician</name>
-            </choices>
-            <choices>
-                <choiceText>Mài da vi điểm</choiceText>
-                <name>choice_ProgramMicrodermabrasion</name>
-            </choices>
-            <choices>
-                <choiceText>Phụ tá gội đầu</choiceText>
+                <choiceText>Giấy phép gội đầu</choiceText>
                 <name>choice_ProgramShampooAssistant</name>
             </choices>
             <choices>
-                <choiceText>Giáo viên</choiceText>
+                <choiceText>Giảng viên</choiceText>
                 <name>choice_ProgramTeacher</name>
             </choices>
             <screens>
@@ -1683,6 +1671,10 @@
                 <name>choice_LicenseTypeAlternativeHairDesignPermit</name>
             </choices>
             <choices>
+                <choiceText>Kỹ thuật viên sấy tạo kiểu tóc</choiceText>
+                <name>choice_LicenseTypeBlowDryTechnician</name>
+            </choices>
+            <choices>
                 <choiceText>Giấy phép thuê chỗ làm (booth rental)</choiceText>
                 <name>choice_LicenseTypeBoothRentalPermit</name>
             </choices>
@@ -2036,6 +2028,10 @@
             <choices>
                 <choiceText>Giấy phép thiết kế tóc thay thế</choiceText>
                 <name>choice_LicenseTypeAlternativeHairDesignPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Kỹ thuật viên sấy tạo kiểu tóc</choiceText>
+                <name>choice_LicenseTypeBlowDryTechnician</name>
             </choices>
             <choices>
                 <choiceText>Giấy phép thuê chỗ làm (booth rental)</choiceText>
@@ -2854,6 +2850,10 @@
             <choices>
                 <choiceText>Giấy phép thiết kế tóc thay thế</choiceText>
                 <name>choice_LicenseTypeAlternativeHairDesignPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Kỹ thuật viên sấy tạo kiểu tóc</choiceText>
+                <name>choice_LicenseTypeBlowDryTechnician</name>
             </choices>
             <choices>
                 <choiceText>Giấy phép thuê chỗ làm (booth rental)</choiceText>

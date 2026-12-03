@@ -53,13 +53,16 @@ COMPLAINT = [(v, v) for v in ['Unlicensed Practice', 'Unprofessional Conduct', '
 
 # Record names, as in the org (RegulatoryAuthorizationType.Name; TrnCourse.Name without Continuing Education).
 LICENSE_TYPES = [(v, v) for v in [
-    'Alternative Hair Design Facility', 'Alternative Hair Design Permit', 'Booth Rental Permit', 'Cosmetologist',
+    'Alternative Hair Design Facility', 'Alternative Hair Design Permit', 'Blow Dry Technician', 'Booth Rental Permit', 'Cosmetologist',
     'Cosmetology Instructor', 'Esthetician', 'Esthetician Instructor', 'Make-up Application', 'Manager', 'Manicurist',
     'Manicurist Instructor', 'Microdermabrasion', 'Military Permit', 'Salon', 'School', 'Shampoo Assistant',
     'Student Registration', 'Temporary Permit', 'Threading Facility', 'Threading Permit']]
-PROGRAMS = [(v, v) for v in [
-    'Advanced Training', 'Alternative Hair Design', 'Cosmetology', 'Esthetician', 'Make-up Application', 'Manicurist',
-    'Manicurist Esthetician', 'Microdermabrasion', 'Shampoo Assistant', 'Teacher']]
+# The programs on the Board's list of licensed schools (3 Dec 2026). Find a School was converted before this list changed and
+# is now kept by hand: its choices show Instructor and Shampoo Permit, the Board's words, for the courses named Teacher and
+# Shampoo Assistant, and its forT_SProgramValue returns the course name (choicevalues.py leaves that formula alone).
+PROGRAMS = [('Alternative Hair Design', 'Alternative Hair Design'), ('Blow Dry Technician', 'Blow Dry Technician'),
+            ('Cosmetology', 'Cosmetology'), ('Esthetician', 'Esthetician'), ('Teacher', 'Instructor'),
+            ('Manicurist', 'Manicurist'), ('Shampoo Assistant', 'Shampoo Permit')]
 
 # Out-of-state licences (Reciprocity, Temporary Permit): licence types in category License, without businesses,
 # Manager and Student Registration.

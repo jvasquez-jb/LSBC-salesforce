@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IsListedInFindASchool__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Ticked for a school the public can find on the portal&apos;s Find a School page. Decide ticks it when a new school license is approved, and the Board&apos;s list of licensed schools was loaded with it ticked. Staff untick it when a school closes. Left unticked on purpose for schools the Board keeps off the public list (the prison programs) and for placeholder school records used by migrated data.</description>
+    <inlineHelpText>Ticked: the school shows on the portal&apos;s Find a School page. Untick it when the school closes or the Board keeps it off the public list.</inlineHelpText>
+    <label>Listed in Find a School</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

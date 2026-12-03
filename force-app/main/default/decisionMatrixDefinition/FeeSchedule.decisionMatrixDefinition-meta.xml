@@ -184,4 +184,34 @@
         <status>Active</status>
         <versionNumber>6</versionNumber>
     </versions>
+    <versions>
+        <fullName>FeeSchedule_V7</fullName>
+        <columns>
+            <columnType>Input</columnType>
+            <dataType>Text</dataType>
+            <displaySequence>1</displaySequence>
+            <isWildcardColumn>false</isWildcardColumn>
+            <name>FeeName</name>
+        </columns>
+        <columns>
+            <columnType>Output</columnType>
+            <dataType>Text</dataType>
+            <displaySequence>2</displaySequence>
+            <isWildcardColumn>false</isWildcardColumn>
+            <name>FeeCode</name>
+        </columns>
+        <columns>
+            <columnType>Output</columnType>
+            <dataType>Currency</dataType>
+            <displaySequence>3</displaySequence>
+            <isWildcardColumn>false</isWildcardColumn>
+            <name>Amount</name>
+        </columns>
+        <decisionMatrixDefinition>FeeSchedule</decisionMatrixDefinition>
+        <label>Fee Schedule V7</label>
+        <rank>7</rank>
+        <startDate>2026-12-03T00:00:00.000Z</startDate>
+        <status>Active</status>
+        <versionNumber>7</versionNumber>
+    </versions>
 </DecisionMatrixDefinition>

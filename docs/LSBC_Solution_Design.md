@@ -292,6 +292,16 @@ the school's figure.
 programmes: cosmetology, manicurist, shampoo assistant, manicurist/esthetician,
 microdermabrasion, teacher, esthetician, alternative hair design, advanced training.
 
+**Loaded 3 Dec 2026 from the Board's 2026 list of licensed schools** (`LSBCschools.pdf` on lsbc.louisiana.gov, with
+Deborah Johnson's answers of 16 Nov 2026), which replaces CLOSE's approved hours. The Board governs seven programmes:
+cosmetology, manicurist, esthetician, instructor (Training Course `Teacher`), shampoo permit (`Shampoo Assistant`),
+alternative hair design and blow dry technician; refresher is no longer offered, and advanced training,
+manicurist/esthetician, microdermabrasion and make-up application aren't governed by the Board. Each approved programme
+is a Course Offering with the school's hours (`ApprovedHours__c`; 500/600 on the list is 600); an offering the list
+doesn't approve gets an End Date, never a delete. Source `data/schools/SchoolPrograms2026.csv`, loader
+`scripts/schools/load_school_programs.py`. Blow Dry Technician is a new licence type (code `BD`, 200 hours, practical and
+state exams, $35 initial and renewal, renews on the birthday; fee code awaited from LSBC).
+
 `DM-12a` `[SETTLED]` **The student registration licence is also the testing voucher.** It is
 printed perforated with a top and a bottom portion: the top accompanies the national
 examination application, the bottom the practical and state examination application. Replacing
@@ -1052,6 +1062,11 @@ data table. Guest access must be granted to each flow explicitly.
 `PT-11` `[SETTLED]` Licence search covers individuals, establishments **and booth renters**, with
 filters for organisation, city and licence type. School directory is searchable by programme and
 city.
+Find a School lists the schools ticked **Listed in Find a School** (`Account.IsListedInFindASchool__c`): the 46 schools
+on the Board's 2026 list, ticked by the load, and new schools, ticked by Decide when it approves a school licence. Staff
+untick a school that closes. The prison schools (LCIW, LTCW), placeholder records (RECIPROCITY, CLOSED SCHOOL and
+others) and closed schools stay unticked. A school shows for a programme when it has a current offering of it (hours
+above 0, End Date blank or still ahead). The programme list shows the Board's words, Instructor and Shampoo Permit.
 
 `PT-12` `[SETTLED]` **Accessibility is WCAG 2.1 AA.** Acceptance criteria cite that standard
 rather than referring to state guidance generally. It applies to our components and to every PDF
@@ -2228,3 +2243,4 @@ the source.
 | 2 Dec 2026 | New-to-Board sign-ups need staff approval (LSBC, through Jonathan; replaces the same day's monitor-only decision in `PT-09`): Sign Up asks what the person is signing up to do, carries reCAPTCHA on both paths and creates a Pending Approval person account with no login; staff approve or decline with Review Portal Sign-Up (Front Desk, Front Desk Supervisor, Program Manager); spam declines delete the account; `PortalUserRegistration` creates logins outside the portal. Guest record owner is the LSBC Automation user. `OPEN-61` added for the turnaround wording. |
 | 2 Dec 2026 | Fixes from the sign-up end-to-end test: Spanish address boxes start at Estados Unidos and Louisiana (country default chosen by page language, in every portal address box); Sign Up's Try again keeps the licence number, last name, ZIP, email and mobile. A newly deployed translated flow needs its translations deployed again (section 3.7). |
 | 3 Dec 2026 | `OPEN-57` settled: Salesforce confirmed the portal add-on licences scale with the 11,000 monthly logins on LSBC's order, so sign-up isn't capped at 100 users. Nothing to buy; check the production seat counts after 15 Jan 2027. |
+| 3 Dec 2026 | Board's 2026 school list loaded (`DM-12`, `PT-11`, `BR-07`): 48 schools' approved programmes and hours as Course Offerings (one new school, Louisiana Academy; Blue Cliff College - Metairie renamed Gulf Coast College); new Account field Listed in Find a School, ticked for the 46 public schools and by Decide on a new school licence; Find a School lists only those schools and only current offerings, with the Board's seven programmes. New licence type and programme Blow Dry Technician (`BD`, 200 hours, $35 initial and renewal in Fee Schedule V7; fee code awaited). Portal accessibility scan (`PT-12`, axe-core, WCAG 2.1 and 2.2 AA, 39 pages): in-text links underlined and the date picker button enlarged; one remaining item is Salesforce's own toast component. |

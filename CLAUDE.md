@@ -463,6 +463,16 @@ Still open:
   Continuing Education are skipped by every stop code query and trigger; Activity (field trips, workshops, shows,
   community service) counts as hours. Licence type Student Registration (code L, data) has no term until the Board
   says how long a registration lasts.
+- School list (3 Dec 2026, Jonathan): the Board's 2026 list of licensed schools (lsbc.louisiana.gov `Board/School/LSBCschools.pdf`,
+  the file Kiwan sent 16 Nov) plus Deborah's 16 Nov answers is `data/schools/SchoolPrograms2026.csv`, loaded by
+  `python3 -I scripts/schools/load_school_programs.py [--target-org] [--dry-run]` (safe to rerun): one Course Offering per approved
+  program with `ApprovedHours__c`; offerings the list doesn't approve get an End Date (date-time), never a delete. Find a School
+  (`ScreenFlowAccountSchoolDirectory`, hand-maintained since its choice conversion) lists only schools with
+  `Account.IsListedInFindASchool__c` (load ticks the 46 public ones; Decide ticks it on a new School licence, code `SC`; staff untick
+  closed schools) and only current offerings with hours above 0. Its program choices show Instructor and Shampoo Permit for the
+  courses `Teacher` and `Shampoo Assistant` (`forT_SProgramValue` returns the course name). Blow Dry Technician: licence type `BD`
+  and Training Course (seed data), Fee Schedule V7 rows at $35 with no fee code yet. The exam application form's licence list follows
+  the paper form and has no Blow Dry Technician (a Board field-mapping change). My-Le's Beauty College is open with Deborah.
 - Self-registration is the Sign Up flow page (`/sign-up`); the template Register page (`/SelfRegister`) is unused
   and kept (Jonathan, 19 Nov 2026).
 - Demo fraud controls (30 Nov 2026, design 3.6): disclaimer label `ApplicationFraudDisclaimer` on every portal application
