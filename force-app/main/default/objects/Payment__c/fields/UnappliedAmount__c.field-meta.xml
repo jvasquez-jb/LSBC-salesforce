@@ -4,7 +4,7 @@
     <description>Money from this payment not yet applied to any fee and not refunded. A refund is taken off once its Refund Status is Refunded; earlier finished refunds (Previous Refunds) are taken off too.</description>
     <formula><![CDATA[Amount__c - AppliedAmount__c - PreviousRefundsAmount__c - IF(ISPICKVAL(RefundStatus__c, "Refunded"), RefundAmount__c, 0)]]></formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
-    <inlineHelpText>Amount minus Applied Amount, minus the refund once it is refunded.</inlineHelpText>
+    <inlineHelpText>Amount minus Applied Amount, minus earlier refunds (Previous Refunds), minus the current refund once it is refunded.</inlineHelpText>
     <label>Unapplied Amount</label>
     <precision>18</precision>
     <scale>2</scale>

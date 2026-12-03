@@ -24,6 +24,9 @@ and forT_StatusShown (RESULT_TEXT) swap the English name or status for the choic
 formula gives its label in the page's language), and the result line uses them. Statuses have choices of their own
 (LICENSE_STATUSES), on no screen; a status or type not listed shows in English.
 
+Licence names on Renew and Affidavit (LICENSE_NAMES): a licence's record name is its holder and English type, so
+those forms show the translated type and the licence number instead, through the same licence type choices.
+
 Not converted: state and parish lists (names, the same in every language) and staff-only flows.
 
 Run: python3 -I scripts/generators/picklistchoices.py   (safe to rerun: a converted choice set is gone)
@@ -103,6 +106,31 @@ RECORD_LOOKUPS = {
                                    ('UpdateOutOfStateLicense', 'RegulatoryAuthorizationTypeId')]),
 }
 
+# Licence names on Renew and Affidavit. A licence's record name is its holder's name and English type ("Jane Doe
+# Cosmetologist"), so wherever these forms show a licence, they show the translated type and the licence number
+# instead. flow: [(loop, formula giving the loop's licence type in the page's language)], then text replacements
+# [(formula, English text, new text)] in the formulas that show or match a licence. Affidavit first copies its
+# licences into an in-memory list with that label (AFFIDAVIT_LIST), as Renew already does, so its radio list shows it.
+LICENSE_NAMES = {
+    'ScreenFlowIndividualApplicationRenewal': (
+        [('LoopThroughLicensesForRenewal', 'forT_RenewalLicenseTypeShown'),
+         ('LoopThroughLicenses', 'forT_LicenseTypeShown'),
+         ('LoopThroughLicensesForList', 'forT_ListLicenseTypeShown')],
+        [('forT_LicenseChoiceLabel', '{!LoopThroughLicensesForRenewal.Name}', '{!forT_RenewalLicenseTypeShown}'),
+         ('forT_LoopLicenseChoiceLabel', '{!LoopThroughLicenses.Name}', '{!forT_LicenseTypeShown}'),
+         ('forT_TemporaryPermitLimitRefused', '{!LoopThroughLicenses.Name}', '{!forT_LoopLicenseChoiceLabel}'),
+         ('forT_RenewalWaitingMessage', '{!LoopThroughLicenses.Name}', '{!forT_LoopLicenseChoiceLabel}'),
+         ('forT_ProblemLine', '{!LoopThroughLicenses.Name}', '{!forT_LoopLicenseChoiceLabel}'),
+         ('forT_DuplicateRefused', '{!LoopThroughLicenses.Name}', '{!forT_LoopLicenseChoiceLabel}'),
+         ('forT_LicenseLine', '{!LoopThroughLicensesForList.Name} & "</b>: " & {!varT_TypeName} & ", " &',
+          '{!forT_ListLicenseTypeShown} & "</b>: " &')]),
+    'ScreenFlowIndividualApplicationAffidavit': (
+        [('LoopThroughMyLicenses', 'forT_MyLicenseTypeShown'),
+         ('LoopThroughLicenses', 'forT_LicenseTypeShown')],
+        [('forB_ChosenLicense', '{!LoopThroughLicenses.Name}', '{!forT_LoopLicenseChoiceLabel}')]),
+}
+AFFIDAVIT_LIST = 'ScreenFlowIndividualApplicationAffidavit'
+
 # A dropdown whose default came in as a record Id: flow: (screen field, object, Id variable, new lookup, its label).
 # The lookup runs first and the default becomes the record's English name, the chosen choice's stored value.
 DEFAULT_LOOKUPS = {
@@ -174,6 +202,8 @@ def convert(api, sets):
         changed = True
     if api in RECORD_LOOKUPS:
         changed |= add_record_lookup(root, *RECORD_LOOKUPS[api])
+    if api in LICENSE_NAMES:
+        changed |= add_license_names(root, api)
     if api in DEFAULT_LOOKUPS:
         changed |= add_default_lookup(root, *DEFAULT_LOOKUPS[api])
     for spec in RESULT_TEXT.get(api, []):
@@ -186,7 +216,11 @@ def convert(api, sets):
 def add_choices(root, prefix, values):
     """Adds the choices not already in the flow, after its last choice."""
     have = {c.findtext(Q('name')) for c in root.findall(Q('choices'))}
-    at = max(i for i, k in enumerate(root) if k.tag == Q('choices')) + 1
+    tags = [k.tag.split('}')[1] for k in root]
+    if 'choices' in tags:
+        at = max(i for i, t in enumerate(tags) if t == 'choices') + 1
+    else:
+        at = next((i for i, t in enumerate(tags) if t in AFTER_CHOICES), len(tags))
     for value, label in values:
         n = choice_name(prefix, label)
         if n in have:
@@ -255,6 +289,114 @@ def has_lookup(root, name):
     return any(l.findtext(Q('name')) == name for l in root.findall(Q('recordLookups')))
 
 
+def label_formula(name, loop, type_formula, description):
+    f = ET.Element(Q('formulas'))
+    sub(f, 'name', name)
+    sub(f, 'description', description)
+    sub(f, 'dataType', 'String')
+    sub(f, 'expression', f'IF(ISBLANK({{!{loop}.Identifier}}), {{!{type_formula}}}, {{!{type_formula}}} & " (" & '
+                         f'{{!{loop}.Identifier}} & ")")')
+    return f
+
+
+def element(root, tag, name):
+    return next((e for e in root.findall(Q(tag)) if e.findtext(Q('name')) == name), None)
+
+
+def insert_first(root, el, tag):
+    """Inserts el before the first element of its type, or before the first later type."""
+    tags = [k.tag.split('}')[1] for k in root]
+    order = ['assignments', 'choices', 'decisions', 'dynamicChoiceSets', 'formulas', 'loops', 'recordLookups',
+             'screens', 'variables']
+    later = order[order.index(tag):]
+    at = next((i for i, t in enumerate(tags) if t in later), len(tags))
+    root.insert(at, el)
+
+
+def add_affidavit_list(root):
+    """Affidavit: copies GetMyLicenses into varR_LicenseChoices with the translated label, for the radio list."""
+    if element(root, 'loops', 'LoopThroughMyLicenses') is not None:
+        return False
+    get = element(root, 'recordLookups', 'GetMyLicenses')
+    nxt = get.find(Q('connector')).find(Q('targetReference'))
+    after = nxt.text
+    nxt.text = 'LoopThroughMyLicenses'
+    loop = ET.Element(Q('loops'))
+    sub(loop, 'name', 'LoopThroughMyLicenses')
+    sub(loop, 'label', 'Loop Through My Licenses')
+    sub(loop, 'locationX', '0')
+    sub(loop, 'locationY', '0')
+    sub(loop, 'collectionReference', 'GetMyLicenses')
+    sub(loop, 'iterationOrder', 'Asc')
+    sub(sub(loop, 'nextValueConnector'), 'targetReference', 'SetLicenseChoice')
+    sub(sub(loop, 'noMoreValuesConnector'), 'targetReference', after)
+    insert_first(root, loop, 'loops')
+    a = ET.Element(Q('assignments'))
+    sub(a, 'name', 'SetLicenseChoice')
+    sub(a, 'label', 'Set License Choice')
+    sub(a, 'description', 'Copies the license into the choice list with its type in the page\'s language and its '
+                          'number, so the list reads in the applicant\'s language and the chosen one is matched exactly.')
+    sub(a, 'locationX', '0')
+    sub(a, 'locationY', '0')
+    for target, ref in [('varR_LicenseChoice.Id', 'LoopThroughMyLicenses.Id'),
+                        ('varR_LicenseChoice.Name', 'forT_LicenseChoiceLabel'),
+                        ('varR_LicenseChoices', 'varR_LicenseChoice')]:
+        item = sub(a, 'assignmentItems')
+        sub(item, 'assignToReference', target)
+        sub(item, 'operator', 'Add' if target == 'varR_LicenseChoices' else 'Assign')
+        sub(sub(item, 'value'), 'elementReference', ref)
+    sub(sub(a, 'connector'), 'targetReference', 'LoopThroughMyLicenses')
+    insert_first(root, a, 'assignments')
+    for name, coll, desc in [('varR_LicenseChoice', 'false', 'One license as it shows in the license list.'),
+                             ('varR_LicenseChoices', 'true', 'The license list: each license with its type in the '
+                                                             'page\'s language and its number.')]:
+        v = ET.Element(Q('variables'))
+        sub(v, 'name', name)
+        sub(v, 'description', desc)
+        sub(v, 'dataType', 'SObject')
+        sub(v, 'isCollection', coll)
+        sub(v, 'isInput', 'false')
+        sub(v, 'isOutput', 'false')
+        sub(v, 'objectType', 'BusinessLicense')
+        insert_first(root, v, 'variables')
+    for name, loop, tf, desc in [
+            ('forT_LicenseChoiceLabel', 'LoopThroughMyLicenses', 'forT_MyLicenseTypeShown',
+             'How a license shows in the license list: its type in the page\'s language and its license number.'),
+            ('forT_LoopLicenseChoiceLabel', 'LoopThroughLicenses', 'forT_LicenseTypeShown',
+             'The license being checked as it shows in the license list, to match the one chosen.')]:
+        insert_first(root, label_formula(name, loop, tf, desc), 'formulas')
+    for d in root.findall(Q('dynamicChoiceSets')):
+        if d.findtext(Q('name')) == 'choice_Licenses':
+            d.find(Q('collectionReference')).text = 'varR_LicenseChoices'
+    print('  Affidavit: license list built in memory with translated labels')
+    return True
+
+
+def add_license_names(root, api):
+    loops, replacements = LICENSE_NAMES[api]
+    if element(root, 'formulas', loops[0][1]) is not None:
+        return False
+    changed = add_affidavit_list(root) if api == AFFIDAVIT_LIST else False
+    add_choices(root, 'choice_LicenseType', LICENSE_TYPES)
+    for loop, name in loops:
+        typ = f'{{!{loop}.RegulatoryAuthorizationType.Name}}'
+        cases = ', '.join(f'"{v}", {{!{choice_name("choice_LicenseType", l)}}}' for v, l in LICENSE_TYPES)
+        f = ET.Element(Q('formulas'))
+        sub(f, 'name', name)
+        sub(f, 'description', 'The license\'s type in the language the portal is shown in (the choice of that name); '
+                              'its record name if the type has no choice.')
+        sub(f, 'dataType', 'String')
+        sub(f, 'expression', f'CASE({typ}, {cases}, {{!{loop}.Name}})')
+        insert_first(root, f, 'formulas')
+    for fname, old, new in replacements:
+        f = element(root, 'formulas', fname)
+        expr = f.find(Q('expression'))
+        assert old in expr.text, (api, fname, old)
+        expr.text = expr.text.replace(old, new)
+    print(f'  {api}: licenses show their translated type and number')
+    return True
+
+
 def add_record_lookup(root, field, obj, name, label, before, uses):
     """Puts a lookup by the chosen name in front of `before`; `uses` take its Id. False if it is already there."""
     if has_lookup(root, name):
@@ -287,5 +429,7 @@ def add_default_lookup(root, field, obj, id_var, name, label):
 
 
 if __name__ == '__main__':
+    for api in LICENSE_NAMES:
+        CONVERT.setdefault(api, {})
     for api, sets in CONVERT.items():
         convert(api, sets)

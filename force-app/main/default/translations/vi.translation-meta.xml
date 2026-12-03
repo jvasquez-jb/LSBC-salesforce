@@ -1970,6 +1970,86 @@
     <flowDefinitions>
         <flows>
             <choices>
+                <choiceText>Cơ sở thiết kế tóc thay thế</choiceText>
+                <name>choice_LicenseTypeAlternativeHairDesignFacility</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép thiết kế tóc thay thế</choiceText>
+                <name>choice_LicenseTypeAlternativeHairDesignPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép thuê chỗ làm (booth rental)</choiceText>
+                <name>choice_LicenseTypeBoothRentalPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Chuyên viên thẩm mỹ</choiceText>
+                <name>choice_LicenseTypeCosmetologist</name>
+            </choices>
+            <choices>
+                <choiceText>Giảng viên thẩm mỹ</choiceText>
+                <name>choice_LicenseTypeCosmetologyInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Chuyên viên chăm sóc da</choiceText>
+                <name>choice_LicenseTypeEsthetician</name>
+            </choices>
+            <choices>
+                <choiceText>Giảng viên chăm sóc da</choiceText>
+                <name>choice_LicenseTypeEstheticianInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Trang điểm</choiceText>
+                <name>choice_LicenseTypeMakeUpApplication</name>
+            </choices>
+            <choices>
+                <choiceText>Quản lý</choiceText>
+                <name>choice_LicenseTypeManager</name>
+            </choices>
+            <choices>
+                <choiceText>Thợ làm móng</choiceText>
+                <name>choice_LicenseTypeManicurist</name>
+            </choices>
+            <choices>
+                <choiceText>Giảng viên làm móng</choiceText>
+                <name>choice_LicenseTypeManicuristInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Mài da vi điểm</choiceText>
+                <name>choice_LicenseTypeMicrodermabrasion</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép quân nhân</choiceText>
+                <name>choice_LicenseTypeMilitaryPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Tiệm (salon)</choiceText>
+                <name>choice_LicenseTypeSalon</name>
+            </choices>
+            <choices>
+                <choiceText>Trường</choiceText>
+                <name>choice_LicenseTypeSchool</name>
+            </choices>
+            <choices>
+                <choiceText>Phụ tá gội đầu</choiceText>
+                <name>choice_LicenseTypeShampooAssistant</name>
+            </choices>
+            <choices>
+                <choiceText>Đăng ký học viên</choiceText>
+                <name>choice_LicenseTypeStudentRegistration</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép tạm thời</choiceText>
+                <name>choice_LicenseTypeTemporaryPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Cơ sở threading</choiceText>
+                <name>choice_LicenseTypeThreadingFacility</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép threading</choiceText>
+                <name>choice_LicenseTypeThreadingPermit</name>
+            </choices>
+            <choices>
                 <choiceText>Một địa chỉ cụ thể để gửi bản xác nhận qua bưu điện</choiceText>
                 <name>choice_ToAddress</name>
             </choices>
@@ -2707,6 +2787,86 @@
     </flowDefinitions>
     <flowDefinitions>
         <flows>
+            <choices>
+                <choiceText>Cơ sở thiết kế tóc thay thế</choiceText>
+                <name>choice_LicenseTypeAlternativeHairDesignFacility</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép thiết kế tóc thay thế</choiceText>
+                <name>choice_LicenseTypeAlternativeHairDesignPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép thuê chỗ làm (booth rental)</choiceText>
+                <name>choice_LicenseTypeBoothRentalPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Chuyên viên thẩm mỹ</choiceText>
+                <name>choice_LicenseTypeCosmetologist</name>
+            </choices>
+            <choices>
+                <choiceText>Giảng viên thẩm mỹ</choiceText>
+                <name>choice_LicenseTypeCosmetologyInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Chuyên viên chăm sóc da</choiceText>
+                <name>choice_LicenseTypeEsthetician</name>
+            </choices>
+            <choices>
+                <choiceText>Giảng viên chăm sóc da</choiceText>
+                <name>choice_LicenseTypeEstheticianInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Trang điểm</choiceText>
+                <name>choice_LicenseTypeMakeUpApplication</name>
+            </choices>
+            <choices>
+                <choiceText>Quản lý</choiceText>
+                <name>choice_LicenseTypeManager</name>
+            </choices>
+            <choices>
+                <choiceText>Thợ làm móng</choiceText>
+                <name>choice_LicenseTypeManicurist</name>
+            </choices>
+            <choices>
+                <choiceText>Giảng viên làm móng</choiceText>
+                <name>choice_LicenseTypeManicuristInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Mài da vi điểm</choiceText>
+                <name>choice_LicenseTypeMicrodermabrasion</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép quân nhân</choiceText>
+                <name>choice_LicenseTypeMilitaryPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Tiệm (salon)</choiceText>
+                <name>choice_LicenseTypeSalon</name>
+            </choices>
+            <choices>
+                <choiceText>Trường</choiceText>
+                <name>choice_LicenseTypeSchool</name>
+            </choices>
+            <choices>
+                <choiceText>Phụ tá gội đầu</choiceText>
+                <name>choice_LicenseTypeShampooAssistant</name>
+            </choices>
+            <choices>
+                <choiceText>Đăng ký học viên</choiceText>
+                <name>choice_LicenseTypeStudentRegistration</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép tạm thời</choiceText>
+                <name>choice_LicenseTypeTemporaryPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Cơ sở threading</choiceText>
+                <name>choice_LicenseTypeThreadingFacility</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép threading</choiceText>
+                <name>choice_LicenseTypeThreadingPermit</name>
+            </choices>
             <choices>
                 <choiceText>Không</choiceText>
                 <name>choice_No</name>

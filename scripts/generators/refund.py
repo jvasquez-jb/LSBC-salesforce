@@ -151,7 +151,7 @@ screen('VerifierIsRequester', 'Someone Else Must Verify', [
     display('VIR_Message', '<p>You requested this refund, so someone else must verify it. Nothing changed.</p>'),
 ], None, next_label='Done')
 screen('AlreadyRefunded', 'Already Refunded', [
-    display('AR_Message', '<p>This refund is complete: <b>{!forC_RefundAmount}</b> was sent on check {!GetPayment.RefundCheckNumber__c} on {!GetPayment.RefundedDate__c}. Earlier refunds on this payment: {!forC_PreviousRefunds}.</p><p>Nothing more can be refunded: the rest of the payment is applied to fees.</p>'),
+    display('AR_Message', '<p>This refund is complete: <b>{!forC_RefundAmount}</b> was sent on check {!GetPayment.RefundCheckNumber__c} on {!GetPayment.RefundedDate__c}. Earlier refunds on this payment: {!forC_PreviousRefunds}.</p><p>Nothing more can be refunded: no part of the payment is left unapplied (what isn\'t refunded is applied to fees). To refund money that is applied, Finance first takes it off the fee with Reverse Allocation.</p>'),
 ], None, next_label='Done')
 screen('NothingToRefund', 'Nothing to Refund', [
     display('NTR_Message', "<p>All of this payment is applied to fees, so there is nothing to refund. To refund money that is already applied, Finance takes it off the fee first with Reverse Allocation on the payment allocation.</p>"),

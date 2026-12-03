@@ -22,7 +22,7 @@
             <td>
                 <div class="board">Louisiana State Board of Cosmetology</div>
                 <div class="boardline"><apex:outputText value="{!$Label.LetterheadMailingAddress}"/></div>
-                <div class="boardline"><apex:outputText value="{!$Label.LetterheadPhone}"/> &#183; <apex:outputText value="{!$Label.LetterheadWebsite}"/></div>
+                <div class="boardline"><apex:outputText value="{!$Label.LetterheadPhone}"/>&#160;&#183;&#160;<apex:outputText value="{!$Label.LetterheadWebsite}"/></div>
             </td>
         </tr>
     </table>
