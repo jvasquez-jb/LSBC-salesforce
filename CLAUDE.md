@@ -211,7 +211,10 @@ Still open:
   with Is Blank (or a trimmed formula), never Is Null. Radio buttons reject Is Blank; Is Null works there.
 - State and Country picklists are on. Screen addresses use the standard Address component
   (`flowruntime:address`, `required` input for the asterisks), which shows Country and State dropdowns but
-  takes *names* as defaults (`Louisiana`, `United States`). Its `country`/`province` outputs are names in the page's
+  takes *names* as defaults (`Louisiana`, `United States`), matched against the list in the page's language: the Spanish
+  list says "Estados Unidos" (states and the Vietnamese list stay English), so the country default is the flow formula
+  `forT_AddressDefaultCountry` (`IF($Label.PortalLanguageCode = "es", …)`), and a country on file is shown through it when
+  it is the US (`SubflowApplicantDetails`, 2 Dec 2026). Its `country`/`province` outputs are names in the page's
   language ("Estados Unidos" in Spanish, which the name field refuses), so save `countryCode`/`provinceCode` (`US`,
   `LA`) to the `…Code` fields (`PersonMailingCountryCode`, `ShippingStateCode`) and compare `countryCode` in formulas
   (1 Dec 2026). Never write a name into a `…Code` field (restricted picklist error). Saving a state without a country fails.
@@ -493,7 +496,8 @@ Still open:
   address component's inputs other than `addressLabel` are default values (never translate them), and a component
   input's translation value needs `<value><stringValue>`. A screen box that needs a hint (placeholder) uses the standard
   Email or Phone component (`label`, `placeholder` translated; read as `{!Field.value}`): Sign Up's email and mobile do, and
-  the mobile is required and checked as 10 digits (Jonathan, 1 Dec 2026). Translations deploy as add/replace only. On an Aura site, a component's
+  the mobile is required and checked as 10 digits (Jonathan, 1 Dec 2026). Translations deploy as add/replace only. A newly deployed version of a
+  translated flow shows English until the es/vi translations are deployed again after it (2 Dec 2026). On an Aura site, a component's
   translation is `renditionMap` + `renditions` in its view JSON (what Builder's Import Translation saves). Check translations on the
   published site (`?language=es`/`vi`, or the selector): Experience Builder's preview shows Salesforce's own text translated but
   not our pages or menus.

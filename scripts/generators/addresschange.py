@@ -66,7 +66,7 @@ def address_field(name, label):
             f'<inputParameters><name>required</name><value><booleanValue>true</booleanValue></value></inputParameters>'
             f'<inputParameters><name>addressLabel</name><value><stringValue>{e(label)}</stringValue></value></inputParameters>'
             f'<inputParameters><name>province</name><value><stringValue>Louisiana</stringValue></value></inputParameters>'
-            f'<inputParameters><name>country</name><value><stringValue>United States</stringValue></value></inputParameters>'
+            f'<inputParameters><name>country</name><value><elementReference>forT_AddressDefaultCountry</elementReference></value></inputParameters>'
             f'<inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn><isRequired>true</isRequired>'
             f'<storeOutputAutomatically>true</storeOutputAutomatically>'
             f'<validationRule><errorMessage>{e(rule[0])}</errorMessage><formulaExpression>{e(rule[1])}</formulaExpression></validationRule></fields>')
@@ -163,6 +163,10 @@ F.var('varN_DiscardedDrafts', 'Number', 'How many abandoned drafts this start ha
 F.var('varT_SavedFormId', 'String', 'The most recent saved address change for the applicant.')
 F.var('varT_SavedDraftIds', 'String', 'Saved address changes for the applicant.', coll=True)
 
+F.formula('forT_AddressDefaultCountry', 'String', 'IF({!$Label.PortalLanguageCode} = "es", "Estados Unidos", "United States")',
+          'The country the address box starts at, United States, by the name the box shows in the page language: the Spanish '
+          'country list calls it Estados Unidos, so the English name would leave the box empty. Vietnamese and English pages use '
+          'the English name.')
 F.formula('forT_SavedApplicationUrl', 'String', '"/LPI/s/continue-application?guid=" & {!$Flow.InterviewGuid}',
           'Records this form\'s interview GUID on the draft, as every form does, so a saved form shows on My Applications.')
 F.create_one('CreateDraft', 'Create Draft', 'PreliminaryApplicationRef', [
