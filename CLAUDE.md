@@ -434,7 +434,9 @@ Still open:
   there, rerun, deploy `experiences/LSBC_LPI1` and the `Portal*` static resources, publish. Anything changed in
   Experience Builder must be retrieved and copied back there first, or the next run overwrites it. Colours are
   the Board's (19 Nov 2026; page lightened and logo made black 20 Nov 2026): page `#E4E9F0`, icons `#4A4D78`, ink `#111111`,
-  links `#091580`, no gold. Masthead and login logo `PortalLogoBlack` (`PortalLogoNavy` kept, unused).
+  links `#091580`, no gold. Masthead and login logo `PortalLogoBlack` (`PortalLogoNavy` kept, unused). Salesforce's
+  standard password pages (Change Password, opened from the welcome and reset emails) aren't Builder pages: they take
+  `networkBranding/cbLSBC_LPI` (page colour, `#111111` buttons, `PortalLogoBlack`; 4 Dec 2026), not `portaltheme.py`.
   Every page and panel is the page colour, login pages and form panels included; only the home hero and footer are black. Fonts from
   `PortalFonts`. Icon links carry `?v=2`: raise it when the icons change, or browsers keep the old ones.
 - Board Documents and Publications (portal home): enhanced CMS workspace LSBC Portal Content, channel LSBC LPI
