@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Shows the Fees Due card on the LSBC Licensing Home page: Fees due or partly paid. Given to: Finance, Problem Desk.</description>
+    <isLicensed>false</isLicensed>
+    <label>Home: Fees Due</label>
+</CustomPermission>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>HomeDocumentsFlaggedForReview</name>
+    </customPermissions>
+    <description>Shows the Documents Flagged for Review card on the LSBC Licensing Home page. No record access of its own: the card lists only records the desk can already see.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Home: Documents Flagged for Review</label>
+</PermissionSet>

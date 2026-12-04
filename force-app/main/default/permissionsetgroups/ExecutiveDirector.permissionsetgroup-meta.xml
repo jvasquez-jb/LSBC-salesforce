@@ -6,6 +6,7 @@
     <mutingPermissionSets>ExecutiveDirectorMuting</mutingPermissionSets>
     <permissionSets>CaseRead</permissionSets>
     <permissionSets>ConfidentialComplainantAccess</permissionSets>
+    <permissionSets>HomeOperationsDashboard</permissionSets>
     <permissionSets>LicensingRead</permissionSets>
     <permissionSets>LicensingReadExtra</permissionSets>
     <permissionSets>ReferenceDataMaintenance</permissionSets>

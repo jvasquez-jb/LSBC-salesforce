@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>HomePaymentsReceivedThisWeek</name>
+    </customPermissions>
+    <description>Shows the Payments Received This Week card on the LSBC Licensing Home page. No record access of its own: the card lists only records the desk can already see. Given to: Finance, Front Desk Supervisor, Mailroom, Program Manager.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Home: Payments Received This Week</label>
+</PermissionSet>

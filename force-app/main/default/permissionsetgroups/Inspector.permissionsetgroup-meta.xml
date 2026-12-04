@@ -5,6 +5,7 @@
     <label>Inspector</label>
     <mutingPermissionSets>InspectorMuting</mutingPermissionSets>
     <permissionSets>CaseWork</permissionSets>
+    <permissionSets>HomeOpenComplaints</permissionSets>
     <permissionSets>InspectionWork</permissionSets>
     <permissionSets>LicensingRead</permissionSets>
     <permissionSets>LicensingReadExtra</permissionSets>

@@ -11,6 +11,11 @@
     <permissionSets>ConfidentialComplainantAccess</permissionSets>
     <permissionSets>HoldManagement</permissionSets>
     <permissionSets>HoldManagementExtra</permissionSets>
+    <permissionSets>HomeApplicationsAwaitingReview</permissionSets>
+    <permissionSets>HomeDocumentsFlaggedForReview</permissionSets>
+    <permissionSets>HomeOpenComplaints</permissionSets>
+    <permissionSets>HomeOpenStopCodes</permissionSets>
+    <permissionSets>HomeOperationsDashboard</permissionSets>
     <permissionSets>LicensingRead</permissionSets>
     <permissionSets>LicensingReadExtra</permissionSets>
     <permissionSets>ReportsRead</permissionSets>

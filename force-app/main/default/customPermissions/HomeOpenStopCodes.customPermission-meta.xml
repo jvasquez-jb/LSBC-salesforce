@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Shows the Open Stop Codes card on the LSBC Licensing Home page: Holds (stop codes) still in force, in the right-hand column. Given to: Compliance Officer, Front Desk Supervisor, Front Desk, Problem Desk, Program Manager.</description>
+    <isLicensed>false</isLicensed>
+    <label>Home: Open Stop Codes</label>
+</CustomPermission>

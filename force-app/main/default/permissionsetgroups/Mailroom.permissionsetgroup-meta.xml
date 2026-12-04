@@ -6,6 +6,8 @@
     <mutingPermissionSets>MailroomMuting</mutingPermissionSets>
     <permissionSets>ApplicationProcessing</permissionSets>
     <permissionSets>ApplicationProcessingExtra</permissionSets>
+    <permissionSets>HomeApplicationsAwaitingReview</permissionSets>
+    <permissionSets>HomePaymentsReceivedThisWeek</permissionSets>
     <permissionSets>LicensingRead</permissionSets>
     <permissionSets>LicensingReadExtra</permissionSets>
     <permissionSets>PaymentEntry</permissionSets>

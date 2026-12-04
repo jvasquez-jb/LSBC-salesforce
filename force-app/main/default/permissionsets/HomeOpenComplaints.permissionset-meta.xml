@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>HomeOpenComplaints</name>
+    </customPermissions>
+    <description>Shows the Open Complaints card on the LSBC Licensing Home page. No record access of its own: the card lists only records the desk can already see. Given to: Compliance Officer, Problem Desk, Program Manager, Inspector.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Home: Open Complaints</label>
+</PermissionSet>

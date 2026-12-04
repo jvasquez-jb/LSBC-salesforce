@@ -6,6 +6,9 @@ Writes, under force-app/main/default:
   mutingpermissionsets/<Desk>Muting.mutingpermissionset-meta.xml
                                                         takes away what the desk's Sharing Settings column doesn't give
   sharingRules/<Object>.sharingRules-meta.xml           from the Sharing Rules tab
+  customPermissions/Home<Card>.customPermission-meta.xml and permissionsets/Home<Card>.permissionset-meta.xml
+                                                        one per Home page card (Home Page tab), in the desks' groups
+                                                        and the admin group (force__Public_Sector_Solutions_Admin)
 
 Field access comes from scripts/generators/security_fields.json (every field the admin can be given access to,
 from FieldPermissions); refresh it when fields are added:
@@ -228,6 +231,16 @@ for row in range(5, 28):
         v = ss.cell(row, 6 + i).value or '—'
         CAP.setdefault(d, {})[rec] = 3 if v.startswith('Edit') else 1 if v.startswith('Read') else 0
 
+# Home page cards (Home Page tab): custom permission -> (card, what it shows, desks that see it).
+hp = wb['Home Page']
+assert [hp.cell(4, c).value for c in range(4, 17)] == DESKS, 'Home Page desk columns must match Membership'
+HOME = {}
+r = 5
+while hp.cell(r, 2).value:
+    HOME[hp.cell(r, 2).value] = (hp.cell(r, 1).value, hp.cell(r, 3).value,
+                                 [d for i, d in enumerate(DESKS) if hp.cell(r, 4 + i).value == 'X'])
+    r += 1
+
 
 def object_levels(levels_by_record):
     """Matrix levels -> Salesforce object levels (max over the records an object covers)."""
@@ -379,6 +392,19 @@ for block, (levels, purpose) in BLOCKS.items():
     write(f'{ROOT}/permissionsets/{block}.permissionset-meta.xml',
           f'{HEAD}<PermissionSet {NS}>\n{"".join(parts)}</PermissionSet>\n')
 
+# ---- Home page cards: one custom permission and one unlicensed permission set (same name) per card ----
+# scripts/generators/homepage.py shows each card on LSBCLicensingHomePage only to holders of its custom permission.
+for perm, (card, what, desks) in HOME.items():
+    who = [DESK_LABELS[d] for d in DESK_LABELS if d in desks]
+    tail = 'Given to: ' + ', '.join(who) + '.' if who else 'Given to administrators only.'
+    write(f'{ROOT}/customPermissions/{perm}.customPermission-meta.xml',
+          f'{HEAD}<CustomPermission {NS}>\n    <description>{escape(described(f"Shows the {card} card on the LSBC Licensing Home page: {what}", tail))}</description>\n'
+          f'    <isLicensed>false</isLicensed>\n    <label>Home: {escape(card)}</label>\n</CustomPermission>\n')
+    write(f'{ROOT}/permissionsets/{perm}.permissionset-meta.xml',
+          f'{HEAD}<PermissionSet {NS}>\n    <customPermissions>\n        <enabled>true</enabled>\n        <name>{perm}</name>\n'
+          f'    </customPermissions>\n    <description>{escape(described(f"Shows the {card} card on the LSBC Licensing Home page. No record access of its own: the card lists only records the desk can already see.", tail))}</description>\n'
+          f'    <hasActivationRequired>false</hasActivationRequired>\n    <label>Home: {escape(card)}</label>\n</PermissionSet>\n')
+
 # ---- muting sets and groups ----
 for desk in DESKS:
     granted = {}
@@ -416,7 +442,8 @@ for desk in DESKS:
     # Every desk opens checklist items, which needs Salesforce's Document Checklist set (and its licence per user).
     managed = ['force__DocumentChecklist'] + ([ALERT_SET] if allowed.get('RecordAlert', 0) >= 1 else [])
     sets = ''.join(f'    <permissionSets>{b}</permissionSets>\n'
-                   for b in sorted(HELD[desk] + [x + 'Extra' for x in HELD[desk] if x in EXTRA_SETS]) + managed)
+                   for b in sorted(HELD[desk] + [x + 'Extra' for x in HELD[desk] if x in EXTRA_SETS]
+                                   + [p for p, (_, _, ds) in HOME.items() if desk in ds]) + managed)
     write(f'{ROOT}/permissionsetgroups/{desk}.permissionsetgroup-meta.xml',
           f'{HEAD}<PermissionSetGroup {NS}>\n    <description>{escape(DESK_DESCRIPTIONS[desk] + DESK_DESC_TAIL)}</description>\n'
           f'    <hasActivationRequired>false</hasActivationRequired>\n    <label>{label}</label>\n'
@@ -450,6 +477,14 @@ if missing:
     anchor = '    <hasActivationRequired>'
     adm = adm.replace(anchor, add + anchor, 1)
     open(ADMIN, 'w').write(adm)
+
+# Administrators see every Home page card: the Home sets go in the admin permission set group.
+ADMIN_GROUP = f'{ROOT}/permissionsetgroups/force__Public_Sector_Solutions_Admin.permissionsetgroup-meta.xml'
+grp = open(ADMIN_GROUP).read()
+missing = [p for p in HOME if f'<permissionSets>{p}</permissionSets>' not in grp]
+if missing:
+    grp = grp.replace('    <status>', ''.join(f'    <permissionSets>{p}</permissionSets>\n' for p in missing) + '    <status>', 1)
+    open(ADMIN_GROUP, 'w').write(grp)
 
 # ---- sharing rules ----
 RECORD_OBJECT = {'Accounts': 'Account', 'License': 'BusinessLicense', 'Individual Application': 'IndividualApplication',

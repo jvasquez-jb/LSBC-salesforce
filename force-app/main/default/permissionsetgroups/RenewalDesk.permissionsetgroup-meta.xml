@@ -6,6 +6,8 @@
     <mutingPermissionSets>RenewalDeskMuting</mutingPermissionSets>
     <permissionSets>ApplicationProcessing</permissionSets>
     <permissionSets>ApplicationProcessingExtra</permissionSets>
+    <permissionSets>HomeLicensesReadyToPrint</permissionSets>
+    <permissionSets>HomeRenewalsAwaitingReview</permissionSets>
     <permissionSets>LicenseMaintenance</permissionSets>
     <permissionSets>LicensingRead</permissionSets>
     <permissionSets>LicensingReadExtra</permissionSets>

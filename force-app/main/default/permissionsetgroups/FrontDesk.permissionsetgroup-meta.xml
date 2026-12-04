@@ -9,6 +9,11 @@
     <permissionSets>CaseWork</permissionSets>
     <permissionSets>HoldManagement</permissionSets>
     <permissionSets>HoldManagementExtra</permissionSets>
+    <permissionSets>HomeApplicationsAwaitingReview</permissionSets>
+    <permissionSets>HomeGeneralInquiries</permissionSets>
+    <permissionSets>HomeOpenStopCodes</permissionSets>
+    <permissionSets>HomeRefundsAwaitingVerification</permissionSets>
+    <permissionSets>HomeSignUpsAwaitingApproval</permissionSets>
     <permissionSets>LicensingRead</permissionSets>
     <permissionSets>LicensingReadExtra</permissionSets>
     <permissionSets>PaymentEntry</permissionSets>

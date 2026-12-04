@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ReciprocityApplicationsAwaitingReview</fullName>
+    <columns>Name</columns>
+    <columns>Account</columns>
+    <columns>LicenseType</columns>
+    <columns>ApplicationType</columns>
+    <columns>Status</columns>
+    <columns>AppliedDate</columns>
+    <columns>WasReturned</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RecordType</field>
+        <operation>equals</operation>
+        <value>IndividualApplication.Reciprocity</value>
+    </filters>
+    <filters>
+        <field>Status</field>
+        <operation>equals</operation>
+        <value>Submitted,Application Accepted,In Review</value>
+    </filters>
+    <label>Reciprocity Applications Awaiting Review</label>
+</ListView>

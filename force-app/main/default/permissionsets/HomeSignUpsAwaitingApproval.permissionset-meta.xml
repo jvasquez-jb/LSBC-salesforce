@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>HomeSignUpsAwaitingApproval</name>
+    </customPermissions>
+    <description>Shows the New-to-Board Sign-ups Awaiting Approval card on the LSBC Licensing Home page. No record access of its own: the card lists only records the desk can already see. Given to: Front Desk Supervisor, Front Desk, Program Manager.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Home: New-to-Board Sign-ups Awaiting Approval</label>
+</PermissionSet>

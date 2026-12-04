@@ -52,5 +52,20 @@
     <permissionSets>force__ServiceUserPsl</permissionSets>
     <permissionSets>force__TlntRcrtMgmtSpecialistAccess</permissionSets>
     <permissionSets>force__TrustCardManagerPsl</permissionSets>
+    <permissionSets>HomeApplicationsAwaitingReview</permissionSets>
+    <permissionSets>HomeRenewalsAwaitingReview</permissionSets>
+    <permissionSets>HomeReciprocityApplicationsAwaitingReview</permissionSets>
+    <permissionSets>HomeStudentRegistrationsAwaitingReview</permissionSets>
+    <permissionSets>HomeExaminationsAwaitingReview</permissionSets>
+    <permissionSets>HomeSignUpsAwaitingApproval</permissionSets>
+    <permissionSets>HomeDocumentsFlaggedForReview</permissionSets>
+    <permissionSets>HomeLicensesReadyToPrint</permissionSets>
+    <permissionSets>HomeOpenComplaints</permissionSets>
+    <permissionSets>HomeGeneralInquiries</permissionSets>
+    <permissionSets>HomeOpenStopCodes</permissionSets>
+    <permissionSets>HomePaymentsReceivedThisWeek</permissionSets>
+    <permissionSets>HomeRefundsAwaitingVerification</permissionSets>
+    <permissionSets>HomeFeesDue</permissionSets>
+    <permissionSets>HomeOperationsDashboard</permissionSets>
     <status>Updated</status>
 </PermissionSetGroup>

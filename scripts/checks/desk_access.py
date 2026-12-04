@@ -2,7 +2,7 @@
 access with docs/LSBC Access Matrix.xlsx: record access on one sample record of each kind (UserRecordAccess),
 whether each object opens in the screens at all (UserEntityAccess: an object can be shared and still closed, for
 example without the Public Sector Access or Record Alert user permission), and the staff flows and custom permissions
-they hold. Changes the test user's role and group; put them back after.
+they hold, Home page cards included (Home Page tab). Changes the test user's role and group; put them back after.
 
   python3 scripts/checks/desk_access.py <test user id> [Desk,Desk,...]
 
@@ -87,6 +87,10 @@ def from_sets(sets, tag):
         except FileNotFoundError: continue
         out |= set(re.findall(rf'<{tag}>([^<]+)</{tag}>', x))
     return out
+# Staff custom permissions: confidential complainant, accommodation documents and the Home page cards (Home Page tab).
+import os
+STAFF_CP = {f.split('.')[0] for f in os.listdir('force-app/main/default/customPermissions')
+            if f.startswith(('View', 'Home'))}
 results = {}
 for desk in (DESKS_ARG or desks):
     role = ROLE.get(desk, desk)
@@ -124,7 +128,7 @@ System.debug('DONE');""")
             bad.append(f'object {o}: expected {"opens" if w else "closed"}, got {"opens" if uea.get(o) else "closed"}')
     # flows and custom permissions
     sets = psg_sets(desk)
-    exp_flows = from_sets(sets, 'flow'); exp_cp = from_sets(sets, 'name') & {'ViewConfidentialComplainant', 'ViewAccommodationDocuments'}
+    exp_flows = from_sets(sets, 'flow'); exp_cp = from_sets(sets, 'name') & STAFF_CP
     psids = [r['PermissionSetId'] for r in q(f"SELECT PermissionSetId FROM PermissionSetAssignment WHERE AssigneeId='{TIM}'")]
     sea = q("SELECT SetupEntityId, SetupEntityType FROM SetupEntityAccess WHERE ParentId IN ('" + "','".join(psids) + "') AND SetupEntityType IN ('FlowDefinition','CustomPermission')")
     fd = {r['Id']: r['DeveloperName'] for r in q("SELECT Id, DeveloperName FROM FlowDefinitionView WHERE ApiName LIKE 'ScreenFlow%'")} if False else {}
@@ -134,8 +138,9 @@ System.debug('DONE');""")
     got_cp = {r['DeveloperName'] for r in q("SELECT DeveloperName FROM CustomPermission WHERE Id IN ('" + "','".join(cp_ids or ['x']) + "')")} if cp_ids else set()
     gated = {f for f in got_flows if f.startswith('ScreenFlow')}
     if gated != exp_flows: bad.append(f'flows: missing {sorted(exp_flows - gated)} extra {sorted(gated - exp_flows)}')
-    if got_cp & {'ViewConfidentialComplainant', 'ViewAccommodationDocuments'} != exp_cp: bad.append(f'custom permissions: expected {sorted(exp_cp)}, got {sorted(got_cp)}')
+    if got_cp & STAFF_CP != exp_cp: bad.append(f'custom permissions: expected {sorted(exp_cp)}, got {sorted(got_cp & STAFF_CP)}')
     results[desk] = bad
-    print(f'{desk:22} {"PASS" if not bad else "FAIL"}  flows={len(gated)}', flush=True)
+    home = sorted(c[4:] for c in got_cp if c.startswith('Home'))
+    print(f'{desk:22} {"PASS" if not bad else "FAIL"}  flows={len(gated)}  home cards={", ".join(home) or "none"}', flush=True)
     for b in bad: print('     ', b, flush=True)
 sys.exit(1 if any(results.values()) else 0)

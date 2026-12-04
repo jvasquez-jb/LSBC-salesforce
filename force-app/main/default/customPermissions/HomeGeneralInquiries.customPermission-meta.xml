@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Shows the General Inquiries card on the LSBC Licensing Home page: Open cases in the General Inquiries queue (emails and calls). Given to: Front Desk Supervisor, Front Desk.</description>
+    <isLicensed>false</isLicensed>
+    <label>Home: General Inquiries</label>
+</CustomPermission>

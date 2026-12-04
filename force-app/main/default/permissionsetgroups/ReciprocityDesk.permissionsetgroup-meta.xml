@@ -8,6 +8,8 @@
     <permissionSets>AccommodationAccessExtra</permissionSets>
     <permissionSets>ApplicationProcessing</permissionSets>
     <permissionSets>ApplicationProcessingExtra</permissionSets>
+    <permissionSets>HomeDocumentsFlaggedForReview</permissionSets>
+    <permissionSets>HomeReciprocityApplicationsAwaitingReview</permissionSets>
     <permissionSets>IdentityAccess</permissionSets>
     <permissionSets>LicenseMaintenance</permissionSets>
     <permissionSets>LicensingRead</permissionSets>

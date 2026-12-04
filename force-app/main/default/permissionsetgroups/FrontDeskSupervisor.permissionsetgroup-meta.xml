@@ -9,6 +9,15 @@
     <permissionSets>CaseWork</permissionSets>
     <permissionSets>HoldManagement</permissionSets>
     <permissionSets>HoldManagementExtra</permissionSets>
+    <permissionSets>HomeApplicationsAwaitingReview</permissionSets>
+    <permissionSets>HomeDocumentsFlaggedForReview</permissionSets>
+    <permissionSets>HomeGeneralInquiries</permissionSets>
+    <permissionSets>HomeLicensesReadyToPrint</permissionSets>
+    <permissionSets>HomeOpenStopCodes</permissionSets>
+    <permissionSets>HomePaymentsReceivedThisWeek</permissionSets>
+    <permissionSets>HomeRefundsAwaitingVerification</permissionSets>
+    <permissionSets>HomeRenewalsAwaitingReview</permissionSets>
+    <permissionSets>HomeSignUpsAwaitingApproval</permissionSets>
     <permissionSets>IdentityAccess</permissionSets>
     <permissionSets>LicenseMaintenance</permissionSets>
     <permissionSets>LicensingRead</permissionSets>

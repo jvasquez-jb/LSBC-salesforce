@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Shows the Payments Received This Week card on the LSBC Licensing Home page: Payments recorded this week. Given to: Finance, Front Desk Supervisor, Mailroom, Program Manager.</description>
+    <isLicensed>false</isLicensed>
+    <label>Home: Payments Received This Week</label>
+</CustomPermission>

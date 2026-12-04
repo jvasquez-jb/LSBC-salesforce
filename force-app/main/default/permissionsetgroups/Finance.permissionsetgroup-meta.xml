@@ -5,6 +5,10 @@
     <label>Finance</label>
     <mutingPermissionSets>FinanceMuting</mutingPermissionSets>
     <permissionSets>AllocationReversal</permissionSets>
+    <permissionSets>HomeFeesDue</permissionSets>
+    <permissionSets>HomeOperationsDashboard</permissionSets>
+    <permissionSets>HomePaymentsReceivedThisWeek</permissionSets>
+    <permissionSets>HomeRefundsAwaitingVerification</permissionSets>
     <permissionSets>LicensingRead</permissionSets>
     <permissionSets>LicensingReadExtra</permissionSets>
     <permissionSets>PaymentEntry</permissionSets>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>HomeExaminationsAwaitingReview</name>
+    </customPermissions>
+    <description>Shows the Examinations Awaiting Review card on the LSBC Licensing Home page. No record access of its own: the card lists only records the desk can already see. Given to: Program Manager, Testing Desk.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Home: Examinations Awaiting Review</label>
+</PermissionSet>

@@ -14,6 +14,18 @@
     <permissionSets>ExamAdministration</permissionSets>
     <permissionSets>HoldManagement</permissionSets>
     <permissionSets>HoldManagementExtra</permissionSets>
+    <permissionSets>HomeApplicationsAwaitingReview</permissionSets>
+    <permissionSets>HomeDocumentsFlaggedForReview</permissionSets>
+    <permissionSets>HomeExaminationsAwaitingReview</permissionSets>
+    <permissionSets>HomeLicensesReadyToPrint</permissionSets>
+    <permissionSets>HomeOpenComplaints</permissionSets>
+    <permissionSets>HomeOpenStopCodes</permissionSets>
+    <permissionSets>HomeOperationsDashboard</permissionSets>
+    <permissionSets>HomePaymentsReceivedThisWeek</permissionSets>
+    <permissionSets>HomeReciprocityApplicationsAwaitingReview</permissionSets>
+    <permissionSets>HomeRenewalsAwaitingReview</permissionSets>
+    <permissionSets>HomeSignUpsAwaitingApproval</permissionSets>
+    <permissionSets>HomeStudentRegistrationsAwaitingReview</permissionSets>
     <permissionSets>InspectionWork</permissionSets>
     <permissionSets>LicenseMaintenance</permissionSets>
     <permissionSets>LicensingRead</permissionSets>

@@ -406,8 +406,13 @@ Still open:
   Trxn Fee can't have a Path. Final application statuses go through Decide only (`StatusFinalOnlyThroughDecide`: the
   status may change to Approved, Approved with Conditions, Denied or Canceled only in the save that changes Approved Date or
   Decision Reason). Draft is unticked on the Individual Application record types so the Path doesn't show it.
-- Staff Home (`LSBCLicensingHomePage`, template home:desktopTemplate): work queues on top, Open Stop Codes in the
-  right-hand `sidebar` region (visible without scrolling), payments and the LSBC Operations dashboard below.
+- Staff Home (`LSBCLicensingHomePage`, template home:desktopTemplate, `scripts/generators/homepage.py`): one page for every
+  desk (Home pages are assigned by profile, and all desks share one). Each card shows only with its custom permission
+  `Home<Card>`, held by a permission set of the same name that `security.py` puts in the desk groups from the access matrix's
+  Home Page tab, and in the admin group. Add a card: a row on that tab, an entry in `homepage.py`, rerun both (4 Dec 2026).
+  Work queues, money and the dashboard in the main column; Open Stop Codes, tasks and events in the right-hand `sidebar`.
+  A list view's record type filter field is `RecordType` (value `IndividualApplication.Renewal`); `RECORDTYPE` and
+  `RecordTypeId` are refused.
 - Field history: `scripts/generators/history.py` (FIELDS per object, at most 20; never the SSN or date of birth)
   writes `trackHistory` (a minimal field file for standard fields) and `enableHistory`; record pages' History tab
   is field history (`pagegen.py`). Person `__pc` fields can't be tracked through metadata: tick Home Parish,

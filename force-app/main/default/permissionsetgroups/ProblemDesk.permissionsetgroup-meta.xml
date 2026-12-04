@@ -8,6 +8,9 @@
     <permissionSets>CaseWork</permissionSets>
     <permissionSets>HoldManagement</permissionSets>
     <permissionSets>HoldManagementExtra</permissionSets>
+    <permissionSets>HomeFeesDue</permissionSets>
+    <permissionSets>HomeOpenComplaints</permissionSets>
+    <permissionSets>HomeOpenStopCodes</permissionSets>
     <permissionSets>IdentityAccess</permissionSets>
     <permissionSets>LicenseMaintenance</permissionSets>
     <permissionSets>LicensingRead</permissionSets>

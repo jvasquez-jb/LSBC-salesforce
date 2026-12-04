@@ -628,6 +628,21 @@
         <name>CustomObject</name>
     </types>
     <types>
+        <members>HomeApplicationsAwaitingReview</members>
+        <members>HomeDocumentsFlaggedForReview</members>
+        <members>HomeExaminationsAwaitingReview</members>
+        <members>HomeFeesDue</members>
+        <members>HomeGeneralInquiries</members>
+        <members>HomeLicensesReadyToPrint</members>
+        <members>HomeOpenComplaints</members>
+        <members>HomeOpenStopCodes</members>
+        <members>HomeOperationsDashboard</members>
+        <members>HomePaymentsReceivedThisWeek</members>
+        <members>HomeReciprocityApplicationsAwaitingReview</members>
+        <members>HomeRefundsAwaitingVerification</members>
+        <members>HomeRenewalsAwaitingReview</members>
+        <members>HomeSignUpsAwaitingApproval</members>
+        <members>HomeStudentRegistrationsAwaitingReview</members>
         <members>PortalBusinessOwner</members>
         <members>PortalLicensee</members>
         <members>PortalSchoolAdministrator</members>
@@ -940,10 +955,18 @@
         <members>Account.NewToBoardSignUpsAwaitingApproval</members>
         <members>BusinessLicense.LicensesReadyToPrint</members>
         <members>BusinessLicenseApplication.ApplicationsAwaitingReview</members>
+        <members>BusinessLicenseApplication.RenewalsAwaitingReview</members>
+        <members>Case.OpenGeneralInquiries</members>
         <members>DocumentChecklistItem.DocumentsFlaggedForReview</members>
         <members>IndividualApplication.ApplicationsAwaitingReview</members>
+        <members>IndividualApplication.ExaminationsAwaitingReview</members>
+        <members>IndividualApplication.ReciprocityApplicationsAwaitingReview</members>
+        <members>IndividualApplication.RenewalsAwaitingReview</members>
+        <members>IndividualApplication.StudentRegistrationsAwaitingReview</members>
         <members>Payment__c.AllPayments</members>
         <members>Payment__c.PaymentsReceivedThisWeek</members>
+        <members>Payment__c.RefundsAwaitingVerification</members>
+        <members>PublicComplaint.OpenComplaints</members>
         <members>RecordAlert.OpenStopCodes</members>
         <members>RegulatoryTrxnFee.DueFees</members>
         <name>ListView</name>
@@ -1004,6 +1027,21 @@
         <members>ExamAdministration</members>
         <members>HoldManagement</members>
         <members>HoldManagementExtra</members>
+        <members>HomeApplicationsAwaitingReview</members>
+        <members>HomeDocumentsFlaggedForReview</members>
+        <members>HomeExaminationsAwaitingReview</members>
+        <members>HomeFeesDue</members>
+        <members>HomeGeneralInquiries</members>
+        <members>HomeLicensesReadyToPrint</members>
+        <members>HomeOpenComplaints</members>
+        <members>HomeOpenStopCodes</members>
+        <members>HomeOperationsDashboard</members>
+        <members>HomePaymentsReceivedThisWeek</members>
+        <members>HomeReciprocityApplicationsAwaitingReview</members>
+        <members>HomeRefundsAwaitingVerification</members>
+        <members>HomeRenewalsAwaitingReview</members>
+        <members>HomeSignUpsAwaitingApproval</members>
+        <members>HomeStudentRegistrationsAwaitingReview</members>
         <members>IdentityAccess</members>
         <members>InspectionWork</members>
         <members>LSBCDataMigration</members>

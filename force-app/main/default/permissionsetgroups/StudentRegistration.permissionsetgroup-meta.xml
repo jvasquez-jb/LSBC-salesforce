@@ -6,6 +6,8 @@
     <mutingPermissionSets>StudentRegistrationMuting</mutingPermissionSets>
     <permissionSets>ApplicationProcessing</permissionSets>
     <permissionSets>ApplicationProcessingExtra</permissionSets>
+    <permissionSets>HomeDocumentsFlaggedForReview</permissionSets>
+    <permissionSets>HomeStudentRegistrationsAwaitingReview</permissionSets>
     <permissionSets>IdentityAccess</permissionSets>
     <permissionSets>LicensingRead</permissionSets>
     <permissionSets>LicensingReadExtra</permissionSets>
