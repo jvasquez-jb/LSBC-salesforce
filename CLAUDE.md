@@ -357,6 +357,7 @@ Still open:
   `ChecklistItem__c`). No cash, no deposit number. When Record Payment leaves an application's fees (and those of the
   applications certified with it) fully paid, it links the payment to the open receipt item and accepts it, so no Card
   payment follows and the portal stops asking for a receipt.
+- Inspection Visits (4 Dec 2026): Visit opens only with the user permission Manage Industries Visit (Industries Visit licence). `security.py` puts the set `InspectionVisitAccess` (licence `IndustriesVisitPsl`, that one permission, no object access) in the group of every desk that reads Inspection Visit (Front Desk, Front Desk Supervisor, Program Manager, Inspector); each of their users needs an Industries Visit seat (Phase 7). Never add the managed `force__IndustriesVisit` to a desk group: it also gives edit on Account, Contact, Product2 and Action Plans.
 - Stop codes for staff: Record Alerts need `force__IndustriesServiceExcellence` plus the Industry Service Excellence licence
   (Phase 7 seats); the OmniStudio alert card is admin-only. Every desk sees the Account Stop Codes tab through
   `ScreenFlowAccountStopCodes` (`scripts/generators/stopcodes.py`, runs as the user; a desk without access gets a plain message).

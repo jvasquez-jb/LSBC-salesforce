@@ -113,6 +113,11 @@ EXTRA_USER_PERMISSIONS = {}
 # permissions only, no object access) goes in the group of every desk that reads stop codes, and each of their users
 # needs that licence. Desks without it get no Alerts box or Stop Codes tab (pagegen.py hides them).
 ALERT_SET = 'force__IndustriesServiceExcellence'
+# Inspection Visits open only with the user permission Manage Industries Visit, which only the Industries Visit licence
+# allows. Salesforce's own set for it (force__IndustriesVisit) also gives edit on Account, Contact, Product2, Action Plans
+# and more, so the desks get this set instead: the licence and that one user permission, nothing else. It goes in the
+# group of every desk that reads Inspection Visit; each of their users needs an Industries Visit licence.
+VISIT_SET = 'InspectionVisitAccess'
 # Custom permissions granted by a building block.
 CUSTOM_PERMISSIONS = {'ConfidentialComplainantAccess': ['ViewConfidentialComplainant']}
 # Custom permissions a licensed block needs: they go in its unlicensed <Block>Extra set.
@@ -405,6 +410,14 @@ for perm, (card, what, desks) in HOME.items():
           f'    </customPermissions>\n    <description>{escape(described(f"Shows the {card} card on the LSBC Licensing Home page. No record access of its own: the card lists only records the desk can already see.", tail))}</description>\n'
           f'    <hasActivationRequired>false</hasActivationRequired>\n    <label>Home: {escape(card)}</label>\n</PermissionSet>\n')
 
+write(f'{ROOT}/permissionsets/{VISIT_SET}.permissionset-meta.xml',
+      f'{HEAD}<PermissionSet {NS}>\n    <description>Lets inspection visits open in the screens (the user permission Manage Industries Visit). '
+      'No record access of its own: which visits a desk sees and edits comes from its other permission sets. Each holder needs an '
+      'Industries Visit licence.</description>\n    <hasActivationRequired>false</hasActivationRequired>\n'
+      '    <label>Inspection Visit Access</label>\n    <license>IndustriesVisitPsl</license>\n'
+      '    <userPermissions>\n        <enabled>true</enabled>\n        <name>ManageIndustriesVisit</name>\n    </userPermissions>\n'
+      '</PermissionSet>\n')
+
 # ---- muting sets and groups ----
 for desk in DESKS:
     granted = {}
@@ -440,7 +453,8 @@ for desk in DESKS:
           f'{HEAD}<MutingPermissionSet {NS}>\n    <description>Part of the {label} permission set group. Takes away anything its permission sets give beyond what the Board agreed the {label} desk may see and change.</description>\n    <label>{label} Muting</label>\n{"".join(mutes)}'
           '</MutingPermissionSet>\n')
     # Every desk opens checklist items, which needs Salesforce's Document Checklist set (and its licence per user).
-    managed = ['force__DocumentChecklist'] + ([ALERT_SET] if allowed.get('RecordAlert', 0) >= 1 else [])
+    managed = (['force__DocumentChecklist'] + ([ALERT_SET] if allowed.get('RecordAlert', 0) >= 1 else [])
+               + ([VISIT_SET] if allowed.get('Visit', 0) >= 1 else []))
     sets = ''.join(f'    <permissionSets>{b}</permissionSets>\n'
                    for b in sorted(HELD[desk] + [x + 'Extra' for x in HELD[desk] if x in EXTRA_SETS]
                                    + [p for p, (_, _, ds) in HOME.items() if desk in ds]) + managed)

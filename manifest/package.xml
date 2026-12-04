@@ -1043,6 +1043,7 @@
         <members>HomeSignUpsAwaitingApproval</members>
         <members>HomeStudentRegistrationsAwaitingReview</members>
         <members>IdentityAccess</members>
+        <members>InspectionVisitAccess</members>
         <members>InspectionWork</members>
         <members>LSBCDataMigration</members>
         <members>LicenseMaintenance</members>

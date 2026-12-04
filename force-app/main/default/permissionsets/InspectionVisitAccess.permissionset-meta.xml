@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Lets inspection visits open in the screens (the user permission Manage Industries Visit). No record access of its own: which visits a desk sees and edits comes from its other permission sets. Each holder needs an Industries Visit licence.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Inspection Visit Access</label>
+    <license>IndustriesVisitPsl</license>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>ManageIndustriesVisit</name>
+    </userPermissions>
+</PermissionSet>
