@@ -90,7 +90,7 @@ you are working on before building, and section 9 for what the org actually prov
 | 4 | Cases and violations (section 4) | Done |
 | 5 | Portal (section 3) | Done. School Administrator and Business Owner forms wait for Phase 2 |
 | 6 | Staff tools, reports, cutover (PT-15–17, DM-18c, section 5) | Done. Staff app LSBC Licensing; access waits for Phase 2 |
-| 7 | Licences and staff users: Public Sector Access and Document Checklist seats for every staff user and the Default Workflow User, real desk users; portal seats come with the 11,000 monthly logins from 15 Jan 2027 (check production counts then). The open Client Questions, taken to the Board at Jonathan's December 2026 meeting | December 2026 to January 2027 (Jonathan, 19 Nov 2026). Doesn't block Phase 2 |
+| 7 | Licences and staff users: Public Sector Access and Document Checklist seats for every staff user and the Default Workflow User, Industry Service Excellence seats for desks that read stop codes, Industries Visit seats for Front Desk, Front Desk Supervisor, Program Manager and Inspector users, real desk users; portal seats come with the 11,000 monthly logins from 15 Jan 2027 (check production counts then). The open Client Questions, taken to the Board at Jonathan's December 2026 meeting | December 2026 to January 2027 (Jonathan, 19 Nov 2026). Doesn't block Phase 2 |
 
 ### Phase 2 status
 
@@ -103,8 +103,9 @@ system context with sharing and only for the desks whose blocks grant them. Fiel
 and the staff Home page (19) were built by the demo-feedback session. Also built (`f7749da`): the refund verifier must differ from the requester (`Payment__c.RefundRequestedByUser__c`, rule `RefundVerifiedByNotRequestedBy`); confidential complainants show only to holders of `ViewConfidentialComplainant` (permission set `ConfidentialComplainantAccess`: Executive Director, Compliance Officer, Program Manager, admins), through field sections on the Public Complaint page (`SECTION_RULES` in `pagegen.py`). Administrators get every gated staff flow through `PublicSectorAccessAdminPSL`. A Public Sector-licensed set can't hold custom permissions either, and it silently drops Payment, Payment
 Allocation, Certification Number Counter, Fee Product, Record Alert and Document Checklist Item (deploy succeeds,
 permissions missing): the generator puts those in an unlicensed `<Block>Extra` set in the same groups (`NON_PSL`).
-A set's licence can't be removed once created. Tim Owens' user is deactivated (2 Dec 2026): its Salesforce licence went to the LSBC Automation user, so
-`desk_access.py` needs another test user (it was his, as a FrontDesk desk user). Check access with `UserRecordAccess` and the
+A set's licence can't be removed once created. Tim Owens' user is deactivated (2 Dec 2026): its Salesforce licence went to the LSBC Automation user. `desk_access.py` now runs
+with William Bunch, with Jonathan's agreement each time: switch him to LSBC Standard User, remove his `PublicSectorAccessAdminPSL`,
+give him Document Checklist, Industry Service Excellence and Industries Visit licences, and undo all of it afterwards. Check access with `UserRecordAccess` and the
 group's `ObjectPermissions` (via `PermissionSetAssignment.PermissionSetId`). A checklist item takes its access
 from its parent application, so the accommodation documentation item is hidden in the screens instead: its page's
 details and Files show only with `ViewAccommodationDocuments`, and validation rule `StatusEditOnlyWithAccommodationAccess` stops
@@ -112,6 +113,9 @@ others changing its Status except to Pending (an upload) or as a portal user (`A
 Program Manager, admins; `HIDE_RULES` in `pagegen.py`). Every desk group includes `force__DocumentChecklist`, and
 every staff user needs the Document Checklist licence (`DocumentChecklistPsl`) or no checklist item page opens.
 Tim has both. `EstablishmentNumberCounter__c` sits with `CertificationNumberCounter__c` in ApplicationProcessingExtra.
+Staff Home by desk and inspection visit access (4 Dec 2026, commits `28221f7`, `1d12a1c`, `c6735f7`): see the Staff Home and
+Inspection Visits org notes. `desk_access.py` passed for all 13 desks with William Bunch as the test user (moved through the desks,
+then put back on System Administrator, role Executive Director, `PublicSectorAccessAdminPSL`); UAT SEC-15 to SEC-19 passed on screen.
 
 Decided 19 Nov 2026 (Jonathan): licences move to Phase 7 (January 2027) and don't block Phase 2. William is LSBC's
 long-term admin (Business Rules Engine Designer seat, Letter Templates). Only admins publish Board documents on the
