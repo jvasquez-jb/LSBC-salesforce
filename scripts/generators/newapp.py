@@ -16,6 +16,8 @@ FORMS = [
     ('NewLicensure', 'Completion and Initial License (school completion form)', 'ScreenFlowIndividualApplicationNewLicensure'),
     ('TemporaryPermit', 'Temporary Permit Application', 'ScreenFlowIndividualApplicationTemporaryPermit'),
     ('ThreadingPermit', 'Threading Permit Application', 'ScreenFlowIndividualApplicationThreadingPermit'),
+    ('ShampooPermit', 'Shampoo Assistants Special Permit Application (training starts)', 'ScreenFlowIndividualApplicationShampooPermit'),
+    ('ShampooCompletion', 'Shampoo Assistants Training Completion Application (permit, $50)', 'ScreenFlowIndividualApplicationShampooCompletion'),
     ('Affidavit', 'Affidavit Request', 'ScreenFlowIndividualApplicationAffidavit'),
     ('Shop', 'Shop Application (salon and other shops)', 'ScreenFlowBusinessLicenseApplicationShop'),
     ('Facility', 'Facility Application (alternative hair design or threading)', 'ScreenFlowBusinessLicenseApplicationFacility'),

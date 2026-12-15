@@ -3725,6 +3725,250 @@
     <flowDefinitions>
         <flows>
             <screens>
+                <backButtonLabel>Quay lại</backButtonLabel>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Đơn hoàn tất đào tạo cho {!GetStart.Name} đã được nộp ({!GetEarlierCompletion.Name}).&lt;/b&gt; Quý vị có thể theo dõi trong mục Đơn của tôi. Nếu cần giúp đỡ, hãy gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>AF_Message</name>
+                </fields>
+                <name>AlreadyFiled</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;ĐƠN HOÀN TẤT ĐÀO TẠO PHỤ TÁ GỘI ĐẦU&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Nộp đơn này khi quý vị đã hoàn tất ít nhất 40 giờ đào tạo. Chọn đơn xin giấy phép đặc biệt quý vị đã nộp khi bắt đầu đào tạo.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Giấy tờ cần nộp:&lt;/b&gt; bản sao thẻ căn cước do tiểu bang cấp hoặc bằng lái xe, bản sao thẻ An Sinh Xã Hội, và lệ phí $50.00, thanh toán trực tuyến bằng thẻ.&lt;/p&gt;</fieldText>
+                    <name>CS_Intro</name>
+                </fields>
+                <fields>
+                    <fieldText>Đơn xin giấy phép đặc biệt của quý vị</fieldText>
+                    <name>CS_Start</name>
+                </fields>
+                <name>ChooseStart</name>
+                <pauseButtonLabel>Lưu để làm sau</pauseButtonLabel>
+                <pausedText>&lt;p&gt;&lt;b&gt;Đơn của quý vị đã được lưu.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Để tiếp tục từ chỗ đã dừng, vào &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Đơn của tôi&lt;/a&gt; và chọn Tiếp tục. Đơn đã lưu được giữ trong 30 ngày kể từ lần cuối quý vị làm đơn, sau đó sẽ bị xóa.&lt;/p&gt;</pausedText>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Quay lại Đơn của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>CNS_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Không thể lưu đơn.&lt;/b&gt; {!$Flow.FaultMessage}&lt;/p&gt;&lt;p&gt;Hãy quay lại và thử lại, hoặc gọi Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>CNS_Message</name>
+                </fields>
+                <name>CouldNotSave</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Quay lại Đơn của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NS_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Chúng tôi chưa có &lt;b&gt;Đơn xin giấy phép đặc biệt phụ tá gội đầu&lt;/b&gt; của quý vị. Hãy nộp đơn đó khi bắt đầu đào tạo, rồi nộp đơn này khi đã hoàn tất ít nhất 40 giờ. Nếu quý vị cho rằng có sai sót, hãy gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>NS_Message</name>
+                </fields>
+                <name>NoStartApplication</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Quay lại Đơn của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NA_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Đơn chỉ dành cho người đã đăng nhập vào cổng thông tin. Vui lòng đăng nhập, hoặc gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>NA_Message</name>
+                </fields>
+                <name>NotAvailable</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Quý vị có một đơn hoàn tất đào tạo phụ tá gội đầu đã lưu&lt;/h2&gt;&lt;p&gt;&lt;a target="_self" href="/LPI/s/continue-application?interviewId={!varT_SavedFormId}"&gt;&lt;b&gt;Tiếp tục đơn đã lưu&lt;/b&gt;&lt;/a&gt; để làm tiếp từ chỗ đã dừng. Đơn đã lưu được giữ 30 ngày kể từ lần cuối quý vị làm đơn.&lt;/p&gt;&lt;p&gt;Hoặc bắt đầu lại. Đơn đã lưu và mọi thứ đã tải lên sẽ bị xóa.&lt;/p&gt;</fieldText>
+                    <name>SV_Message</name>
+                </fields>
+                <name>SavedApplication</name>
+                <nextOrFinishButtonLabel>Bắt đầu lại</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Đơn đã được lưu&lt;/h2&gt;&lt;p&gt;Tìm đơn ở thẻ Đơn của người này. Thêm các giấy tờ còn thiếu bằng &lt;b&gt;Tải lên giấy tờ&lt;/b&gt; trên đơn, và ghi nhận thanh toán bằng &lt;b&gt;Ghi nhận thanh toán&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <name>SUB_Message</name>
+                </fields>
+                <name>Submitted</name>
+                <nextOrFinishButtonLabel>Hoàn tất</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Quay lại Đơn của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>SUBP_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;h2&gt;Đơn hoàn tất đào tạo phụ tá gội đầu của quý vị đã được nộp&lt;/h2&gt;&lt;p&gt;Hội đồng sẽ xem xét giấy tờ và khoản thanh toán của quý vị, rồi gửi qua bưu điện giấy phép đặc biệt phụ tá gội đầu. Quý vị có thể theo dõi đơn trong mục &lt;b&gt;Đơn của tôi&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <name>SUBP_Message</name>
+                </fields>
+                <name>SubmittedPortal</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Do thẩm mỹ viên đã đào tạo quý vị điền&lt;/b&gt;&lt;/p&gt;</fieldText>
+                    <name>TC_Heading</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Tôi, &lt;b&gt;{!TC_TrainerName}&lt;/b&gt;, đã đào tạo &lt;b&gt;{!varT_ApplicantName}&lt;/b&gt; tối thiểu 40 giờ về gội đầu tại &lt;b&gt;{!GetStart.TrainingSalonName__c}&lt;/b&gt;, bắt đầu từ &lt;b&gt;{!GetStart.TrainingStartDate__c}&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <name>TC_Statement</name>
+                </fields>
+                <fields>
+                    <fieldText>Tôi là thẩm mỹ viên có tên ở trên và tôi xác nhận lời khai này. Tên và số giấy phép tôi nhập là chữ ký của tôi.</fieldText>
+                    <name>TC_TrainerCertify</name>
+                    <validationRule>
+                        <errorMessage>Quý vị phải đánh dấu ô xác nhận.</errorMessage>
+                    </validationRule>
+                </fields>
+                <fields>
+                    <fieldText>Số giấy phép thẩm mỹ viên Louisiana</fieldText>
+                    <helpText>Số giấy phép thẩm mỹ viên còn hiệu lực của người đào tạo, như in trên giấy phép.</helpText>
+                    <name>TC_TrainerLicense</name>
+                </fields>
+                <fields>
+                    <fieldText>Họ tên (viết in) của thẩm mỹ viên đã đào tạo</fieldText>
+                    <name>TC_TrainerName</name>
+                </fields>
+                <name>Trainer</name>
+                <pauseButtonLabel>Lưu để làm sau</pauseButtonLabel>
+                <pausedText>&lt;p&gt;&lt;b&gt;Đơn của quý vị đã được lưu.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Để tiếp tục từ chỗ đã dừng, vào &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Đơn của tôi&lt;/a&gt; và chọn Tiếp tục. Đơn đã lưu được giữ trong 30 ngày kể từ lần cuối quý vị làm đơn, sau đó sẽ bị xóa.&lt;/p&gt;</pausedText>
+            </screens>
+            <screens>
+                <backButtonLabel>Quay lại</backButtonLabel>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Chúng tôi không tìm thấy giấy phép thẩm mỹ viên còn hiệu lực với số {!TC_TrainerLicense}.&lt;/b&gt; Người đào tạo phải có giấy phép thẩm mỹ viên Louisiana còn hiệu lực. Hãy kiểm tra số trên giấy phép của người đào tạo và quay lại để sửa, hoặc gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>TRNF_Message</name>
+                </fields>
+                <name>TrainerNotFound</name>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowIndividualApplicationShampooCompletion</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Quay lại Đơn của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>CNS_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Không thể lưu đơn.&lt;/b&gt; {!$Flow.FaultMessage}&lt;/p&gt;&lt;p&gt;Hãy quay lại và thử lại, hoặc gọi Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>CNS_Message</name>
+                </fields>
+                <name>CouldNotSave</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;ĐƠN XIN GIẤY PHÉP ĐẶC BIỆT PHỤ TÁ GỘI ĐẦU&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Nộp đơn này khi quý vị bắt đầu đào tạo. Người đào tạo phải là thẩm mỹ viên có giấy phép Louisiana còn hiệu lực, và quý vị được đào tạo tại một tiệm có giấy phép tối thiểu 40 giờ về gội đầu.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Sau khi hoàn tất 40 giờ đào tạo, vui lòng nộp đơn hoàn tất đào tạo cùng các giấy tờ cần thiết và lệ phí $50.00, thanh toán trực tuyến bằng thẻ.&lt;/b&gt;&lt;/p&gt;</fieldText>
+                    <name>IN_Intro</name>
+                </fields>
+                <name>Intro</name>
+                <pauseButtonLabel>Lưu để làm sau</pauseButtonLabel>
+                <pausedText>&lt;p&gt;&lt;b&gt;Đơn của quý vị đã được lưu.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Để tiếp tục từ chỗ đã dừng, vào &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Đơn của tôi&lt;/a&gt; và chọn Tiếp tục. Đơn đã lưu được giữ trong 30 ngày kể từ lần cuối quý vị làm đơn, sau đó sẽ bị xóa.&lt;/p&gt;</pausedText>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Quay lại Đơn của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NA_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Đơn chỉ dành cho người đã đăng nhập vào cổng thông tin. Vui lòng đăng nhập, hoặc gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>NA_Message</name>
+                </fields>
+                <name>NotAvailable</name>
+            </screens>
+            <screens>
+                <backButtonLabel>Quay lại</backButtonLabel>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Chúng tôi không tìm thấy giấy phép tiệm còn hiệu lực với số {!TR_SalonLicense}.&lt;/b&gt; Việc đào tạo phải diễn ra tại một tiệm có giấy phép tiệm Louisiana còn hiệu lực. Hãy kiểm tra số trên giấy phép của tiệm và quay lại để sửa, hoặc gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>SANF_Message</name>
+                </fields>
+                <name>SalonNotFound</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Quý vị có một đơn xin giấy phép đặc biệt phụ tá gội đầu đã lưu&lt;/h2&gt;&lt;p&gt;&lt;a target="_self" href="/LPI/s/continue-application?interviewId={!varT_SavedFormId}"&gt;&lt;b&gt;Tiếp tục đơn đã lưu&lt;/b&gt;&lt;/a&gt; để làm tiếp từ chỗ đã dừng. Đơn đã lưu được giữ 30 ngày kể từ lần cuối quý vị làm đơn.&lt;/p&gt;&lt;p&gt;Hoặc bắt đầu lại. Đơn đã lưu và mọi thứ đã tải lên sẽ bị xóa.&lt;/p&gt;</fieldText>
+                    <name>SV_Message</name>
+                </fields>
+                <name>SavedApplication</name>
+                <nextOrFinishButtonLabel>Bắt đầu lại</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Đơn đã được lưu&lt;/h2&gt;&lt;p&gt;Tìm đơn ở thẻ Đơn của người này. Thêm các giấy tờ còn thiếu bằng &lt;b&gt;Tải lên giấy tờ&lt;/b&gt; trên đơn, và ghi nhận thanh toán bằng &lt;b&gt;Ghi nhận thanh toán&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <name>SUB_Message</name>
+                </fields>
+                <name>Submitted</name>
+                <nextOrFinishButtonLabel>Hoàn tất</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Quay lại Đơn của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>SUBP_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;h2&gt;Đơn xin giấy phép đặc biệt phụ tá gội đầu của quý vị đã được nộp&lt;/h2&gt;&lt;p&gt;Quý vị có thể bắt đầu đào tạo vào ngày đã ghi. Khi đã hoàn tất ít nhất 40 giờ, hãy nộp &lt;b&gt;Đơn hoàn tất đào tạo phụ tá gội đầu&lt;/b&gt; cùng giấy tờ tùy thân, thẻ An Sinh Xã Hội và lệ phí $50.00. Quý vị có thể theo dõi đơn trong mục &lt;b&gt;Đơn của tôi&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <name>SUBP_Message</name>
+                </fields>
+                <name>SubmittedPortal</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Do thẩm mỹ viên đào tạo hoặc người đào tạo của tiệm điền&lt;/b&gt;&lt;/p&gt;</fieldText>
+                    <name>TR_Heading</name>
+                </fields>
+                <fields>
+                    <fieldText>Số giấy phép của tiệm (L#)</fieldText>
+                    <helpText>Số giấy phép tiệm Louisiana còn hiệu lực của tiệm, như in trên giấy phép.</helpText>
+                    <name>TR_SalonLicense</name>
+                </fields>
+                <fields>
+                    <fieldText>Tên tiệm nơi người nộp đơn được đào tạo</fieldText>
+                    <name>TR_SalonName</name>
+                </fields>
+                <fields>
+                    <fieldText>Ngày bắt đầu đào tạo</fieldText>
+                    <name>TR_StartDate</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Tôi, &lt;b&gt;{!TR_TrainerName}&lt;/b&gt;, tại &lt;b&gt;{!TR_SalonName}&lt;/b&gt;, sẽ đào tạo &lt;b&gt;{!varT_ApplicantName}&lt;/b&gt; tối thiểu 40 giờ về gội đầu. Việc đào tạo sẽ bắt đầu vào &lt;b&gt;{!TR_StartDate}&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <name>TR_Statement</name>
+                </fields>
+                <fields>
+                    <fieldText>Tôi là thẩm mỹ viên có tên ở trên và tôi xác nhận lời khai này. Tên và số giấy phép tôi nhập là chữ ký của tôi.</fieldText>
+                    <name>TR_TrainerCertify</name>
+                    <validationRule>
+                        <errorMessage>Quý vị phải đánh dấu ô xác nhận.</errorMessage>
+                    </validationRule>
+                </fields>
+                <fields>
+                    <fieldText>Số giấy phép thẩm mỹ viên Louisiana</fieldText>
+                    <helpText>Số giấy phép thẩm mỹ viên còn hiệu lực của người đào tạo, như in trên giấy phép.</helpText>
+                    <name>TR_TrainerLicense</name>
+                </fields>
+                <fields>
+                    <fieldText>Tên thẩm mỹ viên sẽ đào tạo</fieldText>
+                    <name>TR_TrainerName</name>
+                </fields>
+                <name>Trainer</name>
+                <pauseButtonLabel>Lưu để làm sau</pauseButtonLabel>
+                <pausedText>&lt;p&gt;&lt;b&gt;Đơn của quý vị đã được lưu.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Để tiếp tục từ chỗ đã dừng, vào &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Đơn của tôi&lt;/a&gt; và chọn Tiếp tục. Đơn đã lưu được giữ trong 30 ngày kể từ lần cuối quý vị làm đơn, sau đó sẽ bị xóa.&lt;/p&gt;</pausedText>
+            </screens>
+            <screens>
+                <backButtonLabel>Quay lại</backButtonLabel>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Chúng tôi không tìm thấy giấy phép thẩm mỹ viên còn hiệu lực với số {!TR_TrainerLicense}.&lt;/b&gt; Người đào tạo phải có giấy phép thẩm mỹ viên Louisiana còn hiệu lực. Hãy kiểm tra số trên giấy phép của người đào tạo và quay lại để sửa, hoặc gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>TRNF_Message</name>
+                </fields>
+                <name>TrainerNotFound</name>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowIndividualApplicationShampooPermit</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
                 <fields>
                     <fieldText>&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Lệ phí&lt;/th&gt;&lt;th&gt;Số tiền&lt;/th&gt;&lt;th&gt;Trạng thái&lt;/th&gt;&lt;th&gt;Hạn nộp&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;{!varT_Rows}&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;b&gt;Tổng số còn phải thanh toán: {!forT_TotalToPay}&lt;/b&gt;&lt;/p&gt;</fieldText>
                     <name>FD_List</name>

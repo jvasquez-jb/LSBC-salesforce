@@ -3725,6 +3725,250 @@
     <flowDefinitions>
         <flows>
             <screens>
+                <backButtonLabel>Volver</backButtonLabel>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Ya se presentó una solicitud de finalización de capacitación para {!GetStart.Name} ({!GetEarlierCompletion.Name}).&lt;/b&gt; Puede seguirla en Mis solicitudes. Si necesita ayuda, llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>AF_Message</name>
+                </fields>
+                <name>AlreadyFiled</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;SOLICITUD DE FINALIZACIÓN DE CAPACITACIÓN DE ASISTENTE DE LAVADO DE CABELLO&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Presente esta solicitud cuando haya completado al menos 40 horas de capacitación. Elija la solicitud de permiso especial que presentó cuando comenzó su capacitación.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Documentos requeridos:&lt;/b&gt; una copia de su identificación emitida por el estado o licencia de conducir, una copia de su tarjeta de Seguro Social y la tarifa de $50.00, pagada en línea con tarjeta.&lt;/p&gt;</fieldText>
+                    <name>CS_Intro</name>
+                </fields>
+                <fields>
+                    <fieldText>Su solicitud de permiso especial</fieldText>
+                    <name>CS_Start</name>
+                </fields>
+                <name>ChooseStart</name>
+                <pauseButtonLabel>Guardar para después</pauseButtonLabel>
+                <pausedText>&lt;p&gt;&lt;b&gt;Su solicitud está guardada.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Para continuar donde la dejó, vaya a &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Mis solicitudes&lt;/a&gt; y elija Continuar. Las solicitudes guardadas se conservan durante 30 días desde la última vez que trabajó en ellas y luego se eliminan.&lt;/p&gt;</pausedText>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Volver a Mis solicitudes&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>CNS_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;No se pudo guardar la solicitud.&lt;/b&gt; {!$Flow.FaultMessage}&lt;/p&gt;&lt;p&gt;Regrese e inténtelo de nuevo, o llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>CNS_Message</name>
+                </fields>
+                <name>CouldNotSave</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Volver a Mis solicitudes&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NS_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;No tenemos una &lt;b&gt;Solicitud de permiso especial de asistente de lavado de cabello&lt;/b&gt; suya. Presente esa solicitud cuando comience su capacitación y luego esta, cuando haya completado al menos 40 horas. Si cree que esto es un error, llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>NS_Message</name>
+                </fields>
+                <name>NoStartApplication</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Volver a Mis solicitudes&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NA_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Las solicitudes son para personas que han iniciado sesión en el portal. Inicie sesión o llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>NA_Message</name>
+                </fields>
+                <name>NotAvailable</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Tiene una solicitud de finalización de capacitación de asistente de lavado de cabello guardada&lt;/h2&gt;&lt;p&gt;&lt;a target="_self" href="/LPI/s/continue-application?interviewId={!varT_SavedFormId}"&gt;&lt;b&gt;Continúe su solicitud guardada&lt;/b&gt;&lt;/a&gt; para retomarla donde la dejó. Las solicitudes guardadas se conservan durante 30 días desde la última vez que trabajó en ellas.&lt;/p&gt;&lt;p&gt;O empiece de nuevo. Se eliminará la solicitud guardada y todo lo que haya cargado en ella.&lt;/p&gt;</fieldText>
+                    <name>SV_Message</name>
+                </fields>
+                <name>SavedApplication</name>
+                <nextOrFinishButtonLabel>Empezar de nuevo</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;La solicitud está guardada&lt;/h2&gt;&lt;p&gt;Encuéntrela en la pestaña Solicitudes de la persona. Agregue los documentos pendientes con &lt;b&gt;Subir documentos&lt;/b&gt; en la solicitud y registre los pagos con &lt;b&gt;Registrar pago&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <name>SUB_Message</name>
+                </fields>
+                <name>Submitted</name>
+                <nextOrFinishButtonLabel>Finalizar</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Volver a Mis solicitudes&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>SUBP_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;h2&gt;Se envió su solicitud de finalización de capacitación de asistente de lavado de cabello&lt;/h2&gt;&lt;p&gt;La Junta revisará sus documentos y su pago y luego le enviará por correo su permiso especial de asistente de lavado de cabello. Puede seguir su solicitud en &lt;b&gt;Mis solicitudes&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <name>SUBP_Message</name>
+                </fields>
+                <name>SubmittedPortal</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Debe completarlo el cosmetólogo que le capacitó&lt;/b&gt;&lt;/p&gt;</fieldText>
+                    <name>TC_Heading</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Yo, &lt;b&gt;{!TC_TrainerName}&lt;/b&gt;, capacité a &lt;b&gt;{!varT_ApplicantName}&lt;/b&gt; durante un mínimo de 40 horas en lavado de cabello en &lt;b&gt;{!GetStart.TrainingSalonName__c}&lt;/b&gt;, a partir del &lt;b&gt;{!GetStart.TrainingStartDate__c}&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <name>TC_Statement</name>
+                </fields>
+                <fields>
+                    <fieldText>Soy el cosmetólogo nombrado arriba y certifico esta declaración. Mi nombre escrito y mi número de licencia son mi firma.</fieldText>
+                    <name>TC_TrainerCertify</name>
+                    <validationRule>
+                        <errorMessage>Debe marcar la certificación.</errorMessage>
+                    </validationRule>
+                </fields>
+                <fields>
+                    <fieldText>Número de licencia de cosmetólogo de Luisiana</fieldText>
+                    <helpText>El número de la licencia de cosmetólogo vigente del capacitador, tal como aparece en su licencia.</helpText>
+                    <name>TC_TrainerLicense</name>
+                </fields>
+                <fields>
+                    <fieldText>Nombre en letra de molde del cosmetólogo que capacitó</fieldText>
+                    <name>TC_TrainerName</name>
+                </fields>
+                <name>Trainer</name>
+                <pauseButtonLabel>Guardar para después</pauseButtonLabel>
+                <pausedText>&lt;p&gt;&lt;b&gt;Su solicitud está guardada.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Para continuar donde la dejó, vaya a &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Mis solicitudes&lt;/a&gt; y elija Continuar. Las solicitudes guardadas se conservan durante 30 días desde la última vez que trabajó en ellas y luego se eliminan.&lt;/p&gt;</pausedText>
+            </screens>
+            <screens>
+                <backButtonLabel>Volver</backButtonLabel>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;No encontramos una licencia de cosmetólogo vigente con el número {!TC_TrainerLicense}.&lt;/b&gt; El capacitador debe tener una licencia de cosmetólogo de Luisiana vigente. Verifique el número en la licencia del capacitador y regrese para corregirlo, o llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>TRNF_Message</name>
+                </fields>
+                <name>TrainerNotFound</name>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowIndividualApplicationShampooCompletion</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Volver a Mis solicitudes&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>CNS_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;No se pudo guardar la solicitud.&lt;/b&gt; {!$Flow.FaultMessage}&lt;/p&gt;&lt;p&gt;Regrese e inténtelo de nuevo, o llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>CNS_Message</name>
+                </fields>
+                <name>CouldNotSave</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;SOLICITUD DE PERMISO ESPECIAL DE ASISTENTE DE LAVADO DE CABELLO&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Presente esta solicitud cuando comience su capacitación. Su capacitador debe ser un cosmetólogo con una licencia de Luisiana vigente, y usted se capacita en un salón con licencia durante un mínimo de 40 horas en lavado de cabello.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Al completar la capacitación de 40 horas, presente la solicitud de finalización de capacitación junto con los documentos requeridos y la tarifa de $50.00, pagada en línea con tarjeta.&lt;/b&gt;&lt;/p&gt;</fieldText>
+                    <name>IN_Intro</name>
+                </fields>
+                <name>Intro</name>
+                <pauseButtonLabel>Guardar para después</pauseButtonLabel>
+                <pausedText>&lt;p&gt;&lt;b&gt;Su solicitud está guardada.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Para continuar donde la dejó, vaya a &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Mis solicitudes&lt;/a&gt; y elija Continuar. Las solicitudes guardadas se conservan durante 30 días desde la última vez que trabajó en ellas y luego se eliminan.&lt;/p&gt;</pausedText>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Volver a Mis solicitudes&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NA_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Las solicitudes son para personas que han iniciado sesión en el portal. Inicie sesión o llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>NA_Message</name>
+                </fields>
+                <name>NotAvailable</name>
+            </screens>
+            <screens>
+                <backButtonLabel>Volver</backButtonLabel>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;No encontramos una licencia de salón vigente con el número {!TR_SalonLicense}.&lt;/b&gt; La capacitación debe realizarse en un salón con una licencia de salón de Luisiana vigente. Verifique el número en la licencia del salón y regrese para corregirlo, o llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>SANF_Message</name>
+                </fields>
+                <name>SalonNotFound</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Tiene una solicitud de permiso especial de asistente de lavado de cabello guardada&lt;/h2&gt;&lt;p&gt;&lt;a target="_self" href="/LPI/s/continue-application?interviewId={!varT_SavedFormId}"&gt;&lt;b&gt;Continúe su solicitud guardada&lt;/b&gt;&lt;/a&gt; para retomarla donde la dejó. Las solicitudes guardadas se conservan durante 30 días desde la última vez que trabajó en ellas.&lt;/p&gt;&lt;p&gt;O empiece de nuevo. Se eliminará la solicitud guardada y todo lo que haya cargado en ella.&lt;/p&gt;</fieldText>
+                    <name>SV_Message</name>
+                </fields>
+                <name>SavedApplication</name>
+                <nextOrFinishButtonLabel>Empezar de nuevo</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;La solicitud está guardada&lt;/h2&gt;&lt;p&gt;Encuéntrela en la pestaña Solicitudes de la persona. Agregue los documentos pendientes con &lt;b&gt;Subir documentos&lt;/b&gt; en la solicitud y registre los pagos con &lt;b&gt;Registrar pago&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <name>SUB_Message</name>
+                </fields>
+                <name>Submitted</name>
+                <nextOrFinishButtonLabel>Finalizar</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Volver a Mis solicitudes&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>SUBP_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;h2&gt;Se envió su solicitud de permiso especial de asistente de lavado de cabello&lt;/h2&gt;&lt;p&gt;Su capacitación puede comenzar en la fecha indicada. Cuando haya completado al menos 40 horas, presente la &lt;b&gt;Solicitud de finalización de capacitación de asistente de lavado de cabello&lt;/b&gt; con su identificación, su tarjeta de Seguro Social y la tarifa de $50.00. Puede seguir su solicitud en &lt;b&gt;Mis solicitudes&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <name>SUBP_Message</name>
+                </fields>
+                <name>SubmittedPortal</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Debe completarlo el cosmetólogo capacitador o el capacitador del salón&lt;/b&gt;&lt;/p&gt;</fieldText>
+                    <name>TR_Heading</name>
+                </fields>
+                <fields>
+                    <fieldText>Número de licencia del salón (L#)</fieldText>
+                    <helpText>El número de la licencia de salón de Luisiana vigente del salón, tal como aparece en su licencia.</helpText>
+                    <name>TR_SalonLicense</name>
+                </fields>
+                <fields>
+                    <fieldText>Nombre del salón donde se capacitará al solicitante</fieldText>
+                    <name>TR_SalonName</name>
+                </fields>
+                <fields>
+                    <fieldText>Fecha en que comenzará la capacitación</fieldText>
+                    <name>TR_StartDate</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Yo, &lt;b&gt;{!TR_TrainerName}&lt;/b&gt;, en &lt;b&gt;{!TR_SalonName}&lt;/b&gt;, capacitaré a &lt;b&gt;{!varT_ApplicantName}&lt;/b&gt; durante un mínimo de 40 horas en lavado de cabello. La capacitación comenzará el &lt;b&gt;{!TR_StartDate}&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <name>TR_Statement</name>
+                </fields>
+                <fields>
+                    <fieldText>Soy el cosmetólogo nombrado arriba y certifico esta declaración. Mi nombre escrito y mi número de licencia son mi firma.</fieldText>
+                    <name>TR_TrainerCertify</name>
+                    <validationRule>
+                        <errorMessage>Debe marcar la certificación.</errorMessage>
+                    </validationRule>
+                </fields>
+                <fields>
+                    <fieldText>Número de licencia de cosmetólogo de Luisiana</fieldText>
+                    <helpText>El número de la licencia de cosmetólogo vigente del capacitador, tal como aparece en su licencia.</helpText>
+                    <name>TR_TrainerLicense</name>
+                </fields>
+                <fields>
+                    <fieldText>Nombre del cosmetólogo que capacitará</fieldText>
+                    <name>TR_TrainerName</name>
+                </fields>
+                <name>Trainer</name>
+                <pauseButtonLabel>Guardar para después</pauseButtonLabel>
+                <pausedText>&lt;p&gt;&lt;b&gt;Su solicitud está guardada.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Para continuar donde la dejó, vaya a &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Mis solicitudes&lt;/a&gt; y elija Continuar. Las solicitudes guardadas se conservan durante 30 días desde la última vez que trabajó en ellas y luego se eliminan.&lt;/p&gt;</pausedText>
+            </screens>
+            <screens>
+                <backButtonLabel>Volver</backButtonLabel>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;No encontramos una licencia de cosmetólogo vigente con el número {!TR_TrainerLicense}.&lt;/b&gt; El capacitador debe tener una licencia de cosmetólogo de Luisiana vigente. Verifique el número en la licencia del capacitador y regrese para corregirlo, o llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>TRNF_Message</name>
+                </fields>
+                <name>TrainerNotFound</name>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowIndividualApplicationShampooPermit</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
                 <fields>
                     <fieldText>&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Tarifa&lt;/th&gt;&lt;th&gt;Monto&lt;/th&gt;&lt;th&gt;Estado&lt;/th&gt;&lt;th&gt;Vencimiento&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;{!varT_Rows}&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;b&gt;Total pendiente de pago: {!forT_TotalToPay}&lt;/b&gt;&lt;/p&gt;</fieldText>
                     <name>FD_List</name>

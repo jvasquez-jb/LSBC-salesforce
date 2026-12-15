@@ -1,0 +1,116 @@
+{
+  "appPageId": "39740273-a4f0-4311-b732-31661924917d",
+  "componentName": "siteforce:sldsOneColLayout",
+  "dataProviders": [],
+  "id": "bef1cf87-c101-5d3c-bfb0-87714964764e",
+  "label": "Shampoo Assistant Special Permit",
+  "regions": [
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Shampoo Assistant Special Permit</h1>\n<p class=\"lsbc-page-intro\">Start your Shampoo Assistant special permit when your training at a licensed salon begins.</p>"
+          },
+          "componentName": "forceCommunity:richTextInline",
+          "id": "fbd43f3d-5442-5707-b6c9-55085a8b9547",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {
+            "es": "9e014b5d-7fab-50cf-bab7-575cc8945e60",
+            "vi": "ca8e7de3-3dde-5784-9a74-fecb0660f903"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "9e014b5d-7fab-50cf-bab7-575cc8945e60",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Permiso especial de asistente de lavado de cabello</h1>\n<p class=\"lsbc-page-intro\">Inicie su permiso especial de asistente de lavado de cabello cuando comience su capacitación en un salón con licencia.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "ca8e7de3-3dde-5784-9a74-fecb0660f903",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Giấy phép đặc biệt phụ tá gội đầu</h1>\n<p class=\"lsbc-page-intro\">Bắt đầu giấy phép đặc biệt phụ tá gội đầu khi quý vị bắt đầu được đào tạo tại một tiệm có giấy phép.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        }
+      ],
+      "id": "e1bd1402-4e97-58e5-a797-6eeb465306d1",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "flowArguments": "",
+            "flowName": "ScreenFlowIndividualApplicationShampooPermit"
+          },
+          "componentName": "forceCommunity:flowCommunity",
+          "id": "6f26146a-22dc-5f54-9d7d-c1bfe4cb51b9",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "8e0465f7-7247-5e90-8ebf-693d3611b791",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "id": "9f9be93d-13ca-526f-a04e-e135c8c47ad7",
+      "regionName": "footer",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "customHeadTags": "",
+            "description": "",
+            "title": "Shampoo Assistant Special Permit"
+          },
+          "componentName": "forceCommunity:seoAssistant",
+          "id": "c315bb96-03e4-5bc8-bc64-a911890ae0eb",
+          "renditionMap": {
+            "es": "18804066-8a8f-5148-b789-b49aeb402a43",
+            "vi": "0bb58796-30bb-578b-92d4-84ba2dd1a129"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "18804066-8a8f-5148-b789-b49aeb402a43",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Permiso especial de asistente de lavado de cabello"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "0bb58796-30bb-578b-92d4-84ba2dd1a129",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Giấy phép đặc biệt phụ tá gội đầu"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        }
+      ],
+      "id": "2c7500b0-ebf3-524e-8eb3-00b982058e13",
+      "regionName": "sfdcHiddenRegion",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "custom-shampoo-permit"
+}

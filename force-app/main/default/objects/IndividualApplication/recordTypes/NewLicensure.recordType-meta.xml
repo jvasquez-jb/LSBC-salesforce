@@ -21,6 +21,10 @@
             <fullName>New</fullName>
             <default>true</default>
         </values>
+        <values>
+            <fullName>Start of Training</fullName>
+            <default>false</default>
+        </values>
     </picklistValues>
     <picklistValues>
         <picklist>Category</picklist>
