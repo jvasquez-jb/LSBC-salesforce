@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IsNonPayable__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Ticked for violation types that can't be settled by paying a fee: violations against unlicensed individuals (the Unlicensed Operator types). A violation of a ticked type raises no violation fee; instead a task to schedule an administrative hearing goes to the person named in Hearing Task Setting, due in 30 days. An admin changes the list by ticking or unticking types.</description>
+    <inlineHelpText>Ticked: no fee is charged and an administrative hearing task is created instead.</inlineHelpText>
+    <label>Non-Payable</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

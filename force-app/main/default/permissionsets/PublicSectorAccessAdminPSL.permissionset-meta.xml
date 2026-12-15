@@ -1061,6 +1061,11 @@
         <field>TrainingCourseParticipant.TotalHours</field>
         <readable>true</readable>
     </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>ViolationType.IsNonPayable__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <flowAccesses>
         <enabled>true</enabled>
         <flow>ScreenFlowAccountAddStopCode</flow>

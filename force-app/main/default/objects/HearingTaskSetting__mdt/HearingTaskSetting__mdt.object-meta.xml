@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Who gets the administrative hearing task for a non-payable violation, and when it is due. One record, Default. An admin changes it in Setup (Custom Metadata Types) without a deployment.</description>
+    <label>Hearing Task Setting</label>
+    <pluralLabel>Hearing Task Settings</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

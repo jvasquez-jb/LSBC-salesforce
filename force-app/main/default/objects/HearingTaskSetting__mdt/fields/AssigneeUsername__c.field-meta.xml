@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AssigneeUsername__c</fullName>
+    <description>The Salesforce username of the staff member who schedules administrative hearings. While it is blank, or the user is inactive or not found, the task goes to the person who saved the violation.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Username of the person who gets hearing tasks. Blank: the person who saved the violation.</inlineHelpText>
+    <label>Assignee Username</label>
+    <length>80</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
