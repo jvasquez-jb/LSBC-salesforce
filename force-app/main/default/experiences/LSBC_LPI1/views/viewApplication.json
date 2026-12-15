@@ -1,0 +1,116 @@
+{
+  "appPageId": "39740273-a4f0-4311-b732-31661924917d",
+  "componentName": "siteforce:sldsOneColLayout",
+  "dataProviders": [],
+  "id": "7fe15349-34d2-40d8-b95d-9d5e1636d0a7",
+  "label": "View Application",
+  "regions": [
+    {
+      "id": "617f8e35-899d-433f-957e-0a9d05682801",
+      "regionName": "header",
+      "type": "region",
+      "components": [
+        {
+          "componentAttributes": {
+            "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Your Application</h1>\n<p class=\"lsbc-page-intro\">What you sent the Board, your documents and your fees. You can't change anything here.</p>"
+          },
+          "componentName": "forceCommunity:richTextInline",
+          "id": "c9ad6b22-5404-4149-bb58-c6ea8b589b62",
+          "renditionMap": {
+            "es": "85b3db52-efd1-5ba8-bcbe-8460428d2251",
+            "vi": "b7b8fc78-9bad-56f5-800d-ab362cd872a6"
+          },
+          "type": "component",
+          "renderPriority": "NEUTRAL",
+          "renditions": [
+            {
+              "id": "85b3db52-efd1-5ba8-bcbe-8460428d2251",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Su solicitud</h1>\n<p class=\"lsbc-page-intro\">Lo que envió a la Junta, sus documentos y sus tarifas. Aquí no puede cambiar nada.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "b7b8fc78-9bad-56f5-800d-ab362cd872a6",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Đơn của quý vị</h1>\n<p class=\"lsbc-page-intro\">Những gì quý vị đã gửi cho Hội đồng, giấy tờ và lệ phí của quý vị. Quý vị không thể thay đổi gì ở đây.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4568d722-3bf7-466c-8d9d-00610160c469",
+      "regionName": "content",
+      "type": "region",
+      "components": [
+        {
+          "componentAttributes": {
+            "flowArguments": "[{\"label\": \"applicationId\", \"dataType\": \"String\", \"supportsRecordId\": false, \"value\": \"{!applicationId}\"}]",
+            "flowName": "ScreenFlowIndividualApplicationView"
+          },
+          "componentName": "forceCommunity:flowCommunity",
+          "id": "8bdbcb26-cb35-40d6-b107-5426c10300fe",
+          "renditionMap": {},
+          "type": "component",
+          "renderPriority": "NEUTRAL"
+        }
+      ]
+    },
+    {
+      "id": "b3a19df3-c16b-4b0c-b8b4-fc53292e2e5e",
+      "regionName": "footer",
+      "type": "region"
+    },
+    {
+      "id": "f74cb264-123e-4c39-bc9c-1c5ae53f3e77",
+      "regionName": "sfdcHiddenRegion",
+      "type": "region",
+      "components": [
+        {
+          "componentAttributes": {
+            "customHeadTags": "",
+            "description": "",
+            "title": "Your Application"
+          },
+          "componentName": "forceCommunity:seoAssistant",
+          "id": "7601fdeb-3f1d-424f-8b30-d0627b96b807",
+          "renditionMap": {
+            "es": "5a5a8901-b897-54d2-8281-586de49417c2",
+            "vi": "d5a17370-9568-5d80-ad0a-1e6b1c809fc5"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "5a5a8901-b897-54d2-8281-586de49417c2",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Su solicitud"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "d5a17370-9568-5d80-ad0a-1e6b1c809fc5",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Đơn của quý vị"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "custom-view-application"
+}

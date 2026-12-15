@@ -278,6 +278,10 @@
     </flowAccesses>
     <flowAccesses>
         <enabled>true</enabled>
+        <flow>ScreenFlowIndividualApplicationView</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>true</enabled>
         <flow>SubflowBusinessLicensePublicStatus</flow>
     </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>

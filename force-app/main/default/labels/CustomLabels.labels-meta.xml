@@ -1415,4 +1415,137 @@
         <shortDescription>States that give the NIC National Exam (reciprocity form)</shortDescription>
         <value>&lt;p&gt;&lt;b&gt;States that give the NIC National Exam:&lt;/b&gt; Alabama, Arizona, Arkansas, Delaware, District of Columbia, Georgia, Hawaii, Idaho, Iowa, Kentucky, Maine, Missouri, Nebraska, New Hampshire, New Mexico, North Dakota, Oklahoma, Rhode Island, South Carolina, South Dakota, Utah, Vermont, Virginia, Washington, West Virginia, Wisconsin and Wyoming. If you passed it, upload your NIC score report, or a certificate from the National-Interstate Council of State Boards of Cosmetology (NIC) if you can't get the report, and the national exam is waived.&lt;/p&gt;</value>
     </labels>
+    <labels>
+        <fullName>PortalDocumentKindDriversLicenseOrStateId</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document kind Driver's License or State ID (application view)</shortDescription>
+        <value>Driver's License or State ID</value>
+    </labels>
+    <labels>
+        <fullName>PortalDocumentKindPassport</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document kind Passport (application view)</shortDescription>
+        <value>Passport</value>
+    </labels>
+    <labels>
+        <fullName>PortalDocumentKindSocialSecurityCard</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document kind Social Security Card (application view)</shortDescription>
+        <value>Social Security Card</value>
+    </labels>
+    <labels>
+        <fullName>PortalDocumentKindMilitaryId</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document kind Military ID (application view)</shortDescription>
+        <value>Military ID</value>
+    </labels>
+    <labels>
+        <fullName>PortalDocumentKindBirthCertificate</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document kind Birth Certificate (application view)</shortDescription>
+        <value>Birth Certificate</value>
+    </labels>
+    <labels>
+        <fullName>PortalDocumentKindUtilityBill</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document kind Utility Bill (application view)</shortDescription>
+        <value>Utility Bill</value>
+    </labels>
+    <labels>
+        <fullName>PortalDocumentKindLease</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document kind Lease (application view)</shortDescription>
+        <value>Lease</value>
+    </labels>
+    <labels>
+        <fullName>PortalDocumentKindBankStatement</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document kind Bank Statement (application view)</shortDescription>
+        <value>Bank Statement</value>
+    </labels>
+    <labels>
+        <fullName>PortalDocumentKindCertificationOfHours</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document kind Certification of Hours (application view)</shortDescription>
+        <value>Certification of Hours</value>
+    </labels>
+    <labels>
+        <fullName>PortalDocumentKindCertificationOfReciprocity</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document kind Certification of Reciprocity (application view)</shortDescription>
+        <value>Certification of Reciprocity</value>
+    </labels>
+    <labels>
+        <fullName>PortalDocumentKindCertificationOfLicensure</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document kind Certification of Licensure (application view)</shortDescription>
+        <value>Certification of Licensure</value>
+    </labels>
+    <labels>
+        <fullName>PortalDocumentKindNicScoreReport</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document kind NIC Score Report (application view)</shortDescription>
+        <value>NIC Score Report</value>
+    </labels>
+    <labels>
+        <fullName>PortalDocumentKindNicCertificate</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document kind NIC Certificate (application view)</shortDescription>
+        <value>NIC Certificate</value>
+    </labels>
+    <labels>
+        <fullName>PortalDocumentKindMarriageCertificate</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document kind Marriage Certificate (application view)</shortDescription>
+        <value>Marriage Certificate</value>
+    </labels>
+    <labels>
+        <fullName>PortalDocumentKindDivorceDecree</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document kind Divorce Decree (application view)</shortDescription>
+        <value>Divorce Decree</value>
+    </labels>
+    <labels>
+        <fullName>PortalDocumentKindCourtOrder</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Document kind Court Order (application view)</shortDescription>
+        <value>Court Order</value>
+    </labels>
+    <labels>
+        <fullName>PortalFeesPaid</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Fee status: paid in full</shortDescription>
+        <value>Paid</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationsView</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>My Applications: opens the application read only</shortDescription>
+        <value>View</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationViewNotFound</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application view: not the user own application</shortDescription>
+        <value>This application wasn't found among your applications. Go back to My Applications and choose View on one of yours.</value>
+    </labels>
 </CustomLabels>
