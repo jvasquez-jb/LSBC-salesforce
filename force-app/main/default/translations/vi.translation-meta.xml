@@ -325,6 +325,10 @@
         <name>PortalReciprocityNationalExam</name>
     </customLabels>
     <customLabels>
+        <label>&lt;p&gt;&lt;b&gt;Các tiểu bang tổ chức kỳ thi quốc gia NIC:&lt;/b&gt; Alabama, Arizona, Arkansas, Delaware, Đặc khu Columbia, Georgia, Hawaii, Idaho, Iowa, Kentucky, Maine, Missouri, Nebraska, New Hampshire, New Mexico, North Dakota, Oklahoma, Rhode Island, South Carolina, South Dakota, Utah, Vermont, Virginia, Washington, West Virginia, Wisconsin và Wyoming. Nếu quý vị đã đậu, hãy tải lên bảng điểm NIC, hoặc giấy chứng nhận của National-Interstate Council of State Boards of Cosmetology (NIC) nếu không lấy được bảng điểm, và quý vị sẽ được miễn kỳ thi quốc gia.&lt;/p&gt;</label>
+        <name>PortalReciprocityNicStates</name>
+    </customLabels>
+    <customLabels>
         <label>Kỳ thi thực hành</label>
         <name>PortalReciprocityPracticalExam</name>
     </customLabels>
@@ -2857,6 +2861,10 @@
                     <fieldText>&lt;p&gt;&lt;b&gt;Đơn thi quốc gia theo diện công nhận giấy phép.&lt;/b&gt; Lệ phí thi quốc gia không nằm trong lệ phí của đơn này: quý vị thanh toán trên trang web của công ty tổ chức thi sau khi đã đăng ký trước. Quý vị sẽ nhận thông tin thi quốc gia qua email.&lt;/p&gt;</fieldText>
                     <name>EXF_National</name>
                 </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Hãy ôn thi kỳ thi tiểu bang Louisiana với &lt;a href="http://www.lsbc.louisiana.gov/pdfs/GoldBook.pdf" target="_blank" rel="noopener"&gt;Luật và Quy định Thẩm mỹ Louisiana&lt;/a&gt;. Kỳ thi tiểu bang bao gồm luật và quy định của Hội đồng.&lt;/p&gt;</fieldText>
+                    <name>EXF_StudyGuide</name>
+                </fields>
                 <name>ExamsForeign</name>
                 <pauseButtonLabel>Lưu để làm sau</pauseButtonLabel>
                 <pausedText>&lt;p&gt;&lt;b&gt;Đơn của quý vị đã được lưu.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Để tiếp tục từ chỗ đã dừng, quý vị hãy vào &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Đơn của tôi&lt;/a&gt; và chọn Tiếp tục. Đơn đã lưu được giữ 30 ngày kể từ lần cuối quý vị làm việc trên đơn, sau đó sẽ bị xóa.&lt;/p&gt;</pausedText>
@@ -2865,6 +2873,10 @@
                 <fields>
                     <fieldText>&lt;p&gt;Người nộp đơn công nhận giấy phép diện quân nhân sẽ thi tiểu bang Louisiana về luật và quy định. Lệ phí bao gồm kỳ thi tiểu bang và giấy phép quân nhân, được gia hạn hằng năm. Quý vị có thể tải luật và quy định từ &lt;a href="http://www.lsbc.louisiana.gov/pdfs/GoldBook.pdf" target="_blank" rel="noopener"&gt;trang web của Hội đồng&lt;/a&gt;.&lt;/p&gt;</fieldText>
                     <name>EXM_Exams</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Hãy ôn thi kỳ thi tiểu bang Louisiana với &lt;a href="http://www.lsbc.louisiana.gov/pdfs/GoldBook.pdf" target="_blank" rel="noopener"&gt;Luật và Quy định Thẩm mỹ Louisiana&lt;/a&gt;. Kỳ thi tiểu bang bao gồm luật và quy định của Hội đồng.&lt;/p&gt;</fieldText>
+                    <name>EXM_StudyGuide</name>
                 </fields>
                 <name>ExamsMilitary</name>
                 <pauseButtonLabel>Lưu để làm sau</pauseButtonLabel>
@@ -2883,6 +2895,10 @@
                 <fields>
                     <fieldText>&lt;p&gt;Văn phòng Hội đồng sẽ cho quý vị biết cần thi những kỳ thi nào: với giấy phép từ {!varT_OriginatingState}, bảng tiểu bang ghi là liên hệ văn phòng. Quý vị vẫn có thể nộp đơn ngay bây giờ.&lt;/p&gt;</fieldText>
                     <name>EX_Office</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Hãy ôn thi kỳ thi tiểu bang Louisiana với &lt;a href="http://www.lsbc.louisiana.gov/pdfs/GoldBook.pdf" target="_blank" rel="noopener"&gt;Luật và Quy định Thẩm mỹ Louisiana&lt;/a&gt;. Kỳ thi tiểu bang bao gồm luật và quy định của Hội đồng.&lt;/p&gt;</fieldText>
+                    <name>EX_StudyGuide</name>
                 </fields>
                 <fields>
                     <fieldText>&lt;p&gt;Giấy phép {!GetLicenseType.Name} của quý vị được cấp lần đầu tại &lt;b&gt;{!varT_OriginatingState}&lt;/b&gt; vào ngày &lt;b&gt;{!forD_OriginalLicenseDateShown}&lt;/b&gt;. Theo bảng tiểu bang của Hội đồng, quý vị sẽ thi:&lt;/p&gt;{!forT_ExamList}</fieldText>
@@ -2944,6 +2960,10 @@
                 <fields>
                     <fieldText>Quý vị có lấy giấy phép qua học việc, kinh nghiệm hoặc đào tạo trực tuyến, thay vì tại một trường có giấy phép hoặc được chứng nhận không?</fieldText>
                     <name>Q_Apprenticeship</name>
+                </fields>
+                <fields>
+                    <fieldText>Quý vị đã từng thi kỳ thi quốc gia NIC chưa?</fieldText>
+                    <name>Q_NicExam</name>
                 </fields>
                 <fields>
                     <fieldText>Giấy phép quý vị đang chuyển có thuộc một trong các loại sau không: Hairdressing, Hairstyling, Hair Design, Hairdresser, Hairdresser/Cosmetologist, Hairdressing and Manicuring, Cosmetician, Class CA, Class CH, hoặc Nail Specialist, Facial Specialist hay Full Specialist của Florida?</fieldText>

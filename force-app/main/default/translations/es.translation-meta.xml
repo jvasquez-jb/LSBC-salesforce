@@ -325,6 +325,10 @@
         <name>PortalReciprocityNationalExam</name>
     </customLabels>
     <customLabels>
+        <label>&lt;p&gt;&lt;b&gt;Estados que ofrecen el examen nacional del NIC:&lt;/b&gt; Alabama, Arizona, Arkansas, Delaware, Distrito de Columbia, Georgia, Hawái, Idaho, Iowa, Kentucky, Maine, Misuri, Nebraska, Nuevo Hampshire, Nuevo México, Dakota del Norte, Oklahoma, Rhode Island, Carolina del Sur, Dakota del Sur, Utah, Vermont, Virginia, Washington, Virginia Occidental, Wisconsin y Wyoming. Si lo aprobó, cargue su informe de calificaciones del NIC, o un certificado del National-Interstate Council of State Boards of Cosmetology (NIC) si no puede obtener el informe, y se le exime del examen nacional.&lt;/p&gt;</label>
+        <name>PortalReciprocityNicStates</name>
+    </customLabels>
+    <customLabels>
         <label>El examen práctico presencial</label>
         <name>PortalReciprocityPracticalExam</name>
     </customLabels>
@@ -2857,6 +2861,10 @@
                     <fieldText>&lt;p&gt;&lt;b&gt;Solicitud para el examen nacional de reciprocidad.&lt;/b&gt; La tarifa del examen nacional no forma parte de las tarifas de esta solicitud: la paga en el sitio web de la empresa examinadora una vez que esté preinscrito(a). Recibirá por correo electrónico la información de su examen nacional.&lt;/p&gt;</fieldText>
                     <name>EXF_National</name>
                 </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Estudie para el examen estatal de Luisiana con las &lt;a href="http://www.lsbc.louisiana.gov/pdfs/GoldBook.pdf" target="_blank" rel="noopener"&gt;Leyes y Reglamentos de Cosmetología de Luisiana&lt;/a&gt;. El examen estatal trata sobre las leyes y reglamentos de la Junta.&lt;/p&gt;</fieldText>
+                    <name>EXF_StudyGuide</name>
+                </fields>
                 <name>ExamsForeign</name>
                 <pauseButtonLabel>Guardar para después</pauseButtonLabel>
                 <pausedText>&lt;p&gt;&lt;b&gt;Su solicitud está guardada.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Para continuar donde la dejó, vaya a &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Mis solicitudes&lt;/a&gt; y elija Continuar. Las solicitudes guardadas se conservan 30 días desde la última vez que trabajó en ellas y luego se eliminan.&lt;/p&gt;</pausedText>
@@ -2865,6 +2873,10 @@
                 <fields>
                     <fieldText>&lt;p&gt;Los solicitantes de reciprocidad militar toman el examen estatal de Luisiana sobre leyes y reglamentos. La tarifa cubre el examen estatal y el permiso militar, que se renueva cada año. Puede descargar las leyes y reglamentos desde &lt;a href="http://www.lsbc.louisiana.gov/pdfs/GoldBook.pdf" target="_blank" rel="noopener"&gt;el sitio web de la Junta&lt;/a&gt;.&lt;/p&gt;</fieldText>
                     <name>EXM_Exams</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Estudie para el examen estatal de Luisiana con las &lt;a href="http://www.lsbc.louisiana.gov/pdfs/GoldBook.pdf" target="_blank" rel="noopener"&gt;Leyes y Reglamentos de Cosmetología de Luisiana&lt;/a&gt;. El examen estatal trata sobre las leyes y reglamentos de la Junta.&lt;/p&gt;</fieldText>
+                    <name>EXM_StudyGuide</name>
                 </fields>
                 <name>ExamsMilitary</name>
                 <pauseButtonLabel>Guardar para después</pauseButtonLabel>
@@ -2883,6 +2895,10 @@
                 <fields>
                     <fieldText>&lt;p&gt;La oficina de la Junta le indicará qué exámenes necesita: para una licencia de {!varT_OriginatingState}, la tabla de estados indica que se comunique con la oficina. Aun así, puede presentar la solicitud ahora.&lt;/p&gt;</fieldText>
                     <name>EX_Office</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Estudie para el examen estatal de Luisiana con las &lt;a href="http://www.lsbc.louisiana.gov/pdfs/GoldBook.pdf" target="_blank" rel="noopener"&gt;Leyes y Reglamentos de Cosmetología de Luisiana&lt;/a&gt;. El examen estatal trata sobre las leyes y reglamentos de la Junta.&lt;/p&gt;</fieldText>
+                    <name>EX_StudyGuide</name>
                 </fields>
                 <fields>
                     <fieldText>&lt;p&gt;Su licencia de {!GetLicenseType.Name} se emitió por primera vez en &lt;b&gt;{!varT_OriginatingState}&lt;/b&gt; el &lt;b&gt;{!forD_OriginalLicenseDateShown}&lt;/b&gt;. Según la tabla de estados de la Junta, usted tomará:&lt;/p&gt;{!forT_ExamList}</fieldText>
@@ -2944,6 +2960,10 @@
                 <fields>
                     <fieldText>¿Obtuvo su licencia por aprendizaje, experiencia o capacitación en línea, en lugar de en una escuela con licencia o certificada?</fieldText>
                     <name>Q_Apprenticeship</name>
+                </fields>
+                <fields>
+                    <fieldText>¿Alguna vez presentó el examen nacional del NIC?</fieldText>
+                    <name>Q_NicExam</name>
                 </fields>
                 <fields>
                     <fieldText>¿La licencia que transfiere es de uno de estos tipos: Hairdressing, Hairstyling, Hair Design, Hairdresser, Hairdresser/Cosmetologist, Hairdressing and Manicuring, Cosmetician, Class CA, Class CH, o Nail Specialist, Facial Specialist o Full Specialist de Florida?</fieldText>

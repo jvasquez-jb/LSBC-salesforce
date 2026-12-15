@@ -272,7 +272,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* Footer social link icons: the footer text colour, no gold (PT-24) */
 .lsbc-footer__social { display: inline-flex !important; align-items: center; gap: 8px; }
-.lsbc-footer__social svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.lsbc-footer__social img { width: 18px; height: 18px; flex: none; }
 
 /* Home photos (Vogue style): a feature band and a photo on each Popular Tasks story. Mock-ups from LSBC until salons approve real photos */
 .lsbc-feature { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; margin: 0 0 64px; }
