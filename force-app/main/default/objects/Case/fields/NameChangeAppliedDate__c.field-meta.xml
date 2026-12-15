@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NameChangeAppliedDate__c</fullName>
+    <description>The day staff applied this name change with Apply Name Change: the person was renamed, their licenses sent to print and the case closed. Blank until then. Set by the flow.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>When the name change was applied.</inlineHelpText>
+    <label>Name Change Applied Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

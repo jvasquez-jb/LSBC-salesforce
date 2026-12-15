@@ -166,7 +166,7 @@ FLOWS = {
     'HoldManagement': ['ScreenFlowAccountAddStopCode', 'ScreenFlowRecordAlertEndStopCode'],
     'LicenseMaintenance': ['ScreenFlowBusinessLicenseMarkPrinted'],
     'CaseWork': ['ScreenFlowCaseRecordComplaint'],
-    'PeopleMaintenance': ['ScreenFlowCaseApplyAddressChange'],
+    'PeopleMaintenance': ['ScreenFlowCaseApplyAddressChange', 'ScreenFlowCaseApplyNameChange'],
 }
 LABELS = {
     'LicensingRead': 'Licensing Read', 'PeopleMaintenance': 'People Maintenance',

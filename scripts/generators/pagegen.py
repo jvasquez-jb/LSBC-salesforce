@@ -70,8 +70,8 @@ PAGES = {
    [('Cases', [('ComplaintCaseComplaint', None)]),
     ('Participants', [('PublicComplaintParticipants', None)])]),
  'Case': ('Case Record Page',
-   'Staff view of a Case: complaints and violations recorded from it, documents (an address change\'s proof) and comments; emails show in Activities. New Violation, Record Complaint and Apply Address Change are in the header.',
-   ['Edit', 'Case.NewViolation', 'Case.RecordComplaint', 'Case.ApplyAddressChange'],
+   'Staff view of a Case: complaints and violations recorded from it, documents (an address change\'s proof) and comments; emails show in Activities. New Violation, Record Complaint, Apply Address Change and Apply Name Change are in the header.',
+   ['Edit', 'Case.NewViolation', 'Case.RecordComplaint', 'Case.ApplyAddressChange', 'Case.ApplyNameChange'],
    [('Complaints', [('ComplaintCaseCase', None)]),
     ('Violations', [('Violations__r', None)]),
     # Case's checklist list can't go on its page layout (Salesforce rejects it), so it is a dynamic list.
@@ -185,6 +185,8 @@ class Page:
 SECTION_RULES = {
     # Case: the requested address shows only on an Address Change case.
     'Case': {'Address Change': ('1', [('{!Record.Type}', 'Address Change')]),
+             # The requested name shows only on a Name Change case.
+             'Name Change': ('1', [('{!Record.Type}', 'Name Change')]),
              # The complainant shows unless the complaint is confidential; holders of View Confidential Complainant
              # always see it, and a case that isn't a complaint shows it as usual.
              'Complainant': ('1 OR 2 OR 3', [('{!Record.IsComplainantConfidential__c}', 'false'),

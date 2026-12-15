@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Staff view of a Case: complaints and violations recorded from it, documents (an address change's proof) and comments; emails show in Activities. New Violation, Record Complaint and Apply Address Change are in the header.</description>
+    <description>Staff view of a Case: complaints and violations recorded from it, documents (an address change's proof) and comments; emails show in Activities. New Violation, Record Complaint, Apply Address Change and Apply Name Change are in the header.</description>
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
@@ -18,6 +18,9 @@
                         </valueListItems>
                         <valueListItems>
                             <value>Case.ApplyAddressChange</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Case.ApplyNameChange</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -548,6 +551,88 @@
     </flexiPageRegions>
     <flexiPageRegions>
         <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.RequestedFirstName__c</fieldItem>
+                <identifier>RecordRequestedFirstName__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.RequestedMiddleName__c</fieldItem>
+                <identifier>RecordRequestedMiddleName__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.RequestedLastName__c</fieldItem>
+                <identifier>RecordRequestedLastName__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-Case-s6c0</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.IsNameChangeByMarriage__c</fieldItem>
+                <identifier>RecordIsNameChangeByMarriage__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.NameChangeAppliedDate__c</fieldItem>
+                <identifier>RecordNameChangeAppliedDate__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-Case-s6c1</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-Case-s6c0</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column12</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-Case-s6c1</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column13</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-Case-s6</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
@@ -676,6 +761,31 @@
                         <leftValue>{!Record.Type}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>Address Change</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-Case-s6</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Name Change</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection7</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Type}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Name Change</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>

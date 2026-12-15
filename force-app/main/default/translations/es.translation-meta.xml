@@ -2011,6 +2011,84 @@
     </flowDefinitions>
     <flowDefinitions>
         <flows>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;No se pudo enviar su cambio de nombre. Inténtelo de nuevo más tarde o comuníquese con la Junta.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Volver a Mis solicitudes&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>CNS_Message</name>
+                </fields>
+                <name>CouldNotSubmit</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>Este cambio de nombre se debe a un matrimonio</fieldText>
+                    <helpText>Su apellido actual se conserva en nuestros registros como su apellido de soltera.</helpText>
+                    <name>NN_ByMarriage</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Tarifas.&lt;/b&gt; Cada licencia que tiene se vuelve a imprimir con su nuevo nombre como un duplicado, con la tarifa de duplicado de licencia por cada una. Paga en la última página.&lt;/p&gt;{!forT_FeeList}</fieldText>
+                    <name>NN_Fees</name>
+                </fields>
+                <fields>
+                    <fieldText>Nuevo nombre</fieldText>
+                    <name>NN_FirstName</name>
+                    <validationRule>
+                        <errorMessage>Use 40 caracteres o menos.</errorMessage>
+                    </validationRule>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Su nombre en nuestros registros: &lt;b&gt;{!GetApplicant.FirstName} {!GetApplicant.MiddleName} {!GetApplicant.LastName}&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Escriba su nuevo nombre tal como aparece en su acta de matrimonio, sentencia de divorcio u orden judicial. En la página siguiente, cargue ese documento. El personal de la Junta lo revisa antes de hacer el cambio.&lt;/p&gt;</fieldText>
+                    <name>NN_Intro</name>
+                </fields>
+                <fields>
+                    <fieldText>Nuevo apellido</fieldText>
+                    <name>NN_LastName</name>
+                    <validationRule>
+                        <errorMessage>Use 80 caracteres o menos.</errorMessage>
+                    </validationRule>
+                </fields>
+                <fields>
+                    <fieldText>Nuevo segundo nombre (opcional)</fieldText>
+                    <name>NN_MiddleName</name>
+                    <validationRule>
+                        <errorMessage>Use 40 caracteres o menos.</errorMessage>
+                    </validationRule>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Tarifas.&lt;/b&gt; No tiene ninguna licencia vigente, así que no hay nada que volver a imprimir ni tarifa.&lt;/p&gt;</fieldText>
+                    <name>NN_NoFees</name>
+                </fields>
+                <name>NewName</name>
+                <nextOrFinishButtonLabel>Siguiente</nextOrFinishButtonLabel>
+                <pauseButtonLabel>Guardar para después</pauseButtonLabel>
+                <pausedText>&lt;p&gt;&lt;b&gt;Su solicitud está guardada.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Para continuar donde la dejó, vaya a &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Mis solicitudes&lt;/a&gt; y elija Continuar. Las solicitudes guardadas se conservan durante 30 días desde la última vez que trabajó en ellas y luego se eliminan.&lt;/p&gt;</pausedText>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Cambios de nombre solo para titulares de licencia&lt;/h2&gt;&lt;p&gt;Este formulario cambia el nombre de un titular de licencia individual. Para cambiar el nombre de un salón, una escuela o un establecimiento, comuníquese con la Junta.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Volver a Mis solicitudes&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NA_Message</name>
+                </fields>
+                <name>NotAvailable</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Tiene un cambio de nombre guardado&lt;/h2&gt;&lt;p&gt;&lt;a target="_self" href="/LPI/s/continue-application?interviewId={!varT_SavedFormId}"&gt;&lt;b&gt;Continúe su cambio de nombre guardado&lt;/b&gt;&lt;/a&gt; para seguir donde lo dejó. Las solicitudes guardadas se conservan durante 30 días desde la última vez que trabajó en ellas.&lt;/p&gt;&lt;p&gt;O comience de nuevo. Se eliminarán la solicitud guardada y todo lo que haya cargado en ella.&lt;/p&gt;</fieldText>
+                    <name>SV_Message</name>
+                </fields>
+                <name>SavedApplication</name>
+                <nextOrFinishButtonLabel>Empezar de nuevo</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Su cambio de nombre fue enviado&lt;/h2&gt;&lt;p&gt;El personal de la Junta revisará su documento y cambiará su nombre. Luego sus licencias se volverán a imprimir con su nuevo nombre y se le enviarán por correo.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Volver a Mis solicitudes&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>SUB_Message</name>
+                </fields>
+                <name>Submitted</name>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowCaseNameChangeRequest</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
             <choices>
                 <choiceText>Lesión o infección</choiceText>
                 <name>choice_ComplaintTypeInjuryOrInfection</name>
