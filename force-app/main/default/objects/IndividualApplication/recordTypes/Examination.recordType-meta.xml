@@ -41,6 +41,10 @@
             <fullName>No Show</fullName>
             <default>false</default>
         </values>
+        <values>
+            <fullName>Retake</fullName>
+            <default>false</default>
+        </values>
     </picklistValues>
     <picklistValues>
         <picklist>Category</picklist>
