@@ -1,0 +1,125 @@
+.cards {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
+    gap: 1rem;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #c9ced6;
+    border-radius: 0.5rem;
+    padding: 1rem 1.25rem;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: #111111;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.card-text {
+    flex: 1 1 12rem;
+    min-width: 0;
+}
+
+.card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.card-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.card-fields {
+    margin: 0.5rem 0 0;
+}
+
+.card-field {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.card-field dt {
+    font-weight: 600;
+}
+
+.card-field dt::after {
+    content: ':';
+}
+
+.card-field dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.125rem 0.625rem;
+    border-radius: 1rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge-active {
+    background: #cdefc4;
+    color: #194e31;
+}
+
+.badge-expired {
+    background: #fbe5c5;
+    color: #6b3a00;
+}
+
+.badge-revoked {
+    background: #fddde3;
+    color: #8e030f;
+}
+
+.badge-other {
+    background: #e5e5e5;
+    color: #3e3e3c;
+}
+
+.qr {
+    margin: 0;
+    flex: 0 0 auto;
+    width: 10rem;
+    text-align: center;
+}
+
+.qr-code {
+    display: block;
+    width: 10rem;
+    height: 10rem;
+}
+
+.qr-caption {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+}
+
+.assistive {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}

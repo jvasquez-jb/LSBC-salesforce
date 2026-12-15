@@ -361,6 +361,18 @@
         <name>PortalLicenseStatusRevoked</name>
     </customLabels>
     <customLabels>
+        <label>Giấy phép của bạn</label>
+        <name>PortalMyLicensesListLabel</name>
+    </customLabels>
+    <customLabels>
+        <label>Mã QR mở giấy phép này trên trang Xác minh giấy phép của Hội đồng</label>
+        <name>PortalMyLicensesQrAlt</name>
+    </customLabels>
+    <customLabels>
+        <label>Hãy đưa mã này cho thanh tra viên của Hội đồng.</label>
+        <name>PortalMyLicensesShowInspector</name>
+    </customLabels>
+    <customLabels>
         <label>TÔI HIỂU RẰNG NẾU TÔI KHÔNG CÓ MẶT TẠI KỲ THI ĐÃ ĐƯỢC LÊN LỊCH MÀ KHÔNG THÔNG BÁO ĐÚNG QUY ĐỊNH (THÔNG BÁO TRƯỚC BẢY NGÀY HOẶC THÔNG BÁO KHẨN CẤP TRƯỚC 24 GIỜ), KHI NỘP ĐƠN LẠI TÔI SẼ PHẢI NỘP LỆ PHÍ HÀNH CHÍNH $25.00.</label>
         <name>PortalNoShowStatement</name>
     </customLabels>
@@ -1804,6 +1816,109 @@
             </screens>
         </flows>
         <fullName>ScreenFlowBusinessLicenseApplicationShop</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <choices>
+                <choiceText>Cơ sở thiết kế tóc thay thế</choiceText>
+                <name>choice_LicenseTypeAlternativeHairDesignFacility</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép thiết kế tóc thay thế</choiceText>
+                <name>choice_LicenseTypeAlternativeHairDesignPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Kỹ thuật viên sấy tạo kiểu tóc</choiceText>
+                <name>choice_LicenseTypeBlowDryTechnician</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép thuê chỗ làm (booth rental)</choiceText>
+                <name>choice_LicenseTypeBoothRentalPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Chuyên viên thẩm mỹ</choiceText>
+                <name>choice_LicenseTypeCosmetologist</name>
+            </choices>
+            <choices>
+                <choiceText>Giảng viên thẩm mỹ</choiceText>
+                <name>choice_LicenseTypeCosmetologyInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Chuyên viên chăm sóc da</choiceText>
+                <name>choice_LicenseTypeEsthetician</name>
+            </choices>
+            <choices>
+                <choiceText>Giảng viên chăm sóc da</choiceText>
+                <name>choice_LicenseTypeEstheticianInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Trang điểm</choiceText>
+                <name>choice_LicenseTypeMakeUpApplication</name>
+            </choices>
+            <choices>
+                <choiceText>Quản lý</choiceText>
+                <name>choice_LicenseTypeManager</name>
+            </choices>
+            <choices>
+                <choiceText>Thợ làm móng</choiceText>
+                <name>choice_LicenseTypeManicurist</name>
+            </choices>
+            <choices>
+                <choiceText>Giảng viên làm móng</choiceText>
+                <name>choice_LicenseTypeManicuristInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Mài da vi điểm</choiceText>
+                <name>choice_LicenseTypeMicrodermabrasion</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép quân nhân</choiceText>
+                <name>choice_LicenseTypeMilitaryPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Tiệm (salon)</choiceText>
+                <name>choice_LicenseTypeSalon</name>
+            </choices>
+            <choices>
+                <choiceText>Trường</choiceText>
+                <name>choice_LicenseTypeSchool</name>
+            </choices>
+            <choices>
+                <choiceText>Phụ tá gội đầu</choiceText>
+                <name>choice_LicenseTypeShampooAssistant</name>
+            </choices>
+            <choices>
+                <choiceText>Đăng ký học viên</choiceText>
+                <name>choice_LicenseTypeStudentRegistration</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép tạm thời</choiceText>
+                <name>choice_LicenseTypeTemporaryPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Cơ sở threading</choiceText>
+                <name>choice_LicenseTypeThreadingFacility</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép threading</choiceText>
+                <name>choice_LicenseTypeThreadingPermit</name>
+            </choices>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;Giấy phép và chứng chỉ hành nghề của bạn do Hội đồng cấp. Khi thanh tra viên của Hội đồng đến kiểm tra, hãy mở trang này trên điện thoại và cho họ xem mã QR của giấy phép. Mã này mở giấy phép của bạn trên trang Xác minh giấy phép của Hội đồng.&lt;/p&gt;</fieldText>
+                    <name>ML_Intro</name>
+                </fields>
+                <name>ShowLicenses</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;Bạn chưa có giấy phép hoặc chứng chỉ hành nghề nào của Hội đồng. Khi được cấp, giấy phép sẽ hiện ở đây cùng mã QR.&lt;/p&gt;</fieldText>
+                    <name>ML_None</name>
+                </fields>
+                <name>ShowNoLicenses</name>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowBusinessLicenseMyLicenses</fullName>
     </flowDefinitions>
     <flowDefinitions>
         <flows>

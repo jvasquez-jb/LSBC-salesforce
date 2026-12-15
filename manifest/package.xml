@@ -12,10 +12,14 @@
         <members>LetterPdfSaveAction</members>
         <members>LicensePdfController</members>
         <members>LicensePdfControllerTest</members>
+        <members>LicenseQrController</members>
+        <members>LicenseQrControllerTest</members>
         <members>PortalLoginDeactivation</members>
         <members>PortalLoginDeactivationTest</members>
         <members>PortalUserRegistration</members>
         <members>PortalUserRegistrationTest</members>
+        <members>QrEncoder</members>
+        <members>QrEncoderTest</members>
         <name>ApexClass</name>
     </types>
     <types>
@@ -190,6 +194,7 @@
         <members>CourseOffering.Name</members>
         <members>CourseOffering.School__c</members>
         <members>CourseOffering.StartDate</members>
+        <members>DocumentChecklistItem.AcceptedIdentificationTypes__c</members>
         <members>DocumentChecklistItem.AuthenticityCheckedDate__c</members>
         <members>DocumentChecklistItem.AuthenticityReview__c</members>
         <members>DocumentChecklistItem.AuthenticityRisk__c</members>
@@ -213,6 +218,8 @@
         <members>Examination.LicenseType__c</members>
         <members>Examination.Name</members>
         <members>Examination.Status</members>
+        <members>HearingTaskSetting__mdt.AssigneeUsername__c</members>
+        <members>HearingTaskSetting__mdt.DueInDays__c</members>
         <members>IndividualApplication.AccountId</members>
         <members>IndividualApplication.AffidavitMailingAddress__c</members>
         <members>IndividualApplication.AffidavitRecipientState__c</members>
@@ -265,9 +272,17 @@
         <members>IndividualApplication.TuesdayHours__c</members>
         <members>IndividualApplication.WasReturned</members>
         <members>IndividualApplication.WednesdayHours__c</members>
+        <members>InspectorTerritory__mdt.InspectorEmail__c</members>
+        <members>InspectorTerritory__mdt.InspectorName__c</members>
+        <members>InspectorTerritory__mdt.InspectorPhone__c</members>
+        <members>InspectorTerritory__mdt.IsFallback__c</members>
+        <members>InspectorTerritory__mdt.Parish__c</members>
+        <members>InspectorTerritory__mdt.PostalCodes__c</members>
         <members>LetterTemplate__mdt.AppliesTo__c</members>
         <members>LetterTemplate__mdt.Body__c</members>
         <members>LetterTemplate__mdt.Heading__c</members>
+        <members>LicenseQrSetting__mdt.IsEnabled__c</members>
+        <members>LicenseQrSetting__mdt.VerifyBaseUrl__c</members>
         <members>PaymentAllocation__c.Amount__c</members>
         <members>PaymentAllocation__c.FeeItem__c</members>
         <members>PaymentAllocation__c.ForYear__c</members>
@@ -424,6 +439,7 @@
         <members>TrainingCourseParticipant.TotalHours</members>
         <members>TrainingCourseParticipant.VerificationDateTime</members>
         <members>TrainingCourseParticipant.VerificationStatus</members>
+        <members>ViolationType.IsNonPayable__c</members>
         <name>CustomField</name>
     </types>
     <types>
@@ -452,6 +468,14 @@
         <members>PortalApplicationsSeeLetter</members>
         <members>PortalApplicationsSubmittedHeader</members>
         <members>PortalCaptchaRequired</members>
+        <members>PortalCardAddress</members>
+        <members>PortalCardCity</members>
+        <members>PortalCardExpires</members>
+        <members>PortalCardLicenseNumber</members>
+        <members>PortalCardOwner</members>
+        <members>PortalCardPhone</members>
+        <members>PortalCardResults</members>
+        <members>PortalCardStatus</members>
         <members>PortalContractualFeesAttestation</members>
         <members>PortalExamApplicationAttestation</members>
         <members>PortalExamApplicationNoShowStatement</members>
@@ -492,6 +516,15 @@
         <members>PortalHoldNameWithheld</members>
         <members>PortalInstructorRosterAttestation</members>
         <members>PortalLanguageCode</members>
+        <members>PortalLicenseStatusActive</members>
+        <members>PortalLicenseStatusExpired</members>
+        <members>PortalLicenseStatusExpiredOn</members>
+        <members>PortalLicenseStatusInactive</members>
+        <members>PortalLicenseStatusRetired</members>
+        <members>PortalLicenseStatusRevoked</members>
+        <members>PortalMyLicensesListLabel</members>
+        <members>PortalMyLicensesQrAlt</members>
+        <members>PortalMyLicensesShowInspector</members>
         <members>PortalNoShowStatement</members>
         <members>PortalNoShowStatementPerExam</members>
         <members>PortalNotOnFile</members>
@@ -502,6 +535,7 @@
         <members>PortalReciprocityExamDateByMail</members>
         <members>PortalReciprocityExamDetailsByEmailAndMail</members>
         <members>PortalReciprocityNationalExam</members>
+        <members>PortalReciprocityNicStates</members>
         <members>PortalReciprocityPracticalExam</members>
         <members>PortalReciprocitySchoolAttended</members>
         <members>PortalReciprocitySchoolOfTraining</members>
@@ -588,6 +622,7 @@
         <members>PortalUploadWhichIdentificationIs</members>
         <members>PortalUploadWhichIdentificationPlaceholder</members>
         <members>PortalUploadYes</members>
+        <members>PortalVerifyNotFound</members>
         <name>CustomLabel</name>
     </types>
     <types>
@@ -595,10 +630,22 @@
         <name>CustomLabels</name>
     </types>
     <types>
+        <members>HearingTaskSetting.Default</members>
+        <members>InspectorTerritory.Territory01</members>
+        <members>InspectorTerritory.Territory02</members>
+        <members>InspectorTerritory.Territory03</members>
+        <members>InspectorTerritory.Territory04</members>
+        <members>InspectorTerritory.Territory05</members>
+        <members>InspectorTerritory.Territory06</members>
+        <members>InspectorTerritory.Territory07</members>
+        <members>InspectorTerritory.Territory08</members>
+        <members>InspectorTerritory.Territory09</members>
+        <members>InspectorTerritory.Territory10</members>
         <members>LetterTemplate.AffidavitCertification</members>
         <members>LetterTemplate.BalanceDue</members>
         <members>LetterTemplate.ReturnLetter</members>
         <members>LetterTemplate.ReturnedPayment</members>
+        <members>LicenseQrSetting.Default</members>
         <members>ReCaptchaSetting.Default</members>
         <name>CustomMetadata</name>
     </types>
@@ -613,8 +660,11 @@
         <members>CourseOffering</members>
         <members>DocumentChecklistItem</members>
         <members>EstablishmentNumberCounter__c</members>
+        <members>HearingTaskSetting__mdt</members>
         <members>IndividualApplication</members>
+        <members>InspectorTerritory__mdt</members>
         <members>LetterTemplate__mdt</members>
+        <members>LicenseQrSetting__mdt</members>
         <members>Opportunity</members>
         <members>PaymentAllocation__c</members>
         <members>Payment__c</members>
@@ -704,6 +754,7 @@
         <members>EducationAndTrainingNotarizedTeacherStatement</members>
         <members>EducationAndTrainingProofOfAge</members>
         <members>EducationAndTrainingProofOfEducation</members>
+        <members>EducationAndTrainingStudentLicense</members>
         <members>EducationAndTrainingTransferHoursCertification</members>
         <members>ExamAccommodationsDisabilityDocumentation</members>
         <members>IdentityDriversLicenseOrStateId</members>
@@ -760,6 +811,9 @@
     <types>
         <members>EligibilityPermit_V1</members>
         <members>EligibilityPermit_V2</members>
+        <members>EligibilityPermit_V3</members>
+        <members>EligibilityReciprocity_V2</members>
+        <members>EligibilityReciprocity_V3</members>
         <name>ExpressionSetDefinitionVersion</name>
     </types>
     <types>
@@ -838,7 +892,9 @@
         <members>ScreenFlowBusinessLicenseApplicationSchool</members>
         <members>ScreenFlowBusinessLicenseApplicationShop</members>
         <members>ScreenFlowBusinessLicenseMarkPrinted</members>
+        <members>ScreenFlowBusinessLicenseMyLicenses</members>
         <members>ScreenFlowBusinessLicensePublicSearch</members>
+        <members>ScreenFlowBusinessLicenseVerify</members>
         <members>ScreenFlowCaseAddressChangeRequest</members>
         <members>ScreenFlowCaseApplyAddressChange</members>
         <members>ScreenFlowCasePublicComplaint</members>
@@ -875,6 +931,7 @@
         <members>SubflowApplicationCertification</members>
         <members>SubflowApplicationNoShowAcknowledgement</members>
         <members>SubflowApplicationPayment</members>
+        <members>SubflowBusinessLicensePublicStatus</members>
         <members>SubflowDocumentChecklistGenerate</members>
         <members>SubflowDocumentChecklistUpload</members>
         <members>SubflowFeeAmountPaidSync</members>
@@ -897,6 +954,11 @@
         <members>State</members>
         <members>YesNo</members>
         <name>GlobalValueSet</name>
+    </types>
+    <types>
+        <members>IdentificationDocumentType-es</members>
+        <members>IdentificationDocumentType-vi</members>
+        <name>GlobalValueSetTranslation</name>
     </types>
     <types>
         <members>AllStaff</members>
@@ -944,11 +1006,14 @@
         <members>RegulatoryTrxnFee-Regulatory Transaction Fee Layout</members>
         <members>RegulatoryTrxnFeeItem-Regulatory Transaction Fee Item Layout</members>
         <members>TrainingCourseParticipant-Training Course Participant Layout</members>
+        <members>ViolationType-Violation Type Layout</members>
         <name>Layout</name>
     </types>
     <types>
         <members>documentChecklistUpload</members>
         <members>guestCaptcha</members>
+        <members>licenseQrCode</members>
+        <members>publicSearchResults</members>
         <name>LightningComponentBundle</name>
     </types>
     <types>
@@ -1447,10 +1512,6 @@
         <name>SharingSet</name>
     </types>
     <types>
-        <members>LSBC_LPI1</members>
-        <name>SiteDotCom</name>
-    </types>
-    <types>
         <members>AccountContactMultiRoles</members>
         <members>AccountType</members>
         <members>AccreditationAccreditingBody</members>
@@ -1475,12 +1536,20 @@
         <members>PortalIconContact</members>
         <members>PortalIconFees</members>
         <members>PortalIconForms</members>
+        <members>PortalIconInstagram</members>
         <members>PortalIconLicense</members>
         <members>PortalIconLookup</members>
         <members>PortalIconSchool</members>
         <members>PortalLogoBlack</members>
         <members>PortalLogoNavy</members>
         <members>PortalLogoWhite</members>
+        <members>PortalPhotoBraids</members>
+        <members>PortalPhotoFacial</members>
+        <members>PortalPhotoHaircut</members>
+        <members>PortalPhotoLashes</members>
+        <members>PortalPhotoNails</members>
+        <members>PortalPhotoSalon</members>
+        <members>PortalPhotoSchool</members>
         <members>PortalSeal</members>
         <name>StaticResource</name>
     </types>
@@ -1515,7 +1584,7 @@
         <members>RegulatoryCodeViolation.DescriptionRequiredOtherViolationType</members>
         <members>RegulatoryCodeViolation.EstablishmentOrPractitionerRequired</members>
         <members>Task.SubjectDescriptionEditOnlyByCreator</members>
-        <members>TrainingCourseParticipant.TotalHoursMax192MonthlyHours</members>
+        <members>TrainingCourseParticipant.TotalHoursMaxMonthlyHours</members>
         <members>TrainingCourseParticipant.TotalHoursNegativeOnlyRelinquished</members>
         <name>ValidationRule</name>
     </types>

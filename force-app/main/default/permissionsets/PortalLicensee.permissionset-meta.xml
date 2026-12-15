@@ -4,6 +4,10 @@
         <apexClass>DocumentChecklistUploadController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <classAccesses>
+        <apexClass>LicenseQrController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <customPermissions>
         <enabled>true</enabled>
         <name>PortalLicensee</name>
@@ -244,6 +248,10 @@
         <field>RegulatoryTrxnFee.TotalFeeAmount</field>
         <readable>true</readable>
     </fieldPermissions>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>ScreenFlowBusinessLicenseMyLicenses</flow>
+    </flowAccesses>
     <flowAccesses>
         <enabled>true</enabled>
         <flow>ScreenFlowBusinessLicenseVerify</flow>
