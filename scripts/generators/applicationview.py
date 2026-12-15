@@ -101,7 +101,9 @@ def value_ref(field, kind):
     if name in made:
         return name
     ref = f'{{!{APP}.{field}}}'
-    expr = {'text': f'TEXT({ref})' if field not in TEXT_FIELDS else ref,
+    # A picklist answer of Yes or No reads in the page's language, as the checkbox answers do; other values stay as stored.
+    yes_no = (f'IF(TEXT({ref}) = "Yes", {{!$Label.PortalUploadYes}}, IF(TEXT({ref}) = "No", {{!$Label.PortalUploadNo}}, TEXT({ref})))')
+    expr = {'text': yes_no if field not in TEXT_FIELDS else ref,
             'bool': f'IF({ref}, {{!$Label.PortalUploadYes}}, {{!$Label.PortalUploadNo}})',
             'date': mdy(ref),
             'datetime': mdy(f'DATEVALUE({ref} - 6/24)'),

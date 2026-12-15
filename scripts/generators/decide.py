@@ -100,7 +100,12 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
     F.formula('forDT_PeriodStart', 'DateTime', 'DATETIMEVALUE(TEXT({!forD_StartDate}) & " 17:00:00")', 'The period start at noon Louisiana time.')
     F.formula('forN_RenewalCount', 'Number', 'BLANKVALUE({!GetLicense.RenewalCount__c}, 0) + 1', 'The license\'s renewal count after this renewal.', scale=0)
     F.formula('forT_LicenseName', 'String', 'LEFT({!GetHolder.Name} & " " & {!GetLicenseType.Name}, 80)', 'The new license\'s name: the holder and the license type.')
-    F.formula('forT_LicenseId', 'String', 'IF(ISBLANK({!CreateLicense}), {!GetApplication.LicensePermitNameId}, {!CreateLicense})', 'The license the application is for: the one just created, or the existing one.')
+    F.formula('forT_LicenseId', 'String', 'IF(NOT(ISBLANK({!CreateLicense})), {!CreateLicense}, IF(NOT(ISBLANK({!GetExistingLicense.Id})), {!GetExistingLicense.Id}, {!GetApplication.LicensePermitNameId}))',
+              'The license the application is for: the one just created, the holder\'s existing license of the same number that was reissued, or the license the application names.')
+    F.formula('forT_ApprovedMessage', 'String',
+              'IF(ISBLANK({!forT_LicenseId}), "<p>No license is issued for this application.</p>", '
+              '"<p>The license is marked ready to print. It prints once the holder has no active stop codes.</p>")',
+              'The approval message: whether a license was issued or renewed and goes to print, or the application issues none (a shampoo assistant\'s start of training, for example).')
     F.formula('forT_ItemLine', 'String', '"<li>" & {!LoopThroughOpenItems.Name} & " (" & TEXT({!LoopThroughOpenItems.Status}) & ")</li>"', 'One open checklist item for the summary.')
     F.formula('forT_StopCodeLine', 'String', '"<li>" & {!LoopThroughStopCodes.Subject} & "</li>"', 'One active stop code for the summary.')
     F.formula('forT_Summary', 'String',
@@ -203,21 +208,21 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
     F.decision('IsItARenewal', 'Is It a Renewal?', [('IsRenewal', 'Yes', [cond('forB_IsRenewal', 'EqualTo', BOOL(True))], 'RenewLicense', 'and')],
                'DoesTheHolderNeedANumber')
     F.decision('DoesTheHolderNeedANumber', 'Does the Holder Need a Certification Number?', [
-        ('NeedsNumber', 'Yes', [cond('forB_NeedsNumber', 'EqualTo', BOOL(True))], 'CreateCounter', 'and')], 'CreateLicense', default_label='Has a Number or Not Numbered')
+        ('NeedsNumber', 'Yes', [cond('forB_NeedsNumber', 'EqualTo', BOOL(True))], 'CreateCounter', 'and')], 'GetExistingLicense', default_label='Has a Number or Not Numbered')
     if is_person:
         F.create_one('CreateCounter', 'Create Certification Number Counter', 'CertificationNumberCounter__c', [
             ('Contact__c', REF('GetHolder.PersonContactId'))], 'GetCounter', 'CouldNotSaveDecision')
         F.lookup('GetCounter', 'Get Certification Number Counter', 'CertificationNumberCounter__c', [('Id', 'EqualTo', REF('CreateCounter'))],
                  ['Id', 'Name'], 'SetCertificationNumber', first=True, sort=None)
         update('SetCertificationNumber', 'Set Certification Number', 'GetHolder.Id', 'Account', [
-            ('CertificationNumber__pc', REF('forT_NewCertificationNumber'))], 'CreateLicense', 'CouldNotSaveDecision')
+            ('CertificationNumber__pc', REF('forT_NewCertificationNumber'))], 'GetExistingLicense', 'CouldNotSaveDecision')
     else:
         F.create_one('CreateCounter', 'Create Establishment Number Counter', 'EstablishmentNumberCounter__c', [
             ('Account__c', REF('GetHolder.Id'))], 'GetCounter', 'CouldNotSaveDecision')
         F.lookup('GetCounter', 'Get Establishment Number Counter', 'EstablishmentNumberCounter__c', [('Id', 'EqualTo', REF('CreateCounter'))],
                  ['Id', 'Name'], 'SetCertificationNumber', first=True, sort=None)
         update('SetCertificationNumber', 'Set Certification Number', 'GetHolder.Id', 'Account', [
-            ('CertificationNumber__c', REF('GetCounter.Name'))], 'CreateLicense', 'CouldNotSaveDecision')
+            ('CertificationNumber__c', REF('GetCounter.Name'))], 'GetExistingLicense', 'CouldNotSaveDecision')
     update('RenewLicense', 'Renew License', 'GetLicense.Id', 'BusinessLicense', [
         ('PeriodEnd', REF('forDT_PeriodEnd')),
         ('PrintRequestedDate__c', REF('$Flow.CurrentDate')),
@@ -225,6 +230,21 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
         ('RenewalCount__c', REF('forN_RenewalCount')),
         ('Status', STR('Active')),
     ], 'ApproveApplication', 'CouldNotSaveDecision')
+    # License Number is unique: a holder who already has a license with this number (a lapsed one, or a permit issued
+    # earlier) gets that license reissued for a new period instead of a second one, which the platform would refuse.
+    after_license = 'ApproveApplication' if is_person else 'IsItANewSchoolLicense'
+    F.lookup('GetExistingLicense', 'Get Existing License With This Number', 'BusinessLicense',
+             [('Identifier', 'EqualTo', REF('forT_NewLicenseNumber')), ('AccountId', 'EqualTo', REF('GetApplication.AccountId'))],
+             ['Id'], 'DoesTheHolderAlreadyHoldThisLicense', first=True, sort=None)
+    F.decision('DoesTheHolderAlreadyHoldThisLicense', 'Does the Holder Already Hold This License?', [
+        ('AlreadyHeld', 'Yes', [cond('GetExistingLicense.Id', 'IsNull', BOOL(False))], 'ReissueLicense', 'and')], 'CreateLicense', default_label='No')
+    update('ReissueLicense', 'Reissue Existing License', 'GetExistingLicense.Id', 'BusinessLicense', [
+        ('PeriodEnd', REF('forDT_PeriodEnd')),
+        ('PeriodStart', REF('forDT_PeriodStart')),
+        ('PrintRequestedDate__c', REF('$Flow.CurrentDate')),
+        ('PrintedDate__c', None),
+        ('Status', STR('Active')),
+    ], after_license, 'CouldNotSaveDecision')
     F.create_one('CreateLicense', 'Create License', 'BusinessLicense', [
         ('AccountId', REF('GetApplication.AccountId')),
         ('Identifier', REF('forT_NewLicenseNumber')),
@@ -263,7 +283,7 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
         update('TransferBusinessToStaff', 'Set Business Owner to the Approving Staff Member', 'GetHolder.Id', 'Account', [
             ('OwnerId', REF('$User.Id')), ('PortalAccessSyncPending__c', BOOL(True))], 'Approved', 'CouldNotSaveDecision')
     F.screen('Approved', 'Approved', [
-        F.display('AP_Message', '<p><b>{!GetApplication.Name} is approved.</b></p><p>The license is marked ready to print. It prints once the holder has no active stop codes.</p>'),
+        F.display('AP_Message', '<p><b>{!GetApplication.Name} is approved.</b></p>{!forT_ApprovedMessage}'),
     ], None, next_label='Done')
 
     update('SaveReturn', 'Set Application to Returned', 'recordId', obj, [
@@ -338,7 +358,7 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
                '(a person\'s first license gets a new certification number: the next Certification Number Counter value followed by their birth month and day, saved on the person), its expiration date'
                if is_person else 'Approving a new application creates the license with License Number set to the establishment\'s certification number, a dash and the license type\'s code '
                '(a salon\'s or facility\'s first license gets a new number from the Establishment Number Counter, saved on the establishment; a school\'s license takes the number staff enter), its expiration date') +
-            f' from License Expiration Date; approving a renewal moves the '
+            f' from License Expiration Date (a holder who already has a license with that number, a lapsed one for example, has it reissued for the new period instead); approving a renewal moves the '
             f'existing license\'s expiration on and adds one to its renewal count; approving a duplicate records the date on the license as its Last Duplicate Date. Either way the license is marked ready to print (its Printed Date is cleared, so a license printed earlier goes back in the print queue) and the application is Approved with today as its Approved Date. '
             + ('' if is_person else 'A business created on the portal still belongs to its applicant\'s login until approval; approving passes it to the staff member approving, and the applicant keeps access through their relationship to it (Subflow: Portal Business Access Sync). ')
             + f'A return records the reason and can create the return letter; an application can also be {refusal_text}, with the reason saved, its unpaid fees set to Canceled, '
