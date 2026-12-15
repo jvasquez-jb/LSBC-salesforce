@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>License QR Code</masterLabel>
+    <description>Flow screen: the portal's My Licenses cards, each with the license's verification QR code (the address the printed license's code opens). The flow passes the cards as JSON; this component only draws them.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="cards" type="String" label="Cards" role="inputOnly" description="JSON list of cards: title, statusKey (badge colour), status (text) and fields [{k, v}] with keys number and expires. The number field's value is put in the QR code."/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

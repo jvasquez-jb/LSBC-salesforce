@@ -101,6 +101,14 @@
                   "seedComponents": [],
                   "tabKey": "returnedApps",
                   "tabName": "My Returned Applications"
+                },
+                {
+                  "UUID": "5b0f2d64-8a43-4c1e-9f6e-6d2b8a7c4e15",
+                  "allowGuestUser": false,
+                  "locked": false,
+                  "seedComponents": [],
+                  "tabKey": "myLicenses",
+                  "tabName": "My Licenses"
                 }
               ],
               "useOverflowMenu": false
@@ -146,6 +154,26 @@
               "id": "afc87761-560d-47c0-b8d4-01a1fade33dc",
               "regionLabel": "My Returned Applications",
               "regionName": "returnedApps",
+              "renditionMap": {},
+              "type": "region"
+            },
+            {
+              "components": [
+                {
+                  "componentAttributes": {
+                    "flowArguments": "",
+                    "flowName": "ScreenFlowBusinessLicenseMyLicenses"
+                  },
+                  "componentName": "forceCommunity:flowCommunity",
+                  "id": "7e3c9a12-4f58-4d0b-a1c6-2f9e8b5d3a47",
+                  "renderPriority": "NEUTRAL",
+                  "renditionMap": {},
+                  "type": "component"
+                }
+              ],
+              "id": "5b0f2d64-8a43-4c1e-9f6e-6d2b8a7c4e15",
+              "regionLabel": "My Licenses",
+              "regionName": "myLicenses",
               "renditionMap": {},
               "type": "region"
             }

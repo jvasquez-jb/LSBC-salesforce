@@ -79,6 +79,7 @@ CONVERT = {
     'ScreenFlowAccountSchoolDirectory': {'choice_Program': PROGRAMS},
     'SubflowOutOfStateLicenses': {'choice_LicenseType': OUT_OF_STATE_TYPES},
     'ScreenFlowBusinessLicenseVerify': {},
+    'ScreenFlowBusinessLicenseMyLicenses': {},
 }
 
 # flow: [(formula, English text expression, choice prefix, values, line formula to use it in, expression replaced)]
@@ -87,6 +88,10 @@ RESULT_TEXT = {
         ('forT_TypeNameShown', '{!varT_TypeName}', 'choice_LicenseType', LICENSE_TYPES, 'forT_Card', '{!varT_TypeName}'),
     ],
     'ScreenFlowBusinessLicenseVerify': [
+        ('forT_TypeNameShown', '{!LoopThroughLicenses.RegulatoryAuthorizationType.Name}', 'choice_LicenseType', LICENSE_TYPES,
+         'forT_Card', '{!LoopThroughLicenses.RegulatoryAuthorizationType.Name}'),
+    ],
+    'ScreenFlowBusinessLicenseMyLicenses': [
         ('forT_TypeNameShown', '{!LoopThroughLicenses.RegulatoryAuthorizationType.Name}', 'choice_LicenseType', LICENSE_TYPES,
          'forT_Card', '{!LoopThroughLicenses.RegulatoryAuthorizationType.Name}'),
     ],

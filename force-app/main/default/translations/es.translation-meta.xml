@@ -285,6 +285,18 @@
         <name>PortalLicenseStatusRevoked</name>
     </customLabels>
     <customLabels>
+        <label>Sus licencias</label>
+        <name>PortalMyLicensesListLabel</name>
+    </customLabels>
+    <customLabels>
+        <label>Código QR que abre esta licencia en la página Verificar licencia de la Junta</label>
+        <name>PortalMyLicensesQrAlt</name>
+    </customLabels>
+    <customLabels>
+        <label>Muestre este código a un inspector de la Junta.</label>
+        <name>PortalMyLicensesShowInspector</name>
+    </customLabels>
+    <customLabels>
         <label>ENTIENDO QUE SI NO ME PRESENTO A MI EXAMEN PROGRAMADO SIN LA NOTIFICACIÓN CORRESPONDIENTE (UN AVISO CON SIETE DÍAS DE ANTICIPACIÓN O UN AVISO DE EMERGENCIA CON 24 HORAS DE ANTICIPACIÓN), AL VOLVER A PRESENTAR LA SOLICITUD DEBERÉ PAGAR UNA TARIFA ADMINISTRATIVA DE $25.00.</label>
         <name>PortalNoShowStatement</name>
     </customLabels>
@@ -1728,6 +1740,109 @@
             </screens>
         </flows>
         <fullName>ScreenFlowBusinessLicenseApplicationShop</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <choices>
+                <choiceText>Establecimiento de diseño alternativo del cabello</choiceText>
+                <name>choice_LicenseTypeAlternativeHairDesignFacility</name>
+            </choices>
+            <choices>
+                <choiceText>Permiso de diseño alternativo del cabello</choiceText>
+                <name>choice_LicenseTypeAlternativeHairDesignPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Técnico(a) de secado y peinado</choiceText>
+                <name>choice_LicenseTypeBlowDryTechnician</name>
+            </choices>
+            <choices>
+                <choiceText>Permiso de arrendamiento de cabina</choiceText>
+                <name>choice_LicenseTypeBoothRentalPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Cosmetólogo(a)</choiceText>
+                <name>choice_LicenseTypeCosmetologist</name>
+            </choices>
+            <choices>
+                <choiceText>Instructor(a) de cosmetología</choiceText>
+                <name>choice_LicenseTypeCosmetologyInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Esteticista</choiceText>
+                <name>choice_LicenseTypeEsthetician</name>
+            </choices>
+            <choices>
+                <choiceText>Instructor(a) de estética</choiceText>
+                <name>choice_LicenseTypeEstheticianInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Aplicación de maquillaje</choiceText>
+                <name>choice_LicenseTypeMakeUpApplication</name>
+            </choices>
+            <choices>
+                <choiceText>Gerente</choiceText>
+                <name>choice_LicenseTypeManager</name>
+            </choices>
+            <choices>
+                <choiceText>Manicurista</choiceText>
+                <name>choice_LicenseTypeManicurist</name>
+            </choices>
+            <choices>
+                <choiceText>Instructor(a) de manicura</choiceText>
+                <name>choice_LicenseTypeManicuristInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Microdermoabrasión</choiceText>
+                <name>choice_LicenseTypeMicrodermabrasion</name>
+            </choices>
+            <choices>
+                <choiceText>Permiso militar</choiceText>
+                <name>choice_LicenseTypeMilitaryPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Salón</choiceText>
+                <name>choice_LicenseTypeSalon</name>
+            </choices>
+            <choices>
+                <choiceText>Escuela</choiceText>
+                <name>choice_LicenseTypeSchool</name>
+            </choices>
+            <choices>
+                <choiceText>Asistente de lavado de cabello</choiceText>
+                <name>choice_LicenseTypeShampooAssistant</name>
+            </choices>
+            <choices>
+                <choiceText>Registro de estudiante</choiceText>
+                <name>choice_LicenseTypeStudentRegistration</name>
+            </choices>
+            <choices>
+                <choiceText>Permiso temporal</choiceText>
+                <name>choice_LicenseTypeTemporaryPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Establecimiento de threading</choiceText>
+                <name>choice_LicenseTypeThreadingFacility</name>
+            </choices>
+            <choices>
+                <choiceText>Permiso de threading</choiceText>
+                <name>choice_LicenseTypeThreadingPermit</name>
+            </choices>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;Sus licencias y permisos de la Junta. Cuando un inspector de la Junta lo visite, abra esta página en su teléfono y muéstrele el código QR de su licencia. El código abre su licencia en la página Verificar licencia de la Junta.&lt;/p&gt;</fieldText>
+                    <name>ML_Intro</name>
+                </fields>
+                <name>ShowLicenses</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;Aún no tiene una licencia ni un permiso de la Junta. Cuando se le otorgue uno, aparecerá aquí con su código QR.&lt;/p&gt;</fieldText>
+                    <name>ML_None</name>
+                </fields>
+                <name>ShowNoLicenses</name>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowBusinessLicenseMyLicenses</fullName>
     </flowDefinitions>
     <flowDefinitions>
         <flows>

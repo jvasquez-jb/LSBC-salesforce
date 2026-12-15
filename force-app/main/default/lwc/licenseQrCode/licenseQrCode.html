@@ -1,0 +1,35 @@
+<template>
+    <template lwc:if={hasItems}>
+        <ul class="cards" aria-label={labels.list}>
+            <template for:each={items} for:item="card">
+                <li key={card.key} class="card">
+                    <div class="card-text">
+                        <div class="card-head">
+                            <h3 class="card-title">{card.title}</h3>
+                            <template lwc:if={card.hasStatus}>
+                                <span class={card.badgeClass}><span class="assistive">{labels.status}: </span>{card.status}</span>
+                            </template>
+                        </div>
+                        <dl class="card-fields">
+                            <template for:each={card.fields} for:item="field">
+                                <div key={field.key} class="card-field">
+                                    <dt>{field.label}</dt>
+                                    <dd>{field.value}</dd>
+                                </div>
+                            </template>
+                        </dl>
+                    </div>
+                    <template lwc:if={card.hasCode}>
+                        <figure class="qr">
+                            <svg class="qr-code" viewBox={card.viewBox} role="img" aria-label={labels.qrAlt} shape-rendering="crispEdges">
+                                <rect x="0" y="0" width="100%" height="100%" fill="#ffffff"></rect>
+                                <path d={card.path} fill="#000000"></path>
+                            </svg>
+                            <figcaption class="qr-caption">{labels.showInspector}</figcaption>
+                        </figure>
+                    </template>
+                </li>
+            </template>
+        </ul>
+    </template>
+</template>
