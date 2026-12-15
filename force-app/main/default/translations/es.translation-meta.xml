@@ -69,6 +69,38 @@
         <name>PortalCaptchaRequired</name>
     </customLabels>
     <customLabels>
+        <label>Dirección</label>
+        <name>PortalCardAddress</name>
+    </customLabels>
+    <customLabels>
+        <label>Ciudad</label>
+        <name>PortalCardCity</name>
+    </customLabels>
+    <customLabels>
+        <label>Vence</label>
+        <name>PortalCardExpires</name>
+    </customLabels>
+    <customLabels>
+        <label>Número de licencia</label>
+        <name>PortalCardLicenseNumber</name>
+    </customLabels>
+    <customLabels>
+        <label>Propietario</label>
+        <name>PortalCardOwner</name>
+    </customLabels>
+    <customLabels>
+        <label>Teléfono</label>
+        <name>PortalCardPhone</name>
+    </customLabels>
+    <customLabels>
+        <label>Resultados de la búsqueda</label>
+        <name>PortalCardResults</name>
+    </customLabels>
+    <customLabels>
+        <label>Estado</label>
+        <name>PortalCardStatus</name>
+    </customLabels>
+    <customLabels>
         <label>Certifico, como propietario de la escuela o personal autorizado de la escuela, la sección de la Certificación de tarifas contractuales elegida arriba para este estudiante.</label>
         <name>PortalContractualFeesAttestation</name>
     </customLabels>
@@ -227,6 +259,30 @@
     <customLabels>
         <label>es</label>
         <name>PortalLanguageCode</name>
+    </customLabels>
+    <customLabels>
+        <label>Activa</label>
+        <name>PortalLicenseStatusActive</name>
+    </customLabels>
+    <customLabels>
+        <label>Vencida</label>
+        <name>PortalLicenseStatusExpired</name>
+    </customLabels>
+    <customLabels>
+        <label>Vencida el {0}</label>
+        <name>PortalLicenseStatusExpiredOn</name>
+    </customLabels>
+    <customLabels>
+        <label>Inactiva</label>
+        <name>PortalLicenseStatusInactive</name>
+    </customLabels>
+    <customLabels>
+        <label>Retirada</label>
+        <name>PortalLicenseStatusRetired</name>
+    </customLabels>
+    <customLabels>
+        <label>Revocada</label>
+        <name>PortalLicenseStatusRevoked</name>
     </customLabels>
     <customLabels>
         <label>ENTIENDO QUE SI NO ME PRESENTO A MI EXAMEN PROGRAMADO SIN LA NOTIFICACIÓN CORRESPONDIENTE (UN AVISO CON SIETE DÍAS DE ANTICIPACIÓN O UN AVISO DE EMERGENCIA CON 24 HORAS DE ANTICIPACIÓN), AL VOLVER A PRESENTAR LA SOLICITUD DEBERÉ PAGAR UNA TARIFA ADMINISTRATIVA DE $25.00.</label>
@@ -611,6 +667,10 @@
     <customLabels>
         <label>Sí</label>
         <name>PortalUploadYes</name>
+    </customLabels>
+    <customLabels>
+        <label>No se encontró este número de licencia. Comuníquese con la Junta.</label>
+        <name>PortalVerifyNotFound</name>
     </customLabels>
     <flowDefinitions>
         <flows>
@@ -1640,34 +1700,6 @@
     <flowDefinitions>
         <flows>
             <choices>
-                <choiceText>Activa</choiceText>
-                <name>choice_LicenseStatusActive</name>
-            </choices>
-            <choices>
-                <choiceText>Fallecido(a)</choiceText>
-                <name>choice_LicenseStatusDeceased</name>
-            </choices>
-            <choices>
-                <choiceText>Vencida</choiceText>
-                <name>choice_LicenseStatusExpired</name>
-            </choices>
-            <choices>
-                <choiceText>Inactiva</choiceText>
-                <name>choice_LicenseStatusInactive</name>
-            </choices>
-            <choices>
-                <choiceText>Retirada</choiceText>
-                <name>choice_LicenseStatusRetired</name>
-            </choices>
-            <choices>
-                <choiceText>Revocada</choiceText>
-                <name>choice_LicenseStatusRevoked</name>
-            </choices>
-            <choices>
-                <choiceText>Verificada</choiceText>
-                <name>choice_LicenseStatusVerified</name>
-            </choices>
-            <choices>
                 <choiceText>Establecimiento de diseño alternativo del cabello</choiceText>
                 <name>choice_LicenseTypeAlternativeHairDesignFacility</name>
             </choices>
@@ -1764,6 +1796,10 @@
                     <fieldText>&lt;p&gt;&lt;i&gt;Es posible que aún no aparezcan las licencias emitidas antes de que la Junta pasara a este sistema. Si no encuentra una licencia, llame a la Junta al 225-756-3404.&lt;/i&gt;&lt;/p&gt;</fieldText>
                     <name>R_Note</name>
                 </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;¿Va a renovar su licencia?&lt;/b&gt; Seleccione &lt;b&gt;Iniciar sesión&lt;/b&gt; en la parte superior de la página, o &lt;a target="_self" href="/LPI/s/sign-up"&gt;regístrese&lt;/a&gt; con su número de licencia, apellido y código postal si aún no tiene una cuenta. Luego elija &lt;b&gt;Renovar&lt;/b&gt; en el menú, marque la licencia que desea renovar, responda las preguntas, suba los documentos que pida el formulario y pague la tarifa con tarjeta. Su renovación aparecerá después en &lt;b&gt;Mis solicitudes&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <name>R_RenewHelp</name>
+                </fields>
                 <name>Results</name>
                 <nextOrFinishButtonLabel>Nueva búsqueda</nextOrFinishButtonLabel>
             </screens>
@@ -1788,11 +1824,132 @@
                     <fieldText>Nombre de la persona o del negocio</fieldText>
                     <name>S_Name</name>
                 </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;¿Va a renovar su licencia?&lt;/b&gt; Seleccione &lt;b&gt;Iniciar sesión&lt;/b&gt; en la parte superior de la página, o &lt;a target="_self" href="/LPI/s/sign-up"&gt;regístrese&lt;/a&gt; con su número de licencia, apellido y código postal si aún no tiene una cuenta. Luego elija &lt;b&gt;Renovar&lt;/b&gt; en el menú, marque la licencia que desea renovar, responda las preguntas, suba los documentos que pida el formulario y pague la tarifa con tarjeta. Su renovación aparecerá después en &lt;b&gt;Mis solicitudes&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <name>S_RenewHelp</name>
+                </fields>
                 <name>Search</name>
                 <nextOrFinishButtonLabel>Buscar</nextOrFinishButtonLabel>
             </screens>
         </flows>
         <fullName>ScreenFlowBusinessLicensePublicSearch</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <choices>
+                <choiceText>Establecimiento de diseño alternativo del cabello</choiceText>
+                <name>choice_LicenseTypeAlternativeHairDesignFacility</name>
+            </choices>
+            <choices>
+                <choiceText>Permiso de diseño alternativo del cabello</choiceText>
+                <name>choice_LicenseTypeAlternativeHairDesignPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Técnico(a) de secado y peinado</choiceText>
+                <name>choice_LicenseTypeBlowDryTechnician</name>
+            </choices>
+            <choices>
+                <choiceText>Permiso de arrendamiento de cabina</choiceText>
+                <name>choice_LicenseTypeBoothRentalPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Cosmetólogo(a)</choiceText>
+                <name>choice_LicenseTypeCosmetologist</name>
+            </choices>
+            <choices>
+                <choiceText>Instructor(a) de cosmetología</choiceText>
+                <name>choice_LicenseTypeCosmetologyInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Esteticista</choiceText>
+                <name>choice_LicenseTypeEsthetician</name>
+            </choices>
+            <choices>
+                <choiceText>Instructor(a) de estética</choiceText>
+                <name>choice_LicenseTypeEstheticianInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Aplicación de maquillaje</choiceText>
+                <name>choice_LicenseTypeMakeUpApplication</name>
+            </choices>
+            <choices>
+                <choiceText>Gerente</choiceText>
+                <name>choice_LicenseTypeManager</name>
+            </choices>
+            <choices>
+                <choiceText>Manicurista</choiceText>
+                <name>choice_LicenseTypeManicurist</name>
+            </choices>
+            <choices>
+                <choiceText>Instructor(a) de manicura</choiceText>
+                <name>choice_LicenseTypeManicuristInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Microdermoabrasión</choiceText>
+                <name>choice_LicenseTypeMicrodermabrasion</name>
+            </choices>
+            <choices>
+                <choiceText>Permiso militar</choiceText>
+                <name>choice_LicenseTypeMilitaryPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Salón</choiceText>
+                <name>choice_LicenseTypeSalon</name>
+            </choices>
+            <choices>
+                <choiceText>Escuela</choiceText>
+                <name>choice_LicenseTypeSchool</name>
+            </choices>
+            <choices>
+                <choiceText>Asistente de lavado de cabello</choiceText>
+                <name>choice_LicenseTypeShampooAssistant</name>
+            </choices>
+            <choices>
+                <choiceText>Registro de estudiante</choiceText>
+                <name>choice_LicenseTypeStudentRegistration</name>
+            </choices>
+            <choices>
+                <choiceText>Permiso temporal</choiceText>
+                <name>choice_LicenseTypeTemporaryPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Establecimiento de threading</choiceText>
+                <name>choice_LicenseTypeThreadingFacility</name>
+            </choices>
+            <choices>
+                <choiceText>Permiso de threading</choiceText>
+                <name>choice_LicenseTypeThreadingPermit</name>
+            </choices>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;Escriba el número de licencia o permiso impreso en la licencia, con o sin la L al principio.&lt;/p&gt;</fieldText>
+                    <name>V_Intro</name>
+                </fields>
+                <fields>
+                    <fieldText>Número de licencia o permiso</fieldText>
+                    <name>V_LicenseNumber</name>
+                </fields>
+                <name>EnterNumber</name>
+                <nextOrFinishButtonLabel>Verificar</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;Llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>NF_Contact</name>
+                </fields>
+                <name>NotFound</name>
+                <nextOrFinishButtonLabel>Verificar otro número</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;i&gt;Esta página muestra la licencia según los registros actuales de la Junta. ¿Preguntas? Llame a la Junta al 225-756-3404.&lt;/i&gt;&lt;/p&gt;</fieldText>
+                    <name>R_Note</name>
+                </fields>
+                <name>Result</name>
+                <nextOrFinishButtonLabel>Verificar otra licencia</nextOrFinishButtonLabel>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowBusinessLicenseVerify</fullName>
     </flowDefinitions>
     <flowDefinitions>
         <flows>

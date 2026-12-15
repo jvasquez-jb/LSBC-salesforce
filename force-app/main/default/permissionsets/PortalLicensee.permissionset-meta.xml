@@ -246,6 +246,10 @@
     </fieldPermissions>
     <flowAccesses>
         <enabled>true</enabled>
+        <flow>ScreenFlowBusinessLicenseVerify</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>true</enabled>
         <flow>ScreenFlowPaymentPortalList</flow>
     </flowAccesses>
     <flowAccesses>
@@ -271,6 +275,10 @@
     <flowAccesses>
         <enabled>true</enabled>
         <flow>ScreenFlowIndividualApplicationStatusList</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>SubflowBusinessLicensePublicStatus</flow>
     </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Portal Licensee</label>

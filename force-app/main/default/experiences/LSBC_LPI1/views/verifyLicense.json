@@ -1,0 +1,116 @@
+{
+  "appPageId": "39740273-a4f0-4311-b732-31661924917d",
+  "componentName": "siteforce:sldsOneColLayout",
+  "dataProviders": [],
+  "id": "8aab215f-99e6-4622-9d3f-9c653e0202bc",
+  "label": "Verify License",
+  "regions": [
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Verify a License</h1>\n<p class=\"lsbc-page-intro\">Check that a Louisiana cosmetology license or permit is current. Scanning the QR code on a printed license opens this page.</p>"
+          },
+          "componentName": "forceCommunity:richTextInline",
+          "id": "0308057c-ad22-4537-9a8a-20bf38977edc",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {
+            "es": "2b632ea7-91a1-5845-976b-017da8778b82",
+            "vi": "ec6a64ce-4050-5087-ab08-795bc79a486c"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "2b632ea7-91a1-5845-976b-017da8778b82",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Verificar una licencia</h1>\n<p class=\"lsbc-page-intro\">Verifique que una licencia o permiso de cosmetología de Luisiana esté vigente. Al escanear el código QR de una licencia impresa se abre esta página.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "ec6a64ce-4050-5087-ab08-795bc79a486c",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Kiểm tra giấy phép</h1>\n<p class=\"lsbc-page-intro\">Kiểm tra xem giấy phép thẩm mỹ của Louisiana còn hiệu lực hay không. Quét mã QR trên giấy phép đã in sẽ mở trang này.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        }
+      ],
+      "id": "1fc9f2a8-997d-4b58-8c4c-e42396634647",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "flowArguments": "[{\"label\":\"license\",\"dataType\":\"String\",\"supportsRecordId\":false,\"value\":\"{!license}\"}]",
+            "flowName": "ScreenFlowBusinessLicenseVerify"
+          },
+          "componentName": "forceCommunity:flowCommunity",
+          "id": "13a6d5ea-6668-4af3-b165-54e106781cde",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "8cbf2f53-7cd3-44e5-8b44-d4514359ec97",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "id": "28fca299-a670-4302-9bc7-dbbe9efcb0ff",
+      "regionName": "footer",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "customHeadTags": "",
+            "description": "",
+            "title": "Verify a License"
+          },
+          "componentName": "forceCommunity:seoAssistant",
+          "id": "799ed470-0756-41e7-9b76-2c3bff10bc07",
+          "renditionMap": {
+            "es": "5b376c40-8184-5dd4-8c1e-cd2674e08f03",
+            "vi": "b2d31298-d3d8-5d43-8b13-1d22e917f3b8"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "5b376c40-8184-5dd4-8c1e-cd2674e08f03",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Verificar una licencia"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "b2d31298-d3d8-5d43-8b13-1d22e917f3b8",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Kiểm tra giấy phép"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        }
+      ],
+      "id": "54b125ee-197c-44cf-bcbf-d8a7cdbd4926",
+      "regionName": "sfdcHiddenRegion",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "custom-verify-license"
+}

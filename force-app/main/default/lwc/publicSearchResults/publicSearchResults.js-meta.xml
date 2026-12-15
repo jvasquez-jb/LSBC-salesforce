@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Public Search Results</masterLabel>
+    <description>Flow screen: public search results (Look Up a License, Find a School, Verify License) as large-text cards. The flow passes the cards as JSON; this component only lays them out.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="cards" type="String" label="Cards" role="inputOnly" description="JSON list of cards: title, subtitle, statusKey (badge colour), status (text) and fields [{k, v}] with keys number, expires, city, owner, address, phone."/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -69,6 +69,38 @@
         <name>PortalCaptchaRequired</name>
     </customLabels>
     <customLabels>
+        <label>Địa chỉ</label>
+        <name>PortalCardAddress</name>
+    </customLabels>
+    <customLabels>
+        <label>Thành phố</label>
+        <name>PortalCardCity</name>
+    </customLabels>
+    <customLabels>
+        <label>Hết hạn</label>
+        <name>PortalCardExpires</name>
+    </customLabels>
+    <customLabels>
+        <label>Số giấy phép</label>
+        <name>PortalCardLicenseNumber</name>
+    </customLabels>
+    <customLabels>
+        <label>Chủ sở hữu</label>
+        <name>PortalCardOwner</name>
+    </customLabels>
+    <customLabels>
+        <label>Điện thoại</label>
+        <name>PortalCardPhone</name>
+    </customLabels>
+    <customLabels>
+        <label>Kết quả tìm kiếm</label>
+        <name>PortalCardResults</name>
+    </customLabels>
+    <customLabels>
+        <label>Tình trạng</label>
+        <name>PortalCardStatus</name>
+    </customLabels>
+    <customLabels>
         <label>Tôi xác nhận, với tư cách là chủ trường hoặc nhân viên được trường ủy quyền, phần Xác nhận học phí theo hợp đồng đã chọn ở trên cho học viên này.</label>
         <name>PortalContractualFeesAttestation</name>
     </customLabels>
@@ -227,6 +259,30 @@
     <customLabels>
         <label>vi</label>
         <name>PortalLanguageCode</name>
+    </customLabels>
+    <customLabels>
+        <label>Đang hiệu lực</label>
+        <name>PortalLicenseStatusActive</name>
+    </customLabels>
+    <customLabels>
+        <label>Đã hết hạn</label>
+        <name>PortalLicenseStatusExpired</name>
+    </customLabels>
+    <customLabels>
+        <label>Đã hết hạn ngày {0}</label>
+        <name>PortalLicenseStatusExpiredOn</name>
+    </customLabels>
+    <customLabels>
+        <label>Không còn hiệu lực</label>
+        <name>PortalLicenseStatusInactive</name>
+    </customLabels>
+    <customLabels>
+        <label>Đã nghỉ hành nghề</label>
+        <name>PortalLicenseStatusRetired</name>
+    </customLabels>
+    <customLabels>
+        <label>Đã bị thu hồi</label>
+        <name>PortalLicenseStatusRevoked</name>
     </customLabels>
     <customLabels>
         <label>TÔI HIỂU RẰNG NẾU TÔI KHÔNG CÓ MẶT TẠI KỲ THI ĐÃ ĐƯỢC LÊN LỊCH MÀ KHÔNG THÔNG BÁO ĐÚNG QUY ĐỊNH (THÔNG BÁO TRƯỚC BẢY NGÀY HOẶC THÔNG BÁO KHẨN CẤP TRƯỚC 24 GIỜ), KHI NỘP ĐƠN LẠI TÔI SẼ PHẢI NỘP LỆ PHÍ HÀNH CHÍNH $25.00.</label>
@@ -611,6 +667,10 @@
     <customLabels>
         <label>Có</label>
         <name>PortalUploadYes</name>
+    </customLabels>
+    <customLabels>
+        <label>Không tìm thấy số giấy phép này. Hãy liên hệ với Hội đồng.</label>
+        <name>PortalVerifyNotFound</name>
     </customLabels>
     <flowDefinitions>
         <flows>
@@ -1640,34 +1700,6 @@
     <flowDefinitions>
         <flows>
             <choices>
-                <choiceText>Còn hiệu lực</choiceText>
-                <name>choice_LicenseStatusActive</name>
-            </choices>
-            <choices>
-                <choiceText>Đã qua đời</choiceText>
-                <name>choice_LicenseStatusDeceased</name>
-            </choices>
-            <choices>
-                <choiceText>Đã hết hạn</choiceText>
-                <name>choice_LicenseStatusExpired</name>
-            </choices>
-            <choices>
-                <choiceText>Không hoạt động</choiceText>
-                <name>choice_LicenseStatusInactive</name>
-            </choices>
-            <choices>
-                <choiceText>Đã nghỉ hành nghề</choiceText>
-                <name>choice_LicenseStatusRetired</name>
-            </choices>
-            <choices>
-                <choiceText>Bị thu hồi</choiceText>
-                <name>choice_LicenseStatusRevoked</name>
-            </choices>
-            <choices>
-                <choiceText>Đã xác minh</choiceText>
-                <name>choice_LicenseStatusVerified</name>
-            </choices>
-            <choices>
                 <choiceText>Cơ sở thiết kế tóc thay thế</choiceText>
                 <name>choice_LicenseTypeAlternativeHairDesignFacility</name>
             </choices>
@@ -1764,6 +1796,10 @@
                     <fieldText>&lt;p&gt;&lt;i&gt;Các giấy phép cấp trước khi Hội đồng chuyển sang hệ thống này có thể chưa hiển thị. Nếu không tìm thấy giấy phép, quý vị hãy gọi cho Hội đồng theo số 225-756-3404.&lt;/i&gt;&lt;/p&gt;</fieldText>
                     <name>R_Note</name>
                 </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Quý vị muốn gia hạn giấy phép?&lt;/b&gt; Hãy chọn &lt;b&gt;Đăng nhập&lt;/b&gt; ở đầu trang, hoặc &lt;a target="_self" href="/LPI/s/sign-up"&gt;đăng ký&lt;/a&gt; bằng số giấy phép, họ và mã ZIP nếu quý vị chưa có tài khoản. Sau đó chọn &lt;b&gt;Gia hạn&lt;/b&gt; trong menu, đánh dấu giấy phép cần gia hạn, trả lời các câu hỏi, tải lên các giấy tờ mà mẫu đơn yêu cầu và trả lệ phí bằng thẻ. Đơn gia hạn của quý vị sẽ hiện trong &lt;b&gt;Đơn của tôi&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <name>R_RenewHelp</name>
+                </fields>
                 <name>Results</name>
                 <nextOrFinishButtonLabel>Tìm kiếm mới</nextOrFinishButtonLabel>
             </screens>
@@ -1788,11 +1824,132 @@
                     <fieldText>Tên người hoặc cơ sở kinh doanh</fieldText>
                     <name>S_Name</name>
                 </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Quý vị muốn gia hạn giấy phép?&lt;/b&gt; Hãy chọn &lt;b&gt;Đăng nhập&lt;/b&gt; ở đầu trang, hoặc &lt;a target="_self" href="/LPI/s/sign-up"&gt;đăng ký&lt;/a&gt; bằng số giấy phép, họ và mã ZIP nếu quý vị chưa có tài khoản. Sau đó chọn &lt;b&gt;Gia hạn&lt;/b&gt; trong menu, đánh dấu giấy phép cần gia hạn, trả lời các câu hỏi, tải lên các giấy tờ mà mẫu đơn yêu cầu và trả lệ phí bằng thẻ. Đơn gia hạn của quý vị sẽ hiện trong &lt;b&gt;Đơn của tôi&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <name>S_RenewHelp</name>
+                </fields>
                 <name>Search</name>
                 <nextOrFinishButtonLabel>Tìm kiếm</nextOrFinishButtonLabel>
             </screens>
         </flows>
         <fullName>ScreenFlowBusinessLicensePublicSearch</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <choices>
+                <choiceText>Cơ sở thiết kế tóc thay thế</choiceText>
+                <name>choice_LicenseTypeAlternativeHairDesignFacility</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép thiết kế tóc thay thế</choiceText>
+                <name>choice_LicenseTypeAlternativeHairDesignPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Kỹ thuật viên sấy tạo kiểu tóc</choiceText>
+                <name>choice_LicenseTypeBlowDryTechnician</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép thuê chỗ làm (booth rental)</choiceText>
+                <name>choice_LicenseTypeBoothRentalPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Chuyên viên thẩm mỹ</choiceText>
+                <name>choice_LicenseTypeCosmetologist</name>
+            </choices>
+            <choices>
+                <choiceText>Giảng viên thẩm mỹ</choiceText>
+                <name>choice_LicenseTypeCosmetologyInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Chuyên viên chăm sóc da</choiceText>
+                <name>choice_LicenseTypeEsthetician</name>
+            </choices>
+            <choices>
+                <choiceText>Giảng viên chăm sóc da</choiceText>
+                <name>choice_LicenseTypeEstheticianInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Trang điểm</choiceText>
+                <name>choice_LicenseTypeMakeUpApplication</name>
+            </choices>
+            <choices>
+                <choiceText>Quản lý</choiceText>
+                <name>choice_LicenseTypeManager</name>
+            </choices>
+            <choices>
+                <choiceText>Thợ làm móng</choiceText>
+                <name>choice_LicenseTypeManicurist</name>
+            </choices>
+            <choices>
+                <choiceText>Giảng viên làm móng</choiceText>
+                <name>choice_LicenseTypeManicuristInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Mài da vi điểm</choiceText>
+                <name>choice_LicenseTypeMicrodermabrasion</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép quân nhân</choiceText>
+                <name>choice_LicenseTypeMilitaryPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Tiệm (salon)</choiceText>
+                <name>choice_LicenseTypeSalon</name>
+            </choices>
+            <choices>
+                <choiceText>Trường</choiceText>
+                <name>choice_LicenseTypeSchool</name>
+            </choices>
+            <choices>
+                <choiceText>Phụ tá gội đầu</choiceText>
+                <name>choice_LicenseTypeShampooAssistant</name>
+            </choices>
+            <choices>
+                <choiceText>Đăng ký học viên</choiceText>
+                <name>choice_LicenseTypeStudentRegistration</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép tạm thời</choiceText>
+                <name>choice_LicenseTypeTemporaryPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Cơ sở threading</choiceText>
+                <name>choice_LicenseTypeThreadingFacility</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép threading</choiceText>
+                <name>choice_LicenseTypeThreadingPermit</name>
+            </choices>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;Nhập số giấy phép in trên giấy phép, có hoặc không có chữ L ở đầu.&lt;/p&gt;</fieldText>
+                    <name>V_Intro</name>
+                </fields>
+                <fields>
+                    <fieldText>Số giấy phép</fieldText>
+                    <name>V_LicenseNumber</name>
+                </fields>
+                <name>EnterNumber</name>
+                <nextOrFinishButtonLabel>Kiểm tra</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;Hãy gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>NF_Contact</name>
+                </fields>
+                <name>NotFound</name>
+                <nextOrFinishButtonLabel>Kiểm tra số khác</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;i&gt;Trang này hiển thị giấy phép theo hồ sơ hiện tại của Hội đồng. Có thắc mắc? Hãy gọi cho Hội đồng theo số 225-756-3404.&lt;/i&gt;&lt;/p&gt;</fieldText>
+                    <name>R_Note</name>
+                </fields>
+                <name>Result</name>
+                <nextOrFinishButtonLabel>Kiểm tra giấy phép khác</nextOrFinishButtonLabel>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowBusinessLicenseVerify</fullName>
     </flowDefinitions>
     <flowDefinitions>
         <flows>

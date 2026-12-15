@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Controls the QR code printed on each wall certificate of a license (Print Licenses). One record, Default. While Enabled is off, licenses print with no code. The code opens the portal's Verify License page for that license number, at the Verify Page Address. Turn it on when the portal is published; change the address in one place if the portal's address changes. Change both in Setup, Custom Metadata Types, License QR Setting, Default: no deployment needed.</description>
+    <label>License QR Setting</label>
+    <pluralLabel>License QR Settings</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

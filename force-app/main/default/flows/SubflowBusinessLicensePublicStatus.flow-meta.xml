@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <assignments>
+        <name>SetStatusShown</name>
+        <label>Set Status Shown</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_StatusKey</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forT_StatusKey</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_StatusLabel</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forT_StatusLabel</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_ExpirationDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forT_ExpirationDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varB_IsShown</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forB_IsShown</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Subflow: Business License Public Status. How a license's status reads to the public, in the page's language: on Look Up a License and the Verify License page. Active; Expired on (date) for an Expired license or an Active one past its end date (the status alone isn't reliable while the nightly expiry is held); Revoked; Retired; Inactive, which also covers Deceased (LSBC, 10 Dec 2026: the stored status stays Deceased and staff still see it). Draft licenses (from other states, never issued) are never shown. Formulas only: no query, no change to any record.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>forB_IsPastEnd</name>
+        <description>The license's end date has passed.</description>
+        <dataType>Boolean</dataType>
+        <expression>NOT(ISBLANK({!varDT_PeriodEnd})) &amp;&amp; DATEVALUE({!varDT_PeriodEnd}) &lt; TODAY()</expression>
+    </formulas>
+    <formulas>
+        <name>forT_StatusKey</name>
+        <description>The status the public sees, as an English key: Active, Expired, Revoked, Retired or Inactive (blank for Draft). Pages use it for the badge colour.</description>
+        <dataType>String</dataType>
+        <expression>IF({!varT_Status} = &quot;Draft&quot;, &quot;&quot;, IF({!varT_Status} = &quot;Expired&quot; || ({!varT_Status} = &quot;Active&quot; &amp;&amp; {!forB_IsPastEnd}), &quot;Expired&quot;, CASE({!varT_Status}, &quot;Active&quot;, &quot;Active&quot;, &quot;Revoked&quot;, &quot;Revoked&quot;, &quot;Retired&quot;, &quot;Retired&quot;, &quot;Deceased&quot;, &quot;Inactive&quot;, &quot;Inactive&quot;, &quot;Inactive&quot;, {!varT_Status})))</expression>
+    </formulas>
+    <formulas>
+        <name>forT_ExpirationDate</name>
+        <description>The end date as month/day/year, blank when there is none.</description>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!varDT_PeriodEnd}), &quot;&quot;, TEXT(MONTH(DATEVALUE({!varDT_PeriodEnd}))) &amp; &quot;/&quot; &amp; TEXT(DAY(DATEVALUE({!varDT_PeriodEnd}))) &amp; &quot;/&quot; &amp; TEXT(YEAR(DATEVALUE({!varDT_PeriodEnd}))))</expression>
+    </formulas>
+    <formulas>
+        <name>forT_StatusLabel</name>
+        <description>The status as the public reads it, from the custom labels (translated with the portal).</description>
+        <dataType>String</dataType>
+        <expression>CASE({!forT_StatusKey}, &quot;Active&quot;, {!$Label.PortalLicenseStatusActive}, &quot;Expired&quot;, IF(ISBLANK({!forT_ExpirationDate}), {!$Label.PortalLicenseStatusExpired}, SUBSTITUTE({!$Label.PortalLicenseStatusExpiredOn}, &quot;{0}&quot;, {!forT_ExpirationDate})), &quot;Revoked&quot;, {!$Label.PortalLicenseStatusRevoked}, &quot;Retired&quot;, {!$Label.PortalLicenseStatusRetired}, &quot;Inactive&quot;, {!$Label.PortalLicenseStatusInactive}, {!forT_StatusKey})</expression>
+    </formulas>
+    <formulas>
+        <name>forB_IsShown</name>
+        <description>The license may be shown to the public: anything but Draft.</description>
+        <dataType>Boolean</dataType>
+        <expression>NOT(ISBLANK({!forT_StatusKey}))</expression>
+    </formulas>
+    <interviewLabel>Subflow: Business License Public Status {!$Flow.CurrentDateTime}</interviewLabel>
+    <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
+    <label>Subflow: Business License Public Status</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>SetStatusShown</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>varT_Status</name>
+        <description>The license's stored Status (API value).</description>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varDT_PeriodEnd</name>
+        <description>The license's Period End.</description>
+        <dataType>DateTime</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varT_StatusKey</name>
+        <description>Active, Expired, Revoked, Retired or Inactive; blank for a Draft license.</description>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>varT_StatusLabel</name>
+        <description>The status as the public reads it, in the page's language, for example Expired on 3/1/2026.</description>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>varT_ExpirationDate</name>
+        <description>The end date as month/day/year.</description>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>varB_IsShown</name>
+        <description>True unless the license is a Draft, which the public never sees.</description>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>
