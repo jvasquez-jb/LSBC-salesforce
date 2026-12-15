@@ -85,6 +85,7 @@ elif mode == "participants":
         offering[(school, course)] = r["Id"]
     wanted = {key: (school, course) for _, school, course, _, key in regs}
     st = collections.Counter()
+    over = []  # month entries over the monthly hours limit
     with open(os.path.join(root, "load", "participants.csv"), "w", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["ContactId", "CourseOfferingId", "StartDate", "EndDate", "TotalHours", "EntryType__c", "ReceivedDate__c"])
@@ -103,8 +104,18 @@ elif mode == "participants":
             start = end if transfer else end[:8] + "01"
             if not transfer:
                 end = (datetime.date(y + m // 12, m % 12 + 1, 1) - datetime.timedelta(days=1)).isoformat()
+                # The monthly ceiling (rule TotalHoursMaxMonthlyHours): 48 hours a started week, so 192 in a 28-day
+                # February and 240 in any other month. Over it, the row is left out and listed for the Board to check.
+                if float(h) > (192 if int(end[8:10]) == 28 else 240):
+                    over.append([a, start, end, h])
+                    st["skipped: over the monthly hours limit"] += 1
+                    continue
             w.writerow([c, o, f"{start}T17:00:00.000Z", f"{end}T17:00:00.000Z", round(float(h), 2),
                         "Transfer" if transfer else "Monthly Hours",
                         day(rec)])  # the date CLOSE recorded the hours: when the Board received them
             st["loaded"] += 1
+    with open(os.path.join(root, "load", "participants_over_monthly_limit.csv"), "w", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["ApplicantId", "StartDate", "EndDate", "TotalHours"])
+        w.writerows(over)
     print(dict(st))

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TotalHoursMaxMonthlyHours</fullName>
+    <active>true</active>
+    <description>At most 48 hours a week, and schools report one total a month, so a month (its Start Date) is capped at 192 hours in a 28-day February and 240 in any other month. The hours import checks the same limit.</description>
+    <errorConditionFormula>ISPICKVAL(EntryType__c, &quot;Monthly Hours&quot;) &amp;&amp; TotalHours &gt; IF(NOT(ISBLANK(StartDate)) &amp;&amp; DAY(ADDMONTHS(DATE(YEAR(DATEVALUE(StartDate)), MONTH(DATEVALUE(StartDate)), 1), 1) - 1) = 28, 192, 240)</errorConditionFormula>
+    <errorDisplayField>TotalHours</errorDisplayField>
+    <errorMessage>A month of hours can&apos;t be more than 48 a week: 192 for a 28-day February, 240 for any other month.</errorMessage>
+</ValidationRule>
