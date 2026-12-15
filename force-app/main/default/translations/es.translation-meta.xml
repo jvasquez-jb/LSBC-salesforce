@@ -1278,6 +1278,14 @@
                 <choiceText>Instructor(a)</choiceText>
                 <name>choice_ProgramTeacher</name>
             </choices>
+            <choices>
+                <choiceText>Ciudad</choiceText>
+                <name>choice_SearchByCity</name>
+            </choices>
+            <choices>
+                <choiceText>Programa</choiceText>
+                <name>choice_SearchByProgram</name>
+            </choices>
             <screens>
                 <name>Results</name>
                 <nextOrFinishButtonLabel>Nueva búsqueda</nextOrFinishButtonLabel>
@@ -1288,12 +1296,16 @@
                     <name>S_City</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;p&gt;Busque una escuela de cosmetología de Luisiana por programa y ciudad.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Busque una escuela de cosmetología de Luisiana por programa o por ciudad.&lt;/p&gt;</fieldText>
                     <name>S_Intro</name>
                 </fields>
                 <fields>
                     <fieldText>Programa</fieldText>
                     <name>S_Program</name>
+                </fields>
+                <fields>
+                    <fieldText>Buscar por</fieldText>
+                    <name>S_SearchBy</name>
                 </fields>
                 <name>Search</name>
                 <nextOrFinishButtonLabel>Buscar</nextOrFinishButtonLabel>

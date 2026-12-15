@@ -1,0 +1,12 @@
+{
+  "activeViewId": "8acbf987-4443-4ea4-8a74-9c9059cfd3b0",
+  "appPageId": "39740273-a4f0-4311-b732-31661924917d",
+  "configurationTags": [],
+  "devName": "myLicenses",
+  "id": "2fc0fe48-4268-4fcd-9977-ce263595d7b6",
+  "label": "My Licenses",
+  "pageAccess": "RequiresLogin",
+  "routeType": "custom-my-licenses",
+  "type": "route",
+  "urlPrefix": "my-licenses"
+}

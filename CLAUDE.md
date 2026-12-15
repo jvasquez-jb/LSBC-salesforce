@@ -231,6 +231,12 @@ Still open:
   Asynchronously) unticks it and runs `Subflow: Stop Code Sync`, once per holder per save. New triggers
   that affect holds tick the flag; never call the sync subflow from a record trigger (three syncs in one
   portal save hit the 100-query limit). Schedules still call it directly. Holds appear seconds after a save. Deletes that affect holds tick the flag in a before-delete trigger (`RecordTriggerAccountContactRelationBeforeDelete`); the background sync runs after the record is gone.
+- Stop code rules tightened (15 Dec 2026, Jonathan, before the full CLOSE load): `SubflowStopCodeSync` skips a dormant person (has licences, all lapsed
+  more than 36 months, no application in that time, no returned payment, no overdue fee): nothing opens or ends until they apply. Code 15
+  counts only operator and instructor licences (`GetRestorationTypes`; permits need no restoration exam; blank Period Ends skipped); codes 6, 7
+  and 9 need a current booth permit or instructor licence; a school with no current School licence gets no code 3 (`SetClosedSchoolCodes`
+  ends an open one). The Board should confirm the restoration types. `scripts/migration/check_derived_holds.py` recounts a load's holds
+  offline: full scope 11,405 people with an automatic hold (68,035 before), 1,161 of them current licensees, 51,907 dormant skipped.
 - Flow runs interviews for a batch of records together, element by element, so several records for
   the same Account in one save or one scheduled run all read before any writes. Anything that
   creates records per holder needs a gate: the stop code triggers and schedules get the holder's
@@ -486,6 +492,10 @@ Still open:
   courses `Teacher` and `Shampoo Assistant` (`forT_SProgramValue` returns the course name). Blow Dry Technician: licence type `BD`
   and Training Course (seed data), Fee Schedule V7 rows at $35 with no fee code yet. The exam application form's licence list follows
   the paper form and has no Blow Dry Technician (a Board field-mapping change). My-Le's Beauty College is open with Deborah.
+- Public result cards (`publicSearchResults`, Find a School, Look Up a License, Verify License): flows pass the cards as JSON text. Flow
+  formulas can't match a line break (`"\n"` is literal), so a two-line street broke the JSON and showed a count with no cards (15 Dec 2026);
+  the component joins raw line breaks with ", " before parsing. Find a School searches by Program or by City (`S_SearchBy`), not both.
+  My Licenses (QR codes) is its own page `/my-licenses` in the profile menu, not a tab on My Applications.
 - Self-registration is the Sign Up flow page (`/sign-up`); the template Register page (`/SelfRegister`) is unused
   and kept (Jonathan, 19 Nov 2026).
 - Demo fraud controls (30 Nov 2026, design 3.6): disclaimer label `ApplicationFraudDisclaimer` on every portal application

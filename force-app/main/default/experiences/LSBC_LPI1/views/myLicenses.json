@@ -1,0 +1,115 @@
+{
+  "appPageId": "39740273-a4f0-4311-b732-31661924917d",
+  "componentName": "siteforce:sldsOneColLayout",
+  "dataProviders": [],
+  "id": "8acbf987-4443-4ea4-8a74-9c9059cfd3b0",
+  "label": "My Licenses",
+  "regions": [
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">My Licenses</h1>\n<p class=\"lsbc-page-intro\">Your licenses and permits from the Board, each with a QR code to show a Board inspector.</p>"
+          },
+          "componentName": "forceCommunity:richTextInline",
+          "id": "12d2068b-3b79-4529-8279-d2f73a0823c1",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {
+            "es": "e8948f0f-c277-43db-9894-bbdf948a62ac",
+            "vi": "4cb1c51f-00bb-4eb0-8e1e-43bd832eb6d9"
+          },
+          "renditions": [
+            {
+              "id": "e8948f0f-c277-43db-9894-bbdf948a62ac",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Mis licencias</h1>\n<p class=\"lsbc-page-intro\">Sus licencias y permisos de la Junta, cada uno con un código QR para mostrar a un inspector de la Junta.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "4cb1c51f-00bb-4eb0-8e1e-43bd832eb6d9",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Giấy phép của tôi</h1>\n<p class=\"lsbc-page-intro\">Giấy phép và giấy phép tạm thời của quý vị do Hội đồng cấp, mỗi giấy có mã QR để xuất trình cho thanh tra viên của Hội đồng.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ],
+          "type": "component"
+        }
+      ],
+      "id": "7012dcba-d730-47a2-9dea-e0083a443c3a",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "flowName": "ScreenFlowBusinessLicenseMyLicenses"
+          },
+          "componentName": "forceCommunity:flowCommunity",
+          "id": "5961e23c-96b3-4b4f-92bd-7f418dd273a8",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "f7c0da9e-61da-4443-87e0-8cffe8dd2270",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "id": "6defe873-aded-40aa-93ec-ff6f32a47f5c",
+      "regionName": "footer",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "customHeadTags": "",
+            "description": "",
+            "title": "My Licenses"
+          },
+          "componentName": "forceCommunity:seoAssistant",
+          "id": "35fdb083-211c-404f-96a7-e06fb4f585d9",
+          "renditionMap": {
+            "es": "b3ddc595-b1c0-4e2a-ac08-5e3215b766ee",
+            "vi": "8da5ed00-2074-4e1d-8118-1fd28de15dc1"
+          },
+          "renditions": [
+            {
+              "id": "b3ddc595-b1c0-4e2a-ac08-5e3215b766ee",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Su solicitud"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "8da5ed00-2074-4e1d-8118-1fd28de15dc1",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Đơn của quý vị"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ],
+          "type": "component"
+        }
+      ],
+      "id": "06c2adb5-8b28-4195-b5e8-2ba63ec7acbc",
+      "regionName": "sfdcHiddenRegion",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "custom-my-licenses"
+}

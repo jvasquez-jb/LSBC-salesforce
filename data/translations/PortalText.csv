@@ -299,6 +299,8 @@ Flow.ScreenFlowAccountPortalRegistration.screen.AlreadyPending.field.AP_Message.
 Flow.ScreenFlowAccountPortalRegistration.screen.AlreadyPending.field.AP_BackToHome.fieldText,"<p><a class=""lsbc-button"" target=""_self"" href=""/LPI/s/"">Back to Home</a></p>","<p><a class=""lsbc-button"" target=""_self"" href=""/LPI/s/"">Volver al inicio</a></p>","<p><a class=""lsbc-button"" target=""_self"" href=""/LPI/s/"">Quay lại Trang chủ</a></p>"
 Flow.ScreenFlowAccountPortalRegistration.screen.CaptchaNotVerified.backButtonLabel,Back,Atrás,Quay lại
 Flow.ScreenFlowAccountPortalRegistration.screen.CaptchaNotVerified.field.CNV_Message.fieldText,"<p>We could not confirm that a person sent this sign-up, so it was not sent. Go back, tick the ""I'm not a robot"" box again and sign up.</p>","<p>No pudimos confirmar que una persona envió este registro, por lo que no se envió. Regrese, vuelva a marcar la casilla «No soy un robot» y regístrese.</p>","<p>Chúng tôi không thể xác nhận rằng đăng ký này do một người gửi, nên đăng ký chưa được gửi. Hãy quay lại, đánh dấu lại ô “Tôi không phải là người máy” và đăng ký.</p>"
+Flow.ScreenFlowAccountSchoolDirectory.choice.choice_SearchByCity.choiceText,City,Ciudad,Thành phố
+Flow.ScreenFlowAccountSchoolDirectory.choice.choice_SearchByProgram.choiceText,Program,Programa,Chương trình học
 Flow.ScreenFlowAccountSchoolDirectory.choice.choice_ProgramAlternativeHairDesign.choiceText,Alternative Hair Design,Diseño alternativo del cabello,Thiết kế tóc thay thế
 Flow.ScreenFlowAccountSchoolDirectory.choice.choice_ProgramBlowDryTechnician.choiceText,Blow Dry Technician,Técnico(a) de secado y peinado,Kỹ thuật viên sấy tạo kiểu tóc
 Flow.ScreenFlowAccountSchoolDirectory.choice.choice_ProgramCosmetology.choiceText,Cosmetology,Cosmetología,Thẩm mỹ
@@ -307,7 +309,8 @@ Flow.ScreenFlowAccountSchoolDirectory.choice.choice_ProgramManicurist.choiceText
 Flow.ScreenFlowAccountSchoolDirectory.choice.choice_ProgramShampooAssistant.choiceText,Shampoo Permit,Permiso de lavado de cabello,Giấy phép gội đầu
 Flow.ScreenFlowAccountSchoolDirectory.choice.choice_ProgramTeacher.choiceText,Instructor,Instructor(a),Giảng viên
 Flow.ScreenFlowAccountSchoolDirectory.screen.Search.nextOrFinishButtonLabel,Search,Buscar,Tìm kiếm
-Flow.ScreenFlowAccountSchoolDirectory.screen.Search.field.S_Intro.fieldText,<p>Find a Louisiana cosmetology school by program and city.</p>,<p>Busque una escuela de cosmetología de Luisiana por programa y ciudad.</p>,<p>Tìm trường thẩm mỹ ở Louisiana theo chương trình học và thành phố.</p>
+Flow.ScreenFlowAccountSchoolDirectory.screen.Search.field.S_Intro.fieldText,<p>Find a Louisiana cosmetology school by program or by city.</p>,<p>Busque una escuela de cosmetología de Luisiana por programa o por ciudad.</p>,<p>Tìm trường thẩm mỹ tại Louisiana theo chương trình học hoặc theo thành phố.</p>
+Flow.ScreenFlowAccountSchoolDirectory.screen.Search.field.S_SearchBy.fieldText,Search by,Buscar por,Tìm theo
 Flow.ScreenFlowAccountSchoolDirectory.screen.Search.field.S_Program.fieldText,Program,Programa,Chương trình học
 Flow.ScreenFlowAccountSchoolDirectory.screen.Search.field.S_City.fieldText,City,Ciudad,Thành phố
 Flow.ScreenFlowAccountSchoolDirectory.screen.Results.nextOrFinishButtonLabel,New search,Nueva búsqueda,Tìm kiếm mới
@@ -2010,11 +2013,11 @@ Site.2e5dcc37-b443-4282-b01b-390bc1c7eb87.richTextValue,"<!-- Page heading and o
 Site.21843de5-51f6-4fc5-be80-d79913cbe3f1.title,Find a School,Buscar una escuela,Tìm trường
 Site.ea29c3d2-d63c-48bf-879c-021320afb04e.richTextValue,"<!-- Page heading and one-line introduction -->
 <h1 class=""lsbc-page-title"">Find a School</h1>
-<p class=""lsbc-page-intro"">Louisiana cosmetology schools, by program and city.</p>","<!-- Page heading and one-line introduction -->
+<p class=""lsbc-page-intro"">Louisiana cosmetology schools, by program or by city.</p>","<!-- Page heading and one-line introduction -->
 <h1 class=""lsbc-page-title"">Buscar una escuela</h1>
-<p class=""lsbc-page-intro"">Escuelas de cosmetología de Luisiana, por programa y ciudad.</p>","<!-- Page heading and one-line introduction -->
+<p class=""lsbc-page-intro"">Escuelas de cosmetología de Luisiana, por programa o por ciudad.</p>","<!-- Page heading and one-line introduction -->
 <h1 class=""lsbc-page-title"">Tìm trường</h1>
-<p class=""lsbc-page-intro"">Các trường thẩm mỹ tại Louisiana, theo chương trình và thành phố.</p>"
+<p class=""lsbc-page-intro"">Các trường thẩm mỹ tại Louisiana, theo chương trình hoặc theo thành phố.</p>"
 Site.fb0dbd46-c807-49bd-b579-3ab123619d51.title,Forgot Password,Olvidé mi contraseña,Quên mật khẩu
 Site.82b4e270-59bf-447b-9195-c5884ee1341f.richTextValue,"<!-- Help under the form -->
 <div class=""lsbc-login-help"">
@@ -2599,6 +2602,14 @@ Site.fa1bc19f-b01f-55fb-b2dc-4e26afd61ac2.richTextValue,"<!-- Page heading and o
 <h1 class=""lsbc-page-title"">Cơ sở kinh doanh của tôi</h1>
 <p class=""lsbc-page-intro"">Giấy phép, đơn và vi phạm của các cơ sở kinh doanh quý vị làm chủ hoặc quản lý.</p>"
 Site.ce1ecd31-09e3-423c-bca4-c3951bf10b45.richTextValue,"<h1>             <span style=""color: #2D2D2D;font-size: 21px;"">My Complaints</span>         </h1><div class=""slds-text-body_regular slds-m-top_large slds-p-bottom_x-large"">View complaints that you file or are filed against you. </div>","<h1>             <span style=""color: #2D2D2D;font-size: 21px;"">Mis quejas</span>         </h1><div class=""slds-text-body_regular slds-m-top_large slds-p-bottom_x-large"">Vea las quejas que usted presenta o que se presentan en su contra. </div>","<h1>             <span style=""color: #2D2D2D;font-size: 21px;"">Khiếu nại của tôi</span>         </h1><div class=""slds-text-body_regular slds-m-top_large slds-p-bottom_x-large"">Xem các khiếu nại quý vị đã nộp hoặc bị nộp về quý vị. </div>"
+Site.35fdb083-211c-404f-96a7-e06fb4f585d9.title,My Licenses,Mis licencias,Giấy phép của tôi
+Site.12d2068b-3b79-4529-8279-d2f73a0823c1.richTextValue,"<!-- Page heading and one-line introduction -->
+<h1 class=""lsbc-page-title"">My Licenses</h1>
+<p class=""lsbc-page-intro"">Your licenses and permits from the Board, each with a QR code to show a Board inspector.</p>","<!-- Page heading and one-line introduction -->
+<h1 class=""lsbc-page-title"">Mis licencias</h1>
+<p class=""lsbc-page-intro"">Sus licencias y permisos de la Junta, cada uno con un código QR para mostrar a un inspector de la Junta.</p>","<!-- Page heading and one-line introduction -->
+<h1 class=""lsbc-page-title"">Giấy phép của tôi</h1>
+<p class=""lsbc-page-intro"">Giấy phép và giấy phép tạm thời của quý vị do Hội đồng cấp, mỗi giấy có mã QR để xuất trình cho thanh tra viên của Hội đồng.</p>"
 Site.16c1c19c-9d74-5e1a-bbfa-83df1015bc5f.title,My School,Mi escuela,Trường của tôi
 Site.007880ab-48c7-534b-ae29-8cfe6d6f0da2.richTextValue,"<!-- Page heading and one-line introduction -->
 <h1 class=""lsbc-page-title"">My School</h1>
@@ -2742,6 +2753,7 @@ Menu.SFDC_Default_Navigation_LSBC_LPI.Forms & Resources,Forms & Resources,Formul
 Menu.SFDC_Default_Navigation_LSBC_LPI.File a Complaint,File a Complaint,Presentar una queja,Nộp khiếu nại
 Menu.Default_User_Profile_Menu.Profile,Profile,Perfil,Hồ sơ
 Menu.Default_User_Profile_Menu.Settings,Settings,Configuración,Cài đặt
+Menu.Default_User_Profile_Menu.My Licenses,My Licenses,Mis licencias,Giấy phép của tôi
 Menu.Default_User_Profile_Menu.My School,My School,Mi escuela,Trường của tôi
 Menu.Default_User_Profile_Menu.My Businesses,My Businesses,Mis negocios,Cơ sở kinh doanh của tôi
 Menu.Default_User_Profile_Menu.Change My Name,Change My Name,Cambiar mi nombre,Đổi tên của tôi

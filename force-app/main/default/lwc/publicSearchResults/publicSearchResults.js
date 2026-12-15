@@ -25,7 +25,10 @@ export default class PublicSearchResults extends LightningElement {
     get items() {
         let parsed = [];
         try {
-            parsed = JSON.parse(this.cards || '[]');
+            // A street typed on two lines reaches the component with a raw line break, which JSON refuses:
+            // join such lines with a comma (the JSON's own structure never contains one).
+            const text = (this.cards || '[]').replace(/\r?\n/g, ', ').replace(/[\u0000-\u001f]/g, ' ');
+            parsed = JSON.parse(text);
         } catch (e) {
             parsed = [];
         }

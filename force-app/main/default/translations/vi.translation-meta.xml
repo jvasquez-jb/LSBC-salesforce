@@ -1278,6 +1278,14 @@
                 <choiceText>Giảng viên</choiceText>
                 <name>choice_ProgramTeacher</name>
             </choices>
+            <choices>
+                <choiceText>Thành phố</choiceText>
+                <name>choice_SearchByCity</name>
+            </choices>
+            <choices>
+                <choiceText>Chương trình học</choiceText>
+                <name>choice_SearchByProgram</name>
+            </choices>
             <screens>
                 <name>Results</name>
                 <nextOrFinishButtonLabel>Tìm kiếm mới</nextOrFinishButtonLabel>
@@ -1288,12 +1296,16 @@
                     <name>S_City</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;p&gt;Tìm trường thẩm mỹ ở Louisiana theo chương trình học và thành phố.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Tìm trường thẩm mỹ tại Louisiana theo chương trình học hoặc theo thành phố.&lt;/p&gt;</fieldText>
                     <name>S_Intro</name>
                 </fields>
                 <fields>
                     <fieldText>Chương trình học</fieldText>
                     <name>S_Program</name>
+                </fields>
+                <fields>
+                    <fieldText>Tìm theo</fieldText>
+                    <name>S_SearchBy</name>
                 </fields>
                 <name>Search</name>
                 <nextOrFinishButtonLabel>Tìm kiếm</nextOrFinishButtonLabel>
