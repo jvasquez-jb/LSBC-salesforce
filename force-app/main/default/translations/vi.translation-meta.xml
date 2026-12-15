@@ -1450,18 +1450,6 @@
                     </validationRule>
                 </fields>
                 <fields>
-                    <fieldText>&lt;p&gt;&lt;b&gt;DANH SÁCH YÊU CẦU ĐỂ MỞ TRƯỜNG MỚI&lt;/b&gt;&lt;/p&gt;&lt;p&gt;1. Thông báo bằng văn bản cho Hội đồng về ý định mở trường. Nộp kế hoạch kinh doanh 2 năm và báo cáo tài chính gồm báo cáo lãi lỗ và dự báo 3 năm (phải do ngân hàng hoặc kế toán viên công chứng (CPA) lập và hoàn thành trong vòng 60 ngày trước khi nộp hồ sơ mở trường mới). (Các giấy tờ này phải được chấp thuận trước khi tiếp tục.)&lt;/p&gt;&lt;p&gt;2. Nộp sơ đồ mặt bằng chi tiết vẽ theo tỷ lệ.&lt;/p&gt;&lt;p&gt;3. Đóng lệ phí kiểm tra cơ sở trường lần đầu - $100.00.&lt;/p&gt;&lt;p&gt;4. Cho biết số học viên tối đa được ghi danh cùng một lúc.&lt;/p&gt;&lt;p&gt;5. Nhận báo cáo kiểm tra từ Hội đồng xác nhận diện tích mặt bằng là đủ.&lt;/p&gt;</fieldText>
-                    <name>SC_Checklist</name>
-                </fields>
-                <fields>
-                    <fieldText>&lt;p&gt;6. Nộp bản sao hợp đồng thuê nếu tài sản/tòa nhà sẽ được thuê.&lt;/p&gt;&lt;p&gt;7. Nộp báo cáo của thanh tra an toàn phòng cháy địa phương xác nhận đã đáp ứng các yêu cầu về an toàn phòng cháy.&lt;/p&gt;&lt;p&gt;8. Nộp bản cam kết có chữ ký của từng giáo viên đã đăng ký sẽ được tuyển dụng (không cần công chứng).&lt;/p&gt;&lt;p&gt;9. Nộp bản sao chương trình giảng dạy dự kiến, lịch học hằng ngày của khóa học, và bản sao đúng với bản chính của hợp đồng ghi danh học viên dự kiến để Hội đồng chấp thuận.&lt;/p&gt;&lt;p&gt;10. Nộp Bảo lãnh (Surety Bond) trị giá $30,000 cho Tiểu bang Louisiana hưởng.&lt;/p&gt;&lt;p&gt;11. Nộp lệ phí kiểm tra cuối cùng $300.00.&lt;/p&gt;&lt;p&gt;12. Nộp lệ phí nộp đơn mở trường mới $340.00.&lt;/p&gt;</fieldText>
-                    <name>SC_ChecklistPart2</name>
-                </fields>
-                <fields>
-                    <fieldText>&lt;p&gt;Hãy nộp đơn ngay với mục 1. Quý vị có thể tải lên các giấy tờ khác sau tại &lt;b&gt;Đơn của tôi&lt;/b&gt; khi có; Hội đồng sẽ báo cho quý vị khi nào phải đóng các khoản lệ phí tiếp theo.&lt;/p&gt;</fieldText>
-                    <name>SC_ChecklistPart3</name>
-                </fields>
-                <fields>
                     <fieldText>6. Tài sản/tòa nhà có được thuê không?</fieldText>
                     <name>SC_Leased</name>
                 </fields>
@@ -1487,6 +1475,46 @@
                 <name>School</name>
                 <pauseButtonLabel>Lưu để làm sau</pauseButtonLabel>
                 <pausedText>&lt;p&gt;&lt;b&gt;Đơn của quý vị đã được lưu.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Để tiếp tục từ chỗ đã dừng, vào &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Đơn của tôi&lt;/a&gt; và chọn Tiếp tục. Đơn đã lưu được giữ trong 30 ngày kể từ lần cuối quý vị làm đơn, sau đó sẽ bị xóa.&lt;/p&gt;</pausedText>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Tiền bảo lãnh và lệ phí&lt;/b&gt;&lt;/p&gt;&lt;p&gt;10. Nộp Bảo lãnh (Surety Bond) trị giá $30,000 cho Tiểu bang Louisiana hưởng.&lt;/p&gt;&lt;p&gt;11. Nộp lệ phí kiểm tra cuối cùng $300.00.&lt;/p&gt;&lt;p&gt;12. Nộp lệ phí nộp đơn mở trường mới $340.00.&lt;/p&gt;&lt;p&gt;Hãy nộp đơn ngay với mục 1. Quý vị có thể tải lên các giấy tờ khác sau tại &lt;b&gt;Đơn của tôi&lt;/b&gt; khi có; Hội đồng sẽ báo cho quý vị khi nào phải đóng các khoản lệ phí tiếp theo.&lt;/p&gt;</fieldText>
+                    <name>SBF_Items</name>
+                </fields>
+                <name>SchoolBondFees</name>
+                <nextOrFinishButtonLabel>Tiếp theo</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Kế hoạch kinh doanh và tài chính&lt;/b&gt;&lt;/p&gt;&lt;p&gt;1. Thông báo bằng văn bản cho Hội đồng về ý định mở trường. Nộp kế hoạch kinh doanh 2 năm và báo cáo tài chính gồm báo cáo lãi lỗ và dự báo 3 năm (phải do ngân hàng hoặc kế toán viên công chứng (CPA) lập và hoàn thành trong vòng 60 ngày trước khi nộp hồ sơ mở trường mới). (Các giấy tờ này phải được chấp thuận trước khi tiếp tục.)&lt;/p&gt;</fieldText>
+                    <name>SBP_Items</name>
+                </fields>
+                <name>SchoolBusinessPlan</name>
+                <nextOrFinishButtonLabel>Tiếp theo</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;DANH SÁCH YÊU CẦU ĐỂ MỞ TRƯỜNG MỚI&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Mở một trường có mười hai yêu cầu. Bốn màn hình tiếp theo trình bày các yêu cầu này theo nhóm, đúng như danh sách của Hội đồng:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Kế hoạch kinh doanh và tài chính (mục 1)&lt;/li&gt;&lt;li&gt;Cơ sở: sơ đồ mặt bằng, kiểm tra, hợp đồng thuê và an toàn phòng cháy (mục 2 đến 7)&lt;/li&gt;&lt;li&gt;Giáo viên và chương trình học (mục 8 và 9)&lt;/li&gt;&lt;li&gt;Tiền bảo lãnh và lệ phí (mục 10 đến 12)&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Hãy nộp đơn ngay với mục 1. Quý vị có thể tải lên các giấy tờ khác sau tại &lt;b&gt;Đơn của tôi&lt;/b&gt; khi có; Hội đồng sẽ báo cho quý vị khi nào phải đóng các khoản lệ phí tiếp theo.&lt;/p&gt;</fieldText>
+                    <name>SOV_Intro</name>
+                </fields>
+                <name>SchoolOverview</name>
+                <nextOrFinishButtonLabel>Tiếp theo</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Cơ sở: sơ đồ mặt bằng, kiểm tra, hợp đồng thuê và an toàn phòng cháy&lt;/b&gt;&lt;/p&gt;&lt;p&gt;2. Nộp sơ đồ mặt bằng chi tiết vẽ theo tỷ lệ.&lt;/p&gt;&lt;p&gt;3. Đóng lệ phí kiểm tra cơ sở trường lần đầu - $100.00.&lt;/p&gt;&lt;p&gt;4. Cho biết số học viên tối đa được ghi danh cùng một lúc.&lt;/p&gt;&lt;p&gt;5. Nhận báo cáo kiểm tra từ Hội đồng xác nhận diện tích mặt bằng là đủ.&lt;/p&gt;&lt;p&gt;6. Nộp bản sao hợp đồng thuê nếu tài sản/tòa nhà sẽ được thuê.&lt;/p&gt;&lt;p&gt;7. Nộp báo cáo của thanh tra an toàn phòng cháy địa phương xác nhận đã đáp ứng các yêu cầu về an toàn phòng cháy.&lt;/p&gt;</fieldText>
+                    <name>SPR_Items</name>
+                </fields>
+                <name>SchoolPremises</name>
+                <nextOrFinishButtonLabel>Tiếp theo</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Giáo viên và chương trình học&lt;/b&gt;&lt;/p&gt;&lt;p&gt;8. Nộp bản cam kết có chữ ký của từng giáo viên đã đăng ký sẽ được tuyển dụng (không cần công chứng).&lt;/p&gt;&lt;p&gt;9. Nộp bản sao chương trình giảng dạy dự kiến, lịch học hằng ngày của khóa học, và bản sao đúng với bản chính của hợp đồng ghi danh học viên dự kiến để Hội đồng chấp thuận.&lt;/p&gt;</fieldText>
+                    <name>STC_Items</name>
+                </fields>
+                <name>SchoolTeachersCurriculum</name>
+                <nextOrFinishButtonLabel>Tiếp theo</nextOrFinishButtonLabel>
             </screens>
             <screens>
                 <fields>
@@ -3335,6 +3363,26 @@
                 <choiceText>Tiếng Việt</choiceText>
                 <name>choice_Vietnamese</name>
             </choices>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;Đơn thi lại được nộp theo đơn công nhận giấy phép từ tiểu bang khác của quý vị. Hãy chọn đơn mà quý vị thi lại.&lt;/p&gt;</fieldText>
+                    <name>CR_Intro</name>
+                </fields>
+                <fields>
+                    <fieldText>Đơn công nhận giấy phép của quý vị</fieldText>
+                    <helpText>Đơn công nhận giấy phép mà đơn thi lại này thuộc về.</helpText>
+                    <name>CR_Reciprocity</name>
+                </fields>
+                <name>ChooseReciprocity</name>
+                <nextOrFinishButtonLabel>Tiếp theo</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;Đơn thi lại được nộp theo một đơn công nhận giấy phép đang xử lý, và chúng tôi không có đơn nào của quý vị. Học viên thi lại qua đơn thi của trường mình. Nếu quý vị nghĩ đây là nhầm lẫn, hãy gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Quay lại Đơn của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NR_Message</name>
+                </fields>
+                <name>NoReciprocity</name>
+            </screens>
             <screens>
                 <fields>
                     <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Quay lại Đơn của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>

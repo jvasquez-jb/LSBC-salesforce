@@ -1450,18 +1450,6 @@
                     </validationRule>
                 </fields>
                 <fields>
-                    <fieldText>&lt;p&gt;&lt;b&gt;LISTA DE REQUISITOS PARA ABRIR UNA ESCUELA NUEVA&lt;/b&gt;&lt;/p&gt;&lt;p&gt;1. Notifique por escrito a la Junta su intención de abrir. Presente un plan de negocios de 2 años y estados financieros que incluyan un estado de pérdidas y ganancias y una proyección de 3 años (deben provenir de un banco o de un contador público (CPA) y estar elaborados dentro de los 60 días de la presentación de la escuela nueva). (Estos deben aprobarse antes de continuar.)&lt;/p&gt;&lt;p&gt;2. Presente un plano detallado del local dibujado a escala.&lt;/p&gt;&lt;p&gt;3. Pague la tarifa de la inspección inicial del local de la escuela: $100.00.&lt;/p&gt;&lt;p&gt;4. Indique el número máximo de estudiantes que se inscribirán en cualquier momento.&lt;/p&gt;&lt;p&gt;5. Reciba de la Junta un informe de inspección que indique que el espacio del local es adecuado.&lt;/p&gt;</fieldText>
-                    <name>SC_Checklist</name>
-                </fields>
-                <fields>
-                    <fieldText>&lt;p&gt;6. Presente una copia del contrato de arrendamiento si la propiedad o el edificio se va a arrendar.&lt;/p&gt;&lt;p&gt;7. Presente un informe del inspector local de seguridad contra incendios que indique que se han cumplido los requisitos de seguridad contra incendios.&lt;/p&gt;&lt;p&gt;8. Presente una declaración firmada de cada maestro registrado que se vaya a contratar (no es necesario notariarla).&lt;/p&gt;&lt;p&gt;9. Presente una copia del plan o planes de estudio propuestos, el horario diario del curso de estudio y una copia fiel del contrato de inscripción de estudiantes propuesto para la aprobación de la Junta.&lt;/p&gt;&lt;p&gt;10. Presente una fianza de garantía (Surety Bond) por un monto de $30,000 a favor del Estado de Luisiana.&lt;/p&gt;&lt;p&gt;11. Presente la tarifa de inspección final de $300.00.&lt;/p&gt;&lt;p&gt;12. Presente la tarifa de solicitud de escuela nueva de $340.00.&lt;/p&gt;</fieldText>
-                    <name>SC_ChecklistPart2</name>
-                </fields>
-                <fields>
-                    <fieldText>&lt;p&gt;Presente su solicitud ahora con el punto 1. Puede subir los demás documentos más tarde desde &lt;b&gt;Mis solicitudes&lt;/b&gt; a medida que los obtenga; la Junta le avisará cuándo vencen las siguientes tarifas.&lt;/p&gt;</fieldText>
-                    <name>SC_ChecklistPart3</name>
-                </fields>
-                <fields>
                     <fieldText>6. ¿Se va a arrendar la propiedad o el edificio?</fieldText>
                     <name>SC_Leased</name>
                 </fields>
@@ -1487,6 +1475,46 @@
                 <name>School</name>
                 <pauseButtonLabel>Guardar para después</pauseButtonLabel>
                 <pausedText>&lt;p&gt;&lt;b&gt;Su solicitud está guardada.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Para continuar donde la dejó, vaya a &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Mis solicitudes&lt;/a&gt; y elija Continuar. Las solicitudes guardadas se conservan durante 30 días desde la última vez que trabajó en ellas y luego se eliminan.&lt;/p&gt;</pausedText>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Fianza y tarifas&lt;/b&gt;&lt;/p&gt;&lt;p&gt;10. Presente una fianza de garantía (Surety Bond) por un monto de $30,000 a favor del Estado de Luisiana.&lt;/p&gt;&lt;p&gt;11. Presente la tarifa de inspección final de $300.00.&lt;/p&gt;&lt;p&gt;12. Presente la tarifa de solicitud de escuela nueva de $340.00.&lt;/p&gt;&lt;p&gt;Presente su solicitud ahora con el punto 1. Puede subir los demás documentos más tarde desde &lt;b&gt;Mis solicitudes&lt;/b&gt; a medida que los obtenga; la Junta le avisará cuándo vencen las siguientes tarifas.&lt;/p&gt;</fieldText>
+                    <name>SBF_Items</name>
+                </fields>
+                <name>SchoolBondFees</name>
+                <nextOrFinishButtonLabel>Siguiente</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Plan de negocios y finanzas&lt;/b&gt;&lt;/p&gt;&lt;p&gt;1. Notifique por escrito a la Junta su intención de abrir. Presente un plan de negocios de 2 años y estados financieros que incluyan un estado de pérdidas y ganancias y una proyección de 3 años (deben provenir de un banco o de un contador público (CPA) y estar elaborados dentro de los 60 días de la presentación de la escuela nueva). (Estos deben aprobarse antes de continuar.)&lt;/p&gt;</fieldText>
+                    <name>SBP_Items</name>
+                </fields>
+                <name>SchoolBusinessPlan</name>
+                <nextOrFinishButtonLabel>Siguiente</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;LISTA DE REQUISITOS PARA ABRIR UNA ESCUELA NUEVA&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Abrir una escuela tiene doce requisitos. Las siguientes cuatro pantallas los muestran tal como los imprime la lista de la Junta, en grupos:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Plan de negocios y finanzas (punto 1)&lt;/li&gt;&lt;li&gt;Instalaciones: plano, inspecciones, contrato de arrendamiento y seguridad contra incendios (puntos 2 a 7)&lt;/li&gt;&lt;li&gt;Instructores y plan de estudios (puntos 8 y 9)&lt;/li&gt;&lt;li&gt;Fianza y tarifas (puntos 10 a 12)&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Presente su solicitud ahora con el punto 1. Puede subir los demás documentos más tarde desde &lt;b&gt;Mis solicitudes&lt;/b&gt; a medida que los obtenga; la Junta le avisará cuándo vencen las siguientes tarifas.&lt;/p&gt;</fieldText>
+                    <name>SOV_Intro</name>
+                </fields>
+                <name>SchoolOverview</name>
+                <nextOrFinishButtonLabel>Siguiente</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Instalaciones: plano, inspecciones, contrato de arrendamiento y seguridad contra incendios&lt;/b&gt;&lt;/p&gt;&lt;p&gt;2. Presente un plano detallado del local dibujado a escala.&lt;/p&gt;&lt;p&gt;3. Pague la tarifa de la inspección inicial del local de la escuela: $100.00.&lt;/p&gt;&lt;p&gt;4. Indique el número máximo de estudiantes que se inscribirán en cualquier momento.&lt;/p&gt;&lt;p&gt;5. Reciba de la Junta un informe de inspección que indique que el espacio del local es adecuado.&lt;/p&gt;&lt;p&gt;6. Presente una copia del contrato de arrendamiento si la propiedad o el edificio se va a arrendar.&lt;/p&gt;&lt;p&gt;7. Presente un informe del inspector local de seguridad contra incendios que indique que se han cumplido los requisitos de seguridad contra incendios.&lt;/p&gt;</fieldText>
+                    <name>SPR_Items</name>
+                </fields>
+                <name>SchoolPremises</name>
+                <nextOrFinishButtonLabel>Siguiente</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Instructores y plan de estudios&lt;/b&gt;&lt;/p&gt;&lt;p&gt;8. Presente una declaración firmada de cada maestro registrado que se vaya a contratar (no es necesario notariarla).&lt;/p&gt;&lt;p&gt;9. Presente una copia del plan o planes de estudio propuestos, el horario diario del curso de estudio y una copia fiel del contrato de inscripción de estudiantes propuesto para la aprobación de la Junta.&lt;/p&gt;</fieldText>
+                    <name>STC_Items</name>
+                </fields>
+                <name>SchoolTeachersCurriculum</name>
+                <nextOrFinishButtonLabel>Siguiente</nextOrFinishButtonLabel>
             </screens>
             <screens>
                 <fields>
@@ -3335,6 +3363,26 @@
                 <choiceText>Vietnamita</choiceText>
                 <name>choice_Vietnamese</name>
             </choices>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;La repetición del examen se presenta bajo su solicitud de reciprocidad. Elija la solicitud para la que va a repetir un examen.&lt;/p&gt;</fieldText>
+                    <name>CR_Intro</name>
+                </fields>
+                <fields>
+                    <fieldText>Su solicitud de reciprocidad</fieldText>
+                    <helpText>La solicitud de reciprocidad a la que pertenece esta repetición.</helpText>
+                    <name>CR_Reciprocity</name>
+                </fields>
+                <name>ChooseReciprocity</name>
+                <nextOrFinishButtonLabel>Siguiente</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;La repetición de un examen se presenta bajo una solicitud de reciprocidad en curso, y no tenemos una para usted. Los estudiantes repiten un examen mediante la solicitud de examen de su escuela. Si cree que esto es un error, llame a la Junta al 225-756-3404.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Volver a Mis solicitudes&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NR_Message</name>
+                </fields>
+                <name>NoReciprocity</name>
+            </screens>
             <screens>
                 <fields>
                     <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Volver a Mis solicitudes&lt;/a&gt;&lt;/p&gt;</fieldText>
