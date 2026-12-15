@@ -329,7 +329,7 @@
         <name>PortalRenewalLicenseNumber</name>
     </customLabels>
     <customLabels>
-        <label>{0}: un permiso temporal solo puede renovarse dos veces. Comuníquese con la Junta.</label>
+        <label>{0}: un permiso temporal solo se puede renovar una vez (dos permisos en total). Comuníquese con la Junta.</label>
         <name>PortalRenewalTemporaryPermitLimit</name>
     </customLabels>
     <customLabels>
@@ -453,11 +453,11 @@
         <name>PortalUploadCancel</name>
     </customLabels>
     <customLabels>
-        <label>{0}: elija qué identificación es cada archivo.</label>
+        <label>{0}: elija qué tipo de documento es cada archivo.</label>
         <name>PortalUploadChooseEachType</name>
     </customLabels>
     <customLabels>
-        <label>Elija qué identificación es este archivo.</label>
+        <label>Elija qué tipo de documento es este archivo.</label>
         <name>PortalUploadChooseType</name>
     </customLabels>
     <customLabels>
@@ -521,7 +521,7 @@
         <name>PortalUploadNoDocuments</name>
     </customLabels>
     <customLabels>
-        <label>Este documento no pide indicar qué identificación está subiendo.</label>
+        <label>Este documento no pregunta qué tipo de documento está cargando.</label>
         <name>PortalUploadNoIdentificationAsked</name>
     </customLabels>
     <customLabels>
@@ -593,19 +593,19 @@
         <name>PortalUploadStatusRejected</name>
     </customLabels>
     <customLabels>
-        <label>Ese tipo de identificación no se acepta aquí.</label>
+        <label>Ese tipo de documento no se acepta aquí.</label>
         <name>PortalUploadTypeNotAccepted</name>
     </customLabels>
     <customLabels>
-        <label>¿Qué identificación es este archivo?</label>
+        <label>¿Qué tipo de documento es este archivo?</label>
         <name>PortalUploadWhichIdentificationFile</name>
     </customLabels>
     <customLabels>
-        <label>¿Qué identificación es {0}?</label>
+        <label>¿Qué tipo de documento es {0}?</label>
         <name>PortalUploadWhichIdentificationIs</name>
     </customLabels>
     <customLabels>
-        <label>¿Qué identificación es?</label>
+        <label>¿Qué tipo de documento es?</label>
         <name>PortalUploadWhichIdentificationPlaceholder</name>
     </customLabels>
     <customLabels>
@@ -857,7 +857,7 @@
                     <name>AP_BackToHome</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;h2&gt;Su registro ya está en espera&lt;/h2&gt;&lt;p&gt;La Junta ya tiene un registro suyo y le enviará un correo electrónico cuando su acceso esté listo. No necesita registrarse de nuevo. Si no tiene noticias nuestras en dos días hábiles, llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Su registro ya está en espera&lt;/h2&gt;&lt;p&gt;La Junta ya tiene un registro suyo y le enviará un correo electrónico cuando su acceso esté listo. No necesita registrarse de nuevo. Si no tiene noticias nuestras en cuatro días hábiles, llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
                     <name>AP_Message</name>
                 </fields>
                 <name>AlreadyPending</name>
@@ -993,7 +993,7 @@
                     <name>NAR_BackToHome</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;h2&gt;Gracias, recibimos su registro&lt;/h2&gt;&lt;p&gt;La Junta revisa cada registro nuevo, normalmente en un plazo de dos días hábiles. Cuando su acceso esté listo, enviaremos a &lt;b&gt;{!forT_NewEmail}&lt;/b&gt; un enlace para crear su contraseña. Luego use &lt;b&gt;Iniciar sesión&lt;/b&gt; en la parte superior de la página.&lt;/p&gt;&lt;p&gt;No necesita registrarse de nuevo. Si no tiene noticias nuestras en dos días hábiles, llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Gracias, recibimos su registro&lt;/h2&gt;&lt;p&gt;La Junta revisa cada registro nuevo, normalmente en un plazo de tres a cuatro días hábiles. Cuando su acceso esté listo, enviaremos a &lt;b&gt;{!forT_NewEmail}&lt;/b&gt; un enlace para crear su contraseña. Luego use &lt;b&gt;Iniciar sesión&lt;/b&gt; en la parte superior de la página.&lt;/p&gt;&lt;p&gt;No necesita registrarse de nuevo. Si no tiene noticias nuestras en cuatro días hábiles, llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
                     <name>NAR_Message</name>
                 </fields>
                 <name>NewApplicantRegistered</name>
@@ -1181,7 +1181,7 @@
             </choices>
             <screens>
                 <fields>
-                    <fieldText>&lt;p&gt;&lt;b&gt;SOLICITUD DE ESTABLECIMIENTO DE LA JUNTA ESTATAL DE COSMETOLOGÍA DE LUISIANA&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Licencia inicial:&lt;/b&gt; el inspector cobrará un cheque o giro postal de $105.00 en el momento de la inspección inicial ($50.00 por la inspección y $55.00 por la licencia).&lt;/p&gt;&lt;p&gt;&lt;b&gt;Debe tener una copia de su licencia de operador durante la inspección inicial. Primero debe solicitar su licencia ocupacional ante la ciudad o parroquia (condado), si se requiere.&lt;/b&gt; (Comuníquese con la oficina local de la parroquia)&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;b&gt;SOLICITUD DE ESTABLECIMIENTO DE LA JUNTA ESTATAL DE COSMETOLOGÍA DE LUISIANA&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Licencia inicial:&lt;/b&gt; $105.00 ($50.00 por la inspección y $55.00 por la licencia), que se paga en línea con tarjeta a través de Elavon al enviar esta solicitud.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Debe tener una copia de su licencia de operador durante la inspección inicial. Primero debe solicitar su licencia ocupacional ante la ciudad o parroquia (condado), si se requiere.&lt;/b&gt; (Comuníquese con la oficina local de la parroquia)&lt;/p&gt;</fieldText>
                     <name>FA_Intro</name>
                 </fields>
                 <fields>
@@ -1283,7 +1283,7 @@
                     <name>RQ_AhdPart4</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;p&gt;Para programar su inspección inicial, comuníquese con el inspector asignado a la parroquia (condado) donde se encuentra su establecimiento. Tenga este formulario y el pago listos antes de la inspección para evitar demoras en el trámite. Además, su establecimiento debe estar equipado con todo el equipo y las herramientas requeridos cuando llegue el inspector para la inspección. Si no cumple los requisitos, se reprogramará la inspección con un costo de $25.00.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Para programar su inspección inicial, comuníquese con el inspector asignado a la parroquia (condado) donde se encuentra su establecimiento. Tenga este formulario listo antes de la inspección para evitar demoras en el trámite. Además, su establecimiento debe estar equipado con todo el equipo y las herramientas requeridos cuando llegue el inspector para la inspección. Si no cumple los requisitos, se reprogramará la inspección con un costo de $25.00.&lt;/p&gt;</fieldText>
                     <name>RQ_Inspection</name>
                 </fields>
                 <fields>
@@ -1312,7 +1312,7 @@
             </screens>
             <screens>
                 <fields>
-                    <fieldText>&lt;h2&gt;Su solicitud de establecimiento ha sido enviada&lt;/h2&gt;&lt;p&gt;Para programar su inspección inicial, comuníquese con el inspector asignado a la parroquia (condado) donde se encuentra su establecimiento. Tenga este formulario y el pago listos antes de la inspección para evitar demoras en el trámite. Además, su establecimiento debe estar equipado con todo el equipo y las herramientas requeridos cuando llegue el inspector para la inspección. Si no cumple los requisitos, se reprogramará la inspección con un costo de $25.00.&lt;/p&gt;&lt;p&gt;Tenga listo un cheque o giro postal de $105.00 para el inspector y una copia de su licencia de operador. Puede seguir su solicitud en &lt;b&gt;Mis solicitudes&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Su solicitud de establecimiento ha sido enviada&lt;/h2&gt;&lt;p&gt;Para programar su inspección inicial, comuníquese con el inspector asignado a la parroquia (condado) donde se encuentra su establecimiento. Su solicitud se envió al inspector de su zona. Además, su establecimiento debe estar equipado con todo el equipo y las herramientas requeridos cuando llegue el inspector para la inspección. Si no cumple los requisitos, se reprogramará la inspección con un costo de $25.00.&lt;/p&gt;&lt;p&gt;Tenga lista una copia de su licencia de operador para el inspector. Puede seguir su solicitud en &lt;b&gt;Mis solicitudes&lt;/b&gt;.&lt;/p&gt;</fieldText>
                     <name>SUB_Message</name>
                 </fields>
                 <fields>
@@ -1327,7 +1327,7 @@
                     <name>SUBP_BackToMyApplications</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;h2&gt;Su solicitud de establecimiento ha sido enviada&lt;/h2&gt;&lt;p&gt;Para programar su inspección inicial, comuníquese con el inspector asignado a la parroquia (condado) donde se encuentra su establecimiento. Tenga este formulario y el pago listos antes de la inspección para evitar demoras en el trámite. Además, su establecimiento debe estar equipado con todo el equipo y las herramientas requeridos cuando llegue el inspector para la inspección. Si no cumple los requisitos, se reprogramará la inspección con un costo de $25.00.&lt;/p&gt;&lt;p&gt;Tenga listo un cheque o giro postal de $105.00 para el inspector y una copia de su licencia de operador. Puede seguir su solicitud en &lt;b&gt;Mis solicitudes&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Su solicitud de establecimiento ha sido enviada&lt;/h2&gt;&lt;p&gt;Para programar su inspección inicial, comuníquese con el inspector asignado a la parroquia (condado) donde se encuentra su establecimiento. Su solicitud se envió al inspector de su zona. Además, su establecimiento debe estar equipado con todo el equipo y las herramientas requeridos cuando llegue el inspector para la inspección. Si no cumple los requisitos, se reprogramará la inspección con un costo de $25.00.&lt;/p&gt;&lt;p&gt;Tenga lista una copia de su licencia de operador para el inspector. Puede seguir su solicitud en &lt;b&gt;Mis solicitudes&lt;/b&gt;.&lt;/p&gt;</fieldText>
                     <name>SUBP_Message</name>
                 </fields>
                 <name>SubmittedPortal</name>
@@ -1517,7 +1517,7 @@
                     <name>SH_CurrentShopLicense</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;p&gt;&lt;b&gt;Licencia inicial:&lt;/b&gt; el inspector cobrará un giro postal (money order) de $105.00 en la inspección inicial ($50.00 por la inspección y $55.00 por la licencia del salón). &lt;b&gt;Si necesita una licencia de gerente:&lt;/b&gt; habrá una tarifa adicional de $35.00 por la licencia de gerente.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Licencia inicial:&lt;/b&gt; $105.00 ($50.00 por la inspección y $55.00 por la licencia del salón), que se paga en línea con tarjeta a través de Elavon al enviar esta solicitud. &lt;b&gt;Si necesita una licencia de gerente:&lt;/b&gt; habrá una tarifa adicional de $35.00 por la licencia de gerente.&lt;/p&gt;</fieldText>
                     <name>SH_Fees</name>
                 </fields>
                 <fields>
@@ -1534,6 +1534,7 @@
                 </fields>
                 <fields>
                     <fieldText>Tipo de salón</fieldText>
+                    <helpText>&lt;p&gt;&lt;b&gt;Atención a domicilio:&lt;/b&gt; servicios prestados en el hogar de un cliente con una discapacidad. Se avisa al cliente con 30 días de anticipación.&lt;/p&gt;</helpText>
                     <name>SH_Type</name>
                 </fields>
                 <name>Shop</name>
@@ -1584,6 +1585,10 @@
                     <name>SD_NeedManager</name>
                 </fields>
                 <fields>
+                    <fieldText>&lt;p style="color:#A00000;"&gt;&lt;b&gt;Antes de su inspección final:&lt;/b&gt; consulte los requisitos de su parroquia (condado) y municipio (ciudad o pueblo) para una licencia ocupacional. Muchos la exigen antes de que un salón pueda abrir. Comuníquese con la oficina local de su parroquia o ciudad.&lt;/p&gt;</fieldText>
+                    <name>SD_OccupationalLicenseNotice</name>
+                </fields>
+                <fields>
                     <fieldText>&lt;p&gt;&lt;b&gt;N.º de licencia de operador actual / año:&lt;/b&gt; {!forT_OperatorLicenseShown}&lt;/p&gt;</fieldText>
                     <name>SD_Operator</name>
                 </fields>
@@ -1609,7 +1614,7 @@
             </screens>
             <screens>
                 <fields>
-                    <fieldText>&lt;h2&gt;Su solicitud de salón ha sido enviada&lt;/h2&gt;&lt;p&gt;Para programar su inspección inicial, comuníquese con su inspector y haga una cita para su salón. Para evitar demoras en el trámite, tenga este formulario y el giro postal listos antes de que llegue el inspector para la inspección programada. Si tiene preguntas, comuníquese con la oficina de la Junta Estatal de Cosmetología de Luisiana al 225-756-3404 para obtener más información.&lt;/p&gt;&lt;p&gt;Tenga listo un giro postal para el inspector: $105.00, más $35.00 si necesita una licencia de gerente. Puede seguir su solicitud en &lt;b&gt;Mis solicitudes&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Su solicitud de salón ha sido enviada&lt;/h2&gt;&lt;p&gt;Su solicitud se envió al inspector de su zona. Para programar su inspección inicial, comuníquese con su inspector y haga una cita para su salón. Para evitar demoras en el trámite, tenga su salón listo antes de que llegue el inspector para la inspección programada. Si tiene preguntas, comuníquese con la oficina de la Junta Estatal de Cosmetología de Luisiana al 225-756-3404 para obtener más información.&lt;/p&gt;&lt;p&gt;Puede seguir su solicitud en &lt;b&gt;Mis solicitudes&lt;/b&gt;.&lt;/p&gt;</fieldText>
                     <name>SUB_Message</name>
                 </fields>
                 <fields>
@@ -1624,7 +1629,7 @@
                     <name>SUBP_BackToMyApplications</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;h2&gt;Su solicitud de salón ha sido enviada&lt;/h2&gt;&lt;p&gt;Para programar su inspección inicial, comuníquese con su inspector y haga una cita para su salón. Para evitar demoras en el trámite, tenga este formulario y el giro postal listos antes de que llegue el inspector para la inspección programada. Si tiene preguntas, comuníquese con la oficina de la Junta Estatal de Cosmetología de Luisiana al 225-756-3404 para obtener más información.&lt;/p&gt;&lt;p&gt;Tenga listo un giro postal para el inspector: $105.00, más $35.00 si necesita una licencia de gerente. Puede seguir su solicitud en &lt;b&gt;Mis solicitudes&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Su solicitud de salón ha sido enviada&lt;/h2&gt;&lt;p&gt;Su solicitud se envió al inspector de su zona. Para programar su inspección inicial, comuníquese con su inspector y haga una cita para su salón. Para evitar demoras en el trámite, tenga su salón listo antes de que llegue el inspector para la inspección programada. Si tiene preguntas, comuníquese con la oficina de la Junta Estatal de Cosmetología de Luisiana al 225-756-3404 para obtener más información.&lt;/p&gt;&lt;p&gt;Puede seguir su solicitud en &lt;b&gt;Mis solicitudes&lt;/b&gt;.&lt;/p&gt;</fieldText>
                     <name>SUBP_Message</name>
                 </fields>
                 <name>SubmittedPortal</name>
@@ -2801,7 +2806,7 @@
                 </fields>
                 <fields>
                     <fieldText>¿También desea solicitar un permiso temporal?</fieldText>
-                    <helpText>Un permiso temporal le permite trabajar en Luisiana durante 33 días mientras se completa su solicitud de reciprocidad. Puede renovarse dos veces. Su tarifa se agrega a esta solicitud.</helpText>
+                    <helpText>Un permiso temporal le permite trabajar en Luisiana durante 33 días mientras se completa su solicitud de reciprocidad. Puede renovarse una vez, dos permisos en total. Su tarifa se agrega a esta solicitud.</helpText>
                     <name>Q_TemporaryPermit</name>
                 </fields>
                 <name>QuestionsRegular</name>
@@ -3536,7 +3541,7 @@
                     <name>CR_AlreadyRequested</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;p&gt;Un permiso temporal se emite bajo su solicitud de reciprocidad. Es válido por 33 días y puede renovarse dos veces bajo esa solicitud.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Un permiso temporal se emite bajo su solicitud de reciprocidad. Es válido por 33 días y puede renovarse una vez bajo esa solicitud: dos permisos en total.&lt;/p&gt;</fieldText>
                     <name>CR_Intro</name>
                 </fields>
                 <fields>

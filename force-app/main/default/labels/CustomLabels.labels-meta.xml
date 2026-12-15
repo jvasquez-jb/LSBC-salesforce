@@ -1286,6 +1286,6 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Renewal Temporary Permit Limit</shortDescription>
-        <value>{0}: a temporary permit can be renewed only twice. Please contact the Board.</value>
+        <value>{0}: a temporary permit can be renewed only once (two permits in all). Please contact the Board.</value>
     </labels>
 </CustomLabels>

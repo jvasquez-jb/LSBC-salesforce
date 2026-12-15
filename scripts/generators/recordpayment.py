@@ -170,7 +170,7 @@ formula('forT_FeeOwedBy', 'String', 'IF({!LoopThroughFeeItems.RegulatoryTrxnFee.
 formula('forB_IsApplicationFee', 'Boolean', 'NOT(ISBLANK({!GetFeeIndividualApplication.Id}))', 'True when the fee is for an individual application.')
 formula('forB_ApplicationAlreadyHeld', 'Boolean', 'CONTAINS(";" & {!varT_HeldApplicationIds}, ";" & {!GetFeeIndividualApplication.Id})',
         'True when an outstanding-documents task is already being made for this application.')
-formula('forT_TaskDescription', 'String', '"A payment of " & TEXT({!RP_Amount}) & " received " & TEXT({!RP_ReceivedDate}) & IF(ISBLANK({!RP_Number}), "", " (check or transaction " & {!RP_Number} & ")") & " covered this application, but its share was left unapplied because documents are outstanding. Ask the applicant or school for updated documentation, then apply the unapplied money to the fee with Record Payment\'s payment, or refund it."',
+formula('forT_TaskDescription', 'String', '"A payment of " & TEXT({!RP_Amount}) & " received " & TEXT({!RP_ReceivedDate}) & IF(ISBLANK({!RP_Number}), "", " (transaction " & {!RP_Number} & ")") & " covered this application, but its share was left unapplied because documents are outstanding. Ask the applicant or school for updated documentation, then apply the unapplied money to the fee with Record Payment\'s payment, or refund it."',
         'What the outstanding-documents task tells staff.')
 formula('forD_TaskDue', 'Date', '{!$Flow.CurrentDate} + 5', 'Outstanding-documents tasks are due in five days.')
 formula('forT_Year', 'String', 'IF(ISBLANK({!LoopThroughFeeItems.ForYear__c}), "", " (" & {!LoopThroughFeeItems.ForYear__c} & ")")',
@@ -186,9 +186,8 @@ screen('RecordPayment', 'Record Payment', [
     inp('RP_ReceivedDate', 'Date', 'Received date', required=True, default=REF('$Flow.CurrentDate'),
         help='The day LSBC received the payment.',
         rule=('The received date can\'t be in the future.', '{!RP_ReceivedDate} <= TODAY()')),
-    inp('RP_Number', 'String', 'Check or transaction number', help='The number printed on the check or money order, or the card transaction number.'),
-    inp('RP_CheckDate', 'Date', 'Check or money order date', vis=not_card),
-    inp('RP_PayerName', 'String', 'Payer name', help='Only when someone other than the account holder paid, as named on the check.'),
+    inp('RP_Number', 'String', 'Card transaction number', help='The transaction number on the Elavon receipt. The Board takes card only (15 Dec 2026).'),
+        inp('RP_PayerName', 'String', 'Payer name', help='Only when someone other than the account holder paid, as named on the check.'),
 ], 'SetRemaining')
 assignment('SetRemaining', 'Set Remaining to Payment Amount',
            [('varC_Remaining', 'Assign', REF('RP_Amount')), ('varT_PayerIds', 'Add', REF('recordId'))], 'GetSchoolOfferings')
@@ -286,7 +285,6 @@ screen('CheckAndSave', 'Check and Save', [
 create_one('CreatePayment', 'Create Payment', 'Payment__c', [
     ('Account__c', REF('recordId')),
     ('Amount__c', REF('RP_Amount')),
-    ('CheckDate__c', REF('RP_CheckDate')),
     ('ExternalReference__c', REF('RP_Number')),
     ('Method__c', REF('RP_Method')),
     ('PayerName__c', REF('RP_PayerName')),
@@ -363,11 +361,11 @@ screen('CouldNotRecordPayment', 'Could Not Record Payment', [
     display('CNRP_Message', '<p>The payment could not be recorded, and nothing was saved.</p><p>{!$Flow.FaultMessage}</p>'),
 ], None)
 
-desc = ('Records a payment that came in by mail or at the counter (check, money order, cashier\'s check or card) for a person or business, '
+desc = ('Records a card payment taken by mail, by phone or at the counter for a person or business (the Board takes card only since 15 Dec 2026), '
         'from the Record Payment action on the account. Staff enter the payment, then go through each of the account\'s open fee items, oldest first, '
         'and apply part of it; each item offers what it still owes, after earlier payments that were not returned. Anything not applied stays on the payment '
         'as unapplied. The payment and its allocations are saved together at the end, and the fees\' Amount Paid and Status then update through the payment '
-        'allocation trigger. On a school, the open fees of the school\'s students (Student Registration applications on its course offerings) are listed too, so one school check can pay many students; staff can mark an application\'s documents as outstanding, which leaves its share unapplied on the payment and creates a task on the application to ask for updated documentation. Online (Elavon) payments are recorded automatically when staff accept the receipt, not here. When the payment leaves nothing Due or Partially Paid on an application (and on the others certified with it), the application\'s open Payment Receipt checklist item is marked Accepted, so the portal stops asking for a receipt; the payment is first linked to that item, so accepting it records no second (Card) payment.')
+        'allocation trigger. On a school, the open fees of the school\'s students (Student Registration applications on its course offerings) are listed too, so one payment can cover many students; staff can mark an application\'s documents as outstanding, which leaves its share unapplied on the payment and creates a task on the application to ask for updated documentation. Online (Elavon) payments are recorded automatically when staff accept the receipt, not here. When the payment leaves nothing Due or Partially Paid on an application (and on the others certified with it), the application\'s open Payment Receipt checklist item is marked Accepted, so the portal stops asking for a receipt; the payment is first linked to that item, so accepting it records no second (Card) payment.')
 
 order = ['assignments', 'choices', 'decisions', 'dynamicChoiceSets']
 head = ('<?xml version="1.0" encoding="UTF-8"?>\n<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'

@@ -269,3 +269,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* A short line under a section heading (Board news & publications: the documents download as PDFs) */
 .lsbc-note { margin: -0.5rem 0 1rem; font-size: 0.875rem; color: #4A4D78; }
+
+/* Footer social link icons: the footer text colour, no gold (PT-24) */
+.lsbc-footer__social { display: inline-flex !important; align-items: center; gap: 8px; }
+.lsbc-footer__social svg { width: 18px; height: 18px; fill: currentColor; flex: none; }

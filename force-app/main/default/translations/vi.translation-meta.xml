@@ -329,7 +329,7 @@
         <name>PortalRenewalLicenseNumber</name>
     </customLabels>
     <customLabels>
-        <label>{0}: giấy phép tạm thời chỉ được gia hạn hai lần. Vui lòng liên hệ Hội đồng.</label>
+        <label>{0}: giấy phép tạm thời chỉ được gia hạn một lần (tổng cộng hai giấy phép). Vui lòng liên hệ với Hội đồng.</label>
         <name>PortalRenewalTemporaryPermitLimit</name>
     </customLabels>
     <customLabels>
@@ -453,11 +453,11 @@
         <name>PortalUploadCancel</name>
     </customLabels>
     <customLabels>
-        <label>{0}: chọn loại giấy tờ tùy thân cho từng tệp.</label>
+        <label>{0}: hãy chọn loại giấy tờ cho từng tệp.</label>
         <name>PortalUploadChooseEachType</name>
     </customLabels>
     <customLabels>
-        <label>Chọn loại giấy tờ tùy thân của tệp này.</label>
+        <label>Hãy chọn loại giấy tờ của tệp này.</label>
         <name>PortalUploadChooseType</name>
     </customLabels>
     <customLabels>
@@ -521,7 +521,7 @@
         <name>PortalUploadNoDocuments</name>
     </customLabels>
     <customLabels>
-        <label>Giấy tờ này không yêu cầu chọn loại giấy tờ tùy thân quý vị tải lên.</label>
+        <label>Mục này không hỏi loại giấy tờ bạn đang tải lên.</label>
         <name>PortalUploadNoIdentificationAsked</name>
     </customLabels>
     <customLabels>
@@ -593,19 +593,19 @@
         <name>PortalUploadStatusRejected</name>
     </customLabels>
     <customLabels>
-        <label>Loại giấy tờ tùy thân đó không được chấp nhận ở đây.</label>
+        <label>Loại giấy tờ đó không được chấp nhận ở đây.</label>
         <name>PortalUploadTypeNotAccepted</name>
     </customLabels>
     <customLabels>
-        <label>Tệp này là giấy tờ tùy thân nào?</label>
+        <label>Tệp này là loại giấy tờ nào?</label>
         <name>PortalUploadWhichIdentificationFile</name>
     </customLabels>
     <customLabels>
-        <label>{0} là loại giấy tờ tùy thân nào?</label>
+        <label>{0} là loại giấy tờ nào?</label>
         <name>PortalUploadWhichIdentificationIs</name>
     </customLabels>
     <customLabels>
-        <label>Đây là giấy tờ tùy thân nào?</label>
+        <label>Đây là loại giấy tờ nào?</label>
         <name>PortalUploadWhichIdentificationPlaceholder</name>
     </customLabels>
     <customLabels>
@@ -857,7 +857,7 @@
                     <name>AP_BackToHome</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;h2&gt;Đăng ký của quý vị đang chờ xem xét&lt;/h2&gt;&lt;p&gt;Hội đồng đã có đăng ký của quý vị và sẽ gửi email khi tài khoản đăng nhập sẵn sàng. Quý vị không cần đăng ký lại. Nếu sau hai ngày làm việc quý vị chưa nhận được tin từ chúng tôi, hãy gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Đăng ký của quý vị đang chờ xem xét&lt;/h2&gt;&lt;p&gt;Hội đồng đã có đăng ký của quý vị và sẽ gửi email khi tài khoản đăng nhập sẵn sàng. Quý vị không cần đăng ký lại. Nếu sau bốn ngày làm việc quý vị chưa nhận được tin từ chúng tôi, hãy gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
                     <name>AP_Message</name>
                 </fields>
                 <name>AlreadyPending</name>
@@ -993,7 +993,7 @@
                     <name>NAR_BackToHome</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;h2&gt;Cảm ơn quý vị, chúng tôi đã nhận được đăng ký&lt;/h2&gt;&lt;p&gt;Hội đồng xem xét mọi đăng ký mới, thường trong vòng hai ngày làm việc. Khi tài khoản đăng nhập sẵn sàng, chúng tôi sẽ gửi đến &lt;b&gt;{!forT_NewEmail}&lt;/b&gt; một đường dẫn để đặt mật khẩu. Sau đó hãy dùng &lt;b&gt;Đăng nhập&lt;/b&gt; ở đầu trang.&lt;/p&gt;&lt;p&gt;Quý vị không cần đăng ký lại. Nếu sau hai ngày làm việc quý vị chưa nhận được tin từ chúng tôi, hãy gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Cảm ơn quý vị, chúng tôi đã nhận được đăng ký&lt;/h2&gt;&lt;p&gt;Hội đồng xem xét mọi đăng ký mới, thường trong vòng ba đến bốn ngày làm việc. Khi tài khoản đăng nhập sẵn sàng, chúng tôi sẽ gửi đến &lt;b&gt;{!forT_NewEmail}&lt;/b&gt; một đường dẫn để đặt mật khẩu. Sau đó hãy dùng &lt;b&gt;Đăng nhập&lt;/b&gt; ở đầu trang.&lt;/p&gt;&lt;p&gt;Quý vị không cần đăng ký lại. Nếu sau bốn ngày làm việc quý vị chưa nhận được tin từ chúng tôi, hãy gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
                     <name>NAR_Message</name>
                 </fields>
                 <name>NewApplicantRegistered</name>
@@ -1181,7 +1181,7 @@
             </choices>
             <screens>
                 <fields>
-                    <fieldText>&lt;p&gt;&lt;b&gt;ĐƠN XIN GIẤY PHÉP CƠ SỞ CỦA HỘI ĐỒNG THẨM MỸ TIỂU BANG LOUISIANA&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Giấy phép lần đầu:&lt;/b&gt; thanh tra viên sẽ thu một chi phiếu hoặc lệnh chuyển tiền (money order) $105.00 vào lúc kiểm tra lần đầu ($50.00 cho việc kiểm tra và $55.00 cho giấy phép).&lt;/p&gt;&lt;p&gt;&lt;b&gt;Phải có bản sao giấy phép hành nghề của quý vị trong buổi kiểm tra lần đầu. Quý vị phải xin giấy phép kinh doanh (occupational license) với thành phố/quận (parish) trước, nếu được yêu cầu.&lt;/b&gt; (Liên hệ văn phòng quận (parish) địa phương)&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;b&gt;ĐƠN XIN GIẤY PHÉP CƠ SỞ CỦA HỘI ĐỒNG THẨM MỸ TIỂU BANG LOUISIANA&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Giấy phép lần đầu:&lt;/b&gt; $105.00 ($50.00 cho việc kiểm tra và $55.00 cho giấy phép), thanh toán trực tuyến bằng thẻ qua Elavon khi quý vị nộp đơn này.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Phải có bản sao giấy phép hành nghề của quý vị trong buổi kiểm tra lần đầu. Quý vị phải xin giấy phép kinh doanh (occupational license) với thành phố/quận (parish) trước, nếu được yêu cầu.&lt;/b&gt; (Liên hệ văn phòng quận (parish) địa phương)&lt;/p&gt;</fieldText>
                     <name>FA_Intro</name>
                 </fields>
                 <fields>
@@ -1283,7 +1283,7 @@
                     <name>RQ_AhdPart4</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;p&gt;Để đặt lịch kiểm tra lần đầu, quý vị vui lòng liên hệ thanh tra viên phụ trách quận (parish) nơi cơ sở của quý vị tọa lạc. Vui lòng điền sẵn mẫu đơn này và chuẩn bị thanh toán trước buổi kiểm tra để tránh chậm trễ trong việc xử lý. Ngoài ra, cơ sở của quý vị phải được trang bị đầy đủ thiết bị và dụng cụ bắt buộc khi thanh tra viên đến kiểm tra. Nếu không đáp ứng các yêu cầu, buổi kiểm tra sẽ được dời lại với chi phí $25.00.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Để đặt lịch kiểm tra lần đầu, quý vị vui lòng liên hệ thanh tra viên phụ trách quận (parish) nơi cơ sở của quý vị tọa lạc. Vui lòng điền sẵn mẫu đơn này trước buổi kiểm tra để tránh chậm trễ trong việc xử lý. Ngoài ra, cơ sở của quý vị phải được trang bị đầy đủ thiết bị và dụng cụ bắt buộc khi thanh tra viên đến kiểm tra. Nếu không đáp ứng các yêu cầu, buổi kiểm tra sẽ được dời lại với chi phí $25.00.&lt;/p&gt;</fieldText>
                     <name>RQ_Inspection</name>
                 </fields>
                 <fields>
@@ -1312,7 +1312,7 @@
             </screens>
             <screens>
                 <fields>
-                    <fieldText>&lt;h2&gt;Đơn xin giấy phép cơ sở của quý vị đã được nộp&lt;/h2&gt;&lt;p&gt;Để đặt lịch kiểm tra lần đầu, quý vị vui lòng liên hệ thanh tra viên phụ trách quận (parish) nơi cơ sở của quý vị tọa lạc. Vui lòng điền sẵn mẫu đơn này và chuẩn bị thanh toán trước buổi kiểm tra để tránh chậm trễ trong việc xử lý. Ngoài ra, cơ sở của quý vị phải được trang bị đầy đủ thiết bị và dụng cụ bắt buộc khi thanh tra viên đến kiểm tra. Nếu không đáp ứng các yêu cầu, buổi kiểm tra sẽ được dời lại với chi phí $25.00.&lt;/p&gt;&lt;p&gt;Vui lòng chuẩn bị sẵn một chi phiếu hoặc lệnh chuyển tiền (money order) $105.00 cho thanh tra viên, cùng một bản sao giấy phép hành nghề của quý vị. Quý vị có thể theo dõi đơn của mình trong mục &lt;b&gt;Đơn của tôi&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Đơn xin giấy phép cơ sở của quý vị đã được nộp&lt;/h2&gt;&lt;p&gt;Để đặt lịch kiểm tra lần đầu, quý vị vui lòng liên hệ thanh tra viên phụ trách quận (parish) nơi cơ sở của quý vị tọa lạc. Đơn của quý vị đã được gửi đến thanh tra viên phụ trách khu vực của quý vị. Ngoài ra, cơ sở của quý vị phải được trang bị đầy đủ thiết bị và dụng cụ bắt buộc khi thanh tra viên đến kiểm tra. Nếu không đáp ứng các yêu cầu, buổi kiểm tra sẽ được dời lại với chi phí $25.00.&lt;/p&gt;&lt;p&gt;Vui lòng chuẩn bị sẵn một bản sao giấy phép hành nghề của quý vị cho thanh tra viên. Quý vị có thể theo dõi đơn của mình trong mục &lt;b&gt;Đơn của tôi&lt;/b&gt;.&lt;/p&gt;</fieldText>
                     <name>SUB_Message</name>
                 </fields>
                 <fields>
@@ -1327,7 +1327,7 @@
                     <name>SUBP_BackToMyApplications</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;h2&gt;Đơn xin giấy phép cơ sở của quý vị đã được nộp&lt;/h2&gt;&lt;p&gt;Để đặt lịch kiểm tra lần đầu, quý vị vui lòng liên hệ thanh tra viên phụ trách quận (parish) nơi cơ sở của quý vị tọa lạc. Vui lòng điền sẵn mẫu đơn này và chuẩn bị thanh toán trước buổi kiểm tra để tránh chậm trễ trong việc xử lý. Ngoài ra, cơ sở của quý vị phải được trang bị đầy đủ thiết bị và dụng cụ bắt buộc khi thanh tra viên đến kiểm tra. Nếu không đáp ứng các yêu cầu, buổi kiểm tra sẽ được dời lại với chi phí $25.00.&lt;/p&gt;&lt;p&gt;Vui lòng chuẩn bị sẵn một chi phiếu hoặc lệnh chuyển tiền (money order) $105.00 cho thanh tra viên, cùng một bản sao giấy phép hành nghề của quý vị. Quý vị có thể theo dõi đơn của mình trong mục &lt;b&gt;Đơn của tôi&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Đơn xin giấy phép cơ sở của quý vị đã được nộp&lt;/h2&gt;&lt;p&gt;Để đặt lịch kiểm tra lần đầu, quý vị vui lòng liên hệ thanh tra viên phụ trách quận (parish) nơi cơ sở của quý vị tọa lạc. Đơn của quý vị đã được gửi đến thanh tra viên phụ trách khu vực của quý vị. Ngoài ra, cơ sở của quý vị phải được trang bị đầy đủ thiết bị và dụng cụ bắt buộc khi thanh tra viên đến kiểm tra. Nếu không đáp ứng các yêu cầu, buổi kiểm tra sẽ được dời lại với chi phí $25.00.&lt;/p&gt;&lt;p&gt;Vui lòng chuẩn bị sẵn một bản sao giấy phép hành nghề của quý vị cho thanh tra viên. Quý vị có thể theo dõi đơn của mình trong mục &lt;b&gt;Đơn của tôi&lt;/b&gt;.&lt;/p&gt;</fieldText>
                     <name>SUBP_Message</name>
                 </fields>
                 <name>SubmittedPortal</name>
@@ -1517,7 +1517,7 @@
                     <name>SH_CurrentShopLicense</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;p&gt;&lt;b&gt;Giấy phép lần đầu:&lt;/b&gt; thanh tra viên sẽ thu một lệnh chuyển tiền (money order) $105.00 khi kiểm tra lần đầu ($50.00 cho việc kiểm tra và $55.00 cho giấy phép tiệm). &lt;b&gt;Nếu quý vị cần giấy phép quản lý:&lt;/b&gt; sẽ có thêm lệ phí $35.00 cho giấy phép quản lý.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Giấy phép lần đầu:&lt;/b&gt; $105.00 ($50.00 cho việc kiểm tra và $55.00 cho giấy phép tiệm), thanh toán trực tuyến bằng thẻ qua Elavon khi quý vị nộp đơn này. &lt;b&gt;Nếu quý vị cần giấy phép quản lý:&lt;/b&gt; sẽ có thêm lệ phí $35.00 cho giấy phép quản lý.&lt;/p&gt;</fieldText>
                     <name>SH_Fees</name>
                 </fields>
                 <fields>
@@ -1534,6 +1534,7 @@
                 </fields>
                 <fields>
                     <fieldText>Loại tiệm</fieldText>
+                    <helpText>&lt;p&gt;&lt;b&gt;Dịch vụ tại nhà:&lt;/b&gt; dịch vụ thực hiện tại nhà của khách hàng bị khuyết tật. Khách hàng được báo trước 30 ngày.&lt;/p&gt;</helpText>
                     <name>SH_Type</name>
                 </fields>
                 <name>Shop</name>
@@ -1584,6 +1585,10 @@
                     <name>SD_NeedManager</name>
                 </fields>
                 <fields>
+                    <fieldText>&lt;p style="color:#A00000;"&gt;&lt;b&gt;Trước buổi kiểm tra cuối cùng:&lt;/b&gt; hãy kiểm tra các yêu cầu của quận (parish) và thành phố hoặc thị trấn nơi quý vị ở về giấy phép kinh doanh (occupational license). Nhiều nơi yêu cầu giấy phép này trước khi tiệm được mở. Hãy liên hệ văn phòng quận hoặc thành phố địa phương.&lt;/p&gt;</fieldText>
+                    <name>SD_OccupationalLicenseNotice</name>
+                </fields>
+                <fields>
                     <fieldText>&lt;p&gt;&lt;b&gt;Số giấy phép hành nghề hiện tại / năm:&lt;/b&gt; {!forT_OperatorLicenseShown}&lt;/p&gt;</fieldText>
                     <name>SD_Operator</name>
                 </fields>
@@ -1609,7 +1614,7 @@
             </screens>
             <screens>
                 <fields>
-                    <fieldText>&lt;h2&gt;Đơn xin giấy phép tiệm của quý vị đã được nộp&lt;/h2&gt;&lt;p&gt;Để lên lịch kiểm tra lần đầu, hãy liên hệ thanh tra viên của quý vị để đặt hẹn cho tiệm. Để tránh chậm trễ trong việc xử lý, vui lòng chuẩn bị sẵn mẫu đơn này và lệnh chuyển tiền trước khi thanh tra viên đến kiểm tra theo lịch. Nếu có thắc mắc, vui lòng liên hệ văn phòng Hội đồng Thẩm mỹ Tiểu bang Louisiana theo số 225-756-3404 để biết thêm thông tin.&lt;/p&gt;&lt;p&gt;Hãy chuẩn bị sẵn lệnh chuyển tiền cho thanh tra viên: $105.00, cộng thêm $35.00 nếu quý vị cần giấy phép quản lý. Quý vị có thể theo dõi đơn trong mục &lt;b&gt;Đơn của tôi&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Đơn xin giấy phép tiệm của quý vị đã được nộp&lt;/h2&gt;&lt;p&gt;Đơn của quý vị đã được gửi đến thanh tra viên phụ trách khu vực của quý vị. Để lên lịch kiểm tra lần đầu, hãy liên hệ thanh tra viên của quý vị để đặt hẹn cho tiệm. Để tránh chậm trễ trong việc xử lý, vui lòng chuẩn bị sẵn tiệm của quý vị trước khi thanh tra viên đến kiểm tra theo lịch. Nếu có thắc mắc, vui lòng liên hệ văn phòng Hội đồng Thẩm mỹ Tiểu bang Louisiana theo số 225-756-3404 để biết thêm thông tin.&lt;/p&gt;&lt;p&gt;Quý vị có thể theo dõi đơn trong mục &lt;b&gt;Đơn của tôi&lt;/b&gt;.&lt;/p&gt;</fieldText>
                     <name>SUB_Message</name>
                 </fields>
                 <fields>
@@ -1624,7 +1629,7 @@
                     <name>SUBP_BackToMyApplications</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;h2&gt;Đơn xin giấy phép tiệm của quý vị đã được nộp&lt;/h2&gt;&lt;p&gt;Để lên lịch kiểm tra lần đầu, hãy liên hệ thanh tra viên của quý vị để đặt hẹn cho tiệm. Để tránh chậm trễ trong việc xử lý, vui lòng chuẩn bị sẵn mẫu đơn này và lệnh chuyển tiền trước khi thanh tra viên đến kiểm tra theo lịch. Nếu có thắc mắc, vui lòng liên hệ văn phòng Hội đồng Thẩm mỹ Tiểu bang Louisiana theo số 225-756-3404 để biết thêm thông tin.&lt;/p&gt;&lt;p&gt;Hãy chuẩn bị sẵn lệnh chuyển tiền cho thanh tra viên: $105.00, cộng thêm $35.00 nếu quý vị cần giấy phép quản lý. Quý vị có thể theo dõi đơn trong mục &lt;b&gt;Đơn của tôi&lt;/b&gt;.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Đơn xin giấy phép tiệm của quý vị đã được nộp&lt;/h2&gt;&lt;p&gt;Đơn của quý vị đã được gửi đến thanh tra viên phụ trách khu vực của quý vị. Để lên lịch kiểm tra lần đầu, hãy liên hệ thanh tra viên của quý vị để đặt hẹn cho tiệm. Để tránh chậm trễ trong việc xử lý, vui lòng chuẩn bị sẵn tiệm của quý vị trước khi thanh tra viên đến kiểm tra theo lịch. Nếu có thắc mắc, vui lòng liên hệ văn phòng Hội đồng Thẩm mỹ Tiểu bang Louisiana theo số 225-756-3404 để biết thêm thông tin.&lt;/p&gt;&lt;p&gt;Quý vị có thể theo dõi đơn trong mục &lt;b&gt;Đơn của tôi&lt;/b&gt;.&lt;/p&gt;</fieldText>
                     <name>SUBP_Message</name>
                 </fields>
                 <name>SubmittedPortal</name>
@@ -2801,7 +2806,7 @@
                 </fields>
                 <fields>
                     <fieldText>Quý vị có muốn nộp đơn xin giấy phép tạm thời cùng lúc không?</fieldText>
-                    <helpText>Giấy phép tạm thời cho phép quý vị làm việc tại Louisiana trong 33 ngày trong khi đơn công nhận giấy phép từ tiểu bang khác của quý vị được hoàn tất. Giấy phép có thể được gia hạn hai lần. Lệ phí của giấy phép được cộng vào đơn này.</helpText>
+                    <helpText>Giấy phép tạm thời cho phép quý vị làm việc tại Louisiana trong 33 ngày trong khi đơn công nhận giấy phép từ tiểu bang khác của quý vị được hoàn tất. Giấy phép có thể được gia hạn một lần, tổng cộng hai giấy phép. Lệ phí của giấy phép được cộng vào đơn này.</helpText>
                     <name>Q_TemporaryPermit</name>
                 </fields>
                 <name>QuestionsRegular</name>
@@ -3536,7 +3541,7 @@
                     <name>CR_AlreadyRequested</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;p&gt;Giấy phép tạm thời được cấp theo đơn công nhận giấy phép từ tiểu bang khác của quý vị. Giấy phép có hiệu lực 33 ngày và có thể được gia hạn hai lần theo đơn đó.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Giấy phép tạm thời được cấp theo đơn công nhận giấy phép từ tiểu bang khác của quý vị. Giấy phép có hiệu lực 33 ngày và có thể được gia hạn một lần theo đơn đó: tổng cộng hai giấy phép.&lt;/p&gt;</fieldText>
                     <name>CR_Intro</name>
                 </fields>
                 <fields>
