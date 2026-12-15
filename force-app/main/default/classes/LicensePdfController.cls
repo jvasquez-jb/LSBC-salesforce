@@ -51,7 +51,7 @@ public with sharing class LicensePdfController {
         sheets = new List<Sheet>();
         List<BusinessLicense> licenses = [
             SELECT Id, Identifier, PeriodEnd, PrintRequestedDate__c, LastDuplicateDate__c, RenewalCount__c, IsReadyToPrint__c,
-                RegulatoryAuthorizationType.Name, AccountId, Account.Name, Account.IsPersonAccount, Account.FirstName, Account.LastName,
+                RegulatoryAuthorizationType.Name, RegulatoryAuthorizationType.RegulatoryAuthCode, AccountId, Account.Name, Account.IsPersonAccount, Account.FirstName, Account.LastName,
                 Account.CertificationNumber__pc, Account.CertificationNumber__c, Account.PersonMailingStreet, Account.PersonMailingCity, Account.PersonMailingState,
                 Account.PersonMailingPostalCode, Account.BillingStreet, Account.BillingCity, Account.BillingState, Account.BillingPostalCode
             FROM BusinessLicense
@@ -92,7 +92,7 @@ public with sharing class LicensePdfController {
             // The L goes only in front of a certification number; a typed license number (schools, older licenses) prints as it is.
             certificationNumber = String.isNotBlank(holderNumber) ? 'L' + holderNumber : license.Identifier;
             String typeName = license.RegulatoryAuthorizationType.Name;
-            typeLine = typeName + '-' + reason(license);
+            typeLine = typeName + '-' + reason(license) + permitCount(license);
             issueDate = license.PrintRequestedDate__c == null ? ''
                 : Datetime.newInstance(license.PrintRequestedDate__c, Time.newInstance(12, 0, 0, 0)).format('MMMM d, yyyy');
             expirationDate = license.PeriodEnd == null ? '' : license.PeriodEnd.format('MMMM d, yyyy', 'America/Chicago');
@@ -101,6 +101,22 @@ public with sharing class LicensePdfController {
             addressLines = addressOf(holder);
         }
     }
+
+    /**
+     * A temporary permit is granted once and renewed once, two permits in all, so its Type line says which one it is:
+     * " (Permit 1 of 2)" before any renewal, " (Permit 2 of 2)" after. Staff used to write the number on by hand.
+     */
+    @TestVisible
+    private static String permitCount(BusinessLicense license) {
+        if (license.RegulatoryAuthorizationType?.RegulatoryAuthCode != TEMPORARY_PERMIT_CODE) {
+            return '';
+        }
+        Integer renewals = license.RenewalCount__c == null ? 0 : license.RenewalCount__c.intValue();
+        return ' (Permit ' + Math.min(renewals + 1, 2) + ' of 2)';
+    }
+
+    /** The license type code of the temporary permit. */
+    private static final String TEMPORARY_PERMIT_CODE = 'TP';
 
     /** Why the license is printing: a duplicate, a renewal or a new license. */
     @TestVisible

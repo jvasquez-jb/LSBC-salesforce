@@ -90,4 +90,20 @@ private class LicensePdfControllerTest {
         Assert.areEqual('Duplicate', LicensePdfController.reason(new BusinessLicense(LastDuplicateDate__c = today, PrintRequestedDate__c = today, RenewalCount__c = 2)));
         Assert.areEqual('New', LicensePdfController.reason(new BusinessLicense(PrintRequestedDate__c = today)));
     }
+
+    @IsTest
+    static void numbersTheTemporaryPermit() {
+        Account holder = [SELECT Id FROM Account WHERE LastName = 'Deneros' LIMIT 1];
+        RegulatoryAuthorizationType permitType = new RegulatoryAuthorizationType(Name = 'Test Temporary Permit', RegulatoryAuthCategory = 'License',
+            RegulatoryAuthCode = 'TP');
+        insert permitType;
+        BusinessLicense first = new BusinessLicense(Name = 'Permit', AccountId = holder.Id, RegulatoryAuthorizationTypeId = permitType.Id,
+            Identifier = '1293580101-TP', PrintRequestedDate__c = Date.today(), RenewalCount__c = 0, Status = 'Active');
+        insert first;
+        Assert.areEqual('Test Temporary Permit-New (Permit 1 of 2)', new LicensePdfController(new List<Id>{ first.Id }).sheets[0].typeLine);
+        first.RenewalCount__c = 1;
+        update first;
+        Assert.areEqual('Test Temporary Permit-Renewal (Permit 2 of 2)', new LicensePdfController(new List<Id>{ first.Id }).sheets[0].typeLine,
+            'The renewed permit is the second and last');
+    }
 }
