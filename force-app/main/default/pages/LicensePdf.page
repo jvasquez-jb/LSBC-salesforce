@@ -5,6 +5,8 @@
     Every position below is in inches from the top-left corner of the sheet, measured from a scan of the
     blank stock. The bottom certificate repeats the top one 7.36 in lower (its Type and Date lines sit 0.06 in higher).
     To nudge everything for a printer, add dx and dy (inches) to the page address, e.g. &dx=0.05&dy=-0.1.
+    The verification QR code (when License QR Setting is enabled) sits at the right of each wall certificate, 0.9 in
+    square with its white margin, captioned "Scan to verify"; it moves with dx and dy like everything else.
 -->
 <html>
 <head>
@@ -18,6 +20,9 @@
         .exp { width: 1.6in; text-align: center; font-weight: bold; }
         .gov { width: 1.3in; text-align: center; font-style: italic; }
         .empty { padding: 1in; font-size: 12pt; }
+        .qr { position: absolute; width: 0.9in; height: 0.9in; background-color: #FFFFFF; }
+        .qr div { position: absolute; background-color: #000000; }
+        .qrcap { width: 0.9in; text-align: center; font-size: 7pt; }
     </style>
 </head>
 <body>
@@ -39,6 +44,12 @@
         <div><b>{!s.holderName}</b></div>
         <apex:repeat value="{!s.addressLines}" var="line"><div>{!line}</div></apex:repeat>
     </div>
+    <apex:outputPanel layout="none" rendered="{!s.hasQrCode}">
+        <div class="qr" style="left: 6.95in; top: 2.05in;">
+            <apex:repeat value="{!s.qrRuns}" var="r"><div style="left: {!r.x}in; top: {!r.y}in; width: {!r.width}in; height: {!r.height}in;"></div></apex:repeat>
+        </div>
+        <div class="f qrcap" style="left: 6.95in; top: 2.97in;">Scan to verify</div>
+    </apex:outputPanel>
 
     <!-- Renewal stub -->
     <div class="f num" style="left: 0.30in; top: 4.05in;">{!s.certificationNumber}</div>
@@ -60,6 +71,12 @@
         <div><b>{!s.holderName}</b></div>
         <apex:repeat value="{!s.addressLines}" var="line"><div>{!line}</div></apex:repeat>
     </div>
+    <apex:outputPanel layout="none" rendered="{!s.hasQrCode}">
+        <div class="qr" style="left: 6.95in; top: 9.41in;">
+            <apex:repeat value="{!s.qrRuns}" var="r"><div style="left: {!r.x}in; top: {!r.y}in; width: {!r.width}in; height: {!r.height}in;"></div></apex:repeat>
+        </div>
+        <div class="f qrcap" style="left: 6.95in; top: 10.33in;">Scan to verify</div>
+    </apex:outputPanel>
 </div>
 </apex:repeat>
 </body>

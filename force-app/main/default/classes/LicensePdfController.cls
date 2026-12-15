@@ -12,6 +12,9 @@
  * all their licenses), or the License Number when the holder has none (a school). It prints with an L in
  * front, as the previous system printed it, so licensees know it is their license number. The governor's
  * name comes from the custom label License Governor Name.
+ *
+ * When the custom metadata License QR Setting (record Default) is enabled, each wall certificate also carries a QR code
+ * that opens the portal's Verify License page for the license number (QrEncoder draws the grid; nothing is stored).
  */
 public with sharing class LicensePdfController {
     public List<Sheet> sheets { get; private set; }
@@ -20,6 +23,18 @@ public with sharing class LicensePdfController {
     /** Moves everything on the sheet, in inches, to suit a printer: page parameters dx (right) and dy (down). */
     public Decimal offsetX { get; private set; }
     public Decimal offsetY { get; private set; }
+
+    /** The QR code switch and address. Tests set their own; otherwise the Default record of License QR Setting. */
+    @TestVisible
+    private static LicenseQrSetting__mdt qrSetting {
+        get {
+            if (qrSetting == null) {
+                qrSetting = LicenseQrSetting__mdt.getInstance('Default');
+            }
+            return qrSetting;
+        }
+        set;
+    }
 
     public LicensePdfController(ApexPages.StandardSetController controller) {
         List<Id> ids = new List<Id>();
@@ -85,6 +100,9 @@ public with sharing class LicensePdfController {
         public String expirationDate { get; private set; }
         public String holderName { get; private set; }
         public List<String> addressLines { get; private set; }
+        /** The verification QR code's dark runs, in inches from the code's top-left corner; empty when no code prints. */
+        public List<QrRun> qrRuns { get; private set; }
+        public Boolean hasQrCode { get { return !qrRuns.isEmpty(); } }
 
         public Sheet(BusinessLicense license) {
             Account holder = license.Account;
@@ -99,7 +117,61 @@ public with sharing class LicensePdfController {
             holderName = holder.IsPersonAccount && String.isNotBlank(holder.LastName)
                 ? holder.LastName + (String.isNotBlank(holder.FirstName) ? ', ' + holder.FirstName : '') : holder.Name;
             addressLines = addressOf(holder);
+            qrRuns = qrRunsFor(license.Identifier);
         }
+    }
+
+    /** One horizontal run of dark cells in the QR code, in inches. */
+    public class QrRun {
+        public Decimal x { get; private set; }
+        public Decimal y { get; private set; }
+        public Decimal width { get; private set; }
+        public Decimal height { get; private set; }
+
+        QrRun(Decimal x, Decimal y, Decimal width, Decimal height) {
+            this.x = x.setScale(4);
+            this.y = y.setScale(4);
+            this.width = width.setScale(4);
+            this.height = height.setScale(4);
+        }
+    }
+
+    /** The printed code's size, quiet zone included: about 0.9 in square, as a phone camera reads it from a wall. */
+    private static final Decimal QR_SIZE_INCHES = 0.9;
+    /** A hair of overlap so neighbouring cells print as one dark area, with no white line between them. */
+    private static final Decimal QR_OVERLAP_INCHES = 0.001;
+
+    /**
+     * The QR code for a license number, as dark runs, or none when the switch is off, no address is set or the license
+     * has no number yet. The code holds the Verify License address for the number and nothing else.
+     */
+    @TestVisible
+    private static List<QrRun> qrRunsFor(String licenseNumber) {
+        List<QrRun> runs = new List<QrRun>();
+        LicenseQrSetting__mdt setting = qrSetting;
+        if (setting == null || !setting.IsEnabled__c || String.isBlank(setting.VerifyBaseUrl__c) || String.isBlank(licenseNumber)) {
+            return runs;
+        }
+        String address = setting.VerifyBaseUrl__c.removeEnd('/') + '/verify-license?license=' + EncodingUtil.urlEncode(licenseNumber, 'UTF-8');
+        List<List<Boolean>> rows = QrEncoder.encode(address);
+        Integer cells = rows.size() + 8; // four light cells of quiet zone on each side
+        Decimal cell = QR_SIZE_INCHES / cells;
+        for (Integer y = 0; y < rows.size(); y++) {
+            List<Boolean> row = rows[y];
+            Integer x = 0;
+            while (x < row.size()) {
+                if (!row[x]) {
+                    x++;
+                    continue;
+                }
+                Integer start = x;
+                while (x < row.size() && row[x]) {
+                    x++;
+                }
+                runs.add(new QrRun((start + 4) * cell, (y + 4) * cell, (x - start) * cell + QR_OVERLAP_INCHES, cell + QR_OVERLAP_INCHES));
+            }
+        }
+        return runs;
     }
 
     /**

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VerifyBaseUrl__c</fullName>
+    <description>The portal address the QR code points to, up to and including /s (for example https://lsbc2--lasandbox.sandbox.my.site.com/LPI/s). The code adds /verify-license?license= and the license number. Change it here if the portal's address changes.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>The portal's address up to /s, for example https://online.lsbc.louisiana.gov/LPI/s. The QR code adds /verify-license and the license number.</inlineHelpText>
+    <label>Verify Page Address</label>
+    <required>false</required>
+    <type>Url</type>
+</CustomField>

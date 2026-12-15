@@ -106,4 +106,19 @@ private class LicensePdfControllerTest {
         Assert.areEqual('Test Temporary Permit-Renewal (Permit 2 of 2)', new LicensePdfController(new List<Id>{ first.Id }).sheets[0].typeLine,
             'The renewed permit is the second and last');
     }
+
+    @IsTest
+    static void drawsTheVerificationCodeOnlyWhenSwitchedOn() {
+        List<Id> ids = new List<Id>(new Map<Id, BusinessLicense>([SELECT Id FROM BusinessLicense WHERE Name = 'Ready']).keySet());
+        LicensePdfController.qrSetting = new LicenseQrSetting__mdt(IsEnabled__c = false, VerifyBaseUrl__c = 'https://example.org/LPI/s');
+        Assert.isFalse(new LicensePdfController(ids).sheets[0].hasQrCode, 'Switched off: no code');
+
+        LicensePdfController.qrSetting = new LicenseQrSetting__mdt(IsEnabled__c = true, VerifyBaseUrl__c = 'https://example.org/LPI/s/');
+        LicensePdfController.Sheet sheet = new LicensePdfController(ids).sheets[0];
+        Assert.isTrue(sheet.hasQrCode, 'Switched on: the code prints');
+        for (LicensePdfController.QrRun run : sheet.qrRuns) {
+            Assert.isTrue(run.x >= 0 && run.x + run.width <= 0.91 && run.y + run.height <= 0.91, 'Every cell sits inside the 0.9 in square');
+        }
+        Assert.isTrue(LicensePdfController.qrRunsFor(null).isEmpty(), 'A license with no number gets no code');
+    }
 }
