@@ -1,0 +1,116 @@
+{
+  "appPageId": "39740273-a4f0-4311-b732-31661924917d",
+  "componentName": "siteforce:sldsOneColLayout",
+  "dataProviders": [],
+  "id": "e31fb899-0e4f-585f-bc66-d780635a736b",
+  "label": "Shampoo Assistant Training Completion",
+  "regions": [
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Shampoo Assistant Training Completion</h1>\n<p class=\"lsbc-page-intro\">After at least 40 hours of training: upload your ID and Social Security card and pay the $50 permit fee.</p>"
+          },
+          "componentName": "forceCommunity:richTextInline",
+          "id": "09af8a58-aaf1-5083-9e19-1615f7a224d5",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {
+            "es": "6dcef39a-3f39-5662-a955-291755af67fd",
+            "vi": "128e1bd5-ae27-539e-a815-61f44af00644"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "6dcef39a-3f39-5662-a955-291755af67fd",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Finalización de la capacitación de asistente de lavado de cabello</h1>\n<p class=\"lsbc-page-intro\">Después de al menos 40 horas de capacitación: cargue su identificación y su tarjeta de Seguro Social y pague la tarifa de $50 del permiso.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "128e1bd5-ae27-539e-a815-61f44af00644",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Hoàn tất đào tạo phụ tá gội đầu</h1>\n<p class=\"lsbc-page-intro\">Sau ít nhất 40 giờ đào tạo: tải lên giấy tờ tùy thân và thẻ An Sinh Xã Hội, và đóng lệ phí giấy phép $50.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        }
+      ],
+      "id": "2decc5f7-dc90-5eb4-bf9a-1600a26eeb5e",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "flowArguments": "",
+            "flowName": "ScreenFlowIndividualApplicationShampooCompletion"
+          },
+          "componentName": "forceCommunity:flowCommunity",
+          "id": "3d9ec339-df2c-57b4-af86-1e6c69262d56",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "bef83363-ad57-5dba-b373-594cc1e3c902",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "id": "04e1c769-8033-526e-ade0-37b6c2bb53f6",
+      "regionName": "footer",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "customHeadTags": "",
+            "description": "",
+            "title": "Shampoo Assistant Training Completion"
+          },
+          "componentName": "forceCommunity:seoAssistant",
+          "id": "b5dfea3a-f79a-5691-b022-65bf4a12c6b2",
+          "renditionMap": {
+            "es": "48ecf254-4a68-5f39-8b62-09142e54629b",
+            "vi": "ac0ea2a7-c70f-5937-b676-35c9b7e34dd0"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "48ecf254-4a68-5f39-8b62-09142e54629b",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Finalización de la capacitación de asistente de lavado de cabello"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "ac0ea2a7-c70f-5937-b676-35c9b7e34dd0",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Hoàn tất đào tạo phụ tá gội đầu"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        }
+      ],
+      "id": "689f0fea-ac7a-5c13-9b91-980e0ac4b050",
+      "regionName": "sfdcHiddenRegion",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "custom-shampoo-completion"
+}

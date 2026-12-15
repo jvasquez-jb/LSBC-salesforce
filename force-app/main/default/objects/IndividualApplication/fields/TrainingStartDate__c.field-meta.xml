@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TrainingStartDate__c</fullName>
+    <description>The date the Shampoo Assistant applicant's training begins (at least 40 hours of shampooing).</description>
+    <externalId>false</externalId>
+    <inlineHelpText>When the training begins.</inlineHelpText>
+    <label>Training Start Date</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

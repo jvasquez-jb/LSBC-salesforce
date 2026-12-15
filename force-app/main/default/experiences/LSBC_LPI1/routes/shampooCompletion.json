@@ -1,0 +1,12 @@
+{
+  "activeViewId": "e31fb899-0e4f-585f-bc66-d780635a736b",
+  "appPageId": "39740273-a4f0-4311-b732-31661924917d",
+  "configurationTags": [],
+  "devName": "shampooCompletion",
+  "id": "a3b1d48f-1dbf-580b-a1dd-11f6c724903a",
+  "label": "Shampoo Assistant Training Completion",
+  "pageAccess": "RequiresLogin",
+  "routeType": "custom-shampoo-completion",
+  "type": "route",
+  "urlPrefix": "shampoo-completion"
+}

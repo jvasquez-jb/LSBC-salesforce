@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IsTrainerCertified__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Ticked when the trainer certified on the Shampoo Assistant form, by ticking the statement and typing their name and license number: the portal's stand-in for the trainer's signature on the paper form.</description>
+    <inlineHelpText>The trainer certified the form.</inlineHelpText>
+    <label>Trainer Certified</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
