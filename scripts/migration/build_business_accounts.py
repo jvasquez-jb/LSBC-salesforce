@@ -11,6 +11,9 @@ import csv, json, os, re, sqlite3
 ROOT = os.environ.get("LSBC_MIGRATION_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = os.environ.get("LSBC_DB", "lsbc.sqlite")  # lsbc_deid.sqlite: the de-identified copy
 AS_OF = "2026-11-09"
+# Scope (LSBC and JourneyBlazers, 15 Dec 2026): every CLOSE record migrates. LSBC_SCOPE=current keeps the
+# earlier load (current licences only) for comparison runs.
+SCOPE = os.environ.get("LSBC_SCOPE", "all")
 RT = {"SHOPS": "012cp00000MfMxZAAV", "SCHOOLS": "012cp00000MfMxbAAF"}
 db = sqlite3.connect(os.path.join(ROOT, "extract", DB))
 db.row_factory = sqlite3.Row
@@ -55,7 +58,7 @@ def build(table, xw, pfx, outfile):
     ents = db.execute(f"""
         SELECT t.CERT_NBR_NUM c, t.SEQ_NUM s, x.legacy_key k, t.NAME name, t.COMPANY_NAME company
         FROM {table} t JOIN {xw} x ON x.src1 = t.CERT_NBR_NUM AND CAST(x.src2 AS INTEGER) = t.SEQ_NUM
-        WHERE t.STATUS = 'Y' OR EXISTS (
+        WHERE {"1 = 1 OR" if SCOPE == "all" else ""} t.STATUS = 'Y' OR EXISTS (
             SELECT 1 FROM LICENSES l WHERE l.{pfx}_CERT_NBR_NUM = t.CERT_NBR_NUM
               AND l.{pfx}_SEQ_NUM = t.SEQ_NUM AND l.EXPIRATION_DATE >= '{AS_OF}'
               AND l.EXPIRATION_DATE < '2030-01-01')

@@ -4,7 +4,8 @@
 A legacy LICENSES row is one renewal term. The sandbox model keeps one
 BusinessLicense per holder and licence type with a renewal count, so the terms
 are rolled up: PeriodStart is the earliest term, PeriodEnd the current expiry.
-Only combinations with a term that expires on or after AS_OF are written.
+Every combination is written (all CLOSE records migrate, 15 Dec 2026): a term that expired before AS_OF
+loads with Status Expired. LSBC_SCOPE=current writes only current ones, as before.
 Legacy types with no licence type in the sandbox are written to
 load/held_licenses.csv instead of being loaded.
 """
@@ -13,6 +14,9 @@ import csv, json, os, re, sqlite3, collections
 ROOT = os.environ.get("LSBC_MIGRATION_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = os.environ.get("LSBC_DB", "lsbc.sqlite")  # lsbc_deid.sqlite: the de-identified copy
 AS_OF = "2026-11-09"
+# Scope (LSBC and JourneyBlazers, 15 Dec 2026): every CLOSE record migrates. LSBC_SCOPE=current keeps the
+# earlier load (current licences only) for comparison runs.
+SCOPE = os.environ.get("LSBC_SCOPE", "all")
 db = sqlite3.connect(os.path.join(ROOT, "extract", DB))
 types = json.load(open(os.path.join(ROOT, "sf", "auth_types.json")))
 
@@ -77,7 +81,8 @@ with open(os.path.join(ROOT, "load", "business_licenses.csv"), "w", newline="") 
     hw = csv.writer(hh, lineterminator="\n")
     hw.writerow(["holder_key", "legacy_type", "period_end", "reason"])
     for (holder, lt), c in sorted(combos.items(), key=lambda kv: (xw.get(kv[0][0], ""), kv[0][1])):
-        if c["end"] < AS_OF:
+        expired = c["end"] < AS_OF
+        if expired and SCOPE != "all":
             continue
         hk = xw.get(holder)
         target = MAP.get((lt, holder[0]))
@@ -91,7 +96,7 @@ with open(os.path.join(ROOT, "load", "business_licenses.csv"), "w", newline="") 
         w.writerow({
             "LegacyKey__c": f"{hk}-{lt}", "Name": NAME.get(target, target),
             "Account.LegacyKey__c": hk, "RegulatoryAuthorizationTypeId": types[target],
-            "Status": "Active", "PeriodStart": f"{start}T12:00:00.000Z" if start else "",
+            "Status": "Expired" if expired else "Active", "PeriodStart": f"{start}T12:00:00.000Z" if start else "",
             "PeriodEnd": f"{c['end']}T12:00:00.000Z", "RenewalCount__c": max(c["terms"] - 1, 0),
             "JurisdictionType": "STATE", "VerificationStatus": "Authorized"})
         stats[target] += 1

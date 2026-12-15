@@ -10,6 +10,9 @@ import csv, json, os, re, sqlite3, sys
 ROOT = os.environ.get("LSBC_MIGRATION_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = os.environ.get("LSBC_DB", "lsbc.sqlite")  # lsbc_deid.sqlite: the de-identified copy
 AS_OF = "2026-11-09"
+# Scope (LSBC and JourneyBlazers, 15 Dec 2026): every CLOSE record migrates. LSBC_SCOPE=current keeps the
+# earlier load (current licences only) for comparison runs.
+SCOPE = os.environ.get("LSBC_SCOPE", "all")
 PERSON_RT = "012cp00000MfMzBAAV"
 
 db = sqlite3.connect(os.path.join(ROOT, "extract", DB))
@@ -61,7 +64,7 @@ if ids_file:
 else:
     people = db.execute(SELECT + f"""WHERE a.APPLICANT_ID IN (
         SELECT DISTINCT APP_APPLICANT_ID FROM LICENSES
-        WHERE EXPIRATION_DATE >= '{AS_OF}' AND EXPIRATION_DATE < '2030-01-01'
+        WHERE {"1 = 1" if SCOPE == "all" else f"EXPIRATION_DATE >= '{AS_OF}' AND EXPIRATION_DATE < '2030-01-01'"}
           AND APP_APPLICANT_ID <> '' AND (VOID_LICENSE IS NULL OR VOID_LICENSE <> 'Y'))
     ORDER BY x.legacy_key""").fetchall()
 
