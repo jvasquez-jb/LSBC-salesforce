@@ -247,7 +247,7 @@ screen('ApplyToFeeItem', 'Apply to Fee Item', [
     inp('AFI_Amount', 'Currency', 'Apply to this item', required=True, scale=2, default=REF('forC_Suggested'), reset=True,
         help='Enter 0 to leave this item unpaid.',
         rule=('Enter an amount from 0 up to what the item still owes and what is left on the payment, or 0 when documents are outstanding.',
-              '{!AFI_Amount} >= 0 && {!AFI_Amount} <= {!forC_Suggested} && (NOT({!AFI_DocumentsOutstanding}) || {!AFI_Amount} = 0)')),
+              '{!AFI_Amount} >= 0 && {!AFI_Amount} <= {!forC_Suggested} && (NOT({!forB_IsApplicationFee}) || NOT({!AFI_DocumentsOutstanding}) || {!AFI_Amount} = 0)')),
     inp('AFI_DocumentsOutstanding', 'Boolean', 'Documents are outstanding: leave this application unpaid and create a task to ask for updated documentation',
         required=True, default=BOOL(False), reset=True, vis=cond('forB_IsApplicationFee', 'EqualTo', BOOL(True)),
         help='For a check that covers several applications when one has a problem: its share stays unapplied on the payment, and a task on the application reminds staff to reach out. Enter 0 above.'),
