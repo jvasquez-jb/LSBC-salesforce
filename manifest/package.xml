@@ -883,6 +883,7 @@
         <members>RecordTriggerBusinessLicenseApplicationAfterSave</members>
         <members>RecordTriggerBusinessLicenseBeforeDelete</members>
         <members>RecordTriggerBusinessLicenseBeforeSave</members>
+        <members>RecordTriggerCaseBeforeSave</members>
         <members>RecordTriggerDocumentChecklistItemAfterSave</members>
         <members>RecordTriggerEventBeforeDelete</members>
         <members>RecordTriggerIndividualApplicationAfterSave</members>

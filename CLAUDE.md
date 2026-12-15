@@ -254,6 +254,7 @@ Still open:
   sign-up), `StopCodeTest Registrant Six` (signed up as new to the Board, no license), the establishments `StopCodeTest Portal Salon` and `StopCodeTest Braid Studio` and the school `StopCodeTest Portal Beauty Academy` (from the portal shop, facility and new school applications), `StopCodeTest Trigger`, `StopCodeTest CE Provider Current/Prior/Expired`, `StopCodeTest New Location Salon` (shop form test, BLA-0000000014; BLA-0000000015 is a reopening of StopCodeTest Salon), the school `StopCodeTest Fee Check Academy` (BLA-0000000016) and the Draft
   `StopCodeTest Texas License`. Portal test logins (`stopcodetest.portal@lsbc-partial.test`,
   `stopcodetest.trigger@…`, `jvasquez+lsbcreg*@journeyblazers.com`) can't be deleted: deactivate them.
+- Staff-created complaints (15 Dec 2026, Jonathan): Lightning never runs the Case assignment rule on a Case created with New (the layout's checkbox and default are ignored), so `RecordTriggerCaseBeforeSave` sends a new Case with Type Complaint and a person as owner to the Complaint Intake queue. Inquiries stay with their creator; email and web Cases already arrive in a queue.
 - Case intake (sandbox): Email-to-Case routing address `jvasquez@journeyblazers.com` (Origin Email);
   test by emailing its Salesforce inbound address from another mailbox. Acknowledgements send from the
   verified org-wide address `jvasquez+lsbc@journeyblazers.com`: Salesforce rejects the routing address
