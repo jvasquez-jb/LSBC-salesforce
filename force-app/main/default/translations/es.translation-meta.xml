@@ -21,6 +21,10 @@
         <name>PortalAffidavitSchoolHeading</name>
     </customLabels>
     <customLabels>
+        <label>No se encontró esta solicitud entre sus solicitudes. Vuelva a Mis solicitudes y elija Ver en una de las suyas.</label>
+        <name>PortalApplicationViewNotFound</name>
+    </customLabels>
+    <customLabels>
         <label>Solicitud</label>
         <name>PortalApplicationsColumnApplication</name>
     </customLabels>
@@ -65,6 +69,10 @@
         <name>PortalApplicationsSubmittedHeader</name>
     </customLabels>
     <customLabels>
+        <label>Ver</label>
+        <name>PortalApplicationsView</name>
+    </customLabels>
+    <customLabels>
         <label>Marque la casilla «No soy un robot» antes de certificar.</label>
         <name>PortalCaptchaRequired</name>
     </customLabels>
@@ -105,6 +113,70 @@
         <name>PortalContractualFeesAttestation</name>
     </customLabels>
     <customLabels>
+        <label>Estado de cuenta bancario</label>
+        <name>PortalDocumentKindBankStatement</name>
+    </customLabels>
+    <customLabels>
+        <label>Acta de nacimiento</label>
+        <name>PortalDocumentKindBirthCertificate</name>
+    </customLabels>
+    <customLabels>
+        <label>Certificación de horas</label>
+        <name>PortalDocumentKindCertificationOfHours</name>
+    </customLabels>
+    <customLabels>
+        <label>Certificación de licencia</label>
+        <name>PortalDocumentKindCertificationOfLicensure</name>
+    </customLabels>
+    <customLabels>
+        <label>Certificación de reciprocidad</label>
+        <name>PortalDocumentKindCertificationOfReciprocity</name>
+    </customLabels>
+    <customLabels>
+        <label>Orden judicial</label>
+        <name>PortalDocumentKindCourtOrder</name>
+    </customLabels>
+    <customLabels>
+        <label>Sentencia de divorcio</label>
+        <name>PortalDocumentKindDivorceDecree</name>
+    </customLabels>
+    <customLabels>
+        <label>Licencia de conducir o identificación estatal</label>
+        <name>PortalDocumentKindDriversLicenseOrStateId</name>
+    </customLabels>
+    <customLabels>
+        <label>Contrato de arrendamiento</label>
+        <name>PortalDocumentKindLease</name>
+    </customLabels>
+    <customLabels>
+        <label>Acta de matrimonio</label>
+        <name>PortalDocumentKindMarriageCertificate</name>
+    </customLabels>
+    <customLabels>
+        <label>Identificación militar</label>
+        <name>PortalDocumentKindMilitaryId</name>
+    </customLabels>
+    <customLabels>
+        <label>Certificado del NIC</label>
+        <name>PortalDocumentKindNicCertificate</name>
+    </customLabels>
+    <customLabels>
+        <label>Informe de calificaciones del NIC</label>
+        <name>PortalDocumentKindNicScoreReport</name>
+    </customLabels>
+    <customLabels>
+        <label>Pasaporte</label>
+        <name>PortalDocumentKindPassport</name>
+    </customLabels>
+    <customLabels>
+        <label>Tarjeta de Seguro Social</label>
+        <name>PortalDocumentKindSocialSecurityCard</name>
+    </customLabels>
+    <customLabels>
+        <label>Factura de servicios públicos</label>
+        <name>PortalDocumentKindUtilityBill</name>
+    </customLabels>
+    <customLabels>
         <label>El solicitante presenta por este medio la solicitud de licencia por examen como se indica, y la información proporcionada es verdadera y correcta. Certifico, como representante de la escuela, que el solicitante (y, cuando el formulario lo pide, el instructor) firmó la solicitud en papel, que la escuela conserva en sus archivos.</label>
         <name>PortalExamApplicationAttestation</name>
     </customLabels>
@@ -131,6 +203,10 @@
     <customLabels>
         <label>Tarifa</label>
         <name>PortalFeesFee</name>
+    </customLabels>
+    <customLabels>
+        <label>Pagado</label>
+        <name>PortalFeesPaid</name>
     </customLabels>
     <customLabels>
         <label>Pagada en parte, faltan {0} por pagar</label>
@@ -3873,6 +3949,205 @@
             </screens>
         </flows>
         <fullName>ScreenFlowIndividualApplicationThreadingPermit</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Volver a Mis solicitudes&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NF_Back</name>
+                </fields>
+                <name>NotFound</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Tipo de solicitud:&lt;/b&gt; {!forT_VApplicationType}&lt;/p&gt;</fieldText>
+                    <name>AVC_ApplicationType</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Enviada:&lt;/b&gt; {!forT_VAppliedDate}&lt;/p&gt;</fieldText>
+                    <name>AVC_AppliedDate</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Certificada el:&lt;/b&gt; {!forT_VCertifiedDateTime}&lt;/p&gt;</fieldText>
+                    <name>AVC_CertifiedDateTime</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Certificada por:&lt;/b&gt; {!forT_VCertifiedName}&lt;/p&gt;</fieldText>
+                    <name>AVC_CertifiedName</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Motivo de la devolución:&lt;/b&gt; {!forT_VReturnReason}&lt;/p&gt;</fieldText>
+                    <name>AVC_ReturnReason</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Estado:&lt;/b&gt; {!forT_VStatus}&lt;/p&gt;</fieldText>
+                    <name>AVC_Status</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Exámenes:&lt;/b&gt; {!GetApplication.Exams__c}&lt;/p&gt;</fieldText>
+                    <name>AVExamination_Exams</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Tarifa por inasistencia aceptada:&lt;/b&gt; {!forT_VNoShowFeeAcknowledged}&lt;/p&gt;</fieldText>
+                    <name>AVExamination_NoShowFeeAcknowledged</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Explicación:&lt;/b&gt; {!forT_VDisclosureExplanation}&lt;/p&gt;</fieldText>
+                    <name>AVNewLicensure_DisclosureExplanation</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Exámenes:&lt;/b&gt; {!GetApplication.Exams__c}&lt;/p&gt;</fieldText>
+                    <name>AVNewLicensure_Exams</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Con licencia anteriormente:&lt;/b&gt; {!forT_VPreviouslyLicensed}&lt;/p&gt;</fieldText>
+                    <name>AVNewLicensure_PreviouslyLicensed</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Licencia alguna vez suspendida, revocada o denegada:&lt;/b&gt; {!forT_VPriorLicenseAction}&lt;/p&gt;</fieldText>
+                    <name>AVNewLicensure_PriorLicenseAction</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Tipo de trámite:&lt;/b&gt; {!forT_VApplicationPath}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_ApplicationPath</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Explicación:&lt;/b&gt; {!forT_VDisclosureExplanation}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_DisclosureExplanation</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Exámenes:&lt;/b&gt; {!GetApplication.Exams__c}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_Exams</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Licencia de un tipo que la Junta no acepta:&lt;/b&gt; {!forT_VHasNonTransferableLicenseType}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_HasNonTransferableLicenseType</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Nombre cuando obtuvo la primera licencia:&lt;/b&gt; {!forT_VInitiallyLicensedName}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_InitiallyLicensedName</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Residente de Luisiana:&lt;/b&gt; {!forT_VIsLouisianaResident}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_IsLouisianaResident</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Licencia por aprendizaje, experiencia o formación en línea:&lt;/b&gt; {!forT_VLicenseByApprenticeship}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_LicenseByApprenticeship</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Tarifa por inasistencia aceptada:&lt;/b&gt; {!forT_VNoShowFeeAcknowledged}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_NoShowFeeAcknowledged</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Estado de su primera licencia:&lt;/b&gt; {!forT_VOriginatingState}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_OriginatingState</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Licencia alguna vez suspendida, revocada o denegada:&lt;/b&gt; {!forT_VPriorLicenseAction}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_PriorLicenseAction</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Ha presentado un examen práctico:&lt;/b&gt; {!forT_VTookHandsOnPractical}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_TookHandsOnPractical</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Dirección de envío de la declaración jurada:&lt;/b&gt; {!forT_VAffidavitMailingAddress}&lt;/p&gt;</fieldText>
+                    <name>AVRenewal_AffidavitMailingAddress</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Declaración jurada enviada a (estado):&lt;/b&gt; {!forT_VAffidavitRecipientState}&lt;/p&gt;</fieldText>
+                    <name>AVRenewal_AffidavitRecipientState</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Nombre cuando obtuvo la primera licencia:&lt;/b&gt; {!forT_VInitiallyLicensedName}&lt;/p&gt;</fieldText>
+                    <name>AVRenewal_InitiallyLicensedName</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Horario de asistencia:&lt;/b&gt; {!forT_VAttendanceSchedule}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_AttendanceSchedule</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Fecha de inicio de clases:&lt;/b&gt; {!forT_VClassStartDate}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_ClassStartDate</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Fecha de finalización:&lt;/b&gt; {!forT_VCompletedDate}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_CompletedDate</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Tarifas contractuales:&lt;/b&gt; {!forT_VContractualFeesStatus}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_ContractualFeesStatus</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Fecha de inscripción:&lt;/b&gt; {!forT_VEnrolledDate}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_EnrolledDate</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Horas del viernes:&lt;/b&gt; {!forT_VFridayHours}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_FridayHours</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Horas del lunes:&lt;/b&gt; {!forT_VMondayHours}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_MondayHours</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Inscrito anteriormente en Luisiana:&lt;/b&gt; {!forT_VPreviouslyEnrolledInLouisiana}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_PreviouslyEnrolledInLouisiana</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Inscripción anterior:&lt;/b&gt; {!forT_VPriorEnrollmentExplanation}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_PriorEnrollmentExplanation</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Horas del sábado:&lt;/b&gt; {!forT_VSaturdayHours}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_SaturdayHours</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Horas del domingo:&lt;/b&gt; {!forT_VSundayHours}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_SundayHours</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Horas del jueves:&lt;/b&gt; {!forT_VThursdayHours}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_ThursdayHours</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Total de horas completadas:&lt;/b&gt; {!forT_VTotalCompletedHours}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_TotalCompletedHours</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Horas del martes:&lt;/b&gt; {!forT_VTuesdayHours}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_TuesdayHours</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Horas del miércoles:&lt;/b&gt; {!forT_VWednesdayHours}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_WednesdayHours</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Volver a Mis solicitudes&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>AV_Back</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;h3&gt;Documentos&lt;/h3&gt;&lt;table class="lsbc-table"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Documento&lt;/th&gt;&lt;th&gt;Tipo&lt;/th&gt;&lt;th&gt;Estado&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;{!varT_DocumentRows}&lt;/tbody&gt;&lt;/table&gt;</fieldText>
+                    <name>AV_Documents</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;h3&gt;Tarifas&lt;/h3&gt;&lt;table class="lsbc-table"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Tarifa&lt;/th&gt;&lt;th&gt;Monto&lt;/th&gt;&lt;th&gt;Pagado&lt;/th&gt;&lt;th&gt;Estado&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;{!varT_FeeRows}&lt;/tbody&gt;&lt;/table&gt;</fieldText>
+                    <name>AV_Fees</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;h2&gt;{!GetLicenseType.Name}&lt;/h2&gt;&lt;p&gt;{!GetApplication.Name}&lt;/p&gt;&lt;h3&gt;Sus respuestas&lt;/h3&gt;</fieldText>
+                    <name>AV_Heading</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;h3&gt;Documentos&lt;/h3&gt;&lt;p&gt;Esta solicitud no tiene documentos.&lt;/p&gt;</fieldText>
+                    <name>AV_NoDocuments</name>
+                </fields>
+                <name>ShowApplication</name>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowIndividualApplicationView</fullName>
     </flowDefinitions>
     <flowDefinitions>
         <flows>

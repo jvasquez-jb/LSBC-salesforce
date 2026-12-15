@@ -21,6 +21,10 @@
         <name>PortalAffidavitSchoolHeading</name>
     </customLabels>
     <customLabels>
+        <label>Không tìm thấy đơn này trong các đơn của quý vị. Hãy quay lại Đơn của tôi và chọn Xem ở một đơn của quý vị.</label>
+        <name>PortalApplicationViewNotFound</name>
+    </customLabels>
+    <customLabels>
         <label>Đơn</label>
         <name>PortalApplicationsColumnApplication</name>
     </customLabels>
@@ -65,6 +69,10 @@
         <name>PortalApplicationsSubmittedHeader</name>
     </customLabels>
     <customLabels>
+        <label>Xem</label>
+        <name>PortalApplicationsView</name>
+    </customLabels>
+    <customLabels>
         <label>Hãy đánh dấu ô “Tôi không phải là người máy” trước khi xác nhận.</label>
         <name>PortalCaptchaRequired</name>
     </customLabels>
@@ -105,6 +113,70 @@
         <name>PortalContractualFeesAttestation</name>
     </customLabels>
     <customLabels>
+        <label>Sao kê ngân hàng</label>
+        <name>PortalDocumentKindBankStatement</name>
+    </customLabels>
+    <customLabels>
+        <label>Giấy khai sinh</label>
+        <name>PortalDocumentKindBirthCertificate</name>
+    </customLabels>
+    <customLabels>
+        <label>Giấy chứng nhận số giờ</label>
+        <name>PortalDocumentKindCertificationOfHours</name>
+    </customLabels>
+    <customLabels>
+        <label>Giấy chứng nhận giấy phép hành nghề</label>
+        <name>PortalDocumentKindCertificationOfLicensure</name>
+    </customLabels>
+    <customLabels>
+        <label>Giấy chứng nhận có đi có lại</label>
+        <name>PortalDocumentKindCertificationOfReciprocity</name>
+    </customLabels>
+    <customLabels>
+        <label>Lệnh của tòa án</label>
+        <name>PortalDocumentKindCourtOrder</name>
+    </customLabels>
+    <customLabels>
+        <label>Phán quyết ly hôn</label>
+        <name>PortalDocumentKindDivorceDecree</name>
+    </customLabels>
+    <customLabels>
+        <label>Bằng lái xe hoặc thẻ căn cước tiểu bang</label>
+        <name>PortalDocumentKindDriversLicenseOrStateId</name>
+    </customLabels>
+    <customLabels>
+        <label>Hợp đồng thuê nhà</label>
+        <name>PortalDocumentKindLease</name>
+    </customLabels>
+    <customLabels>
+        <label>Giấy chứng nhận kết hôn</label>
+        <name>PortalDocumentKindMarriageCertificate</name>
+    </customLabels>
+    <customLabels>
+        <label>Thẻ quân nhân</label>
+        <name>PortalDocumentKindMilitaryId</name>
+    </customLabels>
+    <customLabels>
+        <label>Giấy chứng nhận của NIC</label>
+        <name>PortalDocumentKindNicCertificate</name>
+    </customLabels>
+    <customLabels>
+        <label>Bảng điểm NIC</label>
+        <name>PortalDocumentKindNicScoreReport</name>
+    </customLabels>
+    <customLabels>
+        <label>Hộ chiếu</label>
+        <name>PortalDocumentKindPassport</name>
+    </customLabels>
+    <customLabels>
+        <label>Thẻ An Sinh Xã Hội</label>
+        <name>PortalDocumentKindSocialSecurityCard</name>
+    </customLabels>
+    <customLabels>
+        <label>Hóa đơn tiện ích</label>
+        <name>PortalDocumentKindUtilityBill</name>
+    </customLabels>
+    <customLabels>
         <label>Người nộp đơn theo đây nộp đơn xin cấp giấy phép qua kỳ thi như đã nêu, và thông tin cung cấp là đúng sự thật và chính xác. Tôi xác nhận, với tư cách là đại diện của trường, rằng người nộp đơn (và, khi mẫu đơn yêu cầu, giảng viên) đã ký đơn giấy, và trường lưu giữ đơn này trong hồ sơ.</label>
         <name>PortalExamApplicationAttestation</name>
     </customLabels>
@@ -131,6 +203,10 @@
     <customLabels>
         <label>Lệ phí</label>
         <name>PortalFeesFee</name>
+    </customLabels>
+    <customLabels>
+        <label>Đã thanh toán</label>
+        <name>PortalFeesPaid</name>
     </customLabels>
     <customLabels>
         <label>Đã thanh toán một phần, còn {0} phải trả</label>
@@ -3873,6 +3949,205 @@
             </screens>
         </flows>
         <fullName>ScreenFlowIndividualApplicationThreadingPermit</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Quay lại Đơn của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NF_Back</name>
+                </fields>
+                <name>NotFound</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Loại đơn:&lt;/b&gt; {!forT_VApplicationType}&lt;/p&gt;</fieldText>
+                    <name>AVC_ApplicationType</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Ngày nộp:&lt;/b&gt; {!forT_VAppliedDate}&lt;/p&gt;</fieldText>
+                    <name>AVC_AppliedDate</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Ngày xác nhận:&lt;/b&gt; {!forT_VCertifiedDateTime}&lt;/p&gt;</fieldText>
+                    <name>AVC_CertifiedDateTime</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Người xác nhận:&lt;/b&gt; {!forT_VCertifiedName}&lt;/p&gt;</fieldText>
+                    <name>AVC_CertifiedName</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Lý do đơn được trả lại:&lt;/b&gt; {!forT_VReturnReason}&lt;/p&gt;</fieldText>
+                    <name>AVC_ReturnReason</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Tình trạng:&lt;/b&gt; {!forT_VStatus}&lt;/p&gt;</fieldText>
+                    <name>AVC_Status</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Các kỳ thi:&lt;/b&gt; {!GetApplication.Exams__c}&lt;/p&gt;</fieldText>
+                    <name>AVExamination_Exams</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Đã xác nhận lệ phí vắng mặt:&lt;/b&gt; {!forT_VNoShowFeeAcknowledged}&lt;/p&gt;</fieldText>
+                    <name>AVExamination_NoShowFeeAcknowledged</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Giải thích:&lt;/b&gt; {!forT_VDisclosureExplanation}&lt;/p&gt;</fieldText>
+                    <name>AVNewLicensure_DisclosureExplanation</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Các kỳ thi:&lt;/b&gt; {!GetApplication.Exams__c}&lt;/p&gt;</fieldText>
+                    <name>AVNewLicensure_Exams</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Đã từng có giấy phép:&lt;/b&gt; {!forT_VPreviouslyLicensed}&lt;/p&gt;</fieldText>
+                    <name>AVNewLicensure_PreviouslyLicensed</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Giấy phép từng bị đình chỉ, thu hồi hoặc từ chối:&lt;/b&gt; {!forT_VPriorLicenseAction}&lt;/p&gt;</fieldText>
+                    <name>AVNewLicensure_PriorLicenseAction</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Loại hồ sơ:&lt;/b&gt; {!forT_VApplicationPath}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_ApplicationPath</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Giải thích:&lt;/b&gt; {!forT_VDisclosureExplanation}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_DisclosureExplanation</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Các kỳ thi:&lt;/b&gt; {!GetApplication.Exams__c}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_Exams</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Giấy phép thuộc loại Hội đồng không chấp nhận:&lt;/b&gt; {!forT_VHasNonTransferableLicenseType}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_HasNonTransferableLicenseType</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Tên khi được cấp giấy phép lần đầu:&lt;/b&gt; {!forT_VInitiallyLicensedName}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_InitiallyLicensedName</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Cư dân Louisiana:&lt;/b&gt; {!forT_VIsLouisianaResident}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_IsLouisianaResident</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Giấy phép có được qua học việc, kinh nghiệm hoặc học trực tuyến:&lt;/b&gt; {!forT_VLicenseByApprenticeship}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_LicenseByApprenticeship</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Đã xác nhận lệ phí vắng mặt:&lt;/b&gt; {!forT_VNoShowFeeAcknowledged}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_NoShowFeeAcknowledged</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Tiểu bang cấp giấy phép đầu tiên:&lt;/b&gt; {!forT_VOriginatingState}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_OriginatingState</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Giấy phép từng bị đình chỉ, thu hồi hoặc từ chối:&lt;/b&gt; {!forT_VPriorLicenseAction}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_PriorLicenseAction</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Đã thi thực hành:&lt;/b&gt; {!forT_VTookHandsOnPractical}&lt;/p&gt;</fieldText>
+                    <name>AVReciprocity_TookHandsOnPractical</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Địa chỉ gửi bản khai:&lt;/b&gt; {!forT_VAffidavitMailingAddress}&lt;/p&gt;</fieldText>
+                    <name>AVRenewal_AffidavitMailingAddress</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Bản khai gửi đến (tiểu bang):&lt;/b&gt; {!forT_VAffidavitRecipientState}&lt;/p&gt;</fieldText>
+                    <name>AVRenewal_AffidavitRecipientState</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Tên khi được cấp giấy phép lần đầu:&lt;/b&gt; {!forT_VInitiallyLicensedName}&lt;/p&gt;</fieldText>
+                    <name>AVRenewal_InitiallyLicensedName</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Lịch học:&lt;/b&gt; {!forT_VAttendanceSchedule}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_AttendanceSchedule</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Ngày bắt đầu học:&lt;/b&gt; {!forT_VClassStartDate}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_ClassStartDate</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Ngày hoàn thành:&lt;/b&gt; {!forT_VCompletedDate}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_CompletedDate</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Lệ phí theo hợp đồng:&lt;/b&gt; {!forT_VContractualFeesStatus}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_ContractualFeesStatus</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Ngày ghi danh:&lt;/b&gt; {!forT_VEnrolledDate}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_EnrolledDate</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Số giờ thứ Sáu:&lt;/b&gt; {!forT_VFridayHours}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_FridayHours</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Số giờ thứ Hai:&lt;/b&gt; {!forT_VMondayHours}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_MondayHours</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Đã từng ghi danh tại Louisiana:&lt;/b&gt; {!forT_VPreviouslyEnrolledInLouisiana}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_PreviouslyEnrolledInLouisiana</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Lần ghi danh trước:&lt;/b&gt; {!forT_VPriorEnrollmentExplanation}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_PriorEnrollmentExplanation</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Số giờ thứ Bảy:&lt;/b&gt; {!forT_VSaturdayHours}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_SaturdayHours</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Số giờ Chủ nhật:&lt;/b&gt; {!forT_VSundayHours}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_SundayHours</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Số giờ thứ Năm:&lt;/b&gt; {!forT_VThursdayHours}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_ThursdayHours</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Tổng số giờ đã hoàn thành:&lt;/b&gt; {!forT_VTotalCompletedHours}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_TotalCompletedHours</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Số giờ thứ Ba:&lt;/b&gt; {!forT_VTuesdayHours}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_TuesdayHours</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p class="lsbc-answer"&gt;&lt;b&gt;Số giờ thứ Tư:&lt;/b&gt; {!forT_VWednesdayHours}&lt;/p&gt;</fieldText>
+                    <name>AVStudentRegistration_WednesdayHours</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Quay lại Đơn của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>AV_Back</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;h3&gt;Giấy tờ&lt;/h3&gt;&lt;table class="lsbc-table"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Giấy tờ&lt;/th&gt;&lt;th&gt;Loại&lt;/th&gt;&lt;th&gt;Tình trạng&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;{!varT_DocumentRows}&lt;/tbody&gt;&lt;/table&gt;</fieldText>
+                    <name>AV_Documents</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;h3&gt;Lệ phí&lt;/h3&gt;&lt;table class="lsbc-table"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Lệ phí&lt;/th&gt;&lt;th&gt;Số tiền&lt;/th&gt;&lt;th&gt;Đã trả&lt;/th&gt;&lt;th&gt;Tình trạng&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;{!varT_FeeRows}&lt;/tbody&gt;&lt;/table&gt;</fieldText>
+                    <name>AV_Fees</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;h2&gt;{!GetLicenseType.Name}&lt;/h2&gt;&lt;p&gt;{!GetApplication.Name}&lt;/p&gt;&lt;h3&gt;Câu trả lời của quý vị&lt;/h3&gt;</fieldText>
+                    <name>AV_Heading</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;h3&gt;Giấy tờ&lt;/h3&gt;&lt;p&gt;Đơn này không có giấy tờ nào.&lt;/p&gt;</fieldText>
+                    <name>AV_NoDocuments</name>
+                </fields>
+                <name>ShowApplication</name>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowIndividualApplicationView</fullName>
     </flowDefinitions>
     <flowDefinitions>
         <flows>

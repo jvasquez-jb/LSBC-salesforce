@@ -1,0 +1,12 @@
+{
+  "activeViewId": "7fe15349-34d2-40d8-b95d-9d5e1636d0a7",
+  "appPageId": "39740273-a4f0-4311-b732-31661924917d",
+  "configurationTags": [],
+  "devName": "viewApplication",
+  "id": "e3cd16fc-341a-4aab-b9fa-f204d9da8f69",
+  "label": "View Application",
+  "pageAccess": "RequiresLogin",
+  "routeType": "custom-view-application",
+  "type": "route",
+  "urlPrefix": "view-application"
+}
