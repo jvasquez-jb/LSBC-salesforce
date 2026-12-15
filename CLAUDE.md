@@ -546,3 +546,35 @@ Still open:
   reciprocity drafts and the old flow versions they held; `manifest/destructiveChangesPost-2026-12-02.xml` for any org that still
   has them). A field referenced by an old flow version, or a version held by a paused interview, can't be deleted. Deleting old flow versions
   through the Tooling API needs curl with the access token (`sf api request rest --method DELETE` fails).
+- Document-kind dropdowns (15 Dec 2026, `PT-18`): any checklist item can ask what kind of document a file is. The choices are values
+  of global value set `IdentificationDocumentType` (es/vi in `globalValueSetTranslations/`), the chosen one saved in
+  `IdentificationDocumentType__c`. Which values an item offers is `DocumentChecklistItem.AcceptedIdentificationTypes__c` (semicolon
+  list), copied by `SubflowDocumentChecklistGenerate` from the template item's **Comments** value: Action Plan template item values
+  can only set standard checklist item fields (`ItemEntityFieldName` is a restricted picklist), so Comments carries the list and the
+  item's own Comments stay for staff notes. CSV column `AcceptedTypes` in `data/actionPlanTemplates/DocumentChecklists.csv`; optional
+  `ItemName` overrides the row name. No list on an Identification item = every ID type. The affidavit's certifications are one
+  Certification item with three values; the NIC score report/certificate is the NIC Score Sheet item with two.
+- Inspector routing (15 Dec 2026, `P2-01`): `InspectorTerritory__mdt`, one record per territory (`Territory01`–`10`): `Parish__c`
+  (Parish API values, semicolons), `PostalCodes__c` (ZIP overrides: the Jefferson split), inspector, mailbox, `IsFallback__c` (10).
+  `Record-Trigger: Business License Application After Save` emails it when a New Establishment application (shop or facility) is
+  first Submitted: site ZIP match, then the account's parish, then fallback. The shop form stores the physical address in Site/Shipping
+  and the mailing address in Billing. Sandbox mailboxes are `jvasquez+lsbcinspectorN@journeyblazers.com` (before-production list).
+- Non-payable violations (15 Dec 2026, `CM-05`): `ViolationType.IsNonPayable__c` (the nine Unlicensed Operator types, ticked by
+  `scripts/apex/ViolationTypesNonPayable.apex`) skips the fee in the violation after-save flow and creates a Task due in
+  `HearingTaskSetting__mdt.Default.DueInDays__c` (30) for `AssigneeUsername__c` (blank = whoever saved the violation; set Tasha's
+  username in Phase 7).
+- Rule versions live now (15 Dec 2026): `EligibilityPermit` V3 (one temporary permit renewal; V2 inactive; the Renewal form's own limit
+  is 1 too) and `EligibilityReciprocity` V3 (input `HasNicScoreReport`; V2 inactive, kept as its own version file).
+- Parents: temporary permit applications and retakes point to their reciprocity application through the standard
+  `IndividualApplication.ParentApplicationId` (no custom parent field). Retakes are Examination record type, Application Type Retake.
+  Admins get the five Individual Application record types through `PublicSectorAccessAdminPSL` (without them an admin's update to
+  Examination fails "invalid record type").
+- Migration scope: `LSBC_SCOPE=all` (default since 15 Dec 2026) builds every CLOSE record; `current` builds the earlier current-only load.
+  The full load isn't in LSBC-Partial yet: run it at full volume and check stop codes 5 and 15 before production.
+- Portal HTML blocks refuse inline `<svg>`/`<path>` and an `<img>` `loading` attribute: icons are static resources
+  (`PortalIconInstagram`). Home photos are static resources `PortalPhoto*` (LSBC mock-ups until salons' photos arrive).
+- Working notes: the sf CLI's "Missing message metadata.transfer:Finalizing for locale en_US" is cosmetic; read the result with
+  `sf project deploy report --job-id <id>` (or deploy `--async` and poll). When adding elements to a flow file by script, keep the
+  top-level elements grouped and in alphabetical order by tag, or the deploy fails ("invalid at this location"). When other work
+  may deploy the site at the same time, deploy a page change from a freshly retrieved copy of the site, not the repo's
+  `experiences/LSBC_LPI1`, then mirror the files into the repo and run `translations.py site`.
