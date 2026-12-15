@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSetTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <valueTranslation>
+        <masterLabel>Driver's License or State ID</masterLabel>
+        <translation>Licencia de conducir o identificación estatal</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Passport</masterLabel>
+        <translation>Pasaporte</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Social Security Card</masterLabel>
+        <translation>Tarjeta de Seguro Social</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Military ID</masterLabel>
+        <translation>Identificación militar</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Birth Certificate</masterLabel>
+        <translation>Acta de nacimiento</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Utility Bill</masterLabel>
+        <translation>Factura de servicios públicos</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Lease</masterLabel>
+        <translation>Contrato de arrendamiento</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Bank Statement</masterLabel>
+        <translation>Estado de cuenta bancario</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Certification of Hours</masterLabel>
+        <translation>Certificación de horas</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Certification of Reciprocity</masterLabel>
+        <translation>Certificación de reciprocidad</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Certification of Licensure</masterLabel>
+        <translation>Certificación de licencia</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>NIC Score Report</masterLabel>
+        <translation>Informe de calificaciones del NIC</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>NIC Certificate</masterLabel>
+        <translation>Certificado del NIC</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Marriage Certificate</masterLabel>
+        <translation>Acta de matrimonio</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Divorce Decree</masterLabel>
+        <translation>Sentencia de divorcio</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Court Order</masterLabel>
+        <translation>Orden judicial</translation>
+    </valueTranslation>
+</GlobalValueSetTranslation>

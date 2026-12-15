@@ -293,6 +293,29 @@ private class DocumentChecklistUploadControllerTest {
         Assert.isTrue(find(items, photo.Id).identificationChoices.isEmpty(), 'Other rows ask nothing');
     }
 
+    @isTest
+    static void theTemplatesListDecidesTheChoicesOnAnyRow() {
+        IndividualApplication app = application();
+        DocumentChecklistItem photoId = identificationItem(app.Id, 'IdentificationDocument');
+        photoId.AcceptedIdentificationTypes__c = 'DriversLicenseOrStateId;Passport;MilitaryId';
+        DocumentChecklistItem proof = item(app.Id, 'New');
+        proof.AcceptedIdentificationTypes__c = 'UtilityBill; Lease;BankStatement';
+        update new List<DocumentChecklistItem>{ photoId, proof };
+
+        List<DocumentChecklistUploadController.Item> items = DocumentChecklistUploadController.getItems(app.Id, null, null);
+
+        Assert.areEqual(new List<String>{ 'DriversLicenseOrStateId', 'Passport', 'MilitaryId' }, values(find(items, photoId.Id).identificationChoices),
+            'The template narrows the IDs: no Social Security card');
+        Assert.areEqual(new List<String>{ 'UtilityBill', 'Lease', 'BankStatement' }, values(find(items, proof.Id).identificationChoices),
+            'A row outside Identification asks too when its template lists choices');
+        DocumentChecklistUploadController.setIdentificationType(proof.Id, 'Lease');
+        Assert.areEqual('Lease', saved(proof.Id));
+        Assert.isNotNull(refusal(photoId.Id, 'SocialSecurityCard'), 'A type the template leaves out is refused');
+        Id slot = DocumentChecklistUploadController.addFileSlot(proof.Id);
+        Assert.areEqual(3, values(find(DocumentChecklistUploadController.getItems(app.Id, null, null), slot).identificationChoices).size(),
+            'Another file on the row offers the same list');
+    }
+
     private static String saved(Id itemId) {
         return [SELECT IdentificationDocumentType__c FROM DocumentChecklistItem WHERE Id = :itemId].IdentificationDocumentType__c;
     }
@@ -343,7 +366,7 @@ private class DocumentChecklistUploadControllerTest {
         attach(id.Id, 'unknown', null);
 
         String problem = find(DocumentChecklistUploadController.getItems(app.Id, null, null), id.Id).identificationProblem;
-        Assert.isTrue(problem != null && problem.contains('choose which identification'), 'Problem: ' + problem);
+        Assert.isTrue(problem != null && problem == System.Label.PortalUploadChooseEachType.replace('{0}', 'Identification'), 'Problem: ' + problem);
     }
 
     @isTest

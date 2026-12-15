@@ -37,7 +37,7 @@ CustomLabel.PortalRegistrationAlreadyHasLogin,"You already have a portal login. 
 CustomLabel.PortalRegistrationEmailInUse,"That email address is already used by another login. Use a different email address, or call the Board at 225-756-3404.",Ese correo electrónico ya lo usa otra cuenta de acceso. Use otro correo electrónico o llame a la Junta al 225-756-3404.,"Địa chỉ email đó đã được dùng cho một thông tin đăng nhập khác. Hãy dùng địa chỉ email khác, hoặc gọi Hội đồng theo số 225-756-3404."
 CustomLabel.PortalRegistrationFailed,Your login could not be created. Please call the Board at 225-756-3404.,No se pudo crear su cuenta de acceso. Llame a la Junta al 225-756-3404.,Không thể tạo thông tin đăng nhập của quý vị. Vui lòng gọi Hội đồng theo số 225-756-3404.
 CustomLabel.PortalUploadOtherDocuments,Other Documents,Otros documentos,Giấy tờ khác
-CustomLabel.PortalUploadChooseEachType,{0}: choose which identification each file is.,{0}: elija qué identificación es cada archivo.,{0}: chọn loại giấy tờ tùy thân cho từng tệp.
+CustomLabel.PortalUploadChooseEachType,{0}: choose what kind of document each file is.,{0}: elija qué tipo de documento es cada archivo.,{0}: hãy chọn loại giấy tờ cho từng tệp.
 CustomLabel.PortalUploadNeedsBirthDateFile,"{0}: add a file that shows the student's date of birth: a birth certificate, driver's license or state ID, passport or military ID. A Social Security card alone is not enough.","{0}: agregue un archivo que muestre la fecha de nacimiento del estudiante: un acta de nacimiento, licencia de conducir o identificación estatal, pasaporte o identificación militar. La tarjeta de Seguro Social sola no es suficiente.","{0}: thêm một tệp cho thấy ngày sinh của học viên: giấy khai sinh, bằng lái xe hoặc thẻ căn cước tiểu bang, hộ chiếu hoặc thẻ quân nhân. Chỉ có thẻ An sinh Xã hội là không đủ."
 CustomLabel.PortalUploadAcceptedNoMoreFiles,"This document has already been accepted, so no more files can be added.","Este documento ya fue aceptado, por lo que no se pueden agregar más archivos.",Giấy tờ này đã được chấp nhận nên không thể thêm tệp nữa.
 CustomLabel.PortalUploadAcceptedCannotRemove,"This document has already been accepted, so its file can't be removed.","Este documento ya fue aceptado, por lo que no se puede quitar su archivo.",Giấy tờ này đã được chấp nhận nên không thể gỡ tệp của giấy tờ.
@@ -45,10 +45,10 @@ CustomLabel.PortalUploadFileGone,That file is no longer on this document. Refres
 CustomLabel.PortalUploadOnlyOwnFiles,You can only remove files you uploaded.,Solo puede quitar los archivos que usted subió.,Quý vị chỉ có thể gỡ những tệp do quý vị tải lên.
 CustomLabel.PortalUploadRemoveFailed,"The file could not be removed. Refresh the page and try again, or call the Board at 225-756-3404.","No se pudo quitar el archivo. Actualice la página e inténtelo de nuevo, o llame a la Junta al 225-756-3404.","Không thể gỡ tệp. Hãy tải lại trang và thử lại, hoặc gọi Hội đồng theo số 225-756-3404."
 CustomLabel.PortalUploadFileRefused,"""{0}"" was not uploaded: {1}","""{0}"" no se subió: {1}","""{0}"" chưa được tải lên: {1}"
-CustomLabel.PortalUploadNoIdentificationAsked,This document does not ask which identification you are uploading.,Este documento no pide indicar qué identificación está subiendo.,Giấy tờ này không yêu cầu chọn loại giấy tờ tùy thân quý vị tải lên.
+CustomLabel.PortalUploadNoIdentificationAsked,This document does not ask what kind of document you are uploading.,Este documento no pregunta qué tipo de documento está cargando.,Mục này không hỏi loại giấy tờ bạn đang tải lên.
 CustomLabel.PortalUploadAcceptedCannotChange,"This document has already been accepted, so it can't be changed.","Este documento ya fue aceptado, por lo que no se puede cambiar.",Giấy tờ này đã được chấp nhận nên không thể thay đổi.
-CustomLabel.PortalUploadChooseType,Choose which identification this file is.,Elija qué identificación es este archivo.,Chọn loại giấy tờ tùy thân của tệp này.
-CustomLabel.PortalUploadTypeNotAccepted,That form of identification is not accepted here.,Ese tipo de identificación no se acepta aquí.,Loại giấy tờ tùy thân đó không được chấp nhận ở đây.
+CustomLabel.PortalUploadChooseType,Choose what kind of document this file is.,Elija qué tipo de documento es este archivo.,Hãy chọn loại giấy tờ của tệp này.
+CustomLabel.PortalUploadTypeNotAccepted,That kind of document is not accepted here.,Ese tipo de documento no se acepta aquí.,Loại giấy tờ đó không được chấp nhận ở đây.
 CustomLabel.PortalUploadFileTypeRefused,this type of file is not accepted.,no se acepta este tipo de archivo.,loại tệp này không được chấp nhận.
 CustomLabel.PortalUploadFileTooLarge,the file is too large.,el archivo es demasiado grande.,tệp quá lớn.
 CustomLabel.PortalUploadDocumentNotFound,That document could not be found. Refresh the page.,No se encontró ese documento. Actualice la página.,Không tìm thấy giấy tờ đó. Hãy tải lại trang.
@@ -59,7 +59,7 @@ CustomLabel.PortalUploadStatusRejected,Returned by the Board,Devuelto por la Jun
 CustomLabel.PortalUploadSentToBoardText,"Provide it as the instruction says (by mail, sent straight from another state or organization, or shown at the inspection). You can submit without it. If you have a copy, you may upload it here so we can start reviewing; the official document must still reach the Board.","Entréguelo como se indica en las instrucciones (por correo postal, enviado directamente desde otro estado u organización, o presentado en la inspección). Puede enviar la solicitud sin él. Si tiene una copia, puede subirla aquí para que podamos comenzar la revisión; el documento oficial debe llegar de todos modos a la Junta.","Hãy nộp giấy tờ này theo hướng dẫn (gửi qua bưu điện, gửi thẳng từ tiểu bang hoặc tổ chức khác, hoặc xuất trình khi kiểm tra). Quý vị có thể nộp đơn mà chưa có giấy tờ này. Nếu có bản sao, quý vị có thể tải lên tại đây để chúng tôi bắt đầu xem xét; giấy tờ chính thức vẫn phải được gửi đến Hội đồng."
 CustomLabel.PortalUploadNoDocuments,There are no documents to upload for this application.,No hay documentos que subir para esta solicitud.,Không có giấy tờ nào cần tải lên cho đơn này.
 CustomLabel.PortalUploadLoadFailed,"Your documents could not be loaded. Refresh the page, or call the Board at 225-756-3404.",No se pudieron cargar sus documentos. Actualice la página o llame a la Junta al 225-756-3404.,"Không thể tải giấy tờ của quý vị. Hãy tải lại trang, hoặc gọi Hội đồng theo số 225-756-3404."
-CustomLabel.PortalUploadWhichIdentificationIs,Which identification is {0}?,¿Qué identificación es {0}?,{0} là loại giấy tờ tùy thân nào?
+CustomLabel.PortalUploadWhichIdentificationIs,What kind of document is {0}?,¿Qué tipo de documento es {0}?,{0} là loại giấy tờ nào?
 CustomLabel.PortalUploadReplaceFile,Replace file,Reemplazar archivo,Thay tệp
 CustomLabel.PortalUploadRemove,Remove,Quitar,Gỡ bỏ
 CustomLabel.PortalUploadReplaceNamed,Replace {0},Reemplazar {0},Thay {0}
@@ -76,9 +76,9 @@ CustomLabel.PortalUploadBoardNote,Board's note:,Nota de la Junta:,Ghi chú của
 CustomLabel.PortalUploadFiles,Files,Archivos,Tệp
 CustomLabel.PortalUploadYes,Yes,Sí,Có
 CustomLabel.PortalUploadNo,No,No,Không
-CustomLabel.PortalUploadWhichIdentificationPlaceholder,Which identification is this?,¿Qué identificación es?,Đây là giấy tờ tùy thân nào?
+CustomLabel.PortalUploadWhichIdentificationPlaceholder,What kind of document is this?,¿Qué tipo de documento es?,Đây là loại giấy tờ nào?
 CustomLabel.PortalUploadAddAnotherFile,+ Add another file,+ Agregar otro archivo,+ Thêm tệp khác
-CustomLabel.PortalUploadWhichIdentificationFile,Which identification is this file?,¿Qué identificación es este archivo?,Tệp này là giấy tờ tùy thân nào?
+CustomLabel.PortalUploadWhichIdentificationFile,What kind of document is this file?,¿Qué tipo de documento es este archivo?,Tệp này là loại giấy tờ nào?
 CustomLabel.PortalUploadCancel,Cancel,Cancelar,Hủy
 CustomLabel.PortalSearchNoSchoolsMatched,No schools matched your search.,Ninguna escuela coincide con su búsqueda.,Không có trường nào khớp với tìm kiếm của quý vị.
 CustomLabel.PortalSearchSchoolFound,{0} school found.,Se encontró {0} escuela.,Tìm thấy {0} trường.

@@ -58,6 +58,10 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
+                <field>AcceptedIdentificationTypes__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
                 <field>AuthenticityRisk__c</field>
             </layoutItems>
             <layoutItems>

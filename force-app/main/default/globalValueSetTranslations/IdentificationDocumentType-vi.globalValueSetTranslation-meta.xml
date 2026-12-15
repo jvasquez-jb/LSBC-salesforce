@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSetTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <valueTranslation>
+        <masterLabel>Driver's License or State ID</masterLabel>
+        <translation>Bằng lái xe hoặc thẻ căn cước tiểu bang</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Passport</masterLabel>
+        <translation>Hộ chiếu</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Social Security Card</masterLabel>
+        <translation>Thẻ An Sinh Xã Hội</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Military ID</masterLabel>
+        <translation>Thẻ quân nhân</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Birth Certificate</masterLabel>
+        <translation>Giấy khai sinh</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Utility Bill</masterLabel>
+        <translation>Hóa đơn tiện ích</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Lease</masterLabel>
+        <translation>Hợp đồng thuê nhà</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Bank Statement</masterLabel>
+        <translation>Sao kê ngân hàng</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Certification of Hours</masterLabel>
+        <translation>Giấy chứng nhận số giờ</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Certification of Reciprocity</masterLabel>
+        <translation>Giấy chứng nhận có đi có lại</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Certification of Licensure</masterLabel>
+        <translation>Giấy chứng nhận giấy phép hành nghề</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>NIC Score Report</masterLabel>
+        <translation>Bảng điểm NIC</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>NIC Certificate</masterLabel>
+        <translation>Giấy chứng nhận của NIC</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Marriage Certificate</masterLabel>
+        <translation>Giấy chứng nhận kết hôn</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Divorce Decree</masterLabel>
+        <translation>Phán quyết ly hôn</translation>
+    </valueTranslation>
+    <valueTranslation>
+        <masterLabel>Court Order</masterLabel>
+        <translation>Lệnh của tòa án</translation>
+    </valueTranslation>
+</GlobalValueSetTranslation>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AcceptedIdentificationTypes__c</fullName>
+    <description>The kinds of document the applicant may choose from before uploading to this item, as Identification Document Type values (API names) separated by semicolons, for example DriversLicenseOrStateId;Passport;MilitaryId. Copied from the form's document checklist template, where an admin changes the list (Setup, Action Plan Templates). Blank on an Identification item: every identification type is offered. Blank on any other item: no choice is asked.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>The kinds of document offered to the applicant for this item, from the checklist template.</inlineHelpText>
+    <label>Accepted Identification Types</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -109,7 +109,7 @@ F.lookup('GetCategoryLinks', 'Get Document Category Links', 'DocumentCategoryDoc
 F.loop('LoopThroughTemplateItems', 'Loop Through Template Items', 'GetTemplateItems', 'SetItemDefaults', 'AreThereItemsToCreate')
 F.assignment('SetItemDefaults', 'Set Item Defaults from Template Item', [
     ('varT_DocTypeId', 'Assign', STR('')), ('varT_TemplateCategoryId', 'Assign', STR('')), ('varT_LinkCategoryId', 'Assign', STR('')),
-    ('varT_Instruction', 'Assign', STR('')), ('varT_DocLabel', 'Assign', REF('LoopThroughTemplateItems.Name')),
+    ('varT_Instruction', 'Assign', STR('')), ('varT_AcceptedTypes', 'Assign', STR('')), ('varT_DocLabel', 'Assign', REF('LoopThroughTemplateItems.Name')),
     ('varB_Required', 'Assign', REF('LoopThroughTemplateItems.IsRequired'))], 'LoopThroughItemValues')
 F.loop('LoopThroughItemValues', 'Loop Through Template Item Values', 'GetItemValues', 'WhichFieldDoesThisValueSet', 'IsTheItemNew')
 
@@ -122,11 +122,16 @@ F.decision('WhichFieldDoesThisValueSet', 'Which Field Does This Value Set?', [
     ('Category', 'Category', on_item('DocumentCategoryId'), 'SetTemplateCategory', 'and'),
     ('Instruction', 'Instruction', on_item('Instruction'), 'SetInstruction', 'and'),
     ('ItemName', 'Name', on_item('Name'), 'SetName', 'and'),
-    ('Required', 'Required', on_item('IsRequired'), 'SetRequired', 'and')], 'LoopThroughItemValues', 'Another Item or Field')
+    ('Required', 'Required', on_item('IsRequired'), 'SetRequired', 'and'),
+    ('AcceptedTypes', 'Accepted Types', on_item('Comments'), 'SetAcceptedTypes', 'and')], 'LoopThroughItemValues', 'Another Item or Field')
 F.assignment('SetDocumentType', 'Set Document Type', [('varT_DocTypeId', 'Assign', REF('LoopThroughItemValues.ValueLiteral'))], 'LoopThroughItemValues')
 F.assignment('SetTemplateCategory', 'Set Template Category', [('varT_TemplateCategoryId', 'Assign', REF('LoopThroughItemValues.ValueLiteral'))], 'LoopThroughItemValues')
 F.assignment('SetInstruction', 'Set Instruction', [('varT_Instruction', 'Assign', REF('LoopThroughItemValues.ValueLiteral'))], 'LoopThroughItemValues')
 F.assignment('SetName', 'Set Name', [('varT_DocLabel', 'Assign', REF('LoopThroughItemValues.ValueLiteral'))], 'LoopThroughItemValues')
+# A template item's Comments value is the list of document kinds its upload box offers (Identification Document Type
+# values separated by semicolons). It goes into Accepted Identification Types, never into the item's own Comments,
+# which staff use for review notes. Template items can only set standard checklist item fields, hence Comments.
+F.assignment('SetAcceptedTypes', 'Set Accepted Identification Types', [('varT_AcceptedTypes', 'Assign', REF('LoopThroughItemValues.ValueLiteral'))], 'LoopThroughItemValues')
 F.assignment('SetRequired', 'Set Required', [('varB_Required', 'Assign', REF('forB_ValueIsTrue'))], 'LoopThroughItemValues')
 
 F.decision('IsTheItemNew', 'Is the Item New?', [
@@ -143,6 +148,7 @@ F.assignment('SetChecklistItem', 'Set Checklist Item', [
     ('varR_Item.AccountId', 'Assign', REF('varT_AccountId')), ('varR_Item.DocumentTypeId', 'Assign', REF('varT_DocTypeId')),
     ('varR_Item.IsRequired', 'Assign', REF('varB_Required')), ('varR_Item.Instruction', 'Assign', REF('varT_Instruction')),
     ('varR_Item.IsSentToBoard__c', 'Assign', REF('forB_IsSentToBoard')), ('varR_Item.Status', 'Assign', STR('New')),
+    ('varR_Item.AcceptedIdentificationTypes__c', 'Assign', REF('varT_AcceptedTypes')),
     ('varR_Item.DocumentCategoryId', 'Assign', REF('forT_CategoryId')), ('varR_Items', 'Add', REF('varR_Item')),
     ('varT_ExistingTypeIds', 'Add', REF('forT_DocToken')), ('varN_ItemsCreated', 'Add', NUM(1))], 'LoopThroughTemplateItems')
 F.decision('AreThereItemsToCreate', 'Are There Items to Create?', [
@@ -167,6 +173,7 @@ F.var('varT_ExistingTypeIds', 'String', 'Document type Ids already on the applic
 F.var('varT_DocTypeId', 'String', "The document type of the item being added.")
 F.var('varT_DocLabel', 'String', "The name of the item being added.")
 F.var('varT_Instruction', 'String', "The instruction of the item being added.")
+F.var('varT_AcceptedTypes', 'String', "The kinds of document the item being added offers (from the template item's Comments value).")
 F.var('varB_Required', 'Boolean', 'Whether the item being added is required.', default=BOOL(False))
 F.var('varT_TemplateCategoryId', 'String', "The category the template gives the item.")
 F.var('varT_LinkCategoryId', 'String', "The document type's usual category.")

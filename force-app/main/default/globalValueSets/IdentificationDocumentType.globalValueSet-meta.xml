@@ -25,7 +25,62 @@
         <default>false</default>
         <label>Birth Certificate</label>
     </customValue>
-    <description>The forms of identification an applicant can upload. Birth Certificate is offered only on student registrations (school forms).</description>
+    <customValue>
+        <fullName>UtilityBill</fullName>
+        <default>false</default>
+        <label>Utility Bill</label>
+    </customValue>
+    <customValue>
+        <fullName>Lease</fullName>
+        <default>false</default>
+        <label>Lease</label>
+    </customValue>
+    <customValue>
+        <fullName>BankStatement</fullName>
+        <default>false</default>
+        <label>Bank Statement</label>
+    </customValue>
+    <customValue>
+        <fullName>CertificationOfHours</fullName>
+        <default>false</default>
+        <label>Certification of Hours</label>
+    </customValue>
+    <customValue>
+        <fullName>CertificationOfReciprocity</fullName>
+        <default>false</default>
+        <label>Certification of Reciprocity</label>
+    </customValue>
+    <customValue>
+        <fullName>CertificationOfLicensure</fullName>
+        <default>false</default>
+        <label>Certification of Licensure</label>
+    </customValue>
+    <customValue>
+        <fullName>NicScoreReport</fullName>
+        <default>false</default>
+        <label>NIC Score Report</label>
+    </customValue>
+    <customValue>
+        <fullName>NicCertificate</fullName>
+        <default>false</default>
+        <label>NIC Certificate</label>
+    </customValue>
+    <customValue>
+        <fullName>MarriageCertificate</fullName>
+        <default>false</default>
+        <label>Marriage Certificate</label>
+    </customValue>
+    <customValue>
+        <fullName>DivorceDecree</fullName>
+        <default>false</default>
+        <label>Divorce Decree</label>
+    </customValue>
+    <customValue>
+        <fullName>CourtOrder</fullName>
+        <default>false</default>
+        <label>Court Order</label>
+    </customValue>
+    <description>The kinds of document an applicant chooses before uploading to a checklist item: forms of identification, proof of address, certifications, NIC exam results and proof of a name change. Each form's checklist template lists the ones its item offers (Accepted Identification Types). Birth Certificate is offered only on student registrations (school forms).</description>
     <masterLabel>Identification Document Type</masterLabel>
     <sorted>false</sorted>
 </GlobalValueSet>

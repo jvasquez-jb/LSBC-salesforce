@@ -112,7 +112,9 @@ for csv_un, rows in templates.items():
     for iid, r in zip(item_ids, rows):
         cat = cats['SentToTheBoard'] if r['IsSentToBoard'] == 'true' else type_cat.get(r['DocumentType'])
         fields = [('Name', r['_label']), ('DocumentTypeId', types[r['DocumentType']]), ('IsRequired', r['IsRequired']),
-                  ('Status', 'New'), ('Instruction', r['Instruction']), ('DocumentCategoryId', cat)]
+                  ('Status', 'New'), ('Instruction', r['Instruction']), ('DocumentCategoryId', cat),
+                  # The kinds of document the upload box offers; the checklist subflow copies it to Accepted Identification Types.
+                  ('Comments', r.get('AcceptedTypes', ''))]
         for f, v in fields:
             if v:
                 values.append({'attributes': {'type': 'ActionPlanTemplateItemValue'}, 'ActionPlanTemplateItemId': iid,

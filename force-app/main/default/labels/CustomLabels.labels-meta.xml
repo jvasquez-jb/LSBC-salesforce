@@ -374,7 +374,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Upload Choose Each Type</shortDescription>
-        <value>{0}: choose which identification each file is.</value>
+        <value>{0}: choose what kind of document each file is.</value>
     </labels>
     <labels>
         <fullName>PortalUploadNeedsBirthDateFile</fullName>
@@ -438,7 +438,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Upload No Identification Asked</shortDescription>
-        <value>This document does not ask which identification you are uploading.</value>
+        <value>This document does not ask what kind of document you are uploading.</value>
     </labels>
     <labels>
         <fullName>PortalUploadAcceptedCannotChange</fullName>
@@ -454,7 +454,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Upload Choose Type</shortDescription>
-        <value>Choose which identification this file is.</value>
+        <value>Choose what kind of document this file is.</value>
     </labels>
     <labels>
         <fullName>PortalUploadTypeNotAccepted</fullName>
@@ -462,7 +462,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Upload Type Not Accepted</shortDescription>
-        <value>That form of identification is not accepted here.</value>
+        <value>That kind of document is not accepted here.</value>
     </labels>
     <labels>
         <fullName>PortalUploadFileTypeRefused</fullName>
@@ -550,7 +550,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Upload Which Identification Is</shortDescription>
-        <value>Which identification is {0}?</value>
+        <value>What kind of document is {0}?</value>
     </labels>
     <labels>
         <fullName>PortalUploadReplaceFile</fullName>
@@ -686,7 +686,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Upload Which Identification Placeholder</shortDescription>
-        <value>Which identification is this?</value>
+        <value>What kind of document is this?</value>
     </labels>
     <labels>
         <fullName>PortalUploadAddAnotherFile</fullName>
@@ -702,7 +702,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Upload Which Identification File</shortDescription>
-        <value>Which identification is this file?</value>
+        <value>What kind of document is this file?</value>
     </labels>
     <labels>
         <fullName>PortalUploadCancel</fullName>

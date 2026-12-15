@@ -84,7 +84,7 @@ public with sharing class DocumentChecklistUploadController {
         for (DocumentChecklistItem d : [
                 SELECT Id, Name, Instruction, IsRequired, Status, Comments, IsSentToBoard__c, PrimaryChecklistItem__c,
                        LastModifiedDate, DocumentCategory.DeveloperName, DocumentCategory.MasterLabel,
-                       DocumentType.DeveloperName, IdentificationDocumentType__c
+                       DocumentType.DeveloperName, IdentificationDocumentType__c, AcceptedIdentificationTypes__c
                 FROM DocumentChecklistItem
                 WHERE ParentRecordId = :applicationId
                 ORDER BY CreatedDate, Name]) {
@@ -101,7 +101,7 @@ public with sharing class DocumentChecklistUploadController {
             i.isSentToBoard = d.IsSentToBoard__c;
             i.primaryItemId = toId(d.PrimaryChecklistItem__c);
             i.category = d.DocumentCategory?.MasterLabel == null ? System.Label.PortalUploadOtherDocuments : d.DocumentCategory.MasterLabel;
-            i.identificationChoices = identificationChoices(d.DocumentType?.DeveloperName);
+            i.identificationChoices = identificationChoices(d.DocumentType?.DeveloperName, d.AcceptedIdentificationTypes__c);
             // One form per file. An item saved before that with several forms shows none, so the applicant picks one.
             if (!i.identificationChoices.isEmpty() && String.isNotBlank(d.IdentificationDocumentType__c)
                     && !d.IdentificationDocumentType__c.contains(';')) {
@@ -185,6 +185,7 @@ public with sharing class DocumentChecklistUploadController {
             DocumentCategoryId = primary.DocumentCategoryId,
             Instruction = primary.Instruction,
             IsSentToBoard__c = primary.IsSentToBoard__c,
+            AcceptedIdentificationTypes__c = primary.AcceptedIdentificationTypes__c,
             IsRequired = false,
             Status = 'New',
             PrimaryChecklistItem__c = primary.Id);
@@ -270,7 +271,7 @@ public with sharing class DocumentChecklistUploadController {
     @AuraEnabled
     public static void setIdentificationType(Id itemId, String identificationType) {
         DocumentChecklistItem item = visibleItem(itemId);
-        List<Choice> offered = identificationChoices(item.DocumentType?.DeveloperName);
+        List<Choice> offered = identificationChoices(item.DocumentType?.DeveloperName, item.AcceptedIdentificationTypes__c);
         if (offered.isEmpty()) throw error(System.Label.PortalUploadNoIdentificationAsked);
         if (!OPEN_STATUSES.contains(item.Status)) throw error(System.Label.PortalUploadAcceptedCannotChange);
         if (String.isBlank(identificationType)) throw error(System.Label.PortalUploadChooseType);
@@ -285,17 +286,35 @@ public with sharing class DocumentChecklistUploadController {
         return false;
     }
 
-    // The forms of identification an Identification row offers, in the value set's order; empty for other rows.
-    private static List<Choice> identificationChoices(String documentType) {
+    // The kinds of document an upload box asks the applicant to choose from, in the value set's order; empty when the item
+    // asks for no choice. The form's checklist template sets the list on the item (Accepted Identification Types, a
+    // semicolon list of Identification Document Type values), so an admin changes it without code: proof of address, the
+    // affidavit's certifications, NIC results, proof of a name change, or a narrower list of IDs. Without a list, an
+    // Identification row offers every identification type (Birth Certificate only on a student's).
+    @TestVisible
+    private static List<Choice> identificationChoices(String documentType, String accepted) {
         List<Choice> choices = new List<Choice>();
-        if (documentType != ADULT_ID && documentType != STUDENT_ID) return choices;
+        Set<String> allowed = new Set<String>();
+        if (String.isNotBlank(accepted)) {
+            for (String v : accepted.split(';')) if (String.isNotBlank(v)) allowed.add(v.trim());
+        }
+        if (allowed.isEmpty() && documentType != ADULT_ID && documentType != STUDENT_ID) return choices;
         for (Schema.PicklistEntry e : DocumentChecklistItem.IdentificationDocumentType__c.getDescribe().getPicklistValues()) {
             if (!e.isActive()) continue;
+            if (!allowed.isEmpty()) {
+                if (allowed.contains(e.getValue())) choices.add(new Choice(e.getLabel(), e.getValue()));
+                continue;
+            }
+            if (!IDENTIFICATION_TYPES.contains(e.getValue())) continue;
             if (e.getValue() == BIRTH_CERTIFICATE && documentType != STUDENT_ID) continue;
             choices.add(new Choice(e.getLabel(), e.getValue()));
         }
         return choices;
     }
+
+    // The forms of identification an Identification row offers when its template sets no list.
+    private static final Set<String> IDENTIFICATION_TYPES = new Set<String>{
+        'DriversLicenseOrStateId', 'Passport', SOCIAL_SECURITY_CARD, 'MilitaryId', BIRTH_CERTIFICATE };
 
     // Why a file breaks the upload limit, or null when it is within it.
     @TestVisible
@@ -313,7 +332,7 @@ public with sharing class DocumentChecklistUploadController {
     private static DocumentChecklistItem visibleItem(Id itemId) {
         List<DocumentChecklistItem> found = [
             SELECT Id, Name, ParentRecordId, DocumentTypeId, DocumentType.DeveloperName, DocumentCategoryId, Instruction,
-                   IsSentToBoard__c, Status, PrimaryChecklistItem__c
+                   IsSentToBoard__c, Status, PrimaryChecklistItem__c, AcceptedIdentificationTypes__c
             FROM DocumentChecklistItem WHERE Id = :itemId];
         if (found.isEmpty()) throw error(System.Label.PortalUploadDocumentNotFound);
         return found[0];

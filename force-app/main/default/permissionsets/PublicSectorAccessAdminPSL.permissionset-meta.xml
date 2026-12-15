@@ -488,6 +488,11 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
+        <field>DocumentChecklistItem.AcceptedIdentificationTypes__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>DocumentChecklistItem.IdentificationDocumentType__c</field>
         <readable>true</readable>
     </fieldPermissions>
