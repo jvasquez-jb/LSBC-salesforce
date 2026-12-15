@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Public</cacheControl>
+    <contentType>image/jpeg</contentType>
+    <description>Portal home page photo (Lashes). A mock-up image made by LSBC (Erin Marceaux, 15 Dec 2026) until salons approve real photos; replace the file to change it.</description>
+</StaticResource>

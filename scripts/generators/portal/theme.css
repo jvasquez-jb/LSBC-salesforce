@@ -273,3 +273,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* Footer social link icons: the footer text colour, no gold (PT-24) */
 .lsbc-footer__social { display: inline-flex !important; align-items: center; gap: 8px; }
 .lsbc-footer__social svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+
+/* Home photos (Vogue style): a feature band and a photo on each Popular Tasks story. Mock-ups from LSBC until salons approve real photos */
+.lsbc-feature { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; margin: 0 0 64px; }
+.lsbc-feature__photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.lsbc-feature__title { margin: 8px 0 16px !important; font: 500 2.4rem/1.1 var(--lsbc-serif) !important; color: var(--lsbc-ink); }
+.lsbc-feature__text p { margin: 0 0 24px; font: 400 1.1rem/1.6 var(--lsbc-sans); color: var(--lsbc-grey); }
+.lsbc-story__photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; margin: 0 0 18px; }
+@media (max-width: 768px) {
+  .lsbc-feature { grid-template-columns: 1fr; gap: 24px; margin-bottom: 48px; }
+  .lsbc-feature__title { font-size: 1.9rem !important; }
+}
+.lsbc-story:has(.lsbc-story__photo) { border-top: 0; padding-top: 0; }
