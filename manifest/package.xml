@@ -467,6 +467,32 @@
         <members>NoReplyEmailAddress</members>
         <members>PortalActivityHoursAttestation</members>
         <members>PortalAffidavitSchoolHeading</members>
+        <members>PortalApplicationStatusApplicationAccepted</members>
+        <members>PortalApplicationStatusApproved</members>
+        <members>PortalApplicationStatusApprovedWithConditions</members>
+        <members>PortalApplicationStatusCanceled</members>
+        <members>PortalApplicationStatusDenied</members>
+        <members>PortalApplicationStatusDraft</members>
+        <members>PortalApplicationStatusInReview</members>
+        <members>PortalApplicationStatusInspectionPhase</members>
+        <members>PortalApplicationStatusSubmitted</members>
+        <members>PortalApplicationTypeAdditionalTraining</members>
+        <members>PortalApplicationTypeAffidavit</members>
+        <members>PortalApplicationTypeDuplicate</members>
+        <members>PortalApplicationTypeExamRetake</members>
+        <members>PortalApplicationTypeNationalExam</members>
+        <members>PortalApplicationTypeNationalRetake</members>
+        <members>PortalApplicationTypeNew</members>
+        <members>PortalApplicationTypeNewLocation</members>
+        <members>PortalApplicationTypeNewOwnership</members>
+        <members>PortalApplicationTypeNoShow</members>
+        <members>PortalApplicationTypePracticalAndState</members>
+        <members>PortalApplicationTypePracticalAndState1400Hour</members>
+        <members>PortalApplicationTypeRenewal</members>
+        <members>PortalApplicationTypeReopening</members>
+        <members>PortalApplicationTypeRetake</members>
+        <members>PortalApplicationTypeStartOfTraining</members>
+        <members>PortalApplicationTypeTransfer</members>
         <members>PortalApplicationViewNotFound</members>
         <members>PortalApplicationsColumnApplication</members>
         <members>PortalApplicationsColumnReason</members>

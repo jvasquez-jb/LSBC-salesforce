@@ -17,6 +17,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from flowlib import *  # noqa
 from flowlib import els, e, conn, loc
+from portalvalues import status_text, type_text
 
 COMMON = [
     ('ApplicationType', 'Application type', 'text'),
@@ -103,6 +104,10 @@ def value_ref(field, kind):
     ref = f'{{!{APP}.{field}}}'
     # A picklist answer of Yes or No reads in the page's language, as the checkbox answers do; other values stay as stored.
     yes_no = (f'IF(TEXT({ref}) = "Yes", {{!$Label.PortalUploadYes}}, IF(TEXT({ref}) = "No", {{!$Label.PortalUploadNo}}, TEXT({ref})))')
+    if field == 'Status':
+        yes_no = status_text(ref)
+    elif field == 'ApplicationType':
+        yes_no = type_text(ref)
     expr = {'text': yes_no if field not in TEXT_FIELDS else ref,
             'bool': f'IF({ref}, {{!$Label.PortalUploadYes}}, {{!$Label.PortalUploadNo}})',
             'date': mdy(ref),

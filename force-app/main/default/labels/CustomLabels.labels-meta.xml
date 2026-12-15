@@ -1569,4 +1569,212 @@
         <shortDescription>Application view: not the user own application</shortDescription>
         <value>This application wasn't found among your applications. Go back to My Applications and choose View on one of yours.</value>
     </labels>
+    <labels>
+        <fullName>PortalApplicationStatusSubmitted</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application status Submitted</shortDescription>
+        <value>Submitted</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationStatusApplicationAccepted</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application status Application Accepted</shortDescription>
+        <value>Application Accepted</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationStatusInReview</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application status In Review</shortDescription>
+        <value>In Review</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationStatusInspectionPhase</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application status Inspection Phase</shortDescription>
+        <value>Inspection Phase</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationStatusApproved</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application status Approved</shortDescription>
+        <value>Approved</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationStatusApprovedWithConditions</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application status Approved with Conditions</shortDescription>
+        <value>Approved with Conditions</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationStatusDenied</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application status Denied</shortDescription>
+        <value>Denied</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationStatusCanceled</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application status Canceled</shortDescription>
+        <value>Canceled</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationStatusDraft</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application status Draft</shortDescription>
+        <value>Draft</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationTypeNew</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application type New</shortDescription>
+        <value>New</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationTypeRenewal</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application type Renewal</shortDescription>
+        <value>Renewal</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationTypeDuplicate</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application type Duplicate</shortDescription>
+        <value>Duplicate</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationTypeAffidavit</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application type Affidavit</shortDescription>
+        <value>Affidavit</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationTypeRetake</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application type Retake</shortDescription>
+        <value>Retake</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationTypeNewLocation</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application type New Location</shortDescription>
+        <value>New Location</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationTypeReopening</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application type Reopening</shortDescription>
+        <value>Reopening</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationTypeNewOwnership</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application type New Ownership</shortDescription>
+        <value>New Ownership</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationTypeTransfer</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application type Transfer</shortDescription>
+        <value>Transfer</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationTypeAdditionalTraining</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application type Additional Training</shortDescription>
+        <value>Additional Training</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationTypeNationalExam</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application type National Exam</shortDescription>
+        <value>National Exam</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationTypeNationalRetake</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application type National Retake</shortDescription>
+        <value>National Retake</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationTypePracticalAndState</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application type Practical and State</shortDescription>
+        <value>Practical and State</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationTypePracticalAndState1400Hour</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application type Practical and State 1400 Hour</shortDescription>
+        <value>Practical and State 1400 Hour</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationTypeExamRetake</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application type Exam Retake</shortDescription>
+        <value>Exam Retake</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationTypeNoShow</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application type No Show</shortDescription>
+        <value>No Show</value>
+    </labels>
+    <labels>
+        <fullName>PortalApplicationTypeStartOfTraining</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application type Start of Training</shortDescription>
+        <value>Start of Training</value>
+    </labels>
 </CustomLabels>

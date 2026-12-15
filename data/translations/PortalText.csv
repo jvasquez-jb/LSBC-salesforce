@@ -190,6 +190,32 @@ CustomLabel.PortalDocumentKindCourtOrder,Court Order,Orden judicial,Lệnh của
 CustomLabel.PortalFeesPaid,Paid,Pagado,Đã thanh toán
 CustomLabel.PortalApplicationsView,View,Ver,Xem
 CustomLabel.PortalApplicationViewNotFound,This application wasn't found among your applications. Go back to My Applications and choose View on one of yours.,No se encontró esta solicitud entre sus solicitudes. Vuelva a Mis solicitudes y elija Ver en una de las suyas.,Không tìm thấy đơn này trong các đơn của quý vị. Hãy quay lại Đơn của tôi và chọn Xem ở một đơn của quý vị.
+CustomLabel.PortalApplicationStatusSubmitted,Submitted,Enviada,Đã nộp
+CustomLabel.PortalApplicationStatusApplicationAccepted,Application Accepted,Solicitud aceptada,Đơn đã được tiếp nhận
+CustomLabel.PortalApplicationStatusInReview,In Review,En revisión,Đang xem xét
+CustomLabel.PortalApplicationStatusInspectionPhase,Inspection Phase,En etapa de inspección,Đang trong giai đoạn kiểm tra
+CustomLabel.PortalApplicationStatusApproved,Approved,Aprobada,Đã được chấp thuận
+CustomLabel.PortalApplicationStatusApprovedWithConditions,Approved with Conditions,Aprobada con condiciones,Được chấp thuận có điều kiện
+CustomLabel.PortalApplicationStatusDenied,Denied,Denegada,Bị từ chối
+CustomLabel.PortalApplicationStatusCanceled,Canceled,Cancelada,Đã hủy
+CustomLabel.PortalApplicationStatusDraft,Draft,Borrador,Bản nháp
+CustomLabel.PortalApplicationTypeNew,New,Nueva,Mới
+CustomLabel.PortalApplicationTypeRenewal,Renewal,Renovación,Gia hạn
+CustomLabel.PortalApplicationTypeDuplicate,Duplicate,Duplicado,Bản sao
+CustomLabel.PortalApplicationTypeAffidavit,Affidavit,Certificación de licencia,Xác nhận giấy phép
+CustomLabel.PortalApplicationTypeRetake,Retake,Repetición del examen,Thi lại
+CustomLabel.PortalApplicationTypeNewLocation,New Location,Nueva ubicación,Địa điểm mới
+CustomLabel.PortalApplicationTypeReopening,Reopening,Reapertura,Mở cửa lại
+CustomLabel.PortalApplicationTypeNewOwnership,New Ownership,Nuevo propietario,Chủ sở hữu mới
+CustomLabel.PortalApplicationTypeTransfer,Transfer,Transferencia,Chuyển trường
+CustomLabel.PortalApplicationTypeAdditionalTraining,Additional Training,Capacitación adicional,Đào tạo bổ sung
+CustomLabel.PortalApplicationTypeNationalExam,National Exam,Examen nacional,Kỳ thi quốc gia
+CustomLabel.PortalApplicationTypeNationalRetake,National Retake,Repetición del examen nacional,Thi lại kỳ thi quốc gia
+CustomLabel.PortalApplicationTypePracticalAndState,Practical and State,Examen práctico y estatal,Thi thực hành và thi tiểu bang
+CustomLabel.PortalApplicationTypePracticalAndState1400Hour,Practical and State 1400 Hour,Examen práctico y estatal (1400 horas),Thi thực hành và thi tiểu bang (1400 giờ)
+CustomLabel.PortalApplicationTypeExamRetake,Exam Retake,Repetición del examen,Thi lại
+CustomLabel.PortalApplicationTypeNoShow,No Show,Inasistencia al examen,Vắng mặt khi thi
+CustomLabel.PortalApplicationTypeStartOfTraining,Start of Training,Inicio de la capacitación,Bắt đầu đào tạo
 Flow.ScreenFlowAccountInstructorRoster.choice.choice_March.choiceText,March,Marzo,Tháng Ba
 Flow.ScreenFlowAccountInstructorRoster.choice.choice_June.choiceText,June,Junio,Tháng Sáu
 Flow.ScreenFlowAccountInstructorRoster.choice.choice_September.choiceText,September,Septiembre,Tháng Chín

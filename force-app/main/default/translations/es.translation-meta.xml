@@ -21,6 +21,110 @@
         <name>PortalAffidavitSchoolHeading</name>
     </customLabels>
     <customLabels>
+        <label>Solicitud aceptada</label>
+        <name>PortalApplicationStatusApplicationAccepted</name>
+    </customLabels>
+    <customLabels>
+        <label>Aprobada</label>
+        <name>PortalApplicationStatusApproved</name>
+    </customLabels>
+    <customLabels>
+        <label>Aprobada con condiciones</label>
+        <name>PortalApplicationStatusApprovedWithConditions</name>
+    </customLabels>
+    <customLabels>
+        <label>Cancelada</label>
+        <name>PortalApplicationStatusCanceled</name>
+    </customLabels>
+    <customLabels>
+        <label>Denegada</label>
+        <name>PortalApplicationStatusDenied</name>
+    </customLabels>
+    <customLabels>
+        <label>Borrador</label>
+        <name>PortalApplicationStatusDraft</name>
+    </customLabels>
+    <customLabels>
+        <label>En revisión</label>
+        <name>PortalApplicationStatusInReview</name>
+    </customLabels>
+    <customLabels>
+        <label>En etapa de inspección</label>
+        <name>PortalApplicationStatusInspectionPhase</name>
+    </customLabels>
+    <customLabels>
+        <label>Enviada</label>
+        <name>PortalApplicationStatusSubmitted</name>
+    </customLabels>
+    <customLabels>
+        <label>Capacitación adicional</label>
+        <name>PortalApplicationTypeAdditionalTraining</name>
+    </customLabels>
+    <customLabels>
+        <label>Certificación de licencia</label>
+        <name>PortalApplicationTypeAffidavit</name>
+    </customLabels>
+    <customLabels>
+        <label>Duplicado</label>
+        <name>PortalApplicationTypeDuplicate</name>
+    </customLabels>
+    <customLabels>
+        <label>Repetición del examen</label>
+        <name>PortalApplicationTypeExamRetake</name>
+    </customLabels>
+    <customLabels>
+        <label>Examen nacional</label>
+        <name>PortalApplicationTypeNationalExam</name>
+    </customLabels>
+    <customLabels>
+        <label>Repetición del examen nacional</label>
+        <name>PortalApplicationTypeNationalRetake</name>
+    </customLabels>
+    <customLabels>
+        <label>Nueva</label>
+        <name>PortalApplicationTypeNew</name>
+    </customLabels>
+    <customLabels>
+        <label>Nueva ubicación</label>
+        <name>PortalApplicationTypeNewLocation</name>
+    </customLabels>
+    <customLabels>
+        <label>Nuevo propietario</label>
+        <name>PortalApplicationTypeNewOwnership</name>
+    </customLabels>
+    <customLabels>
+        <label>Inasistencia al examen</label>
+        <name>PortalApplicationTypeNoShow</name>
+    </customLabels>
+    <customLabels>
+        <label>Examen práctico y estatal</label>
+        <name>PortalApplicationTypePracticalAndState</name>
+    </customLabels>
+    <customLabels>
+        <label>Examen práctico y estatal (1400 horas)</label>
+        <name>PortalApplicationTypePracticalAndState1400Hour</name>
+    </customLabels>
+    <customLabels>
+        <label>Renovación</label>
+        <name>PortalApplicationTypeRenewal</name>
+    </customLabels>
+    <customLabels>
+        <label>Reapertura</label>
+        <name>PortalApplicationTypeReopening</name>
+    </customLabels>
+    <customLabels>
+        <label>Repetición del examen</label>
+        <name>PortalApplicationTypeRetake</name>
+    </customLabels>
+    <customLabels>
+        <label>Inicio de la capacitación</label>
+        <name>PortalApplicationTypeStartOfTraining</name>
+    </customLabels>
+    <customLabels>
+        <label>Transferencia</label>
+        <name>PortalApplicationTypeTransfer</name>
+    </customLabels>
+    <customLabels>
         <label>No se encontró esta solicitud entre sus solicitudes. Vuelva a Mis solicitudes y elija Ver en una de las suyas.</label>
         <name>PortalApplicationViewNotFound</name>
     </customLabels>

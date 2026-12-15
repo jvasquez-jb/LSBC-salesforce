@@ -21,6 +21,110 @@
         <name>PortalAffidavitSchoolHeading</name>
     </customLabels>
     <customLabels>
+        <label>Đơn đã được tiếp nhận</label>
+        <name>PortalApplicationStatusApplicationAccepted</name>
+    </customLabels>
+    <customLabels>
+        <label>Đã được chấp thuận</label>
+        <name>PortalApplicationStatusApproved</name>
+    </customLabels>
+    <customLabels>
+        <label>Được chấp thuận có điều kiện</label>
+        <name>PortalApplicationStatusApprovedWithConditions</name>
+    </customLabels>
+    <customLabels>
+        <label>Đã hủy</label>
+        <name>PortalApplicationStatusCanceled</name>
+    </customLabels>
+    <customLabels>
+        <label>Bị từ chối</label>
+        <name>PortalApplicationStatusDenied</name>
+    </customLabels>
+    <customLabels>
+        <label>Bản nháp</label>
+        <name>PortalApplicationStatusDraft</name>
+    </customLabels>
+    <customLabels>
+        <label>Đang xem xét</label>
+        <name>PortalApplicationStatusInReview</name>
+    </customLabels>
+    <customLabels>
+        <label>Đang trong giai đoạn kiểm tra</label>
+        <name>PortalApplicationStatusInspectionPhase</name>
+    </customLabels>
+    <customLabels>
+        <label>Đã nộp</label>
+        <name>PortalApplicationStatusSubmitted</name>
+    </customLabels>
+    <customLabels>
+        <label>Đào tạo bổ sung</label>
+        <name>PortalApplicationTypeAdditionalTraining</name>
+    </customLabels>
+    <customLabels>
+        <label>Xác nhận giấy phép</label>
+        <name>PortalApplicationTypeAffidavit</name>
+    </customLabels>
+    <customLabels>
+        <label>Bản sao</label>
+        <name>PortalApplicationTypeDuplicate</name>
+    </customLabels>
+    <customLabels>
+        <label>Thi lại</label>
+        <name>PortalApplicationTypeExamRetake</name>
+    </customLabels>
+    <customLabels>
+        <label>Kỳ thi quốc gia</label>
+        <name>PortalApplicationTypeNationalExam</name>
+    </customLabels>
+    <customLabels>
+        <label>Thi lại kỳ thi quốc gia</label>
+        <name>PortalApplicationTypeNationalRetake</name>
+    </customLabels>
+    <customLabels>
+        <label>Mới</label>
+        <name>PortalApplicationTypeNew</name>
+    </customLabels>
+    <customLabels>
+        <label>Địa điểm mới</label>
+        <name>PortalApplicationTypeNewLocation</name>
+    </customLabels>
+    <customLabels>
+        <label>Chủ sở hữu mới</label>
+        <name>PortalApplicationTypeNewOwnership</name>
+    </customLabels>
+    <customLabels>
+        <label>Vắng mặt khi thi</label>
+        <name>PortalApplicationTypeNoShow</name>
+    </customLabels>
+    <customLabels>
+        <label>Thi thực hành và thi tiểu bang</label>
+        <name>PortalApplicationTypePracticalAndState</name>
+    </customLabels>
+    <customLabels>
+        <label>Thi thực hành và thi tiểu bang (1400 giờ)</label>
+        <name>PortalApplicationTypePracticalAndState1400Hour</name>
+    </customLabels>
+    <customLabels>
+        <label>Gia hạn</label>
+        <name>PortalApplicationTypeRenewal</name>
+    </customLabels>
+    <customLabels>
+        <label>Mở cửa lại</label>
+        <name>PortalApplicationTypeReopening</name>
+    </customLabels>
+    <customLabels>
+        <label>Thi lại</label>
+        <name>PortalApplicationTypeRetake</name>
+    </customLabels>
+    <customLabels>
+        <label>Bắt đầu đào tạo</label>
+        <name>PortalApplicationTypeStartOfTraining</name>
+    </customLabels>
+    <customLabels>
+        <label>Chuyển trường</label>
+        <name>PortalApplicationTypeTransfer</name>
+    </customLabels>
+    <customLabels>
         <label>Không tìm thấy đơn này trong các đơn của quý vị. Hãy quay lại Đơn của tôi và chọn Xem ở một đơn của quý vị.</label>
         <name>PortalApplicationViewNotFound</name>
     </customLabels>
