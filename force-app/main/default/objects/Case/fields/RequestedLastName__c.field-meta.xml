@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RequestedLastName__c</fullName>
+    <length>80</length>
+    <description>The last name a licensee asked to change to, from the portal name change form. Copied to the person when staff run Apply Name Change.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>The new last name the licensee asked for.</inlineHelpText>
+    <label>Requested Last Name</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

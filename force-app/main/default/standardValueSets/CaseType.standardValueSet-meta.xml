@@ -16,4 +16,9 @@
         <default>false</default>
         <label>Address Change</label>
     </standardValue>
+    <standardValue>
+        <fullName>Name Change</fullName>
+        <default>false</default>
+        <label>Name Change</label>
+    </standardValue>
 </StandardValueSet>

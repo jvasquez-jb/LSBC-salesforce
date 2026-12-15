@@ -2115,6 +2115,84 @@
     </flowDefinitions>
     <flowDefinitions>
         <flows>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;Không gửi được yêu cầu đổi tên. Vui lòng thử lại sau hoặc liên hệ với Hội đồng.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Quay lại Đơn của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>CNS_Message</name>
+                </fields>
+                <name>CouldNotSubmit</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>Việc đổi tên này là do kết hôn</fieldText>
+                    <helpText>Họ hiện tại của quý vị được lưu trong hồ sơ làm họ thời con gái.</helpText>
+                    <name>NN_ByMarriage</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Lệ phí.&lt;/b&gt; Mỗi giấy phép quý vị đang có sẽ được in lại với tên mới dưới dạng bản sao, kèm lệ phí bản sao giấy phép cho từng giấy phép. Quý vị thanh toán ở trang cuối.&lt;/p&gt;{!forT_FeeList}</fieldText>
+                    <name>NN_Fees</name>
+                </fields>
+                <fields>
+                    <fieldText>Tên mới</fieldText>
+                    <name>NN_FirstName</name>
+                    <validationRule>
+                        <errorMessage>Dùng tối đa 40 ký tự.</errorMessage>
+                    </validationRule>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Tên của quý vị trong hồ sơ: &lt;b&gt;{!GetApplicant.FirstName} {!GetApplicant.MiddleName} {!GetApplicant.LastName}&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Nhập tên mới đúng như trên giấy chứng nhận kết hôn, phán quyết ly hôn hoặc lệnh của tòa án. Ở trang tiếp theo, hãy tải lên giấy tờ đó. Nhân viên Hội đồng sẽ kiểm tra trước khi đổi tên.&lt;/p&gt;</fieldText>
+                    <name>NN_Intro</name>
+                </fields>
+                <fields>
+                    <fieldText>Họ mới</fieldText>
+                    <name>NN_LastName</name>
+                    <validationRule>
+                        <errorMessage>Dùng tối đa 80 ký tự.</errorMessage>
+                    </validationRule>
+                </fields>
+                <fields>
+                    <fieldText>Tên đệm mới (không bắt buộc)</fieldText>
+                    <name>NN_MiddleName</name>
+                    <validationRule>
+                        <errorMessage>Dùng tối đa 40 ký tự.</errorMessage>
+                    </validationRule>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Lệ phí.&lt;/b&gt; Quý vị không có giấy phép nào còn hiệu lực, nên không có gì cần in lại và không có lệ phí.&lt;/p&gt;</fieldText>
+                    <name>NN_NoFees</name>
+                </fields>
+                <name>NewName</name>
+                <nextOrFinishButtonLabel>Tiếp theo</nextOrFinishButtonLabel>
+                <pauseButtonLabel>Lưu để làm sau</pauseButtonLabel>
+                <pausedText>&lt;p&gt;&lt;b&gt;Đơn của quý vị đã được lưu.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Để tiếp tục từ chỗ đã dừng, vào &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Đơn của tôi&lt;/a&gt; và chọn Tiếp tục. Đơn đã lưu được giữ trong 30 ngày kể từ lần cuối quý vị làm đơn, sau đó sẽ bị xóa.&lt;/p&gt;</pausedText>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Chỉ dành cho người có giấy phép cá nhân&lt;/h2&gt;&lt;p&gt;Mẫu này dùng để đổi tên của người có giấy phép cá nhân. Để đổi tên tiệm, trường hoặc cơ sở, vui lòng liên hệ với Hội đồng.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Quay lại Đơn của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NA_Message</name>
+                </fields>
+                <name>NotAvailable</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Quý vị có một yêu cầu đổi tên đã lưu&lt;/h2&gt;&lt;p&gt;&lt;a target="_self" href="/LPI/s/continue-application?interviewId={!varT_SavedFormId}"&gt;&lt;b&gt;Tiếp tục yêu cầu đổi tên đã lưu&lt;/b&gt;&lt;/a&gt; để làm tiếp từ chỗ đã dừng. Đơn đã lưu được giữ trong 30 ngày kể từ lần cuối quý vị làm việc với đơn.&lt;/p&gt;&lt;p&gt;Hoặc bắt đầu lại. Đơn đã lưu và mọi tệp đã tải lên sẽ bị xóa.&lt;/p&gt;</fieldText>
+                    <name>SV_Message</name>
+                </fields>
+                <name>SavedApplication</name>
+                <nextOrFinishButtonLabel>Bắt đầu lại</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Yêu cầu đổi tên của quý vị đã được gửi&lt;/h2&gt;&lt;p&gt;Nhân viên Hội đồng sẽ kiểm tra giấy tờ và đổi tên cho quý vị. Sau đó giấy phép sẽ được in lại với tên mới và gửi qua bưu điện cho quý vị.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Quay lại Đơn của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>SUB_Message</name>
+                </fields>
+                <name>Submitted</name>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowCaseNameChangeRequest</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
             <choices>
                 <choiceText>Thương tích hoặc nhiễm trùng</choiceText>
                 <name>choice_ComplaintTypeInjuryOrInfection</name>

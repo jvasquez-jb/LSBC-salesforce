@@ -280,6 +280,10 @@
         <enabled>true</enabled>
         <flow>ScreenFlowCaseApplyAddressChange</flow>
     </flowAccesses>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>ScreenFlowCaseApplyNameChange</flow>
+    </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>People Maintenance</label>
     <license>PublicSectorAccessPSL</license>

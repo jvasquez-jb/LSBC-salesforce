@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IsNameChangeByMarriage__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Ticked when the licensee says on the portal name change form that the change is because of a marriage. Apply Name Change then keeps the old last name as the person&apos;s Maiden Name.</description>
+    <inlineHelpText>The name change is because of a marriage: the old last name is kept as the maiden name.</inlineHelpText>
+    <label>Name Change by Marriage</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

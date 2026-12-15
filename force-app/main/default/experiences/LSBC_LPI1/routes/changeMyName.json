@@ -1,0 +1,12 @@
+{
+  "activeViewId": "9d819a66-7f47-465e-8ec2-4cdf65a40540",
+  "appPageId": "39740273-a4f0-4311-b732-31661924917d",
+  "configurationTags": [],
+  "devName": "changeMyName",
+  "id": "05ed5e2f-9972-4f0c-9af9-a0f35c05328a",
+  "label": "Change My Name",
+  "pageAccess": "RequiresLogin",
+  "routeType": "custom-change-my-name",
+  "type": "route",
+  "urlPrefix": "change-name"
+}

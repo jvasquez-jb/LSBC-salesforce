@@ -1,0 +1,116 @@
+{
+  "appPageId": "39740273-a4f0-4311-b732-31661924917d",
+  "componentName": "siteforce:sldsOneColLayout",
+  "dataProviders": [],
+  "id": "9d819a66-7f47-465e-8ec2-4cdf65a40540",
+  "label": "Change My Name",
+  "regions": [
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Change My Name</h1>\n<p class=\"lsbc-page-intro\">Ask the Board to change your name. Upload a marriage certificate, divorce decree or court order that shows your new name.</p>"
+          },
+          "componentName": "forceCommunity:richTextInline",
+          "id": "cefc947a-3c17-4314-88fa-6218f895bf8d",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {
+            "es": "aa96fdd0-e014-5ac1-b52f-d67ee32803af",
+            "vi": "16fd7d50-2271-5121-8f06-e01e75f5df86"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "aa96fdd0-e014-5ac1-b52f-d67ee32803af",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Cambiar mi nombre</h1>\n<p class=\"lsbc-page-intro\">Pida a la Junta que cambie su nombre. Cargue un acta de matrimonio, una sentencia de divorcio o una orden judicial que muestre su nuevo nombre.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "16fd7d50-2271-5121-8f06-e01e75f5df86",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Đổi tên của tôi</h1>\n<p class=\"lsbc-page-intro\">Yêu cầu Hội đồng đổi tên của quý vị. Tải lên giấy chứng nhận kết hôn, phán quyết ly hôn hoặc lệnh của tòa án có tên mới của quý vị.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        }
+      ],
+      "id": "b147ce46-9ad9-4145-94bd-23f4332d4423",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "flowArguments": "",
+            "flowName": "ScreenFlowCaseNameChangeRequest"
+          },
+          "componentName": "forceCommunity:flowCommunity",
+          "id": "0656b58e-afa1-410e-bb61-b74245d43bcf",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "49491dc2-0c72-4efd-ba7c-87b6344caaf7",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "id": "0cee3558-cc5e-4192-a6b4-9915ec073b6e",
+      "regionName": "footer",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "customHeadTags": "",
+            "description": "",
+            "title": "Change My Name"
+          },
+          "componentName": "forceCommunity:seoAssistant",
+          "id": "aeb2c10c-fb66-4ad8-99b4-1fcd3b01ed6d",
+          "renditionMap": {
+            "es": "e090d009-820e-5afa-8c38-a373a9583020",
+            "vi": "9867e3bb-33d0-5a39-a05c-9c72400338a0"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "e090d009-820e-5afa-8c38-a373a9583020",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Cambiar mi nombre"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "9867e3bb-33d0-5a39-a05c-9c72400338a0",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Đổi tên của tôi"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        }
+      ],
+      "id": "db704f44-96bc-4044-b615-9cc6a31ff1d0",
+      "regionName": "sfdcHiddenRegion",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "custom-change-my-name"
+}
