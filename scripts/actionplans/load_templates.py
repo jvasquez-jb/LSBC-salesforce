@@ -103,7 +103,8 @@ for csv_un, rows in templates.items():
     vid = query(f"SELECT Id FROM ActionPlanTemplateVersion WHERE ActionPlanTemplateId = '{tid}' ORDER BY Version DESC LIMIT 1")[0]['Id']
     items = []
     for r in rows:
-        label = r['_label'] = labels[r['DocumentType']]
+        # ItemName (optional) names the row on the form when the document type's label doesn't fit it.
+        label = r['_label'] = (r.get('ItemName') or '').strip() or labels[r['DocumentType']]
         items.append({'attributes': {'type': 'ActionPlanTemplateItem'}, 'ActionPlanTemplateVersionId': vid, 'Name': label,
                       'UniqueName': f"{un}_{r['DocumentType']}"[:80], 'ItemEntityType': 'DocumentChecklistItem',
                       'IsRequired': r['IsRequired'] == 'true', 'DisplayOrder': int(r['DisplayOrder'])})

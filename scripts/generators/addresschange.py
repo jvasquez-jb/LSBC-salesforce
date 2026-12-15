@@ -255,32 +255,47 @@ F.decision('IsItAnAddressChange', 'Is It an Address Change Not Yet Applied?', [
 F.lookup('GetPerson', 'Get Person', 'Account', [('Id', 'EqualTo', REF('GetCase.AccountId'))],
          ['Id', 'Name', 'IsPersonAccount'] + [f'PersonMailing{a}' for a in ADDR], 'IsItAPerson', first=True, sort=None)
 F.decision('IsItAPerson', 'Is the Account a Person?', [
-    ('Person', 'Yes', [cond('GetPerson.IsPersonAccount', 'EqualTo', BOOL(True))], 'GetProof', 'and')], 'NotAPerson')
-F.lookup('GetProof', 'Get Proof of Address', 'DocumentChecklistItem', [('ParentRecordId', 'EqualTo', REF('recordId'))],
-         ['Id', 'Name', 'Status'], 'ConfirmChange', first=True, sort=None)
-F.formula('forT_ProofStatus', 'String', 'IF(ISBLANK({!GetProof.Id}), "No proof uploaded", TEXT({!GetProof.Status}))',
-          'The proof of address checklist item\'s status, or a note that there is none.')
+    ('Person', 'Yes', [cond('GetPerson.IsPersonAccount', 'EqualTo', BOOL(True))], 'GetDocuments', 'and')], 'NotAPerson')
+# The case's documents: the photo ID and the proof of address (original items only; extra files follow their item).
+F.lookup('GetDocuments', 'Get Documents', 'DocumentChecklistItem',
+         [('ParentRecordId', 'EqualTo', REF('recordId')), ('PrimaryChecklistItem__c', 'IsNull', BOOL(True))],
+         ['Id', 'Name', 'Status'], 'LoopThroughDocuments', first=False, sort='Name')
+F.loop('LoopThroughDocuments', 'Loop Through Documents', 'GetDocuments', 'AddDocumentLine', 'ConfirmChange')
+F.formula('forT_DocumentLine', 'String',
+          '"<li><b>" & {!LoopThroughDocuments.Name} & "</b>: " & TEXT({!LoopThroughDocuments.Status}) & "</li>"',
+          'One document as a line on the confirmation screen: its name and status. The kind the applicant chose shows on the item.')
+F.assignment('AddDocumentLine', 'Add Document Line', [('varT_DocumentLines', 'Add', REF('forT_DocumentLine'))], 'IsTheDocumentAccepted')
+F.decision('IsTheDocumentAccepted', 'Is the Document Accepted?', [
+    ('NotAccepted', 'No', [cond('LoopThroughDocuments.Status', 'NotEqualTo', STR('Accepted'))], 'SetDocumentToAccept', 'and')],
+    'LoopThroughDocuments', 'Yes')
+F.assignment('SetDocumentToAccept', 'Set Document to Accept', [
+    ('varR_Document.Id', 'Assign', REF('LoopThroughDocuments.Id')), ('varR_Document.Status', 'Assign', STR('Accepted')),
+    ('varR_DocumentsToAccept', 'Add', REF('varR_Document'))], 'LoopThroughDocuments')
+F.formula('forT_Documents', 'String', 'IF(ISBLANK({!varT_DocumentLines}), "No documents uploaded", "<ul>" & {!varT_DocumentLines} & "</ul>")',
+          'The case\'s documents with their status, or a note that there are none.')
+F.var('varT_DocumentLines', 'String', 'The documents, one line each, for the confirmation screen.')
+F.var('varR_Document', 'SObject', 'A document to accept.', obj='DocumentChecklistItem')
+F.var('varR_DocumentsToAccept', 'SObject', 'The documents not yet accepted, accepted when the change is applied.', coll=True, obj='DocumentChecklistItem')
 F.screen('ConfirmChange', 'Confirm Change', [
     F.display('CC_Intro', '<p><b>{!GetPerson.Name}</b>, case {!GetCase.CaseNumber}</p>'
               '<p><b>Current mailing address</b><br>{!GetPerson.PersonMailingStreet}<br>{!GetPerson.PersonMailingCity}, '
               '{!GetPerson.PersonMailingState} {!GetPerson.PersonMailingPostalCode}<br>{!GetPerson.PersonMailingCountry}</p>'
               '<p><b>Requested address</b><br>{!GetCase.RequestedStreet__c}<br>{!GetCase.RequestedCity__c}, {!GetCase.RequestedState__c} '
               '{!GetCase.RequestedPostalCode__c}<br>{!GetCase.RequestedCountry__c}</p>'
-              '<p><b>Proof of address:</b> {!forT_ProofStatus}. Open it on the case\'s Checklist before you apply the change.</p>'),
-    F.inp('CC_ProofChecked', 'Boolean', 'I checked the proof: it shows this person at the requested address', required=True,
-          rule=('Check the proof of address before applying the change.', '{!CC_ProofChecked}')),
+              '<p><b>Documents</b> (open them on the case\'s Checklist before you apply the change):</p>{!forT_Documents}'),
+    F.inp('CC_ProofChecked', 'Boolean', 'I checked the photo ID and the proof of address: they show this person at the requested address', required=True,
+          rule=('Check the photo ID and the proof of address before applying the change.', '{!CC_ProofChecked}')),
 ], 'UpdatePerson', next_label='Apply Address Change')
 update('UpdatePerson', 'Set Mailing Address', 'GetPerson.Id', 'Account',
        [(f'PersonMailing{a}' + ('Code' if a in ('State', 'Country') else ''), REF(f'GetCase.Requested{a}__c')) for a in ADDR], 'CloseCase', 'CouldNotApply')
 update('CloseCase', 'Set Applied Date and Close Case', 'recordId', 'Case', [
-    ('AddressChangeAppliedDate__c', REF('$Flow.CurrentDate')), ('Status', STR('Closed'))], 'IsThereAProofToAccept', 'CouldNotApply')
-F.decision('IsThereAProofToAccept', 'Is There a Proof of Address to Accept?', [
-    ('ProofToAccept', 'Yes', [cond('GetProof.Id', 'IsNull', BOOL(False)), cond('GetProof.Status', 'NotEqualTo', STR('Accepted'))],
-     'AcceptProof', 'and')], 'Applied')
-update('AcceptProof', 'Set Proof of Address Status to Accepted', 'GetProof.Id', 'DocumentChecklistItem', [
-    ('Status', STR('Accepted'))], 'Applied', 'CouldNotApply')
+    ('AddressChangeAppliedDate__c', REF('$Flow.CurrentDate')), ('Status', STR('Closed'))], 'AreThereDocumentsToAccept', 'CouldNotApply')
+F.decision('AreThereDocumentsToAccept', 'Are There Documents to Accept?', [
+    ('DocumentsToAccept', 'Yes', [cond('varR_DocumentsToAccept', 'IsEmpty', BOOL(False))], 'AcceptDocuments', 'and')], 'Applied')
+F.els['recordUpdates'].append('<recordUpdates><name>AcceptDocuments</name><label>Set Documents to Accepted</label>' + loc()
+    + conn('Applied') + conn('CouldNotApply', 'faultConnector') + '<inputReference>varR_DocumentsToAccept</inputReference></recordUpdates>')
 F.screen('Applied', 'Applied', [F.display('AP_Message',
-    '<p><b>The mailing address is changed, the proof of address is accepted and the case is closed.</b> The change shows on the person\'s History tab.</p>')], None, next_label='Done')
+    '<p><b>The mailing address is changed, the photo ID and proof of address are accepted and the case is closed.</b> The change shows on the person\'s History tab.</p>')], None, next_label='Done')
 F.screen('AlreadyApplied', 'Already Applied', [F.display('AA_Message',
     '<p>This address change was already applied on {!GetCase.AddressChangeAppliedDate__c}.</p>')], None, next_label='Done')
 F.screen('NotAnAddressChange', 'Not an Address Change', [F.display('NAC_Message',
@@ -294,7 +309,7 @@ F.screen('CouldNotApply', 'Could Not Apply', [F.display('CNA_Message',
 
 write('ScreenFlowCaseApplyAddressChange.flow-meta.xml', 'Screen Flow: Case Apply Address Change',
       'Applies a portal address change, from the Apply Address Change action on an Address Change case. Shows the '
-      'current and requested mailing address and the proof\'s status; once staff confirm they checked the proof, it '
+      'current and requested mailing address and the documents\' status; once staff confirm they checked the photo ID and the proof, it '
       'copies the requested address to the person\'s mailing address, sets the case\'s Address Change Applied Date, '
-      'closes it and accepts the proof of address checklist item (the confirmation is the check). Refuses cases that are not address changes, are already applied, or are not on a person account.',
+      'closes it and accepts its checklist items, the photo ID and the proof of address (the confirmation is the check). Refuses cases that are not address changes, are already applied, or are not on a person account.',
       'GetCase', 'SystemModeWithSharing', extra_head='<isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>')
