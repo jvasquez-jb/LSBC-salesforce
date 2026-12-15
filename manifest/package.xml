@@ -156,12 +156,17 @@
         <members>Case.ContactId</members>
         <members>Case.IncidentDate__c</members>
         <members>Case.IsComplainantConfidential__c</members>
+        <members>Case.IsNameChangeByMarriage__c</members>
+        <members>Case.NameChangeAppliedDate__c</members>
         <members>Case.Origin</members>
         <members>Case.OwnerId</members>
         <members>Case.Priority</members>
         <members>Case.Reason</members>
         <members>Case.RequestedCity__c</members>
         <members>Case.RequestedCountry__c</members>
+        <members>Case.RequestedFirstName__c</members>
+        <members>Case.RequestedLastName__c</members>
+        <members>Case.RequestedMiddleName__c</members>
         <members>Case.RequestedPostalCode__c</members>
         <members>Case.RequestedState__c</members>
         <members>Case.RequestedStreet__c</members>
@@ -249,6 +254,7 @@
         <members>IndividualApplication.InitiallyLicensedName__c</members>
         <members>IndividualApplication.IsCertified__c</members>
         <members>IndividualApplication.IsLouisianaResident__c</members>
+        <members>IndividualApplication.IsTrainerCertified__c</members>
         <members>IndividualApplication.LicenseByApprenticeship__c</members>
         <members>IndividualApplication.LicenseTypeId</members>
         <members>IndividualApplication.MondayHours__c</members>
@@ -269,6 +275,11 @@
         <members>IndividualApplication.ThursdayHours__c</members>
         <members>IndividualApplication.TookHandsOnPractical__c</members>
         <members>IndividualApplication.TotalCompletedHours__c</members>
+        <members>IndividualApplication.TrainerLicenseNumber__c</members>
+        <members>IndividualApplication.TrainerName__c</members>
+        <members>IndividualApplication.TrainingSalonLicenseNumber__c</members>
+        <members>IndividualApplication.TrainingSalonName__c</members>
+        <members>IndividualApplication.TrainingStartDate__c</members>
         <members>IndividualApplication.TuesdayHours__c</members>
         <members>IndividualApplication.WasReturned</members>
         <members>IndividualApplication.WednesdayHours__c</members>
@@ -456,6 +467,7 @@
         <members>NoReplyEmailAddress</members>
         <members>PortalActivityHoursAttestation</members>
         <members>PortalAffidavitSchoolHeading</members>
+        <members>PortalApplicationViewNotFound</members>
         <members>PortalApplicationsColumnApplication</members>
         <members>PortalApplicationsColumnReason</members>
         <members>PortalApplicationsColumnStatus</members>
@@ -467,6 +479,7 @@
         <members>PortalApplicationsReturnedToYou</members>
         <members>PortalApplicationsSeeLetter</members>
         <members>PortalApplicationsSubmittedHeader</members>
+        <members>PortalApplicationsView</members>
         <members>PortalCaptchaRequired</members>
         <members>PortalCardAddress</members>
         <members>PortalCardCity</members>
@@ -477,6 +490,22 @@
         <members>PortalCardResults</members>
         <members>PortalCardStatus</members>
         <members>PortalContractualFeesAttestation</members>
+        <members>PortalDocumentKindBankStatement</members>
+        <members>PortalDocumentKindBirthCertificate</members>
+        <members>PortalDocumentKindCertificationOfHours</members>
+        <members>PortalDocumentKindCertificationOfLicensure</members>
+        <members>PortalDocumentKindCertificationOfReciprocity</members>
+        <members>PortalDocumentKindCourtOrder</members>
+        <members>PortalDocumentKindDivorceDecree</members>
+        <members>PortalDocumentKindDriversLicenseOrStateId</members>
+        <members>PortalDocumentKindLease</members>
+        <members>PortalDocumentKindMarriageCertificate</members>
+        <members>PortalDocumentKindMilitaryId</members>
+        <members>PortalDocumentKindNicCertificate</members>
+        <members>PortalDocumentKindNicScoreReport</members>
+        <members>PortalDocumentKindPassport</members>
+        <members>PortalDocumentKindSocialSecurityCard</members>
+        <members>PortalDocumentKindUtilityBill</members>
         <members>PortalExamApplicationAttestation</members>
         <members>PortalExamApplicationNoShowStatement</members>
         <members>PortalExamNamePracticalAndState</members>
@@ -484,6 +513,7 @@
         <members>PortalFacilityAttestation</members>
         <members>PortalFeesDue</members>
         <members>PortalFeesFee</members>
+        <members>PortalFeesPaid</members>
         <members>PortalFeesPartlyPaid</members>
         <members>PortalHoldHowToClearDefault</members>
         <members>PortalHoldHowToClearInPersonVerificationRequired</members>
@@ -897,6 +927,8 @@
         <members>ScreenFlowBusinessLicenseVerify</members>
         <members>ScreenFlowCaseAddressChangeRequest</members>
         <members>ScreenFlowCaseApplyAddressChange</members>
+        <members>ScreenFlowCaseApplyNameChange</members>
+        <members>ScreenFlowCaseNameChangeRequest</members>
         <members>ScreenFlowCasePublicComplaint</members>
         <members>ScreenFlowCaseRecordComplaint</members>
         <members>ScreenFlowDocumentChecklistItemUpload</members>
@@ -911,10 +943,13 @@
         <members>ScreenFlowIndividualApplicationRenewal</members>
         <members>ScreenFlowIndividualApplicationResume</members>
         <members>ScreenFlowIndividualApplicationRetake</members>
+        <members>ScreenFlowIndividualApplicationShampooCompletion</members>
+        <members>ScreenFlowIndividualApplicationShampooPermit</members>
         <members>ScreenFlowIndividualApplicationStatusList</members>
         <members>ScreenFlowIndividualApplicationStudentEnrollment</members>
         <members>ScreenFlowIndividualApplicationTemporaryPermit</members>
         <members>ScreenFlowIndividualApplicationThreadingPermit</members>
+        <members>ScreenFlowIndividualApplicationView</members>
         <members>ScreenFlowLetterGenerate</members>
         <members>ScreenFlowPaymentAllocationReverse</members>
         <members>ScreenFlowPaymentPortalList</members>
@@ -1173,6 +1208,7 @@
         <members>BusinessLicenseApplication.ReleaseHold</members>
         <members>BusinessLicenseApplication.UploadDocuments</members>
         <members>Case.ApplyAddressChange</members>
+        <members>Case.ApplyNameChange</members>
         <members>Case.NewViolation</members>
         <members>Case.RecordComplaint</members>
         <members>IndividualApplication.Decide</members>
@@ -1510,6 +1546,10 @@
     <types>
         <members>PortalLicenseeOwnRecords</members>
         <name>SharingSet</name>
+    </types>
+    <types>
+        <members>LSBC_LPI1</members>
+        <name>SiteDotCom</name>
     </types>
     <types>
         <members>AccountContactMultiRoles</members>
