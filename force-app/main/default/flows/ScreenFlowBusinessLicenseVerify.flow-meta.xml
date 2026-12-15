@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <assignments>
+        <name>SetEnteredNumber</name>
+        <label>Set Entered Number</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_Entered</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>V_LicenseNumber</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>IsALicenseNumberGiven</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>AddCard</name>
+        <label>Add Card</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_Results</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forT_ResultsWithCard</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>LoopThroughLicenses</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>ClearNumber</name>
+        <label>Clear Number</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_Entered</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>license</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_Results</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems><assignToReference>varT_HolderIds</assignToReference><operator>RemoveAll</operator><value><elementReference>varT_HolderIds</elementReference></value></assignmentItems><connector>
+            <targetReference>EnterNumber</targetReference>
+        </connector>
+    </assignments>
+    <assignments><name>AddHolderId</name><label>Add Holder Id</label><locationX>0</locationX><locationY>0</locationY>
+    <assignmentItems><assignToReference>varT_HolderIds</assignToReference><operator>Add</operator><value><elementReference>LoopThroughLicensesForHolders.AccountId</elementReference></value></assignmentItems>
+    <connector><targetReference>LoopThroughLicensesForHolders</targetReference></connector></assignments><assignments><name>SetHolderName</name><label>Set Holder Name</label><locationX>0</locationX><locationY>0</locationY>
+    <assignmentItems><assignToReference>varT_HolderName</assignToReference><operator>Assign</operator><value><elementReference>LoopThroughHolders.Name</elementReference></value></assignmentItems>
+    <connector><targetReference>LoopThroughHolders</targetReference></connector></assignments><collectionProcessors><name>FilterHolderForLicense</name>
+    <description>The current license's holder, for the name.</description>
+    <elementSubtype>FilterCollectionProcessor</elementSubtype><label>Filter Holder for License</label><locationX>0</locationX><locationY>0</locationY>
+    <assignNextValueToReference>currentItem_FilterHolderForLicense</assignNextValueToReference>
+    <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+    <collectionReference>GetHolders</collectionReference>
+    <conditionLogic>and</conditionLogic>
+    <conditions><leftValueReference>currentItem_FilterHolderForLicense.Id</leftValueReference><operator>EqualTo</operator><rightValue><elementReference>LoopThroughLicenses.AccountId</elementReference></rightValue></conditions>
+    <connector><targetReference>LoopThroughHolders</targetReference></connector></collectionProcessors><choices><name>choice_LicenseTypeAlternativeHairDesignFacility</name><choiceText>Alternative Hair Design Facility</choiceText><dataType>String</dataType><value><stringValue>Alternative Hair Design Facility</stringValue></value></choices><choices><name>choice_LicenseTypeAlternativeHairDesignPermit</name><choiceText>Alternative Hair Design Permit</choiceText><dataType>String</dataType><value><stringValue>Alternative Hair Design Permit</stringValue></value></choices><choices><name>choice_LicenseTypeBlowDryTechnician</name><choiceText>Blow Dry Technician</choiceText><dataType>String</dataType><value><stringValue>Blow Dry Technician</stringValue></value></choices><choices><name>choice_LicenseTypeBoothRentalPermit</name><choiceText>Booth Rental Permit</choiceText><dataType>String</dataType><value><stringValue>Booth Rental Permit</stringValue></value></choices><choices><name>choice_LicenseTypeCosmetologist</name><choiceText>Cosmetologist</choiceText><dataType>String</dataType><value><stringValue>Cosmetologist</stringValue></value></choices><choices><name>choice_LicenseTypeCosmetologyInstructor</name><choiceText>Cosmetology Instructor</choiceText><dataType>String</dataType><value><stringValue>Cosmetology Instructor</stringValue></value></choices><choices><name>choice_LicenseTypeEsthetician</name><choiceText>Esthetician</choiceText><dataType>String</dataType><value><stringValue>Esthetician</stringValue></value></choices><choices><name>choice_LicenseTypeEstheticianInstructor</name><choiceText>Esthetician Instructor</choiceText><dataType>String</dataType><value><stringValue>Esthetician Instructor</stringValue></value></choices><choices><name>choice_LicenseTypeMakeUpApplication</name><choiceText>Make-up Application</choiceText><dataType>String</dataType><value><stringValue>Make-up Application</stringValue></value></choices><choices><name>choice_LicenseTypeManager</name><choiceText>Manager</choiceText><dataType>String</dataType><value><stringValue>Manager</stringValue></value></choices><choices><name>choice_LicenseTypeManicurist</name><choiceText>Manicurist</choiceText><dataType>String</dataType><value><stringValue>Manicurist</stringValue></value></choices><choices><name>choice_LicenseTypeManicuristInstructor</name><choiceText>Manicurist Instructor</choiceText><dataType>String</dataType><value><stringValue>Manicurist Instructor</stringValue></value></choices><choices><name>choice_LicenseTypeMicrodermabrasion</name><choiceText>Microdermabrasion</choiceText><dataType>String</dataType><value><stringValue>Microdermabrasion</stringValue></value></choices><choices><name>choice_LicenseTypeMilitaryPermit</name><choiceText>Military Permit</choiceText><dataType>String</dataType><value><stringValue>Military Permit</stringValue></value></choices><choices><name>choice_LicenseTypeSalon</name><choiceText>Salon</choiceText><dataType>String</dataType><value><stringValue>Salon</stringValue></value></choices><choices><name>choice_LicenseTypeSchool</name><choiceText>School</choiceText><dataType>String</dataType><value><stringValue>School</stringValue></value></choices><choices><name>choice_LicenseTypeShampooAssistant</name><choiceText>Shampoo Assistant</choiceText><dataType>String</dataType><value><stringValue>Shampoo Assistant</stringValue></value></choices><choices><name>choice_LicenseTypeStudentRegistration</name><choiceText>Student Registration</choiceText><dataType>String</dataType><value><stringValue>Student Registration</stringValue></value></choices><choices><name>choice_LicenseTypeTemporaryPermit</name><choiceText>Temporary Permit</choiceText><dataType>String</dataType><value><stringValue>Temporary Permit</stringValue></value></choices><choices><name>choice_LicenseTypeThreadingFacility</name><choiceText>Threading Facility</choiceText><dataType>String</dataType><value><stringValue>Threading Facility</stringValue></value></choices><choices><name>choice_LicenseTypeThreadingPermit</name><choiceText>Threading Permit</choiceText><dataType>String</dataType><value><stringValue>Threading Permit</stringValue></value></choices><decisions>
+        <name>IsALicenseNumberGiven</name>
+        <label>Is a License Number Given?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>EnterNumber</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>NumberGiven</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>forT_LicenseNumber</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GetLicenses</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>AreAnyLicensesFound</name>
+        <label>Are Any Licenses Found?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>NotFound</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>LicensesFound</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GetLicenses</leftValueReference>
+                <operator>IsEmpty</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>LoopThroughLicensesForHolders</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>Portal flow (Screen Flow: Business License Verify). The Verify License page (/verify-license), open to guests, where the QR code on a printed license leads: the license number comes from the page address (?license=), or the visitor types it, with or without the L printed in front. Shows each matching license as a card: holder, license type, license number, status as Subflow: Business License Public Status words it (Deceased reads Inactive, an Active license past its end date reads Expired on the date) and the expiration date of a current license. Never an address, date of birth, stop code or fee. Licenses from other states (Status Draft) are never shown. Runs in system context because guests have no record access.</description>
+    <environments>Default</environments>
+    <formulas><name>forT_TypeNameShown</name><description>The value shown in the results, in the language the portal is shown in (the choice of that name). A value without a choice shows in English.</description><dataType>String</dataType><expression>CASE({!LoopThroughLicenses.RegulatoryAuthorizationType.Name}, "Alternative Hair Design Facility", {!choice_LicenseTypeAlternativeHairDesignFacility}, "Alternative Hair Design Permit", {!choice_LicenseTypeAlternativeHairDesignPermit}, "Blow Dry Technician", {!choice_LicenseTypeBlowDryTechnician}, "Booth Rental Permit", {!choice_LicenseTypeBoothRentalPermit}, "Cosmetologist", {!choice_LicenseTypeCosmetologist}, "Cosmetology Instructor", {!choice_LicenseTypeCosmetologyInstructor}, "Esthetician", {!choice_LicenseTypeEsthetician}, "Esthetician Instructor", {!choice_LicenseTypeEstheticianInstructor}, "Make-up Application", {!choice_LicenseTypeMakeUpApplication}, "Manager", {!choice_LicenseTypeManager}, "Manicurist", {!choice_LicenseTypeManicurist}, "Manicurist Instructor", {!choice_LicenseTypeManicuristInstructor}, "Microdermabrasion", {!choice_LicenseTypeMicrodermabrasion}, "Military Permit", {!choice_LicenseTypeMilitaryPermit}, "Salon", {!choice_LicenseTypeSalon}, "School", {!choice_LicenseTypeSchool}, "Shampoo Assistant", {!choice_LicenseTypeShampooAssistant}, "Student Registration", {!choice_LicenseTypeStudentRegistration}, "Temporary Permit", {!choice_LicenseTypeTemporaryPermit}, "Threading Facility", {!choice_LicenseTypeThreadingFacility}, "Threading Permit", {!choice_LicenseTypeThreadingPermit}, {!LoopThroughLicenses.RegulatoryAuthorizationType.Name})</expression></formulas><formulas>
+        <name>forT_Input</name>
+        <description>The number typed on the page, or else the one in the page address.</description>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK(TRIM({!varT_Entered})), BLANKVALUE({!license}, ""), {!varT_Entered})</expression>
+    </formulas>
+    <formulas>
+        <name>forT_LicenseNumber</name>
+        <description>The number trimmed and in capitals, without the L printed in front of it on the license (L1846410407).</description>
+        <dataType>String</dataType>
+        <expression>IF(BEGINS(UPPER(TRIM({!forT_Input})), "L") &amp;&amp; ISNUMBER(MID(UPPER(TRIM({!forT_Input})), 2, 1)), MID(UPPER(TRIM({!forT_Input})), 2, 80), UPPER(TRIM({!forT_Input})))</expression>
+    </formulas>
+    <formulas>
+        <name>forT_LicenseNumberPrefix</name>
+        <description>A person's licenses carry their certification number, a dash and the license type code (1846410407-C), so a number typed without the code finds them through this prefix.</description>
+        <dataType>String</dataType>
+        <expression>{!forT_LicenseNumber} &amp; "-"</expression>
+    </formulas>
+    <formulas>
+        <name>forT_Status</name>
+        <description>The license status as text, for the status subflow.</description>
+        <dataType>String</dataType>
+        <expression>TEXT({!LoopThroughLicenses.Status})</expression>
+    </formulas>
+    <formulas>
+        <name>forT_Card</name>
+        <description>One license card as JSON for the Public Search Results component. Values are escaped for JSON. The expiry shows only on a current license; the status says when an expired one ended.</description>
+        <dataType>String</dataType>
+        <expression>"{\"title\":\"" &amp; SUBSTITUTE(SUBSTITUTE(BLANKVALUE({!varT_HolderName}, ""), "\\", "\\\\"), "\"", "\\\"") &amp; "\",\"subtitle\":\"" &amp; SUBSTITUTE(SUBSTITUTE(BLANKVALUE({!forT_TypeNameShown}, ""), "\\", "\\\\"), "\"", "\\\"") &amp; "\",\"statusKey\":\"" &amp; {!GetPublicStatus.varT_StatusKey} &amp; "\",\"status\":\"" &amp; SUBSTITUTE(SUBSTITUTE(BLANKVALUE({!GetPublicStatus.varT_StatusLabel}, ""), "\\", "\\\\"), "\"", "\\\"") &amp; "\",\"fields\":[{\"k\":\"number\",\"v\":\"" &amp; SUBSTITUTE(SUBSTITUTE(BLANKVALUE({!LoopThroughLicenses.Identifier}, ""), "\\", "\\\\"), "\"", "\\\"") &amp; "\"},{\"k\":\"expires\",\"v\":\"" &amp; IF({!GetPublicStatus.varT_StatusKey} = "Active", {!GetPublicStatus.varT_ExpirationDate}, "") &amp; "\"}]}"</expression>
+    </formulas>
+    <formulas>
+        <name>forT_ResultsWithCard</name>
+        <description>The cards so far with this one added, comma separated.</description>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!varT_Results}), "", {!varT_Results} &amp; ",") &amp; {!forT_Card}</expression>
+    </formulas>
+    <formulas>
+        <name>forT_CardsJson</name>
+        <description>All the license cards as a JSON list, for the Public Search Results component.</description>
+        <dataType>String</dataType>
+        <expression>"[" &amp; {!varT_Results} &amp; "]"</expression>
+    </formulas>
+    <interviewLabel>Screen Flow: Business License Verify {!$Flow.CurrentDateTime}</interviewLabel>
+    <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
+    <label>Verify a License</label>
+    <loops>
+        <name>LoopThroughLicenses</name>
+        <label>Loop Through Licenses</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>GetLicenses</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>FilterHolderForLicense</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Result</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops><name>LoopThroughLicensesForHolders</name><label>Loop Through Licenses for Holders</label><locationX>0</locationX><locationY>0</locationY>
+    <collectionReference>GetLicenses</collectionReference><iterationOrder>Asc</iterationOrder>
+    <nextValueConnector><targetReference>AddHolderId</targetReference></nextValueConnector>
+    <noMoreValuesConnector><targetReference>GetHolders</targetReference></noMoreValuesConnector></loops><loops><name>LoopThroughHolders</name><label>Loop Through Holders</label><locationX>0</locationX><locationY>0</locationY>
+    <collectionReference>FilterHolderForLicense</collectionReference><iterationOrder>Asc</iterationOrder>
+    <nextValueConnector><targetReference>SetHolderName</targetReference></nextValueConnector>
+    <noMoreValuesConnector><targetReference>GetPublicStatus</targetReference></noMoreValuesConnector></loops><processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordLookups>
+        <name>GetLicenses</name>
+        <label>Get Licenses</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>AreAnyLicensesFound</targetReference>
+        </connector>
+        <filterLogic>(1 OR 5) AND 2 AND 3 AND 4</filterLogic>
+        <filters>
+            <field>Identifier</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>forT_LicenseNumber</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Draft</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>JurisdictionState</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>JurisdictionCountry</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Identifier</field>
+            <operator>StartsWith</operator>
+            <value>
+                <elementReference>forT_LicenseNumberPrefix</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>BusinessLicense</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>AccountId</queriedFields>
+        <queriedFields>Identifier</queriedFields>
+        <queriedFields>Status</queriedFields>
+        <queriedFields>PeriodEnd</queriedFields>
+        <queriedFields>RegulatoryAuthorizationTypeId</queriedFields>
+        <sortField>Identifier</sortField>
+        <sortOrder>Asc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups><name>GetHolders</name><label>Get Holders</label><locationX>0</locationX><locationY>0</locationY>
+    <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+    <connector><targetReference>LoopThroughLicenses</targetReference></connector>
+    <filterLogic>and</filterLogic>
+    <filters><field>Id</field><operator>In</operator><value><elementReference>varT_HolderIds</elementReference></value></filters>
+    <getFirstRecordOnly>false</getFirstRecordOnly><object>Account</object>
+    <queriedFields>Id</queriedFields><queriedFields>Name</queriedFields>
+    <storeOutputAutomatically>true</storeOutputAutomatically></recordLookups><runInMode>SystemModeWithoutSharing</runInMode>
+    <screens>
+        <name>EnterNumber</name>
+        <label>Enter Number</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>SetEnteredNumber</targetReference>
+        </connector>
+        <fields>
+            <name>V_Intro</name>
+            <fieldText>&lt;p&gt;Enter the license or permit number printed on the license, with or without the L in front.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>V_LicenseNumber</name>
+            <dataType>String</dataType>
+            <fieldText>License or permit number</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <nextOrFinishButtonLabel>Verify</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>NotFound</name>
+        <label>Not Found</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>ClearNumber</targetReference>
+        </connector>
+        <fields>
+            <name>NF_Message</name>
+            <fieldText>&lt;p&gt;&lt;b&gt;{!$Label.PortalVerifyNotFound}&lt;/b&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>NF_Contact</name>
+            <fieldText>&lt;p&gt;Call the Board at 225-756-3404.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Check another number</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Result</name>
+        <label>Result</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>ClearNumber</targetReference>
+        </connector>
+        <fields>
+            <name>R_Cards</name>
+            <extensionName>c:publicSearchResults</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>cards</name>
+                <value>
+                    <elementReference>forT_CardsJson</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>R_Note</name>
+            <fieldText>&lt;p&gt;&lt;i&gt;This page shows the license as the Board's records have it today. Questions? Call the Board at 225-756-3404.&lt;/i&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Check another license</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>IsALicenseNumberGiven</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>GetPublicStatus</name>
+        <label>Get Public Status</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>AddCard</targetReference>
+        </connector>
+        <flowName>SubflowBusinessLicensePublicStatus</flowName>
+        <inputAssignments>
+            <name>varT_Status</name>
+            <value>
+                <elementReference>forT_Status</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varDT_PeriodEnd</name>
+            <value>
+                <elementReference>LoopThroughLicenses.PeriodEnd</elementReference>
+            </value>
+        </inputAssignments>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </subflows>
+    <variables>
+        <name>license</name>
+        <description>The license number from the page address (/verify-license?license=1846410407-C), as the printed QR code gives it.</description>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varT_Entered</name>
+        <description>The number the visitor typed.</description>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varT_Results</name>
+        <description>The license cards, comma separated JSON.</description>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+<variables><name>varT_HolderIds</name><description>The holders of the licenses found.</description><dataType>String</dataType><isCollection>true</isCollection><isInput>false</isInput><isOutput>false</isOutput></variables><variables><name>varT_HolderName</name><description>The current license's holder.</description><dataType>String</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>false</isOutput></variables><variables><name>currentItem_FilterHolderForLicense</name><dataType>SObject</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>false</isOutput><objectType>Account</objectType></variables></Flow>

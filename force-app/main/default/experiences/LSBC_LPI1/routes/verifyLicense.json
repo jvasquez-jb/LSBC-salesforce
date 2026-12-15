@@ -1,0 +1,12 @@
+{
+  "activeViewId": "8aab215f-99e6-4622-9d3f-9c653e0202bc",
+  "appPageId": "39740273-a4f0-4311-b732-31661924917d",
+  "configurationTags": [],
+  "devName": "verifyLicense",
+  "id": "fff18470-07d1-4014-b0fb-534bedaf7f85",
+  "label": "Verify License",
+  "pageAccess": "UseParent",
+  "routeType": "custom-verify-license",
+  "type": "route",
+  "urlPrefix": "verify-license"
+}

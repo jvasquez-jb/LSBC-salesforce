@@ -19,10 +19,10 @@ name, and a lookup by that name (RECORD_LOOKUPS) finds the record the search fil
 flow and it works in every org. A licence type or training course added, renamed or retired in the org must be
 changed here too (a choice whose name no record has finds nothing).
 
-Look Up a License's results show the licence type and status through the same translated choices: forT_TypeNameShown
-and forT_StatusShown (RESULT_TEXT) swap the English name or status for the choice of that name (a choice resource in a
-formula gives its label in the page's language), and the result line uses them. Statuses have choices of their own
-(LICENSE_STATUSES), on no screen; a status or type not listed shows in English.
+Look Up a License's and Verify License's results show the licence type through the same translated choices: forT_TypeNameShown (RESULT_TEXT)
+swaps the English name for the choice of that name (a choice resource in a formula gives its label in the page's
+language), and the result card uses it; a type not listed shows in English. The status is worded by Subflow: Business
+License Public Status from custom labels (Deceased reads Inactive), not by choices.
 
 Licence names on Renew and Affidavit (LICENSE_NAMES): a licence's record name is its holder and English type, so
 those forms show the translated type and the licence number instead, through the same licence type choices.
@@ -78,17 +78,17 @@ CONVERT = {
     'ScreenFlowBusinessLicensePublicSearch': {'choice_LicenseType': LICENSE_TYPES},
     'ScreenFlowAccountSchoolDirectory': {'choice_Program': PROGRAMS},
     'SubflowOutOfStateLicenses': {'choice_LicenseType': OUT_OF_STATE_TYPES},
+    'ScreenFlowBusinessLicenseVerify': {},
 }
-
-# Licence statuses a public search can show (Draft is never shown).
-LICENSE_STATUSES = [(v, v) for v in ['Active', 'Expired', 'Inactive', 'Revoked', 'Retired', 'Deceased', 'Verified']]
 
 # flow: [(formula, English text expression, choice prefix, values, line formula to use it in, expression replaced)]
 RESULT_TEXT = {
     'ScreenFlowBusinessLicensePublicSearch': [
-        ('forT_TypeNameShown', '{!varT_TypeName}', 'choice_LicenseType', LICENSE_TYPES, 'forT_Row', '{!varT_TypeName}'),
-        ('forT_StatusShown', 'TEXT({!LoopThroughLicenses.Status})', 'choice_LicenseStatus', LICENSE_STATUSES,
-         'forT_Row', 'TEXT({!LoopThroughLicenses.Status})'),
+        ('forT_TypeNameShown', '{!varT_TypeName}', 'choice_LicenseType', LICENSE_TYPES, 'forT_Card', '{!varT_TypeName}'),
+    ],
+    'ScreenFlowBusinessLicenseVerify': [
+        ('forT_TypeNameShown', '{!LoopThroughLicenses.RegulatoryAuthorizationType.Name}', 'choice_LicenseType', LICENSE_TYPES,
+         'forT_Card', '{!LoopThroughLicenses.RegulatoryAuthorizationType.Name}'),
     ],
 }
 

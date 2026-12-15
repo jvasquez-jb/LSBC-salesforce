@@ -28,7 +28,15 @@
     </flowAccesses>
     <flowAccesses>
         <enabled>true</enabled>
+        <flow>ScreenFlowBusinessLicenseVerify</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>true</enabled>
         <flow>ScreenFlowCasePublicComplaint</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>SubflowBusinessLicensePublicStatus</flow>
     </flowAccesses>
     <fieldPermissions>
         <editable>false</editable>

@@ -1288,4 +1288,124 @@
         <shortDescription>Portal Renewal Temporary Permit Limit</shortDescription>
         <value>{0}: a temporary permit can be renewed only twice. Please contact the Board.</value>
     </labels>
+    <labels>
+        <fullName>PortalLicenseStatusActive</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal License Status Active</shortDescription>
+        <value>Active</value>
+    </labels>
+    <labels>
+        <fullName>PortalLicenseStatusExpired</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal License Status Expired</shortDescription>
+        <value>Expired</value>
+    </labels>
+    <labels>
+        <fullName>PortalLicenseStatusExpiredOn</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal License Status Expired On</shortDescription>
+        <value>Expired on {0}</value>
+    </labels>
+    <labels>
+        <fullName>PortalLicenseStatusInactive</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal License Status Inactive</shortDescription>
+        <value>Inactive</value>
+    </labels>
+    <labels>
+        <fullName>PortalLicenseStatusRetired</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal License Status Retired</shortDescription>
+        <value>Retired</value>
+    </labels>
+    <labels>
+        <fullName>PortalLicenseStatusRevoked</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal License Status Revoked</shortDescription>
+        <value>Revoked</value>
+    </labels>
+    <labels>
+        <fullName>PortalCardLicenseNumber</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Card License Number</shortDescription>
+        <value>License number</value>
+    </labels>
+    <labels>
+        <fullName>PortalCardExpires</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Card Expires</shortDescription>
+        <value>Expires</value>
+    </labels>
+    <labels>
+        <fullName>PortalCardCity</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Card City</shortDescription>
+        <value>City</value>
+    </labels>
+    <labels>
+        <fullName>PortalCardOwner</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Card Owner</shortDescription>
+        <value>Owner</value>
+    </labels>
+    <labels>
+        <fullName>PortalCardAddress</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Card Address</shortDescription>
+        <value>Address</value>
+    </labels>
+    <labels>
+        <fullName>PortalCardPhone</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Card Phone</shortDescription>
+        <value>Phone</value>
+    </labels>
+    <labels>
+        <fullName>PortalCardStatus</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Card Status</shortDescription>
+        <value>Status</value>
+    </labels>
+    <labels>
+        <fullName>PortalCardResults</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Card Results</shortDescription>
+        <value>Search results</value>
+    </labels>
+    <labels>
+        <fullName>PortalVerifyNotFound</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Verify Not Found</shortDescription>
+        <value>This license number wasn&apos;t found. Contact the Board.</value>
+    </labels>
 </CustomLabels>
