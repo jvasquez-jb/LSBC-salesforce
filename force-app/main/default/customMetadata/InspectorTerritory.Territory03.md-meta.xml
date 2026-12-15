@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Territory 3</label>
+    <protected>false</protected>
+    <values>
+        <field>InspectorEmail__c</field>
+        <value xsi:type="xsd:string">jvasquez+lsbcinspector3@journeyblazers.com</value>
+    </values>
+    <values>
+        <field>InspectorName__c</field>
+        <value xsi:type="xsd:string">Paulette Garrett</value>
+    </values>
+    <values>
+        <field>InspectorPhone__c</field>
+        <value xsi:type="xsd:string">(225) 312-4538</value>
+    </values>
+    <values>
+        <field>IsFallback__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Parish__c</field>
+        <value xsi:type="xsd:string">Ascension;Assumption;Iberia;Iberville;St Martin;St Mary;West Baton Rouge</value>
+    </values>
+    <values>
+        <field>PostalCodes__c</field>
+        <value xsi:nil="true"/>
+    </values>
+</CustomMetadata>

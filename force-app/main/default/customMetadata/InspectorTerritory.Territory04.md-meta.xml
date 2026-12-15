@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Territory 4</label>
+    <protected>false</protected>
+    <values>
+        <field>InspectorEmail__c</field>
+        <value xsi:type="xsd:string">jvasquez+lsbcinspector4@journeyblazers.com</value>
+    </values>
+    <values>
+        <field>InspectorName__c</field>
+        <value xsi:type="xsd:string">Deidra Johnson</value>
+    </values>
+    <values>
+        <field>InspectorPhone__c</field>
+        <value xsi:type="xsd:string">(225) 312-4742</value>
+    </values>
+    <values>
+        <field>IsFallback__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Parish__c</field>
+        <value xsi:type="xsd:string">Livingston;St Helena;St Tammany;Tangipahoa;Washington</value>
+    </values>
+    <values>
+        <field>PostalCodes__c</field>
+        <value xsi:nil="true"/>
+    </values>
+</CustomMetadata>

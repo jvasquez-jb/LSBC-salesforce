@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PostalCodes__c</fullName>
+    <description>Five-digit ZIP codes always routed to this territory, whatever the parish, separated by semicolons. Used for Jefferson Parish (east bank and west bank go to different inspectors) and any ZIP code that spans two parishes. Checked before Parishes.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>ZIP codes separated by semicolons, e.g. 70053;70056. These override the parish.</inlineHelpText>
+    <label>Postal Codes</label>
+    <length>2000</length>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

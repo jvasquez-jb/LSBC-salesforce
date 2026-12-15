@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Parish__c</fullName>
+    <description>The parishes in the territory, as the Parish picklist's API values (St Charles, LaSalle, De Soto), separated by semicolons. Jefferson is on no territory: it is split by ZIP code (Postal Codes).</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Parish API values separated by semicolons, e.g. Lafourche;St Charles;St James.</inlineHelpText>
+    <label>Parishes</label>
+    <length>2000</length>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>
