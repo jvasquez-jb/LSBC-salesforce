@@ -15,12 +15,12 @@
           "id": "12d2068b-3b79-4529-8279-d2f73a0823c1",
           "renderPriority": "NEUTRAL",
           "renditionMap": {
-            "es": "e8948f0f-c277-43db-9894-bbdf948a62ac",
-            "vi": "4cb1c51f-00bb-4eb0-8e1e-43bd832eb6d9"
+            "es": "36c73955-021c-5b74-b476-dd55b6513e7b",
+            "vi": "caba2312-76c3-5025-9c7d-23c47508f2a4"
           },
           "renditions": [
             {
-              "id": "e8948f0f-c277-43db-9894-bbdf948a62ac",
+              "id": "36c73955-021c-5b74-b476-dd55b6513e7b",
               "renditionValue": {
                 "componentAttributes": {
                   "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Mis licencias</h1>\n<p class=\"lsbc-page-intro\">Sus licencias y permisos de la Junta, cada uno con un código QR para mostrar a un inspector de la Junta.</p>"
@@ -29,7 +29,7 @@
               "type": "renditionComponent"
             },
             {
-              "id": "4cb1c51f-00bb-4eb0-8e1e-43bd832eb6d9",
+              "id": "caba2312-76c3-5025-9c7d-23c47508f2a4",
               "renditionValue": {
                 "componentAttributes": {
                   "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Giấy phép của tôi</h1>\n<p class=\"lsbc-page-intro\">Giấy phép và giấy phép tạm thời của quý vị do Hội đồng cấp, mỗi giấy có mã QR để xuất trình cho thanh tra viên của Hội đồng.</p>"
@@ -78,24 +78,24 @@
           "componentName": "forceCommunity:seoAssistant",
           "id": "35fdb083-211c-404f-96a7-e06fb4f585d9",
           "renditionMap": {
-            "es": "b3ddc595-b1c0-4e2a-ac08-5e3215b766ee",
-            "vi": "8da5ed00-2074-4e1d-8118-1fd28de15dc1"
+            "es": "2ef4537c-7c75-5bab-8e4a-d1865b6b4c7a",
+            "vi": "c8f16f81-29e4-5479-90ff-0ebf1434b717"
           },
           "renditions": [
             {
-              "id": "b3ddc595-b1c0-4e2a-ac08-5e3215b766ee",
+              "id": "2ef4537c-7c75-5bab-8e4a-d1865b6b4c7a",
               "renditionValue": {
                 "componentAttributes": {
-                  "title": "Su solicitud"
+                  "title": "Mis licencias"
                 }
               },
               "type": "renditionComponent"
             },
             {
-              "id": "8da5ed00-2074-4e1d-8118-1fd28de15dc1",
+              "id": "c8f16f81-29e4-5479-90ff-0ebf1434b717",
               "renditionValue": {
                 "componentAttributes": {
-                  "title": "Đơn của quý vị"
+                  "title": "Giấy phép của tôi"
                 }
               },
               "type": "renditionComponent"
