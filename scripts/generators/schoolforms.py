@@ -728,11 +728,13 @@ def termination(outdir):
         inp('LA_LastDate', 'Date', 'Last date of physical student attendance', required=True,
             rule=('The last day attended can\'t be before the class started, or in the future.',
                   'AND({!LA_LastDate} <= TODAY(), OR(ISBLANK({!forD_StartDate}), {!LA_LastDate} >= {!forD_StartDate}))')),
-    ], 'Certification')
+    ], 'Documents')
+    # The student's paper license is uploaded with the notice (Erin and William, 15 Dec 2026)
+    documents(f, 'Documents', 'Notice Of Termination', 'Certification')
     certify(f, 'Certification', 'School: I certify that the above information is correct and complete.', 'CreateTerminationEntry')
     hours_entry(f, 'CreateTerminationEntry', 'Termination', [('EndDate', '=forDT_LastDate'), ('StartDate', '=forDT_StartDate'),
-                ('TotalHours', 0)], 'DeleteDraft')
-    finish(f)
+                ('TotalHours', 0)], 'TransferDraft')
+    finish(f, '=GetRegistration.Id')
     done(f, 'The notice of termination has been filed', 'The Board has recorded {!forT_StudentName}\'s last day of attendance.')
     f.write(outdir, 'GetRunningUser')
 

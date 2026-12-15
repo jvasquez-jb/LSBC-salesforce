@@ -428,6 +428,17 @@
       "Description": "Retired 2 Dec 2026: the School Administrator now certifies on the Relinquish Hours form that the student signed the paper letter kept at the school, so no letter is uploaded.",
       "IsActive": true,
       "Language": "en_US"
+    },
+    {
+      "attributes": {
+        "type": "DocumentType",
+        "referenceId": "StudentLicense"
+      },
+      "DeveloperName": "StudentLicense",
+      "MasterLabel": "Student License",
+      "Description": "The student's paper student license, uploaded by the school with a Notice of Termination.",
+      "IsActive": true,
+      "Language": "en_US"
     }
   ]
 }
