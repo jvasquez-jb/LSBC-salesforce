@@ -1408,4 +1408,11 @@
         <shortDescription>Portal Verify Not Found</shortDescription>
         <value>This license number wasn&apos;t found. Contact the Board.</value>
     </labels>
+    <labels>
+        <fullName>PortalReciprocityNicStates</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>States that give the NIC National Exam (reciprocity form)</shortDescription>
+        <value>&lt;p&gt;&lt;b&gt;States that give the NIC National Exam:&lt;/b&gt; Alabama, Arizona, Arkansas, Delaware, District of Columbia, Georgia, Hawaii, Idaho, Iowa, Kentucky, Maine, Missouri, Nebraska, New Hampshire, New Mexico, North Dakota, Oklahoma, Rhode Island, South Carolina, South Dakota, Utah, Vermont, Virginia, Washington, West Virginia, Wisconsin and Wyoming. If you passed it, upload your NIC score report, or a certificate from the National-Interstate Council of State Boards of Cosmetology (NIC) if you can't get the report, and the national exam is waived.&lt;/p&gt;</value>
+    </labels>
 </CustomLabels>
