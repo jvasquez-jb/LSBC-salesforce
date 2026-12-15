@@ -201,7 +201,7 @@ F.decision('IsThereAFeeCode', 'Is There a Fee Code?', [
 F.lookup('GetFeeProduct', 'Get Fee Product', 'Product2', [('FeeCode__c', 'EqualTo', REF('forT_LicenseFeeCode'))], ['Id'],
          'AddLicenseFee', first=True, sort=None)
 F.formula('forT_LicenseFeeLine', 'String',
-          '"<li>" & {!GetLicenseType.Name} & " " & {!LoopThroughLicenses.Identifier} & ": $" & TEXT({!forN_LicenseFee}) & "</li>"',
+          '"<li>" & {!GetLicenseType.Name} & " " & {!LoopThroughLicenses.Identifier} & ": $" & TEXT(FLOOR({!forN_LicenseFee})) & "." & RIGHT("0" & TEXT(ROUND(MOD({!forN_LicenseFee}, 1) * 100, 0)), 2) & "</li>"',
           'One license and its fee as a line on the name screen (license type and number are data, shown as stored).')
 F.formula('forT_FeeItemName', 'String', '"Duplicate License (name change) " & {!LoopThroughLicenses.Identifier}',
           'The fee item\'s name, with the license it reprints.')
@@ -219,7 +219,7 @@ F.var('varR_FeeItems', 'SObject', 'The duplicate license fee items, one per lice
 F.var('varN_Total', 'Currency', 'The total of the duplicate license fees.', default=NUM(0), scale=2)
 F.var('varN_LicenseCount', 'Number', 'How many licenses are reprinted.', default=NUM(0), scale=0)
 F.var('varT_FeeLines', 'String', 'The licenses and their fees, one line each, for the name screen.')
-F.formula('forT_FeeList', 'String', '"<ul>" & {!varT_FeeLines} & "</ul><p><b>$" & TEXT({!varN_Total}) & "</b></p>"',
+F.formula('forT_FeeList', 'String', '"<ul>" & {!varT_FeeLines} & "</ul><p><b>$" & TEXT(FLOOR({!varN_Total})) & "." & RIGHT("0" & TEXT(ROUND(MOD({!varN_Total}, 1) * 100, 0)), 2) & "</b></p>"',
           'The licenses and fees as a list, then the total.')
 
 F.formula('forB_NoLicenses', 'Boolean', '{!varN_LicenseCount} = 0', 'The applicant holds no license in force: nothing is reprinted and nothing is charged.')
@@ -391,7 +391,7 @@ F.screen('ConfirmChange', 'Confirm Change', [
               '<p>{!forT_MaidenNote}</p>'
               '<p><b>Licenses sent to print as duplicates:</b> {!forT_Licenses}</p>'
               '<p><b>Documents</b> (open them on the case\'s Checklist before you apply the change; the payment receipt is reviewed as usual):</p>{!forT_Documents}'),
-    F.inp('CC_ProofChecked', 'Boolean', 'I checked the proof of name change: it shows this person\'s new name', required=True,
+    F.inp('CC_ProofChecked', 'Boolean', 'I checked the proof of name change and it shows the new name', required=True,
           rule=('Check the proof of name change before applying it.', '{!CC_ProofChecked}')),
 ], 'IsItAMarriage', next_label='Apply Name Change')
 F.decision('IsItAMarriage', 'Is It a Name Change by Marriage?', [
