@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>66.0</apiVersion>
     <actionCalls>
         <name>RunStopCodePerson</name>
         <label>Run Stop Code Person</label>
@@ -220,6 +219,7 @@
         </inputParameters>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
+    <apiVersion>66.0</apiVersion>
     <assignments>
         <name>AddCurrentTypeId</name>
         <label>Add Current Type Id</label>
@@ -590,6 +590,53 @@
             <targetReference>LoopThroughCategories</targetReference>
         </connector>
     </assignments>
+    <assignments>
+        <name>AddRestorationTypeId</name>
+        <label>Add Restoration Type Id</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_RestorationTypeIds</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>LoopThroughRestorationTypes.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>LoopThroughRestorationTypes</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetClosedSchoolCodes</name>
+        <label>Set Closed School Codes</label>
+        <description>A school with no current School licence needs no bond: code 3 is checked and not opened, so an open one ends. Codes 1 and 21 are left as they are.</description>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_OpenCodes</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue />
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_EvaluatedCodes</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>StopCode03;</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varT_AutoEndCodes</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>StopCode03;</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>GetStopCodeCategories</targetReference>
+        </connector>
+    </assignments>
     <decisions>
         <name>WhichKindOfHolder</name>
         <label>Which Kind Of Holder Is This?</label>
@@ -607,7 +654,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>GetCosmetologistType</targetReference>
+                <targetReference>GetAnyLicense</targetReference>
             </connector>
             <label>Person</label>
         </rules>
@@ -622,7 +669,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>GetCoveringBond</targetReference>
+                <targetReference>GetSchoolType</targetReference>
             </connector>
             <label>School</label>
         </rules>
@@ -905,11 +952,58 @@
             <label>Yes</label>
         </rules>
     </decisions>
-    <description>Works out which automatic stop codes apply to one Account (person, school or salon) using the Stop Code rules, then opens holds that should be open and ends automatic holds that no longer apply. Staff-set holds are never touched, and code 1 is ended by staff. If a code has more than one open hold, the extras are ended and the oldest kept. Runs in system context so the result does not depend on who saved the record.</description>
+    <decisions>
+        <name>IsThisPersonDormant</name>
+        <label>Is This Person Dormant?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>GetCosmetologistType</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Dormant</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>forB_IsDormantPerson</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>DoesTheSchoolHoldACurrentLicense</name>
+        <label>Does the School Hold a Current License?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>SetClosedSchoolCodes</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>CurrentLicense</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GetCurrentSchoolLicense.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GetCoveringBond</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>Works out which automatic stop codes apply to one Account (person, school or salon) using the Stop Code rules, then opens holds that should be open and ends automatic holds that no longer apply. Staff-set holds are never touched, and code 1 is ended by staff. If a code has more than one open hold, the extras are ended and the oldest kept. Runs in system context so the result does not depend on who saved the record. A person whose licences all lapsed more than 36 months ago, with no application in that time, no returned payment and no overdue fee, is skipped: nothing opens or ends until they apply again (keeps holds off long-lapsed records loaded from CLOSE). A school's code 3 needs a current School licence; a closed school's code 3 ends.</description>
     <environments>Default</environments>
     <formulas>
         <name>forN_LatestPracticalAttemptNumber</name>
-        <description>The latest practical attempt&apos;s number (0 when blank). A failed station from an earlier attempt on the same day doesn&apos;t count against a later attempt.</description>
+        <description>The latest practical attempt's number (0 when blank). A failed station from an earlier attempt on the same day doesn't count against a later attempt.</description>
         <dataType>Number</dataType>
         <expression>BLANKVALUE({!GetLatestPracticalAttempt.AttemptNumber__c}, 0)</expression>
         <scale>0</scale>
@@ -928,7 +1022,7 @@
         <name>forDT_OpenHoldEnd</name>
         <description>An open hold carries 31 December 4000, because the end date is required.</description>
         <dataType>DateTime</dataType>
-        <expression>DATETIMEVALUE(&quot;4000-12-31 00:00:00&quot;)</expression>
+        <expression>DATETIMEVALUE("4000-12-31 00:00:00")</expression>
     </formulas>
     <formulas>
         <name>forB_HasReturnedPayment</name>
@@ -944,7 +1038,8 @@
         <name>forB_HoldsCosmetologistLicense</name>
         <dataType>Boolean</dataType>
         <expression>NOT(ISBLANK({!GetCosmetologistLicense.Id}))</expression>
-    </formulas>    <formulas>
+    </formulas>
+    <formulas>
         <name>forB_HoldsCurrentOperatorLicense</name>
         <dataType>Boolean</dataType>
         <expression>NOT(ISBLANK({!GetCurrentOperatorLicense.Id}))</expression>
@@ -982,7 +1077,7 @@
     <formulas>
         <name>forB_IsBoothRenterRole</name>
         <dataType>Boolean</dataType>
-        <expression>INCLUDES({!LoopThroughPersonRelations.Roles}, &quot;Booth Renter&quot;)</expression>
+        <expression>INCLUDES({!LoopThroughPersonRelations.Roles}, "Booth Renter")</expression>
     </formulas>
     <formulas>
         <name>forB_HasOpenLicensureApplication</name>
@@ -1029,7 +1124,7 @@
         <name>forT_LatestPracticalResult</name>
         <description>Fail when any station of the latest practical sitting failed.</description>
         <dataType>String</dataType>
-        <expression>IF(NOT(ISBLANK({!GetFailedPracticalStation.Id})), &quot;Fail&quot;, TEXT({!GetLatestPracticalAttempt.Result}))</expression>
+        <expression>IF(NOT(ISBLANK({!GetFailedPracticalStation.Id})), "Fail", TEXT({!GetLatestPracticalAttempt.Result}))</expression>
     </formulas>
     <formulas>
         <name>forT_LatestStateResult</name>
@@ -1044,32 +1139,44 @@
     <formulas>
         <name>forT_PersonOpenCodes</name>
         <dataType>String</dataType>
-        <expression>IF({!RunStopCodePerson.StopCode01}, &quot;StopCode01;&quot;, &quot;&quot;) &amp; IF({!RunStopCodePerson.StopCode04}, &quot;StopCode04;&quot;, &quot;&quot;) &amp; IF({!RunStopCodePerson.StopCode05}, &quot;StopCode05;&quot;, &quot;&quot;) &amp; IF({!RunStopCodePerson.StopCode06}, &quot;StopCode06;&quot;, &quot;&quot;) &amp; IF({!RunStopCodePerson.StopCode07}, &quot;StopCode07;&quot;, &quot;&quot;) &amp; IF({!RunStopCodePerson.StopCode08}, &quot;StopCode08;&quot;, &quot;&quot;) &amp; IF({!RunStopCodePerson.StopCode09}, &quot;StopCode09;&quot;, &quot;&quot;) &amp; IF({!RunStopCodePerson.StopCode15}, &quot;StopCode15;&quot;, &quot;&quot;) &amp; IF({!RunStopCodePerson.StopCode17}, &quot;StopCode17;&quot;, &quot;&quot;) &amp; IF({!RunStopCodePerson.StopCode20}, &quot;StopCode20;&quot;, &quot;&quot;) &amp; IF({!RunStopCodePerson.StopCode21}, &quot;StopCode21;&quot;, &quot;&quot;) &amp; IF({!RunStopCodePerson.StopCode31}, &quot;StopCode31;&quot;, &quot;&quot;)</expression>
+        <expression>IF({!RunStopCodePerson.StopCode01}, "StopCode01;", "") &amp; IF({!RunStopCodePerson.StopCode04}, "StopCode04;", "") &amp; IF({!RunStopCodePerson.StopCode05}, "StopCode05;", "") &amp; IF({!RunStopCodePerson.StopCode06}, "StopCode06;", "") &amp; IF({!RunStopCodePerson.StopCode07}, "StopCode07;", "") &amp; IF({!RunStopCodePerson.StopCode08}, "StopCode08;", "") &amp; IF({!RunStopCodePerson.StopCode09}, "StopCode09;", "") &amp; IF({!RunStopCodePerson.StopCode15}, "StopCode15;", "") &amp; IF({!RunStopCodePerson.StopCode17}, "StopCode17;", "") &amp; IF({!RunStopCodePerson.StopCode20}, "StopCode20;", "") &amp; IF({!RunStopCodePerson.StopCode21}, "StopCode21;", "") &amp; IF({!RunStopCodePerson.StopCode31}, "StopCode31;", "")</expression>
     </formulas>
     <formulas>
         <name>forT_SchoolOpenCodes</name>
         <dataType>String</dataType>
-        <expression>IF({!RunStopCodeSchool.StopCode01}, &quot;StopCode01;&quot;, &quot;&quot;) &amp; IF({!RunStopCodeSchool.StopCode03}, &quot;StopCode03;&quot;, &quot;&quot;) &amp; IF({!RunStopCodeSchool.StopCode21}, &quot;StopCode21;&quot;, &quot;&quot;)</expression>
+        <expression>IF({!RunStopCodeSchool.StopCode01}, "StopCode01;", "") &amp; IF({!RunStopCodeSchool.StopCode03}, "StopCode03;", "") &amp; IF({!RunStopCodeSchool.StopCode21}, "StopCode21;", "")</expression>
     </formulas>
     <formulas>
         <name>forT_EstablishmentOpenCodes</name>
         <dataType>String</dataType>
-        <expression>IF({!RunStopCodeEstablishment.StopCode01}, &quot;StopCode01;&quot;, &quot;&quot;) &amp; IF({!RunStopCodeEstablishment.StopCode21}, &quot;StopCode21;&quot;, &quot;&quot;)</expression>
+        <expression>IF({!RunStopCodeEstablishment.StopCode01}, "StopCode01;", "") &amp; IF({!RunStopCodeEstablishment.StopCode21}, "StopCode21;", "")</expression>
     </formulas>
     <formulas>
         <name>forB_IsEvaluated</name>
         <dataType>Boolean</dataType>
-        <expression>CONTAINS(&quot;;&quot; &amp; {!varT_EvaluatedCodes}, {!LoopThroughCategories.DeveloperName} &amp; &quot;;&quot;)</expression>
+        <expression>CONTAINS(";" &amp; {!varT_EvaluatedCodes}, {!LoopThroughCategories.DeveloperName} &amp; ";")</expression>
     </formulas>
     <formulas>
         <name>forB_ShouldOpen</name>
         <dataType>Boolean</dataType>
-        <expression>CONTAINS(&quot;;&quot; &amp; {!varT_OpenCodes}, {!LoopThroughCategories.DeveloperName} &amp; &quot;;&quot;)</expression>
+        <expression>CONTAINS(";" &amp; {!varT_OpenCodes}, {!LoopThroughCategories.DeveloperName} &amp; ";")</expression>
     </formulas>
     <formulas>
         <name>forB_IsAutoEnd</name>
         <dataType>Boolean</dataType>
-        <expression>CONTAINS(&quot;;&quot; &amp; {!varT_AutoEndCodes}, {!LoopThroughCategories.DeveloperName} &amp; &quot;;&quot;)</expression>
+        <expression>CONTAINS(";" &amp; {!varT_AutoEndCodes}, {!LoopThroughCategories.DeveloperName} &amp; ";")</expression>
+    </formulas>
+    <formulas>
+        <name>forB_IsDormantPerson</name>
+        <description>True when the person has licences, all lapsed more than 36 months ago, no application in that time, no returned payment and no overdue fee. Their holds wait until they apply again.</description>
+        <dataType>Boolean</dataType>
+        <expression>NOT(ISBLANK({!GetAnyLicense.Id})) &amp;&amp; ISBLANK({!GetLicenseInRestorationWindow.Id}) &amp;&amp; ISBLANK({!GetRecentApplication.Id}) &amp;&amp; NOT({!forB_HasReturnedPayment}) &amp;&amp; (ISBLANK({!forD_OldestOverdueFeeDueDate}) || {!forD_OldestOverdueFeeDueDate} &gt;= {!forD_AsOfDate})</expression>
+    </formulas>
+    <formulas>
+        <name>forDT_RestorationWindowStart</name>
+        <description>36 months before the as-of date.</description>
+        <dataType>DateTime</dataType>
+        <expression>DATETIMEVALUE(ADDMONTHS({!forD_AsOfDate}, -36))</expression>
     </formulas>
     <interviewLabel>Subflow: Stop Code Sync {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Subflow: Stop Code Sync</label>
@@ -1084,7 +1191,7 @@
             <targetReference>AddCurrentTypeId</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>GetEarliestLicense</targetReference>
+            <targetReference>GetRestorationTypes</targetReference>
         </noMoreValuesConnector>
     </loops>
     <loops>
@@ -1183,6 +1290,20 @@
         </nextValueConnector>
         <noMoreValuesConnector>
             <targetReference>DoesANewHoldNeedOpening</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>LoopThroughRestorationTypes</name>
+        <label>Loop Through Restoration Types</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>GetRestorationTypes</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>AddRestorationTypeId</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>GetEarliestLicense</targetReference>
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
@@ -1324,7 +1445,7 @@
     </recordLookups>
     <recordLookups>
         <name>GetOldestOpenFee</name>
-        <description>The holder&apos;s oldest unpaid fee that has a due date. Fees with no due date (balances carried over from CLOSE) are left out, so they never hide a newer overdue fee.</description>
+        <description>The holder's oldest unpaid fee that has a due date. Fees with no due date (balances carried over from CLOSE) are left out, so they never hide a newer overdue fee.</description>
         <label>Get Oldest Open Fee</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
@@ -1590,6 +1711,7 @@
     </recordLookups>
     <recordLookups>
         <name>GetCosmetologyInstructorLicense</name>
+        <description>The person's current cosmetology instructor licence (Period End today or later). An expired one doesn't count.</description>
         <label>Get Cosmetology Instructor License</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
@@ -1640,6 +1762,13 @@
                 <stringValue>Draft</stringValue>
             </value>
         </filters>
+        <filters>
+            <field>PeriodEnd</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>forDT_AsOfStart</elementReference>
+            </value>
+        </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>BusinessLicense</object>
         <sortField>PeriodEnd</sortField>
@@ -1648,6 +1777,7 @@
     </recordLookups>
     <recordLookups>
         <name>GetEstheticianInstructorLicense</name>
+        <description>The person's current esthetician instructor licence (Period End today or later). An expired one doesn't count.</description>
         <label>Get Esthetician Instructor License</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
@@ -1698,6 +1828,13 @@
                 <stringValue>Draft</stringValue>
             </value>
         </filters>
+        <filters>
+            <field>PeriodEnd</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>forDT_AsOfStart</elementReference>
+            </value>
+        </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>BusinessLicense</object>
         <sortField>PeriodEnd</sortField>
@@ -1706,6 +1843,7 @@
     </recordLookups>
     <recordLookups>
         <name>GetBoothRentalPermit</name>
+        <description>The person's current booth rental permit (Period End today or later). An expired one doesn't count.</description>
         <label>Get Booth Rental Permit</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
@@ -1756,6 +1894,13 @@
                 <stringValue>Draft</stringValue>
             </value>
         </filters>
+        <filters>
+            <field>PeriodEnd</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>forDT_AsOfStart</elementReference>
+            </value>
+        </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>BusinessLicense</object>
         <sortField>PeriodEnd</sortField>
@@ -1792,7 +1937,7 @@
     </recordLookups>
     <recordLookups>
         <name>GetEarliestLicense</name>
-        <description>The holder's license with the earliest expiration date, of a type they don't hold a current license for. Code 15 (restoration exam) uses it, so a lapsed license doesn't open code 15 while the person holds a current license of the same type.</description>
+        <description>The person's earliest lapsed operator or instructor licence (Cosmetologist, Esthetician, Manicurist and their Instructor licences) of a type they hold no current licence of; permits need no restoration exam. A licence with no Period End is skipped.</description>
         <label>Get Earliest License</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
@@ -1841,6 +1986,20 @@
             <operator>NotEqualTo</operator>
             <value>
                 <stringValue>Draft</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>RegulatoryAuthorizationTypeId</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>varT_RestorationTypeIds</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>PeriodEnd</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -2370,7 +2529,9 @@
         <filters>
             <field>EffectiveFrom</field>
             <operator>IsNull</operator>
-            <value><booleanValue>true</booleanValue></value>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Accreditation</object>
@@ -2527,6 +2688,297 @@
         <object>RecordAlert</object>
         <sortField>CreatedDate</sortField>
         <sortOrder>Asc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>GetAnyLicense</name>
+        <label>Get Any License</label>
+        <description>Any licence the person holds or held (Revoked, Retired, Deceased and Draft aside).</description>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>GetLicenseInRestorationWindow</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>varT_AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Revoked</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Retired</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Deceased</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Draft</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>BusinessLicense</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>GetLicenseInRestorationWindow</name>
+        <label>Get License In Restoration Window</label>
+        <description>A licence current now, lapsed within the last 36 months, or with no Period End (a student registration).</description>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>GetRecentApplication</targetReference>
+        </connector>
+        <filterLogic>1 AND 2 AND 3 AND 4 AND 5 AND (6 OR 7)</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>varT_AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Revoked</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Retired</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Deceased</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Draft</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>PeriodEnd</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>forDT_RestorationWindowStart</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>PeriodEnd</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>BusinessLicense</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>GetRecentApplication</name>
+        <label>Get Recent Application</label>
+        <description>Any application the person started in the last 36 months.</description>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>IsThisPersonDormant</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>varT_AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>CreatedDate</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>forDT_RestorationWindowStart</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>IndividualApplication</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>GetRestorationTypes</name>
+        <label>Get Restoration Types</label>
+        <description>The licence types that need a restoration exam after 36 months lapsed: operator and instructor licences.</description>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>LoopThroughRestorationTypes</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Cosmetologist</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Esthetician</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Manicurist</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Cosmetology Instructor</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Esthetician Instructor</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Manicurist Instructor</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>RegulatoryAuthorizationType</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>GetSchoolType</name>
+        <label>Get School Type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>GetCurrentSchoolLicense</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>School</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RegulatoryAuthorizationType</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>GetCurrentSchoolLicense</name>
+        <label>Get Current School License</label>
+        <description>The school's current School licence (Period End today or later).</description>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>DoesTheSchoolHoldACurrentLicense</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>varT_AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Revoked</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Retired</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Deceased</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Draft</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>RegulatoryAuthorizationTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>GetSchoolType.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>PeriodEnd</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>forDT_AsOfStart</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>BusinessLicense</object>
+        <queriedFields>Id</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
@@ -2694,5 +3146,13 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>RecordAlert</objectType>
+    </variables>
+    <variables>
+        <name>varT_RestorationTypeIds</name>
+        <description>Ids of the licence types that need a restoration exam (operator and instructor licences).</description>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
 </Flow>
