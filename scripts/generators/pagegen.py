@@ -70,8 +70,10 @@ PAGES = {
    [('Cases', [('ComplaintCaseComplaint', None)]),
     ('Participants', [('PublicComplaintParticipants', None)])]),
  'Case': ('Case Record Page',
-   'Staff view of a Case: complaints and violations recorded from it, documents (an address change\'s proof) and comments; emails show in Activities. New Violation, Record Complaint, Apply Address Change and Apply Name Change are in the header.',
-   ['Edit', 'Case.NewViolation', 'Case.RecordComplaint', 'Case.ApplyAddressChange', 'Case.ApplyNameChange'],
+   'Staff view of a Case: complaints, violations, documents and comments; emails are in Activities. Header: New Violation, Record Complaint, and Apply Address Change or Apply Name Change on a case of that type.',
+   # Apply Address Change and Apply Name Change show only on a case of their own type.
+   ['Edit', 'Case.NewViolation', 'Case.RecordComplaint', ('Case.ApplyAddressChange', ('{!Record.Type}', 'Address Change')),
+    ('Case.ApplyNameChange', ('{!Record.Type}', 'Name Change'))],
    [('Complaints', [('ComplaintCaseCase', None)]),
     ('Violations', [('Violations__r', None)]),
     # Case's checklist list can't go on its page layout (Salesforce rejects it), so it is a dynamic list.
