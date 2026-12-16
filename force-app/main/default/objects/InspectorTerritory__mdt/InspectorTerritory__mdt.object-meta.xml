@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>The Board's inspector territories: which inspector mailbox is emailed when a new shop or facility application is submitted. One record per territory. The application's physical ZIP code is matched first against Postal Codes (Jefferson Parish is split by ZIP code this way), then its parish against Parishes; when nothing matches, the record ticked Fallback is used. An admin edits the records in Setup (Custom Metadata Types) without a deployment: a new inspector changes only Inspector Name.</description>
-    <label>Inspector Territory</label>
-    <pluralLabel>Inspector Territories</pluralLabel>
-    <visibility>Public</visibility>
-</CustomObject>

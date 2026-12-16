@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RoutingEmail__c</fullName>
+    <description>The inspector mailbox that is emailed when a new shop or facility application in this territory is submitted, so the inspector can plan the initial inspection. To reassign a territory, change this address.</description>
+    <inlineHelpText>The inspector mailbox emailed about new shop and facility applications in this territory.</inlineHelpText>
+    <label>Routing Email</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Email</type>
+    <unique>false</unique>
+</CustomField>

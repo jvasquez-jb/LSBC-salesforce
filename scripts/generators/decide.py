@@ -58,7 +58,13 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
     F.formula('forB_Ready', 'Boolean', '{!GetApplication.IsCertified__c} && {!varN_OpenItems} = 0 && {!varN_UnpaidFees} + {!varN_UnpaidLicenseFees} = 0', 'True when the application is certified, every required document is accepted and every fee is paid, so the application can be approved. The forms certify it, on the portal and in staff intake; an application made without a form is not certified.')
     F.formula('forB_IsRenewal', 'Boolean', 'NOT(ISBLANK({!GetApplication.LicensePermitNameId})) && TEXT({!GetApplication.ApplicationType}) = "Renewal"', 'True for a renewal of an existing license.')
     F.formula('forB_IsDuplicate', 'Boolean', 'NOT(ISBLANK({!GetApplication.LicensePermitNameId})) && TEXT({!GetApplication.ApplicationType}) = "Duplicate"', 'True for a duplicate of an existing license: approving it records the date, which allows one duplicate per renewal period.')
-    F.formula('forB_IsNewLicense', 'Boolean', 'ISBLANK({!GetApplication.LicensePermitNameId}) && (TEXT({!GetApplication.ApplicationType}) = "New" || ISBLANK(TEXT({!GetApplication.ApplicationType})))', 'True when approving creates a new license.')
+    if is_person:
+        # A student registration always issues the student license (code L), whatever the student type: a returning or
+        # transferring student who already holds it gets it reissued (Get Existing License With This Number).
+        F.formula('forB_IsNewLicense', 'Boolean', 'ISBLANK({!GetApplication.LicensePermitNameId}) && (TEXT({!GetApplication.ApplicationType}) = "New" || ISBLANK(TEXT({!GetApplication.ApplicationType})) || {!GetApplication.LicenseType.RegulatoryAuthCode} = "L")',
+                  'True when approving creates a new license: a new application, or any student registration, which issues the student license.')
+    else:
+        F.formula('forB_IsNewLicense', 'Boolean', 'ISBLANK({!GetApplication.LicensePermitNameId}) && (TEXT({!GetApplication.ApplicationType}) = "New" || ISBLANK(TEXT({!GetApplication.ApplicationType})))', 'True when approving creates a new license.')
     F.formula('forT_LicenseTypeId', 'String', 'IF({!forB_IsRenewal}, {!GetLicense.RegulatoryAuthorizationTypeId}, {!GetApplication.LicenseTypeId})', 'The license type whose expiration basis sets the new expiration date.')
     F.formula('forD_StartDate', 'Date', 'IF({!forB_IsRenewal} && DATEVALUE({!GetLicense.PeriodEnd}) > TODAY(), DATEVALUE({!GetLicense.PeriodEnd}), TODAY())', 'Where the new period starts: a renewal runs on from the current expiration date unless it has passed; a new license starts today.')
     F.formula('forT_DurationType', 'String', 'IF(TEXT({!GetLicenseType.ExpirationBasis__c}) = "From Issue Date", "Day", "Month")', 'The unit of the license type\'s term: days for licenses that run a set time from issue (the temporary permit), otherwise months.')
@@ -96,7 +102,10 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
                   'The new license\'s License Number: the establishment\'s certification number, a dash and the license type\'s code (779947961-SH), or the number staff typed when the establishment has none (a school).')
     F.formula('forN_BirthMonth', 'Number', 'IF(ISBLANK({!GetHolder.DateOfBirth__pc}), 1, MONTH({!GetHolder.DateOfBirth__pc}))', 'The holder\'s birth month, for licenses that expire on the birthday.', scale=0)
     F.formula('forN_BirthDay', 'Number', 'IF(ISBLANK({!GetHolder.DateOfBirth__pc}), 1, DAY({!GetHolder.DateOfBirth__pc}))', 'The holder\'s birth day, for licenses that expire on the birthday.', scale=0)
-    F.formula('forDT_PeriodEnd', 'DateTime', '{!varDT_NewPeriodEnd} + (17 / 24)', 'The new expiration date at noon Louisiana time (the rule returns midnight GMT), so it shows as the same date in every US time zone.')
+    F.var('varDT_NoExpiration', 'DateTime', 'Never set: the expiration date of a license whose type has no term.')
+    F.formula('forDT_PeriodEnd', 'DateTime', 'IF(ISBLANK({!GetLicenseType.TermLength__c}), {!varDT_NoExpiration}, {!varDT_NewPeriodEnd} + (17 / 24))',
+              'The new expiration date at noon Louisiana time (the rule returns midnight GMT), so it shows as the same date in every US time zone. '
+              'Blank when the license type has no term (the student license, until the Board sets how long a registration lasts).')
     F.formula('forDT_PeriodStart', 'DateTime', 'DATETIMEVALUE(TEXT({!forD_StartDate}) & " 17:00:00")', 'The period start at noon Louisiana time.')
     F.formula('forN_RenewalCount', 'Number', 'BLANKVALUE({!GetLicense.RenewalCount__c}, 0) + 1', 'The license\'s renewal count after this renewal.', scale=0)
     F.formula('forT_LicenseName', 'String', 'LEFT({!GetHolder.Name} & " " & {!GetLicenseType.Name}, 80)', 'The new license\'s name: the holder and the license type.')
@@ -382,4 +391,4 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
 
 
 build('IndividualApplication', 'Individual Application', 'Denied', 'Deny', sys.argv[1])
-build('BusinessLicenseApplication', 'Business License Application', 'Canceled', 'Refuse (cancel the application)', sys.argv[1])
+build('BusinessLicenseApplication', 'Business License Application', 'Denied', 'Deny', sys.argv[1])

@@ -33,7 +33,8 @@ BUSINESS = [
     ('On Hold', 'Set only by <b>Place On Hold</b> when a document is in doubt: the applicant must be verified in person. Use <b>Release Hold</b> once they have been; after 30 days the application is closed automatically. The Path refuses it.'),
     ('Approved', DECIDE),
     ('Approved with Conditions', 'Not set by Decide today. Approve with <b>Decide</b>; ask an administrator if conditions must be recorded.'),
-    ('Canceled', REFUSE),
+    ('Denied', REFUSE),
+    ('Canceled', 'The applicant withdrew or canceled the application. Set only by <b>Decide</b>; the Board\'s refusals are Denied.'),
 ]
 CASE = [
     ('New', 'Not picked up yet. Read the email or form and take the case from its queue.'),

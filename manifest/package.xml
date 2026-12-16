@@ -283,12 +283,6 @@
         <members>IndividualApplication.TuesdayHours__c</members>
         <members>IndividualApplication.WasReturned</members>
         <members>IndividualApplication.WednesdayHours__c</members>
-        <members>InspectorTerritory__mdt.InspectorEmail__c</members>
-        <members>InspectorTerritory__mdt.InspectorName__c</members>
-        <members>InspectorTerritory__mdt.InspectorPhone__c</members>
-        <members>InspectorTerritory__mdt.IsFallback__c</members>
-        <members>InspectorTerritory__mdt.Parish__c</members>
-        <members>InspectorTerritory__mdt.PostalCodes__c</members>
         <members>LetterTemplate__mdt.AppliesTo__c</members>
         <members>LetterTemplate__mdt.Body__c</members>
         <members>LetterTemplate__mdt.Heading__c</members>
@@ -432,6 +426,9 @@
         <members>RegulatoryTrxnFeeItem.FeeProduct__c</members>
         <members>RegulatoryTrxnFeeItem.ForYear__c</members>
         <members>RegulatoryTrxnFeeItem.Name</members>
+        <members>ServiceTerritory.Parish__c</members>
+        <members>ServiceTerritory.PostalCodes__c</members>
+        <members>ServiceTerritory.RoutingEmail__c</members>
         <members>TrainingCourseParticipant.AccompanyingInstructor__c</members>
         <members>TrainingCourseParticipant.ActivityLocation__c</members>
         <members>TrainingCourseParticipant.ActivityType__c</members>
@@ -460,6 +457,7 @@
         <members>DocumentUploadFileLimit</members>
         <members>DocumentUploadMaxMegabytes</members>
         <members>ElavonPaymentUrl</members>
+        <members>InspectorRoutingFallbackEmail</members>
         <members>LetterheadMailingAddress</members>
         <members>LetterheadPhone</members>
         <members>LetterheadWebsite</members>
@@ -687,16 +685,6 @@
     </types>
     <types>
         <members>HearingTaskSetting.Default</members>
-        <members>InspectorTerritory.Territory01</members>
-        <members>InspectorTerritory.Territory02</members>
-        <members>InspectorTerritory.Territory03</members>
-        <members>InspectorTerritory.Territory04</members>
-        <members>InspectorTerritory.Territory05</members>
-        <members>InspectorTerritory.Territory06</members>
-        <members>InspectorTerritory.Territory07</members>
-        <members>InspectorTerritory.Territory08</members>
-        <members>InspectorTerritory.Territory09</members>
-        <members>InspectorTerritory.Territory10</members>
         <members>LetterTemplate.AffidavitCertification</members>
         <members>LetterTemplate.BalanceDue</members>
         <members>LetterTemplate.ReturnLetter</members>
@@ -718,7 +706,6 @@
         <members>EstablishmentNumberCounter__c</members>
         <members>HearingTaskSetting__mdt</members>
         <members>IndividualApplication</members>
-        <members>InspectorTerritory__mdt</members>
         <members>LetterTemplate__mdt</members>
         <members>LicenseQrSetting__mdt</members>
         <members>Opportunity</members>
@@ -1066,6 +1053,7 @@
         <members>RegulatoryCodeViolation-Regulatory Code Violation Layout</members>
         <members>RegulatoryTrxnFee-Regulatory Transaction Fee Layout</members>
         <members>RegulatoryTrxnFeeItem-Regulatory Transaction Fee Item Layout</members>
+        <members>ServiceTerritory-ServiceTerritory Layout</members>
         <members>TrainingCourseParticipant-Training Course Participant Layout</members>
         <members>ViolationType-Violation Type Layout</members>
         <name>Layout</name>
@@ -1609,13 +1597,13 @@
         <members>PortalLogoBlack</members>
         <members>PortalLogoNavy</members>
         <members>PortalLogoWhite</members>
-        <members>PortalPhotoBraids</members>
-        <members>PortalPhotoFacial</members>
-        <members>PortalPhotoHaircut</members>
-        <members>PortalPhotoLashes</members>
-        <members>PortalPhotoNails</members>
+        <members>PortalPhotoMirror</members>
+        <members>PortalPhotoOrchid</members>
         <members>PortalPhotoSalon</members>
         <members>PortalPhotoSchool</members>
+        <members>PortalPhotoShampoo</members>
+        <members>PortalPhotoSink</members>
+        <members>PortalPhotoStations</members>
         <members>PortalSeal</members>
         <name>StaticResource</name>
     </types>
@@ -1633,6 +1621,7 @@
         <members>DocumentChecklistItem.StatusEditOnlyThroughPrimaryItem</members>
         <members>DocumentChecklistItem.StatusEditOnlyWithAccommodationAccess</members>
         <members>Event.SubjectDescriptionEditOnlyByCreator</members>
+        <members>IndividualApplication.CourseOfferingCurrentForRegistration</members>
         <members>IndividualApplication.StatusFinalOnlyThroughDecide</members>
         <members>IndividualApplication.StatusLeaveOnHoldOnlyThroughVerification</members>
         <members>IndividualApplication.StatusOnHoldOnlyThroughPlaceOnHold</members>

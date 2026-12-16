@@ -306,13 +306,25 @@ manicurist/esthetician, microdermabrasion and make-up application aren't governe
 is a Course Offering with the school's hours (`ApprovedHours__c`; 500/600 on the list is 600); an offering the list
 doesn't approve gets an End Date, never a delete. Source `data/schools/SchoolPrograms2026.csv`, loader
 `scripts/schools/load_school_programs.py`. Blow Dry Technician is a new licence type (code `BD`, 200 hours, practical and
-state exams, $35 initial and renewal, renews on the birthday; fee code awaited from LSBC).
+state exams, $35 initial and renewal, renews on the birthday; fee codes TM initial, TN renewal and TO late fee, Fee Schedule
+version 8, 16 Dec 2026; the late fee amount is awaited from LSBC). My-Le's Beauty College is closed (Deborah, 16 Dec 2026): its
+three offerings are end-dated, and validation rule `CourseOfferingCurrentForRegistration` stops any new or changed student
+registration naming an end-dated offering.
 
 `DM-12a` `[SETTLED]` **The student registration licence is also the testing voucher.** It is
 printed perforated with a top and a bottom portion: the top accompanies the national
 examination application, the bottom the practical and state examination application. Replacing
 it digitally removes a physical control the testing desk currently relies on, so the portal needs
 an equivalent — an eligibility check at the point of booking rather than a piece of paper.
+
+**Built 16 Dec 2026 (Deborah's answers, Jonathan).** Decide issues the student licence (code L) when it approves a Student
+Registration application, with no expiry date, and reissues it on a later registration. The National Exam and No Show forms
+ask for the student licence number in their top section, and the staff-entered 1,500-hour completion form asks for it too; the
+number is accepted with or without the L in front and must match the student's L licence (on the completion form, the
+student's registration at that school). A wrong number blocks the form. A student with no approved registration, so no L
+licence, can't be entered on these forms until one is approved. New students' registration asks for one proof of birth date
+(birth certificate, driver's license or state ID); returning students upload none. The 1,400-hour exam is offered on the
+exam application.
 
 `DM-13` `[SETTLED]` **Hours live apart from the registration record.** Editing the student
 screen in CLOSE wipes accumulated hours. Training Course Participant carries them.
@@ -329,7 +341,7 @@ LSBC's compliance officer owns most of them, and each changes on its own cycle.
 |---|---|
 | Continuing-education providers | Four approved per year; the public page carries current and prior years |
 | States that give the NIC National Exam | Shown on the reciprocity form (`BR-23`); custom label `PortalReciprocityNicStates`, which the admin edits (15 Dec 2026) |
-| Inspector territories | Custom metadata `InspectorTerritory__mdt`, one record per territory (ten): its parishes, any ZIP codes routed to it whatever the parish (the Jefferson split), the inspector and mailbox, and the fallback flag on territory 10; William edits it in Setup (`P2-01`, 15 Dec 2026) |
+| Inspector territories | Workforce Scheduling Service Territories (`ServiceTerritory`), one per parish plus East and West Jefferson under a Jefferson Parish parent: custom fields `Parish__c`, `PostalCodes__c` (ZIP codes routed to it whatever the parish) and `RoutingEmail__c`; the inspector is in the description. No match goes to label `InspectorRoutingFallbackEmail`. William edits them in Setup (`P2-01`, `PRE-01`, 16 Dec 2026; replaced `InspectorTerritory__mdt`) |
 | Foreign credential evaluation agencies | Changed recently after approximately 30 licences were issued on flawed verifications |
 | Non-acceptable high school diploma mills | The list behind the Registration SOP's "unclear, unverifiable or suspicious" branch |
 | State reciprocity exceptions | Florida excluded; others carry their own examination requirements |
@@ -879,7 +891,7 @@ of one — the inverse of the prerequisite codes in `BR-02`.
 `BR-25` `[SETTLED]` The **retake form is re-examination**, not an application. It belongs on
 Person Examination.
 
-**Decided 10 Dec 2026 (Jonathan).** A retake is an Individual Application of record type **Examination**, not Reciprocity, whose parent (the standard `ParentApplicationId`) is the applicant's reciprocity application. The parent is required: students retake through the school's exam application, so a portal retake always follows a reciprocity application in progress (Erin and William, 15 Dec 2026). The form first asks the applicant to pick that reciprocity application, as the temporary permit form does, then creates the Examination application with its parent, a new Person Examination attempt, the fees ($25 practical, national $0) and the checklist from an Examination template. Approving it in Decide issues no licence and numbers nothing; it only closes the retake. Stop codes are unaffected: code 8 reads exam attempts and code 17 reads only New Licensure applications. The parent shows on the retake's page. **Built 15 Dec 2026:** Application Type Retake on the Examination record type, checklist template `ExaminationRetake`; an applicant with no reciprocity application in progress is told students retake through their school's exam application. The 11 sandbox retakes were moved to Examination and 9 linked to their reciprocity application (`scripts/apex/RetakesToExamination.apex`).
+**Decided 10 Dec 2026 (Jonathan).** A retake is an Individual Application of record type **Examination**, not Reciprocity, whose parent (the standard `ParentApplicationId`) is the applicant's reciprocity application. The parent is required: students retake through the school's exam application, so a portal retake always follows a reciprocity application in progress (Erin and William, 15 Dec 2026). The form first asks the applicant to pick that reciprocity application, as the temporary permit form does, then creates the Examination application with its parent, a new Person Examination attempt, the fees ($25 practical, national $0) and the checklist from an Examination template. Approving it in Decide issues no licence and numbers nothing; it only closes the retake. Stop codes are unaffected: code 8 reads exam attempts and code 17 reads only New Licensure applications. The parent shows on the retake's page. **Built 15 Dec 2026:** Application Type Retake on the Examination record type, checklist template `ExaminationRetake`; an applicant with no reciprocity application in progress is told students retake through their school's exam application. The 11 sandbox retakes were moved to Examination and 9 linked to their reciprocity application (`scripts/apex/RetakesToExamination.apex`). **One application for both exams (Deborah, 16 Dec 2026):** the form offers a box for each exam (national, practical, state) whose latest result is a fail, the applicant ticks one or more, and one Examination application carries them all (`Exams__c`), with a Person Examination attempt and, for practical and state, a fee item each from the Fee Schedule. With no failed exam on file the form says so and stops.
 
 `BR-26` `[SETTLED]` **An affidavit is both.** Requested on an application — first free, $15
 thereafter — and produces a certification of licensure. The first affidavit ever is free and each
@@ -949,7 +961,7 @@ Screen Flow that follows its paper PDF section by section, built from shared sub
 |---|---|---|
 | License Renewal | `ScreenFlowIndividualApplicationRenewal` | One Renewal application per licence, a Duplicate application per duplicate, fees; a name change sets the Name Change Proof Pending hold |
 | Reciprocity (Cosmetology, Esthetician, Manicurist, Instructor), Military, Foreign | `ScreenFlowIndividualApplicationReciprocity` | Reciprocity application with path, exams and answers; Person Language for the national exam; fees by path |
-| Reciprocity Retake | `ScreenFlowIndividualApplicationRetake` | Examination application (parent: the applicant's reciprocity application) and a new Person Examination attempt (`BR-25`) |
+| Reciprocity Retake | `ScreenFlowIndividualApplicationRetake` | One Examination application (parent: the applicant's reciprocity application) for every failed exam the applicant ticks, a Person Examination attempt and fee item for each (`BR-25`) |
 | Temporary Permit | `ScreenFlowIndividualApplicationTemporaryPermit` | Reciprocity application, licence type Temporary Permit, with the out-of-state licence; no event questions |
 | Threading | `ScreenFlowIndividualApplicationThreadingPermit` | New Licensure application, Threading Permit; holders of a licence are told they don't need one |
 | Affidavit | `ScreenFlowIndividualApplicationAffidavit` | Affidavit application (Renewal record type); first free, then $15. Students without a licence may request one; picture ID only; the certification of hours, reciprocity or licensure uploaded (`BR-26`) |
@@ -1241,9 +1253,10 @@ and the holder's active stop codes. Staff then approve, return or refuse:
   not run again: the portal forms run them before an applicant can submit.
 - **Return** records the return reason and the note (Decision Reason), ticks Was Returned, and can
   create the return letter at once.
-- **Refuse** sets an individual application to Denied. Business License Application Status has no
-  Denied value, so a refused business application is Canceled, with the reason saved. Either way
-  the application's Due and Partially Paid fees are canceled (17 Nov 2026).
+- **Refuse** sets the application to Denied, with the reason saved, and cancels its Due and Partially
+  Paid fees (17 Nov 2026). Business License Application Status gained Denied on 16 Dec 2026 (added
+  in Setup); before that a refused business application was Canceled, and the 11 refused ones in
+  LSBC-Partial were moved to Denied. Canceled now means the applicant withdrew.
 
 Licences and applications are never deleted by staff: a licence entered in error is set to Revoked,
 an application is closed with Decide (Jonathan, 16 Nov 2026).
@@ -1486,8 +1499,8 @@ From the Board's demo feedback (Jonathan, 30 Nov 2026).
   staff member a task to notify the applicant (no email). **Release Hold**, after the applicant is seen with their
   original identification, stamps `InPersonVerifiedDate__c` and `InPersonVerifiedBy__c`, restores the status and ends
   the stop code unless another application of the holder is On Hold. An application still On Hold 30 days later is
-  closed by the nightly `<Object> Schedule: Expired On Hold Applications` (01:30): an Individual Application is Denied, since the applicant failed to come in, and a Business License
-  Application Canceled (it has no Denied status); the schedule also deactivates the
+  closed by the nightly `<Object> Schedule: Expired On Hold Applications` (01:30): both Individual and Business License
+  Applications are Denied, since the applicant failed to come in (16 Dec 2026); the schedule also deactivates the
   applicant's portal login through Apex action `PortalLoginDeactivation` (a user can't change in the same transaction
   as the application). Staff reactivate by hand. Rules `StatusOnHoldOnlyThroughPlaceOnHold` and
   `StatusLeaveOnHoldOnlyThroughVerification` keep the status in step; the latter also stops approval while On Hold. My
@@ -2062,7 +2075,7 @@ more than leaving a door open.
 | `P2-07` | Inspectors have no real-time access to licensing data in the field | Nothing. The licence search and record structure make this straightforward later |
 | `P2-08` | A–F facility grading, modelled on food establishments | Nothing until violations have history to grade from |
 
-**Inspector territories (Erin, 10 and 14 Dec 2026).** When a New Establishment Business License Application (a shop or a facility) is first submitted, `Record-Trigger: Business License Application After Save` emails the inspector mailbox for its location. Phase 1 sends a notification only and creates no inspection record. Routing uses the **physical** address, never the mailing one: the shop form stores the physical address in the application's site address and the account's Shipping address, and the mailing address in Billing. A territory that lists the site ZIP code in `PostalCodes__c` wins; otherwise the territory whose `Parish__c` lists the account's parish (the applicant picks it for the physical address; a ZIP code can't give the parish, since some span two); otherwise the fallback. A territory's `PostalCodes__c` overrides the parish match, which covers Jefferson (one picklist value, two inspectors) and any ZIP code that spans two parishes. Each territory is a record of custom metadata `InspectorTerritory__mdt` (`Parish__c` holding the parishes as the Parish picklist spells them, `InspectorName__c`, `InspectorEmail__c`, `InspectorPhone__c`, `PostalCodes__c`, `IsFallback__c`), which William maintains in Setup. A ZIP code no territory matches goes to the fallback mailbox, lsbcinspector10, which Tywanda monitors (confirming it is `OPEN-66`). The vacant territory keeps its mailbox; filling the post changes only its inspector name. Every mailbox is `lsbcinspectorN@la.gov`, and all 64 parishes are covered (63 by parish, Jefferson by ZIP code). In the sandbox the ten mailboxes are test addresses; the la.gov ones are on the before-production list. Tested 15 Dec 2026: 70053 went to inspector 1, Orleans to 2, an unlisted Jefferson ZIP code to 10. Production needs a verified LSBC sender (`OPEN-45`).
+**Inspector territories (Erin, 10 and 14 Dec 2026).** When a New Establishment Business License Application (a shop or a facility) is first submitted, `Record-Trigger: Business License Application After Save` emails the inspector mailbox for its location. Phase 1 sends a notification only and creates no inspection record. Routing uses the **physical** address, never the mailing one: the shop form stores the physical address in the application's site address and the account's Shipping address, and the mailing address in Billing. A territory that lists the site ZIP code in `PostalCodes__c` wins; otherwise the territory whose `Parish__c` lists the account's parish (the applicant picks it for the physical address; a ZIP code can't give the parish, since some span two); otherwise the fallback. A territory's `PostalCodes__c` overrides the parish match, which covers Jefferson (one picklist value, two inspectors) and any ZIP code that spans two parishes. Each territory is a Workforce Scheduling Service Territory (moved from custom metadata `InspectorTerritory__mdt` on 16 Dec 2026, once LSBC confirmed the Workforce Scheduling licence; `PRE-01`): one per parish, with `Parish__c` (the Parish picklist value), `RoutingEmail__c` (the inspector's mailbox) and the inspector's name in the description, and Jefferson Parish as a parent of West Jefferson and East Jefferson, which carry the ZIP codes in `PostalCodes__c` (comma-separated). William maintains them in Setup (Service Territories); the source is `data/serviceTerritories/InspectorTerritories.csv`, loaded by `scripts/territories/load_service_territories.py`. A ZIP code and parish no territory matches goes to the fallback mailbox in custom label `InspectorRoutingFallbackEmail`, Tywanda's (tywanda.spland@la.gov in production; confirming it is `OPEN-66`). Territories need no Workforce Scheduling seat to route: the flow only reads them. Editing them needs Setup access; the Workforce Scheduling Admin permission set takes a seat per user (one in the org). The vacant territory keeps its mailbox; filling the post changes only its inspector name. Every mailbox is `lsbcinspectorN@la.gov`, and all 64 parishes are covered (63 by parish, Jefferson by ZIP code). In the sandbox the ten mailboxes are test addresses; the la.gov ones are on the before-production list. Tested 15 Dec 2026: 70053 went to inspector 1, Orleans to 2, an unlisted Jefferson ZIP code to 10. Retested on the territories 16 Dec 2026: 70058 to inspector 1, 70001 to inspector 2, Caddo to inspector 8, an unlisted Jefferson ZIP code to the fallback. Production needs a verified LSBC sender (`OPEN-45`).
 
 | # | Inspector | Phone (225) 312- | Parishes |
 |---|---|---|---|
@@ -2133,7 +2146,7 @@ Jefferson routes by ZIP code (Jonathan, 14 Dec 2026, from public ZIP listings of
 | `OPEN-62` | Industries Visit seats | Inspection visits open only with the Industries Visit licence (4 Dec 2026). The permission is built (Inspection Visit Access in the Front Desk, Front Desk Supervisor, Program Manager and Inspector groups); each of those users needs a seat (115 in the sandbox). Confirm the seats are on the order for the desk users | Account Executive, with Erin, before staff go-live |
 | `OPEN-53` | Scope: the payment ledger | The migration half is settled: every CLOSE record migrates, and LSBC and JourneyBlazers agreed to drop other work in exchange for the full load, with no change order (Jonathan, 15 Dec 2026). The project manager records which work was traded. Still open: the ledger, which grew from violations to every fee (`DM-18a`) and holds three years of finance history (120,554 payments with 173,806 allocations), needs a change order or an agreed reading of the SOW | Project manager, before this document goes to LSBC |
 | `OPEN-65` | Shampoo Assistant permit: trainer sign-off and expiry | The trainer has no portal login, so the forms take the trainer's typed name and current Cosmetologist licence number as the trainer's certification, and the permit expires on the holder's birthday like the other $50 permits. Both are built as recommended (`BR-24`); Erin confirms or changes them | Erin, before the portal is published |
-| `OPEN-66` | Inspector routing: fallback mailbox and Jefferson lists | A shop ZIP code no territory matches goes to lsbcinspector10, which Tywanda monitors; the Jefferson ZIP lists come from public listings and Deborah (`P2-01`). Tywanda confirms the mailbox and reviews the lists; corrections are edits to `InspectorTerritory__mdt` in Setup | Tywanda, before staff go-live |
+| `OPEN-66` | Inspector routing: fallback mailbox and Jefferson lists | A shop ZIP code no territory matches goes to lsbcinspector10, which Tywanda monitors; the Jefferson ZIP lists come from public listings and Deborah (`P2-01`). Tywanda confirms the mailbox and reviews the lists; corrections are edits to the Service Territories in Setup | Tywanda, before staff go-live |
 
 ### Settled
 

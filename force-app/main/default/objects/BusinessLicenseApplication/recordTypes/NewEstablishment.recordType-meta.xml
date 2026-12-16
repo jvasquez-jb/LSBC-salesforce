@@ -64,6 +64,10 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Denied</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>In Review</fullName>
             <default>false</default>
         </values>
@@ -72,11 +76,11 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>Submitted</fullName>
+            <fullName>On Hold</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>On Hold</fullName>
+            <fullName>Submitted</fullName>
             <default>false</default>
         </values>
     </picklistValues>

@@ -3,18 +3,16 @@
         <ul class="cards" aria-label={labels.results}>
             <template for:each={items} for:item="card">
                 <li key={card.key} class="card">
-                    <div class="card-head">
-                        <h3 class="card-title">{card.title}</h3>
-                        <template lwc:if={card.hasStatus}>
-                            <span class={card.badgeClass}><span class="assistive">{labels.status}: </span>{card.status}</span>
-                        </template>
-                    </div>
+                    <h3 class="card-title">{card.title}</h3>
+                    <template lwc:if={card.hasStatus}>
+                        <p class="card-status"><span class={card.badgeClass}><span class="assistive">{labels.status}: </span>{card.status}</span></p>
+                    </template>
                     <template lwc:if={card.subtitle}>
                         <p class="card-subtitle">{card.subtitle}</p>
                     </template>
                     <dl class="card-fields">
                         <template for:each={card.fields} for:item="field">
-                            <div key={field.key} class="card-field">
+                            <div key={field.key} class={field.cssClass}>
                                 <dt>{field.label}</dt>
                                 <dd>{field.value}</dd>
                             </div>

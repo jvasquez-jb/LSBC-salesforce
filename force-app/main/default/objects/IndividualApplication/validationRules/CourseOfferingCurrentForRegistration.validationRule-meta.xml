@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CourseOfferingCurrentForRegistration</fullName>
+    <active>true</active>
+    <description>A new or changed student registration can name only a program the school still offers. A closed program or school has an End Date on its course offering. Registrations saved before then are left alone.</description>
+    <errorConditionFormula>AND(
+    RecordType.DeveloperName = &quot;StudentRegistration&quot;,
+    OR(ISNEW(), ISCHANGED(CourseOffering__c)),
+    NOT(ISBLANK(CourseOffering__r.EndDate)),
+    CourseOffering__r.EndDate &lt;= NOW()
+)</errorConditionFormula>
+    <errorDisplayField>CourseOffering__c</errorDisplayField>
+    <errorMessage>This school program is closed. Choose a program the school still offers.</errorMessage>
+</ValidationRule>

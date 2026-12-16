@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Parish__c</fullName>
+    <description>The parish this territory covers. A new shop or facility application goes to the territory of its business's parish when no territory lists its ZIP code. Leave blank on territories that cover only a list of ZIP codes (the two halves of Jefferson).</description>
+    <inlineHelpText>The parish this territory covers. Leave blank when the territory covers only the ZIP codes in Postal Codes.</inlineHelpText>
+    <label>Parish</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>Parish</valueSetName>
+    </valueSet>
+</CustomField>

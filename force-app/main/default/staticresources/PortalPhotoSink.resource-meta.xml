@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Public</cacheControl>
+    <contentType>image/jpeg</contentType>
+    <description>Portal home page photo, Affidavit tile (LSBC_tile_Affidavit.jpg). A salon photo from Neill Corporation, LSBC's partner, chosen by Erin (16 Dec 2026); free to use, no credit needed. Replace the file to change it.</description>
+</StaticResource>

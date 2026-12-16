@@ -249,6 +249,14 @@
         <value>Pay the late fee charged on your returned payment.</value>
     </labels>
     <labels>
+        <fullName>InspectorRoutingFallbackEmail</fullName>
+        <categories>Email</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Inspector Routing Fallback Email</shortDescription>
+        <value>jvasquez+lsbcinspectorfallback@journeyblazers.com</value>
+    </labels>
+    <labels>
         <fullName>NoReplyEmailAddress</fullName>
         <categories>Email</categories>
         <language>en_US</language>

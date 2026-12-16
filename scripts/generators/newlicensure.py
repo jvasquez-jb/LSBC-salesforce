@@ -85,6 +85,14 @@ F.formula('forN_InitialAmount', 'Currency', 'IF(ISBLANK({!LookUpInitialFee.Amoun
 F.formula('forT_InitialFeeCode', 'String', 'IF(ISBLANK({!LookUpInitialFee.Amount}), {!LookUpGenericInitialFee.FeeCode}, {!LookUpInitialFee.FeeCode})',
           'The fee code from whichever Fee Schedule row priced the fee.')
 F.formula('forT_FeeItemName', 'String', 'LEFT({!GetLicenseType.Name} & " Initial License", 80)', 'The fee item\'s name, such as Cosmetologist Initial License.')
+F.formula('forT_StudentLicenseNumber', 'String',
+          'IF(BEGINS(UPPER(TRIM({!CF_StudentLicenseNumber})), "L") && ISNUMBER(MID(UPPER(TRIM({!CF_StudentLicenseNumber})), 2, 1)), '
+          'MID(UPPER(TRIM({!CF_StudentLicenseNumber})), 2, 80), UPPER(TRIM({!CF_StudentLicenseNumber})))',
+          'The student license number typed, without the L printed in front of it, as on Sign Up and Look Up a License.')
+F.formula('forB_StudentLicenseMatches', 'Boolean',
+          'NOT(ISBLANK({!GetStudentLicense.Identifier})) && NOT(ISBLANK({!GetSchoolRegistration.Id})) && '
+          '({!forT_StudentLicenseNumber} = {!GetStudentLicense.Identifier} || {!forT_StudentLicenseNumber} & "-L" = {!GetStudentLicense.Identifier})',
+          'True when the number is the student\'s student license and the student is registered in the school\'s program for this license.')
 F.formula('forT_ThisYear', 'String', 'TEXT(YEAR({!$Flow.CurrentDate}))', 'The license year the fee is for.')
 
 # License types a school trains for: the ones with a school program
@@ -122,6 +130,8 @@ screen('CompletionForm', 'Completion Form', [
               'Maiden Name: {!GetApplicant.MaidenName__pc}<br/>Last Name: {!GetApplicant.LastName}</p>'
               '<p><b>Social Security Number:</b> {!forT_SsnMasked}</p>'
               '<p>If the name or Social Security number on the form is different, close this window and correct the person\'s record first.</p>'),
+    F.inp('CF_StudentLicenseNumber', 'String', 'Student License Number', required=True,
+          help='The student license number on the form, with or without the L in front. It must be the student\'s license at the school named below.'),
     cf_type,
     cf_lookup,
     F.inp('CF_DateEnrolled', 'Date', 'Date Enrolled', required=True),
@@ -136,7 +146,29 @@ F.lookup('GetLicenseType', 'Get License Type', 'RegulatoryAuthorizationType', [(
 F.lookup('GetSchool', 'Get School', 'Account', [('Id', 'EqualTo', REF('CF_School.recordId'))], ['Id', 'Name'], 'GetSchoolCourseOffering', first=True, sort=None)
 F.lookup('GetSchoolCourseOffering', 'Get School Course Offering', 'CourseOffering',
          [('School__c', 'EqualTo', REF('GetSchool.Id')), ('CourseNameId', 'EqualTo', REF('GetLicenseType.Program__c'))],
-         ['Id', 'Name'], 'SetHoursToZero', first=True)
+         ['Id', 'Name'], 'GetStudentLicenseType', first=True)
+
+# The Student License Number: the student's Student Registration license (code L, <certification number>-L), and a
+# registration of the student on the school's program for this license.
+F.lookup('GetStudentLicenseType', 'Get Student License Type', 'RegulatoryAuthorizationType', [('RegulatoryAuthCode', 'EqualTo', STR('L'))],
+         ['Id'], 'GetStudentLicense', first=True, sort=None)
+F.lookup('GetStudentLicense', 'Get Student License', 'BusinessLicense',
+         [('AccountId', 'EqualTo', REF('GetApplicant.Id')), ('RegulatoryAuthorizationTypeId', 'EqualTo', REF('GetStudentLicenseType.Id'))],
+         ['Id', 'Identifier'], 'GetSchoolRegistration', first=True, sort=None)
+F.lookup('GetSchoolRegistration', 'Get Student Registration at School', 'IndividualApplication',
+         [('AccountId', 'EqualTo', REF('GetApplicant.Id')), ('LicenseTypeId', 'EqualTo', REF('GetStudentLicenseType.Id')),
+          ('CourseOffering__c', 'EqualTo', REF('GetSchoolCourseOffering.Id'))],
+         ['Id'], 'DoesTheStudentLicenseMatch', first=True, sort=None)
+F.decision('DoesTheStudentLicenseMatch', 'Does the Student License Number Match?', [
+    ('Matches', 'Yes', [cond('forB_StudentLicenseMatches', 'EqualTo', BOOL(True))], 'SetHoursToZero', 'and')], 'StudentLicenseMismatch')
+els['screens'].append(
+    f'<screens><name>StudentLicenseMismatch</name><label>Student License Number Does Not Match</label>{loc()}<allowBack>true</allowBack>'
+    '<allowFinish>false</allowFinish><allowPause>false</allowPause><backButtonLabel>Back</backButtonLabel>'
+    + F.display('SLM_Message', '<p><b>Nothing was saved.</b> The student license number {!CF_StudentLicenseNumber} is not {!GetApplicant.Name}\'s '
+                'student license at {!GetSchool.Name}: either the number is different from the one on file, or the student has no '
+                'student registration in the school\'s program for this license. Go back and check the number on the form, or the '
+                'school and license sought.</p>')
+    + '<showFooter>true</showFooter><showHeader>false</showHeader></screens>')
 F.assignment('SetHoursToZero', 'Set Hours Totals to Zero', [('varN_HoursOnFile', 'Assign', NUM(0)), ('varN_SchoolHours', 'Assign', NUM(0))], 'GetHoursEntries')
 F.lookup('GetHoursEntries', 'Get Hours Entries', 'TrainingCourseParticipant',
          [('ContactId', 'EqualTo', REF('GetApplicant.PersonContactId')), ('EntryType__c', 'NotEqualTo', STR('Continuing Education')), ('EntryType__c', 'NotEqualTo', STR('Termination'))],

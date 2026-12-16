@@ -8,6 +8,8 @@ import QR_ALT from '@salesforce/label/c.PortalMyLicensesQrAlt';
 import LIST_LABEL from '@salesforce/label/c.PortalMyLicensesListLabel';
 
 const FIELD_LABELS = { number: LICENSE_NUMBER, expires: EXPIRES };
+// Values of any length sit on the line under their label, so every card lines up whatever the number's length.
+const STACKED = new Set(['number']);
 const BADGE = { Active: 'badge badge-active', Expired: 'badge badge-expired', Revoked: 'badge badge-revoked' };
 // Light cells around the code, as the QR standard asks, so phone cameras find its edges.
 const QUIET = 4;
@@ -48,7 +50,12 @@ export default class LicenseQrCode extends LightningElement {
                 badgeClass: BADGE[card.statusKey] || 'badge badge-other',
                 fields: fields
                     .filter((f) => f && f.v)
-                    .map((f, j) => ({ key: 'f-' + i + '-' + j, label: FIELD_LABELS[f.k] || f.k, value: f.v })),
+                    .map((f, j) => ({
+                        key: 'f-' + i + '-' + j,
+                        label: FIELD_LABELS[f.k] || f.k,
+                        value: f.v,
+                        cssClass: STACKED.has(f.k) ? 'card-field card-field-stacked' : 'card-field'
+                    })),
                 hasCode: !!(code && code.path),
                 path: code ? code.path : '',
                 viewBox: code ? code.viewBox : '0 0 1 1'

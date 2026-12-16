@@ -11,6 +11,8 @@ import RESULTS from '@salesforce/label/c.PortalCardResults';
 // The heading for each kind of value the flow sends. Custom labels, so they read in the page's language.
 const FIELD_LABELS = { number: LICENSE_NUMBER, expires: EXPIRES, city: CITY, owner: OWNER, address: ADDRESS, phone: PHONE };
 // Badge colours by status: current licenses green, expired amber, revoked red, the rest grey. The text always says the status too.
+// Values of any length sit on the line under their label, so every card lines up whatever the number's length.
+const STACKED = new Set(['number']);
 const BADGE = { Active: 'badge badge-active', Expired: 'badge badge-expired', Revoked: 'badge badge-revoked' };
 
 /**
@@ -41,7 +43,12 @@ export default class PublicSearchResults extends LightningElement {
             badgeClass: BADGE[card.statusKey] || 'badge badge-other',
             fields: (card.fields || [])
                 .filter((f) => f && f.v)
-                .map((f, j) => ({ key: 'f-' + i + '-' + j, label: FIELD_LABELS[f.k] || f.k, value: f.v }))
+                .map((f, j) => ({
+                    key: 'f-' + i + '-' + j,
+                    label: FIELD_LABELS[f.k] || f.k,
+                    value: f.v,
+                    cssClass: STACKED.has(f.k) ? 'card-field card-field-stacked' : 'card-field'
+                }))
         }));
     }
 

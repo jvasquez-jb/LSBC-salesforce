@@ -27,12 +27,8 @@
     min-width: 0;
 }
 
-.card-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.5rem;
+.card-status {
+    margin: 0.375rem 0 0;
 }
 
 .card-title {
@@ -48,14 +44,22 @@
 }
 
 .card-field {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 0.5rem;
     margin-top: 0.25rem;
+}
+
+.card-field dt,
+.card-field dd {
+    display: inline;
 }
 
 .card-field dt {
     font-weight: 600;
+    margin-right: 0.375rem;
+}
+
+.card-field-stacked dt,
+.card-field-stacked dd {
+    display: block;
 }
 
 .card-field dt::after {

@@ -62,6 +62,36 @@
       "Name": "Violation/Fine - School",
       "FeeCode__c": "PO",
       "IsActive": true
+    },
+    {
+      "attributes": {
+        "type": "Product2",
+        "referenceId": "FeeTM"
+      },
+      "Name": "Blow Dry Tech Initial",
+      "FeeCode__c": "TM",
+      "RevenueCode__c": "1595",
+      "IsActive": true
+    },
+    {
+      "attributes": {
+        "type": "Product2",
+        "referenceId": "FeeTN"
+      },
+      "Name": "Blow Dry Tech Renewal",
+      "FeeCode__c": "TN",
+      "RevenueCode__c": "1595",
+      "IsActive": true
+    },
+    {
+      "attributes": {
+        "type": "Product2",
+        "referenceId": "FeeTO"
+      },
+      "Name": "Blow Dry Tech Late Fee",
+      "FeeCode__c": "TO",
+      "RevenueCode__c": "1595",
+      "IsActive": true
     }
   ]
 }

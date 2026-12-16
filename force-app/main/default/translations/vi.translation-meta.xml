@@ -3037,6 +3037,10 @@
                     <name>ED_AhdLicense</name>
                 </fields>
                 <fields>
+                    <fieldText>&lt;p&gt;Tôi xin nộp đơn xin giấy phép qua kỳ thi để hành nghề:&lt;/p&gt;</fieldText>
+                    <name>ED_Applying</name>
+                </fields>
+                <fields>
                     <fieldText>Số giờ đi học tại trường</fieldText>
                     <name>ED_Attendance</name>
                 </fields>
@@ -3056,7 +3060,7 @@
                     <name>ED_Exams</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;p&gt;&lt;b&gt;THÔNG TIN CÁ NHÂN CỦA NGƯỜI NỘP ĐƠN&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Tôi xin nộp đơn xin giấy phép qua kỳ thi để hành nghề:&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;b&gt;THÔNG TIN CÁ NHÂN CỦA NGƯỜI NỘP ĐƠN&lt;/b&gt;&lt;/p&gt;</fieldText>
                     <name>ED_Heading</name>
                 </fields>
                 <fields>
@@ -3074,6 +3078,14 @@
                 <fields>
                     <fieldText>Giấy phép</fieldText>
                     <name>ED_License</name>
+                </fields>
+                <fields>
+                    <fieldText>Số giấy phép học viên</fieldText>
+                    <helpText>Số trên giấy phép của học viên, có hoặc không có chữ L ở đầu.</helpText>
+                    <name>ED_StudentLicenseNumber</name>
+                    <validationRule>
+                        <errorMessage>Số này không khớp với giấy phép của học viên trong hồ sơ. Hãy kiểm tra số giấy phép học viên, hoặc gọi Hội đồng theo số 225-756-3404.</errorMessage>
+                    </validationRule>
                 </fields>
                 <name>ExamDetails</name>
                 <pauseButtonLabel>Lưu để làm sau</pauseButtonLabel>
@@ -3729,20 +3741,8 @@
                 <name>choice_ManicuristInstructor</name>
             </choices>
             <choices>
-                <choiceText>Quốc gia</choiceText>
-                <name>choice_National</name>
-            </choices>
-            <choices>
-                <choiceText>Thực hành</choiceText>
-                <name>choice_Practical</name>
-            </choices>
-            <choices>
                 <choiceText>Tiếng Tây Ban Nha</choiceText>
                 <name>choice_Spanish</name>
-            </choices>
-            <choices>
-                <choiceText>Tiểu bang</choiceText>
-                <name>choice_State</name>
             </choices>
             <choices>
                 <choiceText>Tiếng Việt</choiceText>
@@ -3760,6 +3760,21 @@
                 </fields>
                 <name>ChooseReciprocity</name>
                 <nextOrFinishButtonLabel>Tiếp theo</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <backButtonLabel>Quay lại</backButtonLabel>
+                <fields>
+                    <fieldText>&lt;p&gt;Hãy đánh dấu ít nhất một kỳ thi để thi lại.&lt;/p&gt;</fieldText>
+                    <name>NEC_Message</name>
+                </fields>
+                <name>NoExamChosen</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;Chúng tôi không có kỳ thi nào chưa đậu trong hồ sơ cho giấy phép này, nên không có kỳ thi nào để thi lại. Nếu quý vị nghĩ điều này không đúng, hãy gọi cho Hội đồng theo số 225-756-3404.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Quay lại Đơn của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NFE_Message</name>
+                </fields>
+                <name>NoFailedExam</name>
             </screens>
             <screens>
                 <fields>
@@ -3785,11 +3800,6 @@
                     <name>RT_Discipline</name>
                 </fields>
                 <fields>
-                    <fieldText>Vui lòng chọn một: kỳ thi cần thi lại</fieldText>
-                    <helpText>Chỉ thi thực hành và thi tiểu bang mới phải đóng lệ phí thi $25.00. Thi quốc gia không phải đóng lệ phí.</helpText>
-                    <name>RT_Exam</name>
-                </fields>
-                <fields>
                     <fieldText>Giấy phép giảng viên nào?</fieldText>
                     <name>RT_InstructorLicense</name>
                 </fields>
@@ -3797,11 +3807,32 @@
                     <fieldText>&lt;p&gt;&lt;b&gt;ĐƠN THI LẠI (CÔNG NHẬN GIẤY PHÉP TỪ TIỂU BANG KHÁC)&lt;/b&gt;&lt;/p&gt;</fieldText>
                     <name>RT_Intro</name>
                 </fields>
+                <name>RetakeExam</name>
+                <pauseButtonLabel>Lưu để làm sau</pauseButtonLabel>
+                <pausedText>&lt;p&gt;&lt;b&gt;Đơn của quý vị đã được lưu.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Để tiếp tục từ chỗ đã dừng, vào &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Đơn của tôi&lt;/a&gt; và chọn Tiếp tục. Đơn đã lưu được giữ trong 30 ngày kể từ lần cuối quý vị làm đơn, sau đó sẽ bị xóa.&lt;/p&gt;</pausedText>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;CÁC KỲ THI THI LẠI&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Đánh dấu từng kỳ thi quý vị muốn thi lại. Chỉ những kỳ thi quý vị chưa đậu mới được hiển thị. Mỗi kỳ thi thực hành hoặc thi tiểu bang có lệ phí thi riêng. Kỳ thi quốc gia không có lệ phí.&lt;/p&gt;</fieldText>
+                    <name>RT_ExamsIntro</name>
+                </fields>
                 <fields>
                     <fieldText>Vui lòng chọn một: ngôn ngữ (chỉ cho thi quốc gia)</fieldText>
                     <name>RT_Language</name>
                 </fields>
-                <name>RetakeExam</name>
+                <fields>
+                    <fieldText>Thi quốc gia</fieldText>
+                    <name>RT_National</name>
+                </fields>
+                <fields>
+                    <fieldText>Thi thực hành</fieldText>
+                    <name>RT_Practical</name>
+                </fields>
+                <fields>
+                    <fieldText>Thi tiểu bang</fieldText>
+                    <name>RT_State</name>
+                </fields>
+                <name>RetakeWhichExams</name>
                 <pauseButtonLabel>Lưu để làm sau</pauseButtonLabel>
                 <pausedText>&lt;p&gt;&lt;b&gt;Đơn của quý vị đã được lưu.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Để tiếp tục từ chỗ đã dừng, vào &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Đơn của tôi&lt;/a&gt; và chọn Tiếp tục. Đơn đã lưu được giữ trong 30 ngày kể từ lần cuối quý vị làm đơn, sau đó sẽ bị xóa.&lt;/p&gt;</pausedText>
             </screens>

@@ -3037,6 +3037,10 @@
                     <name>ED_AhdLicense</name>
                 </fields>
                 <fields>
+                    <fieldText>&lt;p&gt;Por la presente solicito una licencia por examen para ejercer:&lt;/p&gt;</fieldText>
+                    <name>ED_Applying</name>
+                </fields>
+                <fields>
                     <fieldText>Horas de asistencia a la escuela</fieldText>
                     <name>ED_Attendance</name>
                 </fields>
@@ -3056,7 +3060,7 @@
                     <name>ED_Exams</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;p&gt;&lt;b&gt;DATOS PERSONALES DEL SOLICITANTE&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Por la presente solicito una licencia por examen para ejercer:&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;b&gt;DATOS PERSONALES DEL SOLICITANTE&lt;/b&gt;&lt;/p&gt;</fieldText>
                     <name>ED_Heading</name>
                 </fields>
                 <fields>
@@ -3074,6 +3078,14 @@
                 <fields>
                     <fieldText>Licencia</fieldText>
                     <name>ED_License</name>
+                </fields>
+                <fields>
+                    <fieldText>Número de licencia de estudiante</fieldText>
+                    <helpText>El número de la licencia del estudiante, con o sin la L al principio.</helpText>
+                    <name>ED_StudentLicenseNumber</name>
+                    <validationRule>
+                        <errorMessage>Este número no coincide con la licencia del estudiante registrada. Verifique el número de licencia de estudiante o llame a la Junta al 225-756-3404.</errorMessage>
+                    </validationRule>
                 </fields>
                 <name>ExamDetails</name>
                 <pauseButtonLabel>Guardar para después</pauseButtonLabel>
@@ -3729,20 +3741,8 @@
                 <name>choice_ManicuristInstructor</name>
             </choices>
             <choices>
-                <choiceText>Nacional</choiceText>
-                <name>choice_National</name>
-            </choices>
-            <choices>
-                <choiceText>Práctico</choiceText>
-                <name>choice_Practical</name>
-            </choices>
-            <choices>
                 <choiceText>Español</choiceText>
                 <name>choice_Spanish</name>
-            </choices>
-            <choices>
-                <choiceText>Estatal</choiceText>
-                <name>choice_State</name>
             </choices>
             <choices>
                 <choiceText>Vietnamita</choiceText>
@@ -3760,6 +3760,21 @@
                 </fields>
                 <name>ChooseReciprocity</name>
                 <nextOrFinishButtonLabel>Siguiente</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <backButtonLabel>Atrás</backButtonLabel>
+                <fields>
+                    <fieldText>&lt;p&gt;Marque al menos un examen para repetir.&lt;/p&gt;</fieldText>
+                    <name>NEC_Message</name>
+                </fields>
+                <name>NoExamChosen</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;No tenemos registrado ningún examen reprobado para esta licencia, por lo que no hay examen que repetir. Si cree que esto es un error, llame a la Junta al 225-756-3404.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Volver a Mis solicitudes&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NFE_Message</name>
+                </fields>
+                <name>NoFailedExam</name>
             </screens>
             <screens>
                 <fields>
@@ -3785,11 +3800,6 @@
                     <name>RT_Discipline</name>
                 </fields>
                 <fields>
-                    <fieldText>Marque una opción: examen que volverá a tomar</fieldText>
-                    <helpText>Se requiere una tarifa de examen de $25.00 solo para los exámenes práctico y estatal. El examen nacional no requiere tarifa.</helpText>
-                    <name>RT_Exam</name>
-                </fields>
-                <fields>
                     <fieldText>¿Qué licencia de instructor?</fieldText>
                     <name>RT_InstructorLicense</name>
                 </fields>
@@ -3797,11 +3807,32 @@
                     <fieldText>&lt;p&gt;&lt;b&gt;SOLICITUD DE REEXAMEN (RECIPROCIDAD)&lt;/b&gt;&lt;/p&gt;</fieldText>
                     <name>RT_Intro</name>
                 </fields>
+                <name>RetakeExam</name>
+                <pauseButtonLabel>Guardar para después</pauseButtonLabel>
+                <pausedText>&lt;p&gt;&lt;b&gt;Su solicitud está guardada.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Para continuar donde la dejó, vaya a &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Mis solicitudes&lt;/a&gt; y elija Continuar. Las solicitudes guardadas se conservan durante 30 días desde la última vez que trabajó en ellas y luego se eliminan.&lt;/p&gt;</pausedText>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;EXÁMENES QUE REPETIRÁ&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Marque cada examen que desea repetir. Solo se muestran los exámenes que no aprobó. Cada examen práctico o estatal tiene su propia tarifa de examen. El examen nacional no tiene tarifa.&lt;/p&gt;</fieldText>
+                    <name>RT_ExamsIntro</name>
+                </fields>
                 <fields>
                     <fieldText>Marque una opción: idioma (solo examen nacional)</fieldText>
                     <name>RT_Language</name>
                 </fields>
-                <name>RetakeExam</name>
+                <fields>
+                    <fieldText>Examen nacional</fieldText>
+                    <name>RT_National</name>
+                </fields>
+                <fields>
+                    <fieldText>Examen práctico</fieldText>
+                    <name>RT_Practical</name>
+                </fields>
+                <fields>
+                    <fieldText>Examen estatal</fieldText>
+                    <name>RT_State</name>
+                </fields>
+                <name>RetakeWhichExams</name>
                 <pauseButtonLabel>Guardar para después</pauseButtonLabel>
                 <pausedText>&lt;p&gt;&lt;b&gt;Su solicitud está guardada.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Para continuar donde la dejó, vaya a &lt;a target="_self" href="/LPI/s/view-license-permit-status"&gt;Mis solicitudes&lt;/a&gt; y elija Continuar. Las solicitudes guardadas se conservan durante 30 días desde la última vez que trabajó en ellas y luego se eliminan.&lt;/p&gt;</pausedText>
             </screens>

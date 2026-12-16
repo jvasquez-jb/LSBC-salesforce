@@ -313,8 +313,9 @@ def student_enrollment(outdir):
     f.screen('SchoolNotApproved', 'Not Available', [display('SNA_Message',
              f'<p>{{!GetSchool.Name}} can file school forms once the Board has approved the school. Call {PHONE} with any '
              'questions.</p>')], None, back=False, pause=False)
-    f.lookup('GetCourseOfferings', 'Get Course Offerings', 'CourseOffering', [('School__c', 'EqualTo', '=GetSchool.Id')],
-             ['Id', 'Name'], 'AreThereCourses', sort='Name')
+    # only programs still offered: a closed program or school has an End Date (rule CourseOfferingCurrentForRegistration)
+    f.lookup('GetCourseOfferings', 'Get Course Offerings', 'CourseOffering', [('School__c', 'EqualTo', '=GetSchool.Id'),
+             ('EndDate', 'IsNull', True)], ['Id', 'Name'], 'AreThereCourses', sort='Name')
     f.decide('AreThereCourses', 'Does the School Have Courses?', [
         ('HasCourses', 'Yes', [('GetCourseOfferings', 'IsNull', False)], 'CreateDraft', 'and')], 'NoCourses')
     f.screen('NoCourses', 'Not Available', [display('NC_Message',
@@ -937,6 +938,16 @@ NO_SHOW_TEXT = ('I understand that if I fail to show for my scheduled examinatio
                 'hours emergency notice, I will be required upon reapplication to submit a $25.00 administrative fee.')
 
 
+def student_license_rule(field):
+    """The Student License Number check: the number typed, with or without the leading L (normalized as on Sign Up and
+    Look Up a License), must be the student's Student Registration license (GetStudentLicense), whose License Number is
+    <certification number>-L."""
+    n = (f'IF(BEGINS(UPPER(TRIM({{!{field}}})), "L") && ISNUMBER(MID(UPPER(TRIM({{!{field}}})), 2, 1)), '
+         f'MID(UPPER(TRIM({{!{field}}})), 2, 80), UPPER(TRIM({{!{field}}})))')
+    return (f'This number doesn\'t match the student\'s license on file. Check the student license number, or call the Board at {PHONE}.',
+            f'NOT(ISBLANK({{!GetStudentLicense.Identifier}})) && ({n} = {{!GetStudentLicense.Identifier}} || {n} & "-L" = {{!GetStudentLicense.Identifier}})')
+
+
 def examination(outdir):
     f = Flow('ScreenFlowIndividualApplicationExamination', 'Exam Application',
              'Screen Flow: Individual Application Examination. The Board\'s seven exam applications from the School Forms packet, filed '
@@ -960,7 +971,14 @@ def examination(outdir):
     f.screen('WhichForm', 'Application', [
         display('WF_Student', '<p><b>Student:</b> {!forT_StudentName}<br/><b>School:</b> {!GetSchool.Name}</p>'),
         radio('WF_Form', 'Which application?', [f'choice_{c}' for c, _, _ in EXAM_FORMS]),
-    ], 'ExamDetails')
+    ], 'GetStudentLicenseType')
+    # the student's license (Student Registration, code L), to check the Student License Number the national exam and
+    # no-show forms ask for
+    f.lookup('GetStudentLicenseType', 'Get Student License Type', 'RegulatoryAuthorizationType', [('RegulatoryAuthCode', 'EqualTo', 'L')],
+             ['Id'], 'GetStudentLicense', first=True)
+    f.lookup('GetStudentLicense', 'Get Student License', 'BusinessLicense', [('AccountId', 'EqualTo', '=GetStudent.Id'),
+             ('RegulatoryAuthorizationTypeId', 'EqualTo', '=GetStudentLicenseType.Id')], ['Id', 'Identifier'], 'ExamDetails',
+             first=True, sort='CreatedDate', desc=True)
     lab = {c: l for c, l, _ in EXAM_FORMS}
     is_ = lambda *codes: ' || '.join(f'{{!WF_Form}} = "{lab[c]}"' for c in codes)
     f.formula('forB_IsNational', 'Boolean', is_('NationalExam', 'NationalRetake'), 'A national exam application.')
@@ -969,11 +987,17 @@ def examination(outdir):
               'An application for both the practical and state exams.')
     f.formula('forB_Is1400', 'Boolean', is_('PracticalAndState1400'), 'The 1400 hour application.')
     f.formula('forB_ChoosesExams', 'Boolean', is_('ExamRetake', 'NoShow'), 'The applicant chooses which exams.')
+    f.formula('forB_AsksStudentLicense', 'Boolean', is_('NationalExam', 'NoShow'),
+              'The national exam and no-show forms ask for the student license number, in the top section of both.')
     f.formula('forT_ApplicationType', 'String', 'CASE({!WF_Form}, ' + ', '.join(f'"{l}", "{t}"' for _, l, t in EXAM_FORMS) + ', "")',
               'The application type for the form chosen.')
     vis = lambda formula: vis_if(formula, 'EqualTo', True)
     f.screen('ExamDetails', 'Applicant Personal Data', [
-        display('ED_Heading', '<p><b>APPLICANT PERSONAL DATA</b></p><p>I hereby make application for license by examination to practice:</p>'),
+        display('ED_Heading', '<p><b>APPLICANT PERSONAL DATA</b></p>'),
+        inp('ED_StudentLicenseNumber', 'String', 'Student license number', required=True,
+            help='The number on the student\'s license, with or without the L in front.',
+            rule=student_license_rule('ED_StudentLicenseNumber'), vis=vis('forB_AsksStudentLicense')),
+        display('ED_Applying', '<p>I hereby make application for license by examination to practice:</p>'),
         radio('ED_License', 'License', ['choice_Cosmetology', 'choice_Manicurist', 'choice_Esthetician', 'choice_Instructor', 'choice_AlternativeHair'],
               vis=vis_if('forB_IsAhd', 'EqualTo', False)),
         display('ED_AhdLicense', '<p><b>Alternative hair design permit</b></p>', vis=vis('forB_IsAhd')),
@@ -1203,7 +1227,7 @@ def my_businesses(outdir):
             '& ", " & TEXT({!ListLicenses.Status}) & IF(ISBLANK({!ListLicenses.PeriodEnd}), "", ", expires " & ' + mdy('DATEVALUE({!ListLicenses.PeriodEnd})') + ')',
             'licenses', 'GetApplications', 'varT_LicensesHtml')
     f.lookup('GetApplications', 'Get Business Applications', 'BusinessLicenseApplication', [('AccountId', 'In', '=varT_BusinessIds'),
-             ('Status', 'NotEqualTo', 'Approved'), ('Status', 'NotEqualTo', 'Canceled')], ['Id', 'Name', 'Status', 'AccountId', 'ApplicationType'], 'ListApplications', sort='Name')
+             ('Status', 'NotEqualTo', 'Approved'), ('Status', 'NotEqualTo', 'Denied'), ('Status', 'NotEqualTo', 'Canceled')], ['Id', 'Name', 'Status', 'AccountId', 'ApplicationType'], 'ListApplications', sort='Name')
     listing(f, 'ListApplications', 'GetApplications', '{!ListApplications.Account.Name} & ": " & {!ListApplications.Name} & " " & TEXT({!ListApplications.ApplicationType}) & ", " & TEXT({!ListApplications.Status})',
             'open applications', 'GetViolations', 'varT_ApplicationsHtml')
     f.lookup('GetViolations', 'Get Violations', 'RegulatoryCodeViolation', [('Establishment__c', 'In', '=varT_BusinessIds')], ['Id', 'Name', 'Status', 'Establishment__c'],

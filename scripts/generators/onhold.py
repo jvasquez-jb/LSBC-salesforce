@@ -10,8 +10,7 @@ verified in person before it goes on (Jonathan, 30 Nov 2026). Staff tell the app
   back to the status it had, the verifier and time are stamped, and the stop code ends unless another application of
   the same holder is still On Hold.
 - <Object> Schedule: Expired On Hold Applications, nightly at 01:30 (org time): an application On Hold for 30 days or
-  more is closed (an Individual Application Denied, since the applicant did not come in; a Business License Application
-  Canceled, as it has no Denied status), with the reason in Decision Reason; its fees still Due or Partially Paid are
+  more is Denied, since the applicant did not come in, with the reason in Decision Reason; its fees still Due or Partially Paid are
   canceled, as Decide does when it refuses an application; and the applicant's portal login is deactivated through the
   Apex action PortalLoginDeactivation (a user can't be changed in the same transaction as the application, so it runs
   a moment later). For a person's application the login is the person's; for a business application, the portal login
@@ -37,8 +36,8 @@ EXPIRED_REASON = 'In-person verification not completed within 30 days of being p
 CATEGORY = 'InPersonVerificationRequired'
 CLOSED = ['Approved', 'Approved with Conditions', 'Denied', 'Canceled']
 # The status an application gets when nobody verified in person within 30 days (Jonathan, 30 Nov 2026: denied, since the
-# applicant failed to come in). Business License Application has no Denied value, so it is Canceled, as in Decide.
-EXPIRED_STATUS = {'IndividualApplication': 'Denied', 'BusinessLicenseApplication': 'Canceled'}
+# applicant failed to come in), on both objects, as Decide's refusal.
+EXPIRED_STATUS = {'IndividualApplication': 'Denied', 'BusinessLicenseApplication': 'Denied'}
 
 OBJECTS = {
     'IndividualApplication': ('Individual Application', 'ScreenFlowIndividualApplication'),

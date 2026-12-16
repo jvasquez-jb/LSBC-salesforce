@@ -34,6 +34,10 @@
     </pathAssistantSteps>
     <pathAssistantSteps>
         <info>&lt;p&gt;Set only by &lt;b&gt;Decide&lt;/b&gt; (refuse), with the reason and an optional letter. The Path refuses it.&lt;/p&gt;</info>
+        <picklistValueName>Denied</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;The applicant withdrew or canceled the application. Set only by &lt;b&gt;Decide&lt;/b&gt;; the Board's refusals are Denied.&lt;/p&gt;</info>
         <picklistValueName>Canceled</picklistValueName>
     </pathAssistantSteps>
     <recordTypeName>NewEstablishment</recordTypeName>
