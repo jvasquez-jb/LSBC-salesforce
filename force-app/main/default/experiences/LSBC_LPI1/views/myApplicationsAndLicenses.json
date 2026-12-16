@@ -82,51 +82,7 @@
         },
         {
           "componentAttributes": {
-            "richTextValue": "<h2 class=\"slds-m-top_large slds-m-bottom_small\">My Submitted Applications</h2>"
-          },
-          "componentName": "forceCommunity:richTextInline",
-          "id": "6f1d2a4e-8b37-4c52-9e0a-3b7c5d1e2f01",
-          "renderPriority": "NEUTRAL",
-          "renditionMap": {
-            "es": "2acc622d-e712-52c2-b3e6-faa181be5052",
-            "vi": "0e1ed059-48aa-55c8-b97c-0dc7b6f9d7fd"
-          },
-          "type": "component",
-          "renditions": [
-            {
-              "id": "2acc622d-e712-52c2-b3e6-faa181be5052",
-              "renditionValue": {
-                "componentAttributes": {
-                  "richTextValue": "<h2 class=\"slds-m-top_large slds-m-bottom_small\">Mis solicitudes enviadas</h2>"
-                }
-              },
-              "type": "renditionComponent"
-            },
-            {
-              "id": "0e1ed059-48aa-55c8-b97c-0dc7b6f9d7fd",
-              "renditionValue": {
-                "componentAttributes": {
-                  "richTextValue": "<h2 class=\"slds-m-top_large slds-m-bottom_small\">Đơn đã nộp của tôi</h2>"
-                }
-              },
-              "type": "renditionComponent"
-            }
-          ]
-        },
-        {
-          "componentAttributes": {
-            "flowArguments": "[{\"label\":\"varT_ListName\",\"dataType\":\"String\",\"supportsRecordId\":false,\"value\":\"Submitted\"}]",
-            "flowName": "ScreenFlowIndividualApplicationStatusList"
-          },
-          "componentName": "forceCommunity:flowCommunity",
-          "id": "2739b77a-904d-4611-ba88-5201b8b91a32",
-          "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
-        },
-        {
-          "componentAttributes": {
-            "richTextValue": "<h2 class=\"slds-m-top_x-large slds-m-bottom_small\">My Returned Applications</h2>"
+            "richTextValue": "<h2 class=\"slds-m-top_large slds-m-bottom_small\">My Returned Applications</h2>"
           },
           "componentName": "forceCommunity:richTextInline",
           "id": "a2c9e7b1-4d5f-4e8a-b6c3-9f0d1e2a3b02",
@@ -141,7 +97,7 @@
               "id": "b635f7ec-fb46-5765-8f67-a7af5d7d0c0b",
               "renditionValue": {
                 "componentAttributes": {
-                  "richTextValue": "<h2 class=\"slds-m-top_x-large slds-m-bottom_small\">Mis solicitudes devueltas</h2>"
+                  "richTextValue": "<h2 class=\"slds-m-top_large slds-m-bottom_small\">Mis solicitudes devueltas</h2>"
                 }
               },
               "type": "renditionComponent"
@@ -150,7 +106,7 @@
               "id": "7ba42d4f-7aa8-5650-90b3-104a59cc87e6",
               "renditionValue": {
                 "componentAttributes": {
-                  "richTextValue": "<h2 class=\"slds-m-top_x-large slds-m-bottom_small\">Đơn bị trả lại của tôi</h2>"
+                  "richTextValue": "<h2 class=\"slds-m-top_large slds-m-bottom_small\">Đơn bị trả lại của tôi</h2>"
                 }
               },
               "type": "renditionComponent"
@@ -164,6 +120,50 @@
           },
           "componentName": "forceCommunity:flowCommunity",
           "id": "9ceb6f00-5776-4a00-a803-d0c8b430b5b8",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        },
+        {
+          "componentAttributes": {
+            "richTextValue": "<h2 class=\"slds-m-top_x-large slds-m-bottom_small\">My Submitted Applications</h2>"
+          },
+          "componentName": "forceCommunity:richTextInline",
+          "id": "6f1d2a4e-8b37-4c52-9e0a-3b7c5d1e2f01",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {
+            "es": "2acc622d-e712-52c2-b3e6-faa181be5052",
+            "vi": "0e1ed059-48aa-55c8-b97c-0dc7b6f9d7fd"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "2acc622d-e712-52c2-b3e6-faa181be5052",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<h2 class=\"slds-m-top_x-large slds-m-bottom_small\">Mis solicitudes enviadas</h2>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "0e1ed059-48aa-55c8-b97c-0dc7b6f9d7fd",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<h2 class=\"slds-m-top_x-large slds-m-bottom_small\">Đơn đã nộp của tôi</h2>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        },
+        {
+          "componentAttributes": {
+            "flowArguments": "[{\"label\":\"varT_ListName\",\"dataType\":\"String\",\"supportsRecordId\":false,\"value\":\"Submitted\"}]",
+            "flowName": "ScreenFlowIndividualApplicationStatusList"
+          },
+          "componentName": "forceCommunity:flowCommunity",
+          "id": "2739b77a-904d-4611-ba88-5201b8b91a32",
           "renderPriority": "NEUTRAL",
           "renditionMap": {},
           "type": "component"
