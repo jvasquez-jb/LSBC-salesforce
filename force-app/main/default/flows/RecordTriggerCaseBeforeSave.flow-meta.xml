@@ -2,21 +2,21 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>66.0</apiVersion>
     <assignments>
-        <name>SetOwnerToComplaintIntake</name>
-        <label>Set Owner to Complaint Intake</label>
+        <name>SetOwnerToQueue</name>
+        <label>Set Owner to Queue</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
             <assignToReference>$Record.OwnerId</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>GetComplaintIntakeQueue.Id</elementReference>
+                <elementReference>GetQueue.Id</elementReference>
             </value>
         </assignmentItems>
     </assignments>
     <decisions>
-        <name>IsTheComplaintIntakeQueueFound</name>
-        <label>Is the Complaint Intake Queue Found?</label>
+        <name>IsTheQueueFound</name>
+        <label>Is the Queue Found?</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnectorLabel>No</defaultConnectorLabel>
@@ -24,20 +24,26 @@
             <name>QueueFound</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>GetComplaintIntakeQueue.Id</leftValueReference>
+                <leftValueReference>GetQueue.Id</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>SetOwnerToComplaintIntake</targetReference>
+                <targetReference>SetOwnerToQueue</targetReference>
             </connector>
             <label>Yes</label>
         </rules>
     </decisions>
-    <description>Record-Trigger: Case Before Save. A complaint Case created by staff with New (phone, walk-in, letter) goes to the Complaint Intake queue, as the assignment rule does for email and the portal's File a Complaint does for web complaints. Lightning doesn't run assignment rules on a Case created by hand. Runs only when the new Case's Type is Complaint and its owner is a person, so Cases that already arrive in a queue are left alone. Inquiries stay with the staff member who created them.</description>
+    <description>Record-Trigger: Case Before Save. A Case created with a person as owner (staff using New for a phone call, walk-in or letter) goes to its queue: a complaint to Complaint Intake, anything else to General Inquiries, as the assignment rule does for email Cases. The staff Case page builds its New form from the page, so the layout's assignment rule box never shows there. Cases that already arrive in a queue are left alone; staff reassign a Case afterwards if they mean to keep it.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>forT_QueueName</name>
+        <description>The queue a new Case goes to: Complaint Intake for a complaint, General Inquiries for anything else.</description>
+        <dataType>String</dataType>
+        <expression>IF(ISPICKVAL({!$Record.Type}, &quot;Complaint&quot;), &quot;ComplaintIntake&quot;, &quot;GeneralInquiries&quot;)</expression>
+    </formulas>
     <interviewLabel>Record-Trigger: Case Before Save {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Record-Trigger: Case Before Save</label>
     <processMetadataValues>
@@ -60,20 +66,20 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
-        <name>GetComplaintIntakeQueue</name>
-        <label>Get Complaint Intake Queue</label>
+        <name>GetQueue</name>
+        <label>Get Queue</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>IsTheComplaintIntakeQueueFound</targetReference>
+            <targetReference>IsTheQueueFound</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>DeveloperName</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>ComplaintIntake</stringValue>
+                <elementReference>forT_QueueName</elementReference>
             </value>
         </filters>
         <filters>
@@ -92,9 +98,9 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>GetComplaintIntakeQueue</targetReference>
+            <targetReference>GetQueue</targetReference>
         </connector>
-        <filterFormula>ISPICKVAL({!$Record.Type}, &quot;Complaint&quot;) &amp;&amp; LEFT({!$Record.OwnerId}, 3) = &quot;005&quot;</filterFormula>
+        <filterFormula>LEFT({!$Record.OwnerId}, 3) = &quot;005&quot;</filterFormula>
         <object>Case</object>
         <recordTriggerType>Create</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>
