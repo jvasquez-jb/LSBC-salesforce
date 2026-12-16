@@ -285,3 +285,31 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .lsbc-feature__title { font-size: 1.9rem !important; }
 }
 .lsbc-story:has(.lsbc-story__photo) { border-top: 0; padding-top: 0; }
+
+/* Phone masthead for guests, two rows (16 Dec 2026): menu button and logo, then the language picker, Sign up and Log in
+   right-aligned. One row overlapped the logo, worst in Spanish (Registrarse, Iniciar sesión). Logged-in users keep one row
+   (bell and profile picture only; they change language from the profile menu). */
+@media (max-width: 768px) {
+  .themeHeaderTopRowInner:has(.comm-user-profile-menu__login-button, .profile-loginButton) { min-height: 118px !important; box-sizing: border-box !important; }
+  .themeHeaderTopRowInner:has(.comm-user-profile-menu__login-button, .profile-loginButton) .themeNavTriggerContainer { top: 24px !important; transform: none !important; }
+  .themeHeaderTopRowInner:has(.comm-user-profile-menu__login-button, .profile-loginButton) .themeLogo { top: 12px !important; transform: none !important; }
+  .themeHeaderTopRowInner:has(.comm-user-profile-menu__login-button, .profile-loginButton) .themeUtils { top: auto !important; bottom: 14px !important; left: 12px !important; right: 12px !important; }
+  .themeHeaderTopRowInner:has(.comm-user-profile-menu__login-button, .profile-loginButton) .themeUtilsContainer, .themeHeaderTopRowInner:has(.comm-user-profile-menu__login-button, .profile-loginButton) .themeProfileMenu { width: 100% !important; justify-content: flex-end !important; }
+  .themeHeaderTopRowInner:has(.comm-user-profile-menu__login-button, .profile-loginButton) .themeProfileMenu, .themeHeaderTopRowInner:has(.comm-user-profile-menu__login-button, .profile-loginButton) .themeProfileMenu [data-region-name="themeHeaderProfileMenu"] { gap: 10px; }
+  .themeHeaderTopRowInner:has(.comm-user-profile-menu__login-button, .profile-loginButton) .languagePickerTrigger, .themeHeaderTopRowInner:has(.comm-user-profile-menu__login-button, .profile-loginButton) .lsbc-signup, .themeHeaderTopRowInner:has(.comm-user-profile-menu__login-button, .profile-loginButton) .comm-user-profile-menu__login-button, .themeHeaderTopRowInner:has(.comm-user-profile-menu__login-button, .profile-loginButton) .profile-loginButton { letter-spacing: 0.06em !important; }
+  .themeHeaderTopRowInner:has(.comm-user-profile-menu__login-button, .profile-loginButton) .comm-user-profile-menu__login-button, .themeHeaderTopRowInner:has(.comm-user-profile-menu__login-button, .profile-loginButton) .profile-loginButton { padding: 9px 10px !important; }
+  .themeHeaderInner::before { letter-spacing: 0.06em !important; }
+}
+
+/* Phone Board News & Publications (16 Dec 2026): the carousel shows three per page at a third of the width each;
+   on a phone list all six full width, without arrows or dots */
+@media (max-width: 768px) {
+  .js-dynamic-collection { padding: 0 16px; }
+  .js-dynamic-collection .forceCommunityCarousel .resetMarginLeft { flex-direction: column !important; transform: none !important; margin-left: 0 !important; width: 100% !important; }
+  .js-dynamic-collection .forceCommunityCarousel .resetMarginLeft > div { width: 100% !important; transform: none !important; }
+  .js-dynamic-collection ul.carouselPage { flex-direction: column !important; width: 100% !important; transform: none !important; }
+  .js-dynamic-collection li.carouselSlide { width: 100% !important; max-width: 100% !important; padding: 0 0 28px !important; visibility: visible !important; }
+  .js-dynamic-collection .forceCommunityCarousel .previousAction, .js-dynamic-collection .forceCommunityCarousel .nextAction, .js-dynamic-collection .forceCommunityCarousel > div:not(:first-child) { display: none !important; }
+  .js-dynamic-collection .forceCommunityCarousel .slds-scrollable_none { overflow: visible !important; }
+  .forceCommunityFlexTileLayout .slds-hyphenate { hyphens: manual !important; }
+}

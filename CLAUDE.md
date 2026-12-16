@@ -452,6 +452,9 @@ Still open:
   links `#091580`, no gold. Masthead and login logo `PortalLogoBlack` (`PortalLogoNavy` kept, unused). Salesforce's
   standard password pages (Change Password, opened from the welcome and reset emails) aren't Builder pages: they take
   `networkBranding/cbLSBC_LPI` (page colour, `#111111` buttons, `PortalLogoBlack`; 4 Dec 2026), not `portaltheme.py`.
+  On a phone (16 Dec 2026) a guest's masthead has two rows (menu and logo; then language, Sign up, Log in), keyed on the Log in
+  button with `:has()`; logged-in users keep one row. Board News lists its six documents full width with no carousel controls:
+  the carousel's `slidesToShow` has no phone setting, and changing slide widths breaks its paging.
   Every page and panel is the page colour, login pages and form panels included; only the home hero and footer are black. Fonts from
   `PortalFonts`. Icon links carry `?v=2`: raise it when the icons change, or browsers keep the old ones.
 - Board Documents and Publications (portal home): enhanced CMS workspace LSBC Portal Content, channel LSBC LPI
