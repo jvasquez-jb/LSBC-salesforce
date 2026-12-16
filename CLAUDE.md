@@ -412,7 +412,9 @@ Still open:
   No Show forms and the staff completion form (`newlicensure.py`) take its number with or without the L and must match the
   student's L licence (`student_license_rule` in `schoolforms.py`). A student with no approved registration can't use those forms.
 - Licence printing: Print Licenses (list view Licenses Ready to Print) opens `LicensePdf` on the LBC-19 three-part
-  stock; positions in inches in the page, nudged with `dx`/`dy`. Governor: custom label `LicenseGovernorName`.
+  stock; the licence page's Print License button (`LicensePdfRecord`, one licence) and Mark Printed action show only while Ready to
+  Print is ticked (16 Dec 2026). Both pages render component `LicenseSheets`; a `renderAs="pdf"` page's styles must sit in `<head>`
+  (`part="style"`) or the PDF loses its layout; positions in inches in the component, nudged with `dx`/`dy`. Governor: custom label `LicenseGovernorName`.
   The stub's wallet card is left blank (William, 18 Nov 2026); a $25 wallet duplicate waits for the Board. The licence carries the Verify License QR code, drawn server-side by Apex `QrEncoder`,
   shown while `LicenseQrSetting.Default.IsEnabled__c` is ticked (on since 16 Dec 2026; production needs it ticked too).
 - Paths (Jonathan, 23 Nov 2026): `scripts/generators/paths.py` writes `pathAssistants/` (Individual Application and
@@ -440,6 +442,8 @@ Still open:
   Case (Type Address Change, General Inquiries) with `Requested*__c` fields and a Proof of Address checklist item;
   staff run `Case.ApplyAddressChange` (`ScreenFlowCaseApplyAddressChange`), which updates the mailing address,
   stamps `AddressChangeAppliedDate__c` and closes the Case. Both from `scripts/generators/addresschange.py`.
+- Portal search: none. The header and hero search boxes are removed (Jonathan, 16 Dec 2026): an Aura site's search finds only
+  Knowledge and Discussions, never the portal's own pages or forms. `portaltheme.py` keeps them off.
 - Portal look: `scripts/generators/portaltheme.py` writes the theme CSS, footer, home page, header/hero settings and
   branding set from `scripts/generators/portal/` (theme.css, footer.html, home.html, news_collection.json). Edit
   there, rerun, deploy `experiences/LSBC_LPI1` and the `Portal*` static resources, publish. Anything changed in
@@ -496,7 +500,8 @@ Still open:
   courses `Teacher` and `Shampoo Assistant` (`forT_SProgramValue` returns the course name). Blow Dry Technician: licence type `BD`
   and Training Course (seed data), Fee Schedule V8 rows at $35, fee codes TM (initial) and TN (renewal); product TO (late fee) exists but has no matrix row until LSBC gives the amount. The exam application form's licence list follows
   the paper form and has no Blow Dry Technician (a Board field-mapping change). My-Le's Beauty College is closed (16 Dec 2026): its offerings are end-dated, and rule
-  `CourseOfferingCurrentForRegistration` refuses a student registration on an end-dated offering; Student Enrollment lists only open ones.
+  `CourseOfferingCurrentForRegistration` refuses a student registration on an end-dated offering; Student Enrollment lists only open ones (no End Date, or one still ahead: a filter on End Date blank alone hid every
+  program with a future end date, fixed the same day).
 - Public result cards (`publicSearchResults`, Find a School, Look Up a License, Verify License): flows pass the cards as JSON text. Flow
   formulas can't match a line break (`"\n"` is literal), so a two-line street broke the JSON and showed a count with no cards (15 Dec 2026);
   the component joins raw line breaks with ", " before parsing. Find a School searches by Program or by City (`S_SearchBy`), not both.

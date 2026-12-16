@@ -29,8 +29,11 @@ FEES = ('ADV', 'RegulatoryTrxnFees')
 # object: (label, description, actions, [ (tab title, [(relatedList, visibility)]) ])
 PAGES = {
  'BusinessLicense': ('Business License Record Page',
-   'Staff view of a license or permit: its details and history, the applications made against it, and its fees.',
-   ['Edit'],
+   'Staff view of a license or permit: its details and history, the applications made against it, and its fees. Header: Print License and Mark Printed while the license is Ready to Print.',
+   # Print License and Mark Printed show only while the license waits to print (Active, print requested, not printed since),
+   # the rule the Licenses Ready to Print list uses; both still leave out a holder with an active stop code.
+   ['Edit', ('CustomButton.BusinessLicense.PrintLicense', ('{!Record.IsReadyToPrint__c}', 'true')),
+    ('BusinessLicense.MarkPrinted', ('{!Record.IsReadyToPrint__c}', 'true'))],
    [('Applications', [('IndividualApplicationPermit', None), ('BusinessLicenseApplicationPermit', None)]),
     ('Fees', [(FEES, None)])]),
  'IndividualApplication': ('Individual Application Record Page',

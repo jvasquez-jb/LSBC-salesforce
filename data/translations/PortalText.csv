@@ -1512,7 +1512,6 @@ Site.eb80b6e3-befa-4eda-8565-deab1ec977e3.ctaBtnOneText,Apply for License or Per
 Site.eb80b6e3-befa-4eda-8565-deab1ec977e3.ctaBtnTwoText,Help,Ayuda,Trợ giúp
 Site.eb80b6e3-befa-4eda-8565-deab1ec977e3.subtitleText,Louisiana State Board of Cosmetology,Junta Estatal de Cosmetología de Luisiana,Hội đồng Thẩm mỹ Tiểu bang Louisiana
 Site.eb80b6e3-befa-4eda-8565-deab1ec977e3.titleText,How can we help?,¿Cómo podemos ayudarle?,Chúng tôi có thể giúp gì cho quý vị?
-Site.2fa372c2-5ac4-41cd-808f-e54e976c6ec9.placeholderText,"Search for a license, form or topic","Busque una licencia, un formulario o un tema","Tìm giấy phép, mẫu đơn hoặc chủ đề"
 Site.d307d0cc-7f99-496d-b948-4fa04ad0086d.buttonText,Log in,Iniciar sesión,Đăng nhập
 Site.b208c6a6-e71c-438c-8ef9-a85180ba83b0.richTextValue,"<!-- Sign up link beside Log in. Hidden by the theme CSS once someone is logged in -->
 <a class=""lsbc-signup"" href=""/LPI/s/sign-up"">Sign up</a>","<!-- Sign up link beside Log in. Hidden by the theme CSS once someone is logged in -->

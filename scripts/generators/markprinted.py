@@ -11,6 +11,7 @@ e, conn, loc = F.e, F.conn, F.loc
 REF, STR, NUM, BOOL, cond = F.REF, F.STR, F.NUM, F.BOOL, F.cond
 
 F.var('ids', 'String', 'The licenses ticked in the list view. The list view button passes them under this name.', coll=True, inp=True)
+F.var('recordId', 'String', 'The license, when Mark Printed is clicked on its page. The quick action passes it under this name.', inp=True)
 F.var('varN_Selected', 'Number', 'How many licenses were ticked.', default=NUM(0), scale=0)
 F.var('varN_Printed', 'Number', 'How many licenses were marked printed.', default=NUM(0), scale=0)
 F.var('varT_SkippedText', 'String', 'The licenses not marked, one line each, with the reason.')
@@ -22,13 +23,16 @@ F.formula('forT_HeldLine', 'String', '"<li>" & {!LoopThroughLicenses.Name} & " (
 F.formula('forT_NotWaitingLine', 'String', '"<li>" & {!LoopThroughLicenses.Name} & " (" & {!LoopThroughLicenses.Identifier} & "): not waiting to print</li>"',
           'A ticked license that was not waiting to print, for the summary.')
 
+F.decision('WasItOpenedFromALicensePage', 'Was It Opened From a License Page?', [
+    ('FromPage', 'Yes', [cond('recordId', 'IsNull', BOOL(False))], 'AddPageLicense', 'and')], 'CountSelected')
+F.assignment('AddPageLicense', 'Add Page License to Licenses', [('ids', 'Add', REF('recordId'))], 'CountSelected')
 F.assignment('CountSelected', 'Count Selected Licenses', [('varN_Selected', 'AssignCount', REF('ids'))], 'WereAnySelected')
 F.decision('WereAnySelected', 'Were Any Licenses Selected?', [('Selected', 'Yes', [cond('varN_Selected', 'GreaterThan', NUM(0))], 'GetLicenses', 'and')], 'NothingSelected')
 F.lookup('GetLicenses', 'Get Licenses', 'BusinessLicense', [('Id', 'In', REF('ids'))],
          ['Id', 'Name', 'Identifier', 'AccountId', 'IsReadyToPrint__c'], 'ConfirmPrinted', sort='Name')
 F.screen('ConfirmPrinted', 'Confirm Printed', [
-    F.display('CP_Message', '<p>Mark the <b>{!varN_Selected}</b> selected licenses as printed today?</p>'
-              '<p>Each holder is checked for active stop codes first. A license whose holder has one is not marked and stays in the list.</p>'),
+    F.display('CP_Message', '<p>Mark <b>{!varN_Selected}</b> license(s) as printed today?</p>'
+              '<p>Each holder is checked for active stop codes first. A license whose holder has one is not marked and stays waiting to print.</p>'),
 ], 'LoopThroughLicenses', next_label='Mark Printed')
 F.loop('LoopThroughLicenses', 'Loop Through Licenses', 'GetLicenses', 'IsItWaitingToPrint', 'AnyToMark')
 F.decision('IsItWaitingToPrint', 'Is It Waiting to Print?', [
@@ -63,7 +67,8 @@ F.screen('NothingSelected', 'Nothing Selected', [
 F.screen('CouldNotMarkPrinted', 'Could Not Mark Printed', [
     F.display('CNMP_Message', '<p>The licenses could not be marked printed, and nothing changed.</p><p>{!$Flow.FaultMessage}</p>')], None)
 
-desc = ('Marks licenses as printed, from the Mark Printed button on the Licenses Ready to Print list view. For each ticked license that is waiting to print, '
+desc = ('Marks licenses as printed, from the Mark Printed button on the Licenses Ready to Print list view (the ticked licenses, input ids) '
+        'or the Mark Printed action on one license\'s page (input recordId). For each ticked license that is waiting to print, '
         'the holder is checked with Subflow: Stop Code Print Check; if the holder has an active stop code the license is not marked and stays in the list. '
         'The rest get today as their Printed Date, which takes them off the list. The summary lists every license not marked and why.')
 label = 'Screen Flow: Business License Mark Printed'
@@ -74,6 +79,6 @@ for k, v in [('BuilderType', 'LightningFlowBuilder'), ('CanvasMode', 'AUTO_LAYOU
     body += f'<processMetadataValues><name>{k}</name><value><stringValue>{v}</stringValue></value></processMetadataValues>'
 body += '<processType>Flow</processType>' + ''.join(els['recordLookups']) + ''.join(els['recordUpdates'])
 body += '<runInMode>DefaultMode</runInMode>' + ''.join(els['screens'])
-body += f'<start>{loc()}{conn("CountSelected")}</start><status>Active</status>' + ''.join(els['subflows']) + ''.join(els['variables']) + '</Flow>\n'
+body += f'<start>{loc()}{conn("WasItOpenedFromALicensePage")}</start><status>Active</status>' + ''.join(els['subflows']) + ''.join(els['variables']) + '</Flow>\n'
 open(sys.argv[1] + '/ScreenFlowBusinessLicenseMarkPrinted.flow-meta.xml', 'w').write(head + body)
 print('written')

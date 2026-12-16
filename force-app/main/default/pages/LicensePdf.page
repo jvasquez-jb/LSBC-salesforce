@@ -1,84 +1,10 @@
 <apex:page standardController="BusinessLicense" recordSetVar="licenses" extensions="LicensePdfController" renderAs="pdf"
     applyHtmlTag="false" applyBodyTag="false" showHeader="false" sidebar="false" standardStylesheets="false">
-<!--
-    Prints onto the Board's three-part license stock (form LBC-19, 8.5 x 11 in), one sheet per license.
-    Every position below is in inches from the top-left corner of the sheet, measured from a scan of the
-    blank stock. The bottom certificate repeats the top one 7.36 in lower (its Type and Date lines sit 0.06 in higher).
-    To nudge everything for a printer, add dx and dy (inches) to the page address, e.g. &dx=0.05&dy=-0.1.
-    The verification QR code (when License QR Setting is enabled) sits at the right of each wall certificate, 0.9 in
-    square with its white margin, captioned "Scan to verify"; it moves with dx and dy like everything else.
--->
+<!-- Ticked licenses from the Licenses Ready to Print list view. The layout is the LicenseSheets component. -->
 <html>
-<head>
-    <style type="text/css">
-        @page { size: 8.5in 11in; margin: 0; }
-        body { margin: 0; font-family: sans-serif; font-size: 10pt; color: #000000; }
-        .sheet { position: relative; width: 8.5in; height: 11in; page-break-after: always; }
-        .last { page-break-after: auto; }
-        .f { position: absolute; white-space: nowrap; }
-        .num { font-size: 11pt; font-weight: bold; }
-        .exp { width: 1.6in; text-align: center; font-weight: bold; }
-        .gov { width: 1.3in; text-align: center; font-style: italic; }
-        .empty { padding: 1in; font-size: 12pt; }
-        .qr { position: absolute; width: 0.9in; height: 0.9in; background-color: #FFFFFF; }
-        .qr div { position: absolute; background-color: #000000; }
-        .qrcap { width: 0.9in; text-align: center; font-size: 7pt; }
-    </style>
-</head>
+<head><c:LicenseSheets part="style"/></head>
 <body>
-<apex:outputPanel rendered="{!sheets.size == 0}" layout="block" styleClass="empty">
-    No licenses to print. A license prints only while it is waiting to print (Ready to Print) and its holder has no active stop code.
-    <apex:outputText value=" {!skippedCount} selected license(s) were left out." rendered="{!skippedCount > 0}"/>
-</apex:outputPanel>
-<apex:variable var="i" value="{!0}"/>
-<apex:repeat value="{!sheets}" var="s">
-<apex:variable var="i" value="{!i + 1}"/>
-<div class="sheet {!IF(i == sheets.size, 'last', '')}" style="left: {!offsetX}in; top: {!offsetY}in;">
-    <!-- Top wall certificate -->
-    <div class="f num" style="left: 0.30in; top: 0.45in;">{!s.certificationNumber}</div>
-    <div class="f exp" style="left: 6.55in; top: 0.72in;">{!s.expirationDate}</div>
-    <div class="f gov" style="left: 1.25in; top: 1.02in;">{!governor}</div>
-    <div class="f" style="left: 3.68in; top: 1.10in;">{!s.typeLine}</div>
-    <div class="f" style="left: 3.68in; top: 1.40in;">{!s.issueDate}</div>
-    <div class="f" style="left: 1.65in; top: 2.18in;">
-        <div><b>{!s.holderName}</b></div>
-        <apex:repeat value="{!s.addressLines}" var="line"><div>{!line}</div></apex:repeat>
-    </div>
-    <apex:outputPanel layout="none" rendered="{!s.hasQrCode}">
-        <div class="qr" style="left: 6.95in; top: 2.05in;">
-            <apex:repeat value="{!s.qrRuns}" var="r"><div style="left: {!r.x}in; top: {!r.y}in; width: {!r.width}in; height: {!r.height}in;"></div></apex:repeat>
-        </div>
-        <div class="f qrcap" style="left: 6.95in; top: 2.97in;">Scan to verify</div>
-    </apex:outputPanel>
-
-    <!-- Renewal stub -->
-    <div class="f num" style="left: 0.30in; top: 4.05in;">{!s.certificationNumber}</div>
-    <div class="f" style="left: 1.65in; top: 5.85in;">
-        <div><b>{!s.holderName}</b></div>
-        <apex:repeat value="{!s.addressLines}" var="line"><div>{!line}</div></apex:repeat>
-    </div>
-    <div class="f" style="left: 2.35in; top: 6.97in;">{!s.expirationDate}</div>
-
-    <!-- The wallet card on the stub is left blank: the Board no longer prints it with the license. -->
-
-    <!-- Bottom wall certificate: the top one 7.36 in lower; Type and Date 0.06 in higher to sit on their lines -->
-    <div class="f num" style="left: 0.30in; top: 7.81in;">{!s.certificationNumber}</div>
-    <div class="f exp" style="left: 6.55in; top: 8.08in;">{!s.expirationDate}</div>
-    <div class="f gov" style="left: 1.25in; top: 8.38in;">{!governor}</div>
-    <div class="f" style="left: 3.68in; top: 8.40in;">{!s.typeLine}</div>
-    <div class="f" style="left: 3.68in; top: 8.70in;">{!s.issueDate}</div>
-    <div class="f" style="left: 1.65in; top: 9.54in;">
-        <div><b>{!s.holderName}</b></div>
-        <apex:repeat value="{!s.addressLines}" var="line"><div>{!line}</div></apex:repeat>
-    </div>
-    <apex:outputPanel layout="none" rendered="{!s.hasQrCode}">
-        <div class="qr" style="left: 6.95in; top: 9.41in;">
-            <apex:repeat value="{!s.qrRuns}" var="r"><div style="left: {!r.x}in; top: {!r.y}in; width: {!r.width}in; height: {!r.height}in;"></div></apex:repeat>
-        </div>
-        <div class="f qrcap" style="left: 6.95in; top: 10.33in;">Scan to verify</div>
-    </apex:outputPanel>
-</div>
-</apex:repeat>
+<c:LicenseSheets pdf="{!pdf}" part="sheets"/>
 </body>
 </html>
 </apex:page>

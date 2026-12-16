@@ -46,6 +46,23 @@ private class LicensePdfControllerTest {
     }
 
     @IsTest
+    static void opensFromTheLicensePage() {
+        BusinessLicense license = [SELECT Id FROM BusinessLicense WHERE Name = 'Ready'];
+        Test.setCurrentPage(Page.LicensePdfRecord);
+        ApexPages.currentPage().getParameters().put('dy', '-0.2');
+        LicensePdfController controller = new LicensePdfController(new ApexPages.StandardController(license));
+        Assert.areEqual(-0.2, controller.offsetY);
+        Assert.areEqual(1, controller.sheets.size(), 'The license waiting to print prints');
+        Assert.areEqual(controller, controller.pdf, 'The pages hand the controller to the LicenseSheets component');
+
+        license.Status = 'Inactive';
+        update license;
+        controller = new LicensePdfController(new ApexPages.StandardController(license));
+        Assert.areEqual(0, controller.sheets.size(), 'A license that is not Active does not print');
+        Assert.areEqual(1, controller.skippedCount);
+    }
+
+    @IsTest
     static void printsTheEstablishmentNumber() {
         Account salon = new Account(Name = 'Test Salon', CertificationNumber__c = '779947961', BillingStreet = '2 Test St', BillingCity = 'Baton Rouge');
         insert salon;

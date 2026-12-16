@@ -80,7 +80,7 @@
                 "showAppLauncher": false,
                 "showNotifications": true,
                 "showProfileMenu": true,
-                "showSearch": true,
+                "showSearch": false,
                 "topRowHeight": 20
               },
               "componentName": "forceCommunity:themeHeaderStacked",
@@ -548,64 +548,7 @@
               "id": "eb80b6e3-befa-4eda-8565-deab1ec977e3",
               "regions": [
                 {
-                  "components": [
-                    {
-                      "componentAttributes": {
-                        "backgroundColor": "#FFFFFF",
-                        "borderColor": "#FFFFFF",
-                        "borderRadius": 0,
-                        "borderStyle": "outline",
-                        "buttonColor": "",
-                        "buttonHoverColor": "",
-                        "crossObjectTypeaheadApiNames": [
-                          {
-                            "isPublic": true,
-                            "name": "FeedItem"
-                          }
-                        ],
-                        "iconColor": "#111111",
-                        "placeholderText": "Search for a license, form or topic",
-                        "placeholderTextColor": "#5A5A5A",
-                        "publicDropdownBackgroundColor": "#FFFFFF",
-                        "publicDropdownBackgroundHoverColor": "",
-                        "publicDropdownBorderColor": "#F0F0F0",
-                        "publicDropdownTextColor": "",
-                        "publicDropdownTextHoverColor": "",
-                        "showInputFocusOutline": true,
-                        "showSearchButton": false,
-                        "textColor": "#111111",
-                        "typeaheadResultMax": 6,
-                        "useTypeahead": true
-                      },
-                      "componentName": "forceCommunity:themeSearchHero",
-                      "id": "2fa372c2-5ac4-41cd-808f-e54e976c6ec9",
-                      "renditionMap": {
-                        "es": "f4f42dcc-13b8-53d0-9bb6-349424858f4f",
-                        "vi": "3db81a21-cf44-5999-a43b-b452120e326c"
-                      },
-                      "type": "component",
-                      "renditions": [
-                        {
-                          "id": "f4f42dcc-13b8-53d0-9bb6-349424858f4f",
-                          "renditionValue": {
-                            "componentAttributes": {
-                              "placeholderText": "Busque una licencia, un formulario o un tema"
-                            }
-                          },
-                          "type": "renditionComponent"
-                        },
-                        {
-                          "id": "3db81a21-cf44-5999-a43b-b452120e326c",
-                          "renditionValue": {
-                            "componentAttributes": {
-                              "placeholderText": "Tìm giấy phép, mẫu đơn hoặc chủ đề"
-                            }
-                          },
-                          "type": "renditionComponent"
-                        }
-                      ]
-                    }
-                  ],
+                  "components": [],
                   "id": "5e260600-9686-4608-82ef-ad7236432743",
                   "regionName": "search",
                   "type": "region"

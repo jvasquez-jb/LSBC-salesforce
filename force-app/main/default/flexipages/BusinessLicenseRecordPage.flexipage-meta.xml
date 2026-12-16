@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Staff view of a license or permit: its details and history, the applications made against it, and its fees.</description>
+    <description>Staff view of a license or permit: its details and history, the applications made against it, and its fees. Header: Print License and Mark Printed while the license is Ready to Print.</description>
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
@@ -9,6 +9,26 @@
                     <valueList>
                         <valueListItems>
                             <value>Edit</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>CustomButton.BusinessLicense.PrintLicense</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!Record.IsReadyToPrint__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>BusinessLicense.MarkPrinted</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!Record.IsReadyToPrint__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
+                                </criteria>
+                            </visibilityRule>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>

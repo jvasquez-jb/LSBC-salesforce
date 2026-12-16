@@ -7,7 +7,7 @@ Sources (edit these, not the JSON):
   portal/footer.html  the site footer, on every page layout that has one
   portal/home.html    the home page body under the hero
 
-The script also sets the header (with the language selector), profile button, header search and hero attributes, and the branding set colours,
+The script also sets the header (with the language selector, and no search box), profile button and hero attributes (no search box), and the branding set colours,
 fonts and logo. Then deploy force-app/main/default/experiences/LSBC_LPI1 and the Portal* static resources, and publish
 the site (sf community publish --name "LSBC LPI").
 """
@@ -40,6 +40,7 @@ HEADER = {  # forceCommunity:themeHeaderStacked, on every layout
     'linkHoverColor': INK,
     'linkTextShadowColor': 'rgba(0, 0, 0, 0)',
     'logoWidth': 250,  # Salesforce maximum; theme.css sets the displayed size
+    'showSearch': False,  # no search box: an Aura site's search can't find its own pages or forms (Jonathan, 16 Dec 2026)
 }
 PROFILE_MENU_STYLE = ('{"selectedMenuStyleSetting":"iconOnly","selectedIconSetting":"userAvatar",'
                       '"includeCompanyName":false,"selectedTextOrientationSetting":"right"}')
@@ -143,6 +144,11 @@ def theme():
                 attrs.update(SEARCH_HERO)
             elif name == 'forceCommunity:themeHeroStarter':
                 attrs.update(HERO)
+                # The home hero keeps its headline but no search box (see HEADER's showSearch).
+                for hero_region in comp.get('regions', []) or []:
+                    if hero_region.get('regionName') == 'search':
+                        hero_region['components'] = [c for c in hero_region.get('components', []) or []
+                                                     if c['componentName'] != 'forceCommunity:themeSearchHero']
             elif name == 'forceCommunity:themeNav':
                 attrs.update(NAV)
             elif name == 'forceCommunity:htmlBlock' and region == 'themeFooter':

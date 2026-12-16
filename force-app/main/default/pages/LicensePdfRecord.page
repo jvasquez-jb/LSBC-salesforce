@@ -1,0 +1,10 @@
+<apex:page standardController="BusinessLicense" extensions="LicensePdfController" renderAs="pdf"
+    applyHtmlTag="false" applyBodyTag="false" showHeader="false" sidebar="false" standardStylesheets="false">
+<!-- One license, from Print License on its page. The layout is the LicenseSheets component. -->
+<html>
+<head><c:LicenseSheets part="style"/></head>
+<body>
+<c:LicenseSheets pdf="{!pdf}" part="sheets"/>
+</body>
+</html>
+</apex:page>

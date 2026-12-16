@@ -23,9 +23,14 @@
         <name>ApexClass</name>
     </types>
     <types>
+        <members>LicenseSheets</members>
+        <name>ApexComponent</name>
+    </types>
+    <types>
         <members>GuestCaptcha</members>
         <members>LetterPdf</members>
         <members>LicensePdf</members>
+        <members>LicensePdfRecord</members>
         <name>ApexPage</name>
     </types>
     <types>
@@ -1216,6 +1221,7 @@
         <members>Account.NewViolationPractitioner</members>
         <members>Account.RecordPayment</members>
         <members>Account.ReviewPortalSignUp</members>
+        <members>BusinessLicense.MarkPrinted</members>
         <members>BusinessLicenseApplication.Decide</members>
         <members>BusinessLicenseApplication.GenerateLetter</members>
         <members>BusinessLicenseApplication.PlaceOnHold</members>
@@ -1645,6 +1651,7 @@
     </types>
     <types>
         <members>BusinessLicense.MarkPrinted</members>
+        <members>BusinessLicense.PrintLicense</members>
         <members>BusinessLicense.PrintLicenses</members>
         <name>WebLink</name>
     </types>

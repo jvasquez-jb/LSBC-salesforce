@@ -4,7 +4,8 @@
  * wall certificate at the bottom, one sheet per license.
  *
  * Opened from the Print Licenses button on the Licenses Ready to Print list view with the ticked
- * licenses. Prints only licenses waiting to print (Ready to Print) whose holder has no active stop
+ * licenses (page LicensePdf), or from Print License on one license's page (page LicensePdfRecord); both pages
+ * lay the sheets out with the LicenseSheets component. Prints only licenses waiting to print (Ready to Print) whose holder has no active stop
  * code, the same check Mark Printed makes. Printing does not mark anything printed: staff run
  * Mark Printed once the sheets have printed correctly.
  *
@@ -36,15 +37,28 @@ public with sharing class LicensePdfController {
         set;
     }
 
+    /** This controller, for the LicenseSheets component the pages hand it to. */
+    public LicensePdfController pdf { get { return this; } }
+
     public LicensePdfController(ApexPages.StandardSetController controller) {
         List<Id> ids = new List<Id>();
         for (SObject record : controller.getSelected()) {
             ids.add(record.Id);
         }
+        readOffsets();
+        build(ids);
+    }
+
+    /** One license, from Print License on its page. The same checks apply: Ready to Print and no active stop code. */
+    public LicensePdfController(ApexPages.StandardController controller) {
+        readOffsets();
+        build(new List<Id>{ controller.getId() });
+    }
+
+    private void readOffsets() {
         Map<String, String> params = ApexPages.currentPage().getParameters();
         offsetX = toInches(params.get('dx'));
         offsetY = toInches(params.get('dy'));
-        build(ids);
     }
 
     @TestVisible

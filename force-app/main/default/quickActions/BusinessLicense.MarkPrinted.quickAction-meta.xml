@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>On the license page, shown only while the license is Ready to Print: marks this license printed today, unless its holder has an active stop code. Runs Screen Flow: Business License Mark Printed, as the list view's Mark Printed button does.</description>
+    <flowDefinition>ScreenFlowBusinessLicenseMarkPrinted</flowDefinition>
+    <label>Mark Printed</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

@@ -315,7 +315,8 @@ def student_enrollment(outdir):
              'questions.</p>')], None, back=False, pause=False)
     # only programs still offered: a closed program or school has an End Date (rule CourseOfferingCurrentForRegistration)
     f.lookup('GetCourseOfferings', 'Get Course Offerings', 'CourseOffering', [('School__c', 'EqualTo', '=GetSchool.Id'),
-             ('EndDate', 'IsNull', True)], ['Id', 'Name'], 'AreThereCourses', sort='Name')
+             ('EndDate', 'IsNull', True), ('EndDate', 'GreaterThan', '=$Flow.CurrentDateTime')], ['Id', 'Name'], 'AreThereCourses',
+             sort='Name', logic='1 AND (2 OR 3)')  # open programs: no End Date, or one still ahead (as CourseOfferingCurrentForRegistration)
     f.decide('AreThereCourses', 'Does the School Have Courses?', [
         ('HasCourses', 'Yes', [('GetCourseOfferings', 'IsNull', False)], 'CreateDraft', 'and')], 'NoCourses')
     f.screen('NoCourses', 'Not Available', [display('NC_Message',
