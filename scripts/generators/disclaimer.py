@@ -58,7 +58,8 @@ def patch_screens(root):
             continue
         prefix = fields[0].findtext(Q('name')).split('_')[0]
         name = prefix + '_FraudDisclaimer'
-        if any(f.findtext(Q('name')) == name for f in fields):
+        # a screen already carrying a disclaimer under another name (RT_ExamsFraudDisclaimer) is left alone
+        if any((f.findtext(Q('name')) or '').endswith('FraudDisclaimer') for f in fields):
             continue
         f = ET.Element(Q('fields'))
         sub(f, 'name', name)
