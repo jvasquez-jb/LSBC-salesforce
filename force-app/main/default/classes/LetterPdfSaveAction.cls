@@ -35,11 +35,11 @@ public with sharing class LetterPdfSaveAction {
             if (String.isNotBlank(request.details)) {
                 page.getParameters().put('details', request.details);
             }
-            Set<String> reasonNames = new Set<String>();
+            Boolean enclosesForm = false;
             if (String.isNotBlank(request.reasons)) {
                 page.getParameters().put('reasons', request.reasons);
-                for (String name : request.reasons.split(';')) {
-                    reasonNames.add(name.trim());
+                for (LetterReason__mdt reason : LetterPdfController.tickedReasons(request.reasons)) {
+                    enclosesForm = enclosesForm || reason.EnclosesRenewalForm__c;
                 }
             }
             Blob pdf = Test.isRunningTest() ? Blob.valueOf('test letter') : page.getContentAsPDF();
@@ -54,7 +54,7 @@ public with sharing class LetterPdfSaveAction {
             Result result = new Result();
             result.contentDocumentId = [SELECT ContentDocumentId FROM ContentVersion WHERE Id = :version.Id].ContentDocumentId;
             result.title = title;
-            result.enclosesRenewalForm = ![SELECT Id FROM LetterReason__mdt WHERE DeveloperName IN :reasonNames AND EnclosesRenewalForm__c = true LIMIT 1].isEmpty();
+            result.enclosesRenewalForm = enclosesForm;
             results.add(result);
         }
         return results;

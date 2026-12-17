@@ -98,8 +98,11 @@ public with sharing class LetterPdfController {
         List<LetterReason__mdt> reasons;
     }
 
-    /** The Letter Reasons ticked, in their group's order (as the Reason Group picklist lists them), then by Sort Order. */
-    private static List<LetterReason__mdt> tickedReasons(String reasons) {
+    /**
+     * The Letter Reasons ticked, in their group's order (as the Reason Group picklist lists them), then by Sort Order.
+     * Takes the ticked values separated by semicolons: each a reason's text or its developer name.
+     */
+    public static List<LetterReason__mdt> tickedReasons(String reasons) {
         Set<String> names = new Set<String>();
         for (String name : (reasons == null ? '' : reasons).split(';')) {
             if (String.isNotBlank(name)) {
@@ -110,10 +113,17 @@ public with sharing class LetterPdfController {
         if (names.isEmpty()) {
             return ordered;
         }
-        List<LetterReason__mdt> found = [
-            SELECT DeveloperName, ReasonGroup__c, ReasonText__c, SortOrder__c, ShowsChangeDocuments__c, AddsDetails__c
-            FROM LetterReason__mdt WHERE DeveloperName IN :names ORDER BY SortOrder__c, DeveloperName
-        ];
+        // The letter flow's checkboxes hand over the reasons' texts (a checkbox group gives its choices' labels);
+        // a developer name works too.
+        List<LetterReason__mdt> found = new List<LetterReason__mdt>();
+        for (LetterReason__mdt reason : [
+            SELECT DeveloperName, ReasonGroup__c, ReasonText__c, SortOrder__c, ShowsChangeDocuments__c, AddsDetails__c, EnclosesRenewalForm__c
+            FROM LetterReason__mdt ORDER BY SortOrder__c, DeveloperName
+        ]) {
+            if (names.contains(reason.DeveloperName) || (reason.ReasonText__c != null && names.contains(reason.ReasonText__c.trim()))) {
+                found.add(reason);
+            }
+        }
         for (Schema.PicklistEntry groupValue : LetterReason__mdt.ReasonGroup__c.getDescribe().getPicklistValues()) {
             for (LetterReason__mdt reason : found) {
                 if (reason.ReasonGroup__c == groupValue.getValue()) {
@@ -318,9 +328,9 @@ public with sharing class LetterPdfController {
      */
     private static FeeSummary feeSummary(Id parentId, Id accountId, String objectName) {
         List<RegulatoryTrxnFee> fees = objectName == 'Account'
-            ? [SELECT ParentRecordId, TotalFeeAmount, AmountPaid__c, (SELECT Name, FeeAmount FROM RegulatoryTrxnFeeItems ORDER BY CreatedDate, Name)
+            ? [SELECT ParentRecordId, TotalFeeAmount, AmountPaid__c, (SELECT Name, FeeAmount, ForYear__c FROM RegulatoryTrxnFeeItems ORDER BY CreatedDate, ForYear__c, Name)
                FROM RegulatoryTrxnFee WHERE AccountId = :accountId AND Status IN :OPEN_FEE_STATUSES ORDER BY CreatedDate]
-            : [SELECT ParentRecordId, TotalFeeAmount, AmountPaid__c, (SELECT Name, FeeAmount FROM RegulatoryTrxnFeeItems ORDER BY CreatedDate, Name)
+            : [SELECT ParentRecordId, TotalFeeAmount, AmountPaid__c, (SELECT Name, FeeAmount, ForYear__c FROM RegulatoryTrxnFeeItems ORDER BY CreatedDate, ForYear__c, Name)
                FROM RegulatoryTrxnFee WHERE ParentRecordId = :parentId AND Status IN :OPEN_FEE_STATUSES ORDER BY CreatedDate];
         Set<Id> applicationIds = new Set<Id>();
         for (RegulatoryTrxnFee fee : fees) {
@@ -352,8 +362,10 @@ public with sharing class LetterPdfController {
         for (RegulatoryTrxnFee fee : fees) {
             for (RegulatoryTrxnFeeItem item : fee.RegulatoryTrxnFeeItems) {
                 Decimal amount = item.FeeAmount == null ? 0 : item.FeeAmount;
-                rows.add(row(item.Name, money(amount), false));
-                lines.add(item.Name + ': ' + money(amount));
+                // The year tells apart the late fees of several missed years.
+                String itemLabel = item.Name + (String.isNotBlank(item.ForYear__c) ? ' (' + item.ForYear__c.trim() + ')' : '');
+                rows.add(row(itemLabel, money(amount), false));
+                lines.add(itemLabel + ': ' + money(amount));
             }
             paid += fee.AmountPaid__c == null ? 0 : fee.AmountPaid__c;
             summary.total += (fee.TotalFeeAmount == null ? 0 : fee.TotalFeeAmount) - (fee.AmountPaid__c == null ? 0 : fee.AmountPaid__c);

@@ -96,7 +96,7 @@ private class LetterPdfControllerTest {
         Account a = person();
 
         LetterPdfController financialOnly = new LetterPdfController(a.Id, 'ReturnedMail', 'Your check is post-dated.',
-            'ReturnedMailMissingSignature;ReturnedMailOther');
+            'Missing signature on your check or money order; Other:');
         System.assertEquals('Initials', financialOnly.signatureStyle);
         System.assert(financialOnly.bodyHtml.contains('FINANCIAL:'), financialOnly.bodyHtml);
         System.assert(financialOnly.bodyHtml.contains('<li>Missing signature on your check or money order</li>'), financialOnly.bodyHtml);
@@ -106,7 +106,7 @@ private class LetterPdfControllerTest {
         System.assert(!financialOnly.bodyHtml.contains('{{'), financialOnly.bodyHtml);
         System.assert(financialOnly.bodyHtml.contains('10 CALENDAR DAYS'), financialOnly.bodyHtml);
 
-        LetterPdfController address = new LetterPdfController(a.Id, 'ReturnedMail', null, 'ReturnedMailNoProofOfResidence');
+        LetterPdfController address = new LetterPdfController(a.Id, 'ReturnedMail', null, ';ReturnedMailNoProofOfResidence');
         System.assert(address.bodyHtml.contains('LAST NAME/ADDRESS CHANGES:'), address.bodyHtml);
         System.assert(address.bodyHtml.contains('<li>Current lease</li>'), 'The documents lists print with a name or address reason');
         System.assert(!address.bodyHtml.contains('FINANCIAL:'), address.bodyHtml);
@@ -149,7 +149,8 @@ private class LetterPdfControllerTest {
         LetterPdfSaveAction.Request mail = new LetterPdfSaveAction.Request();
         mail.recordId = a.Id;
         mail.templateName = 'ReturnedMail';
-        mail.reasons = 'ReturnedMailMissingInformation';
+        // As the letter flow sends them: the ticked checkboxes' labels, joined by semicolons.
+        mail.reasons = 'Missing signature on your check or money order; ;Missing information. (You will need to fill out the enclosed form)';
 
         Test.startTest();
         List<LetterPdfSaveAction.Result> results = LetterPdfSaveAction.save(new List<LetterPdfSaveAction.Request>{ request, mail });
