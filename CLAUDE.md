@@ -511,6 +511,22 @@ Still open:
   formulas can't match a line break (`"\n"` is literal), so a two-line street broke the JSON and showed a count with no cards (15 Dec 2026);
   the component joins raw line breaks with ", " before parsing. Find a School searches by Program or by City (`S_SearchBy`), not both.
   My Licenses (QR codes) is its own page `/my-licenses` in the profile menu, not a tab on My Applications.
+  Find a School cards (17 Dec 2026) flip: the card JSON carries `details` (address, email, website, programs, staff) and the
+  component shows View school details / Back to summary (hidden face `inert`; on a phone the hidden face is not laid out). Public
+  email is `Account.PublicEmail__c`; instructors (Instructor relations) show only while `PortalSetting__mdt.Default`
+  `ShowSchoolStaffOnFindASchool__c` is ticked (ticked in the sandbox with seven `(Demo)` instructors and demo emails on three Baton
+  Rouge schools: sandbox only). Print my license (portal): `LicensePdfPortal` / `LicensePortalPdfController` (without sharing so a
+  hidden hold still stops printing), only the signed-in person's own current licence with no active stop code.
+- Letters (17 Dec 2026): signed by the generating user (`LetterTemplate__mdt.SignatureStyle__c` Full Name or Initials); Returned
+  Mail reasons are `LetterReason__mdt` records (William edits them in Setup); the screen sends the ticked reasons' labels, which
+  `LetterPdfController.tickedReasons` matches on DeveloperName or ReasonText. The letterhead keeps the Sunbelt Court address.
+- Exam results by school (17 Dec 2026): `PersonExamination.School__c` set by `RecordTriggerPersonExaminationBeforeSave` (latest
+  application on the school's programs); `IsPass__c`/`IsFail__c` for the Exam Results reports; portal `/exam-results`
+  (`ScreenFlowPersonExaminationPortalResults`, School Administrators). `scripts/migration/backfill_exam_schools.py` fills migrated
+  results after the exam load.
+- Portal renewal of several licences (17 Dec 2026): one payment page and one Payment Receipt item per renewal application
+  (`varR_PayApplications` loop in the Renewal flow, `varT_Heading` on `SubflowApplicationPayment`); a receipt pays the other
+  applications certified with it only if they have no receipt of their own (`SubflowPaymentReceiptPaymentCreate`).
 - Self-registration is the Sign Up flow page (`/sign-up`); the template Register page (`/SelfRegister`) is unused
   and kept (Jonathan, 19 Nov 2026).
 - Demo fraud controls (30 Nov 2026, design 3.6): disclaimer label `ApplicationFraudDisclaimer` on every portal application
@@ -608,7 +624,11 @@ Still open:
   The full load isn't in LSBC-Partial yet: run it at full volume and check stop codes 5 and 15 before production.
 - Portal HTML blocks refuse inline `<svg>`/`<path>` and an `<img>` `loading` attribute: icons are static resources
   (`PortalIconInstagram`). Home photos are static resources `PortalPhoto*`: Popular Tasks use Neill Corporation's salon interiors (`PortalPhotoStations`,
-  `Mirror`, `Sink`, `Shampoo`, `Orchid`, 16 Dec 2026, no credit shown); Look up a license keeps `PortalPhotoSalon`.
+  `Mirror`, `Sink`, `Shampoo`, `Orchid`, 16 Dec 2026, no credit shown). 17 Dec 2026: the home hero is the LWC `portalHeroCarousel`
+  (six photos `PortalCarousel01`–`06`, 1284×480; text and alt text are labels `PortalCarousel*`/`PortalHero*`), put in the
+  `siteforce:lpiLayoutStarter` hero region by `portaltheme.py` (`put_carousel_in_hero`); Look up a license uses
+  `PortalPhotoChairs` and the affidavit tile `PortalPhotoProducts` (`PortalPhotoSalon` and `PortalPhotoSink` deleted). Find a School
+  has `PortalPhotoSchool` at the top (class `lsbc-page-photo`). `translations.py` treats an HTML block with alt text as translatable.
 - Working notes: the sf CLI's "Missing message metadata.transfer:Finalizing for locale en_US" is cosmetic; read the result with
   `sf project deploy report --job-id <id>` (or deploy `--async` and poll). When adding elements to a flow file by script, keep the
   top-level elements grouped and in alphabetical order by tag, or the deploy fails ("invalid at this location"). When other work

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>IsFail__c</fullName>
-    <description>1 when the result is a Fail, otherwise 0, so reports can add up failes by school, program and test type. A result with no outcome yet counts as 0 here and in the other count.</description>
+    <description>1 when the result is a Fail, otherwise 0, so reports can add up fails by school, program and test type. A result with no outcome yet counts as 0 here and in the other count.</description>
     <externalId>false</externalId>
     <formula>IF(ISPICKVAL(Result, "Fail"), 1, 0)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
