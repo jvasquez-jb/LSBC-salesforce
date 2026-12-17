@@ -89,12 +89,24 @@ public without sharing class DocumentFileCheck implements Queueable {
                 String enc = EncodingUtil.base64Encode(EncodingUtil.convertFromHex('00'.repeat(k) + hex));
                 Integer first = (8 * k + 5) / 6;
                 Integer last = (8 * (k + n)) / 6;
-                if (last > first && encoded.contains(enc.substring(first, last))) {
+                if (last > first && foundAligned(encoded, enc.substring(first, last), first)) {
                     hits.add(m);
                     break;
                 }
             }
         }
         return hits;
+    }
+
+    // True when the piece appears where a marker at that byte alignment would sit: base64 encodes each 3 bytes as 4
+    // characters, so a marker's piece always starts at a character index whose remainder by 4 is the piece's own
+    // start in its group. A match anywhere else is a chance run of characters in a large file, not the marker.
+    private static Boolean foundAligned(String encoded, String piece, Integer offset) {
+        Integer at = encoded.indexOf(piece);
+        while (at >= 0) {
+            if (Math.mod(at, 4) == offset) return true;
+            at = encoded.indexOf(piece, at + 1);
+        }
+        return false;
     }
 }

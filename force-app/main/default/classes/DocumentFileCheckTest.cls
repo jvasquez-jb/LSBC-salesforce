@@ -15,6 +15,15 @@ private class DocumentFileCheckTest {
     }
 
     @isTest
+    static void aChanceRunOfCharactersIsNotAMarker() {
+        // "YzJwY" is how c2pa reads when it starts a 3-byte group; here it sits one character later, where no marker can
+        // start, so the bytes are not c2pa (a large photo hit this by chance).
+        Blob data = EncodingUtil.base64Decode('AAAYzJwYQAAA');
+        Assert.isFalse(data.toString().contains('c2pa'));
+        Assert.areEqual('Low', DocumentFileCheck.assess('heic', data).risk);
+    }
+
+    @isTest
     static void editingSoftwareIsMedium() {
         DocumentFileCheck.Result r = DocumentFileCheck.assess('jpg', fileWith('Exif Software: Adobe Photoshop 25.0'));
         Assert.areEqual('Medium', r.risk);
