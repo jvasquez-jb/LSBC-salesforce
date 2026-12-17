@@ -7,7 +7,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
-            <assignToReference>varT_ParentIds</assignToReference>
+            <assignToReference>varT_SubmissionIds</assignToReference>
             <operator>Add</operator>
             <value>
                 <elementReference>LoopThroughSameSubmission.Id</elementReference>
@@ -115,7 +115,7 @@
         <connector>
             <targetReference>LoopThroughItemsToAllocate</targetReference>
         </connector>
-    </assignments>
+    </assignments><assignments><name>AddApplicationWithReceipt</name><label>Add Application with Its Own Receipt</label><locationX>0</locationX><locationY>0</locationY><assignmentItems><assignToReference>varT_IdsWithReceipt</assignToReference><operator>Add</operator><value><elementReference>forT_ReceiptParentToken</elementReference></value></assignmentItems><connector><targetReference>LoopThroughOtherReceiptItems</targetReference></connector></assignments><assignments><name>AddSubmissionParent</name><label>Add Submission Application to Parent List</label><locationX>0</locationX><locationY>0</locationY><assignmentItems><assignToReference>varT_ParentIds</assignToReference><operator>Add</operator><value><elementReference>LoopThroughSubmissionIds</elementReference></value></assignmentItems><connector><targetReference>LoopThroughSubmissionIds</targetReference></connector></assignments>
     <decisions>
         <name>IsThereAlreadyAPayment</name>
         <label>Is There Already a Payment for This Receipt?</label>
@@ -181,12 +181,12 @@
             </connector>
             <label>Yes</label>
         </rules>
-    </decisions>
-    <description>Records an online (Elavon) payment once staff accept its receipt. Takes the accepted Payment Receipt checklist item and the record it belongs to (an application or a violation), creates one Card payment for the total of that record&apos;s fees that are still Due (for an individual application, also the fees of the other applications certified with it on the same form, such as several licenses renewed at once), and splits it across their fee items with each item&apos;s license year. The fees then turn Paid through the payment allocation trigger. Does nothing when this receipt already has a payment (the Checklist Item field on Payment is unique) or nothing is due. Called by Record-Trigger: Document Checklist Item After Save. Runs in system context to read fees.</description>
+    </decisions><decisions><name>HasThisApplicationItsOwnReceipt</name><label>Has This Application Its Own Receipt?</label><locationX>0</locationX><locationY>0</locationY><defaultConnector><targetReference>AddSubmissionParent</targetReference></defaultConnector><defaultConnectorLabel>No</defaultConnectorLabel><rules><name>OwnReceipt</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>forB_HasOwnReceipt</leftValueReference><operator>EqualTo</operator><rightValue><booleanValue>true</booleanValue></rightValue></conditions><connector><targetReference>LoopThroughSubmissionIds</targetReference></connector><label>Yes</label></rules></decisions>
+    <description>Records an online (Elavon) payment once staff accept its receipt. Takes the accepted Payment Receipt checklist item and the record it belongs to (an application or a violation), creates one Card payment for the total of that record&apos;s fees that are still Due (for an individual application, also the fees of the other applications certified with it on the same form that have no receipt item of their own; each renewal of several licenses has its own receipt and is paid on its own), and splits it across their fee items with each item&apos;s license year. The fees then turn Paid through the payment allocation trigger. Does nothing when this receipt already has a payment (the Checklist Item field on Payment is unique) or nothing is due. Called by Record-Trigger: Document Checklist Item After Save. Runs in system context to read fees.</description>
     <environments>Default</environments>
     <interviewLabel>Subflow: Payment Receipt Payment Create {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Subflow: Payment Receipt Payment Create</label>
-    <loops>
+    <formulas><name>forT_ReceiptParentToken</name><description>The application of another receipt item, preceded by a semicolon.</description><dataType>String</dataType><expression>";" &amp; {!LoopThroughOtherReceiptItems.ParentRecordId}</expression></formulas><formulas><name>forB_HasOwnReceipt</name><description>The application has its own receipt item.</description><dataType>Boolean</dataType><expression>CONTAINS(";" &amp; {!varT_IdsWithReceipt}, ";" &amp; {!LoopThroughSubmissionIds})</expression></formulas><loops>
         <name>LoopThroughSameSubmission</name>
         <label>Loop Through Same Submission</label>
         <locationX>0</locationX>
@@ -197,7 +197,7 @@
             <targetReference>AddSubmissionApplication</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>AddReceiptParent</targetReference>
+            <targetReference>GetReceiptChecklistItem</targetReference>
         </noMoreValuesConnector>
     </loops>
     <loops>
@@ -241,7 +241,7 @@
         <noMoreValuesConnector>
             <targetReference>CreateAllocations</targetReference>
         </noMoreValuesConnector>
-    </loops>
+    </loops><loops><name>LoopThroughOtherReceiptItems</name><label>Loop Through Other Receipt Items</label><locationX>0</locationX><locationY>0</locationY><collectionReference>GetOtherReceiptItems</collectionReference><iterationOrder>Asc</iterationOrder><nextValueConnector><targetReference>AddApplicationWithReceipt</targetReference></nextValueConnector><noMoreValuesConnector><targetReference>LoopThroughSubmissionIds</targetReference></noMoreValuesConnector></loops><loops><name>LoopThroughSubmissionIds</name><label>Loop Through Submission Ids</label><locationX>0</locationX><locationY>0</locationY><collectionReference>varT_SubmissionIds</collectionReference><iterationOrder>Asc</iterationOrder><nextValueConnector><targetReference>HasThisApplicationItsOwnReceipt</targetReference></nextValueConnector><noMoreValuesConnector><targetReference>AddReceiptParent</targetReference></noMoreValuesConnector></loops>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -463,7 +463,7 @@
         <sortField>CreatedDate</sortField>
         <sortOrder>Asc</sortOrder>
         <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
+    </recordLookups><recordLookups><name>GetReceiptChecklistItem</name><label>Get Receipt Checklist Item</label><locationX>0</locationX><locationY>0</locationY><assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound><connector><targetReference>GetOtherReceiptItems</targetReference></connector><filterLogic>and</filterLogic><filters><field>Id</field><operator>EqualTo</operator><value><elementReference>varT_ChecklistItemId</elementReference></value></filters><getFirstRecordOnly>true</getFirstRecordOnly><object>DocumentChecklistItem</object><queriedFields>Id</queriedFields><queriedFields>DocumentTypeId</queriedFields><storeOutputAutomatically>true</storeOutputAutomatically></recordLookups><recordLookups><name>GetOtherReceiptItems</name><description>Receipt items on the other applications certified with this one. An application with its own receipt (each renewal of several licenses) is paid by that receipt, not this one.</description><label>Get Other Receipt Items</label><locationX>0</locationX><locationY>0</locationY><assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound><connector><targetReference>LoopThroughOtherReceiptItems</targetReference></connector><filterLogic>and</filterLogic><filters><field>ParentRecordId</field><operator>In</operator><value><elementReference>varT_SubmissionIds</elementReference></value></filters><filters><field>DocumentTypeId</field><operator>EqualTo</operator><value><elementReference>GetReceiptChecklistItem.DocumentTypeId</elementReference></value></filters><filters><field>ParentRecordId</field><operator>NotEqualTo</operator><value><elementReference>varT_ParentRecordId</elementReference></value></filters><getFirstRecordOnly>false</getFirstRecordOnly><object>DocumentChecklistItem</object><queriedFields>Id</queriedFields><queriedFields>ParentRecordId</queriedFields><storeOutputAutomatically>true</storeOutputAutomatically></recordLookups>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
         <locationX>0</locationX>
@@ -542,5 +542,5 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>PaymentAllocation__c</objectType>
-    </variables>
+    </variables><variables><name>varT_SubmissionIds</name><description>The applications certified together with the receipt's application.</description><dataType>String</dataType><isCollection>true</isCollection><isInput>false</isInput><isOutput>false</isOutput></variables><variables><name>varT_IdsWithReceipt</name><description>The applications among them with their own receipt item, each preceded by a semicolon.</description><dataType>String</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>false</isOutput></variables>
 </Flow>

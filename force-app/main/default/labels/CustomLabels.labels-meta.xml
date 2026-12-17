@@ -1409,6 +1409,14 @@
         <value>Address</value>
     </labels>
     <labels>
+        <fullName>PortalPayLicenseHeading</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Pay License Heading</shortDescription>
+        <value>License {0} of {1}: {2}</value>
+    </labels>
+    <labels>
         <fullName>PortalCardPhone</fullName>
         <categories>Portal</categories>
         <language>en_US</language>

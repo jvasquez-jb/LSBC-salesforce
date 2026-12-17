@@ -163,6 +163,7 @@ CustomLabel.PortalCardExpires,Expires,Vence,Hết hạn
 CustomLabel.PortalCardCity,City,Ciudad,Thành phố
 CustomLabel.PortalCardOwner,Owner,Propietario,Chủ sở hữu
 CustomLabel.PortalCardAddress,Address,Dirección,Địa chỉ
+CustomLabel.PortalPayLicenseHeading,License {0} of {1}: {2},Licencia {0} de {1}: {2},Giấy phép {0}/{1}: {2}
 CustomLabel.PortalCardPhone,Phone,Teléfono,Điện thoại
 CustomLabel.PortalCardBackToSummary,Back to summary,Volver al resumen,Quay lại phần tóm tắt
 CustomLabel.PortalCardEmail,Email,Correo electrónico,Email

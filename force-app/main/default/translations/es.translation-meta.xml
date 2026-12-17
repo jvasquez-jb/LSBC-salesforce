@@ -529,6 +529,10 @@
         <name>PortalNotYetNumbered</name>
     </customLabels>
     <customLabels>
+        <label>Licencia {0} de {1}: {2}</label>
+        <name>PortalPayLicenseHeading</name>
+    </customLabels>
+    <customLabels>
         <label>Esta licencia no se puede imprimir hasta que se levante una retención. Comuníquese con la Junta.</label>
         <name>PortalPrintLicenseHold</name>
     </customLabels>

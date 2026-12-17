@@ -529,6 +529,10 @@
         <name>PortalNotYetNumbered</name>
     </customLabels>
     <customLabels>
+        <label>Giấy phép {0}/{1}: {2}</label>
+        <name>PortalPayLicenseHeading</name>
+    </customLabels>
+    <customLabels>
         <label>Không thể in giấy phép này cho đến khi lệnh giữ được gỡ bỏ. Hãy liên hệ với Hội đồng.</label>
         <name>PortalPrintLicenseHold</name>
     </customLabels>

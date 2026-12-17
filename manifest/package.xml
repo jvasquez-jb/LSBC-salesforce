@@ -617,6 +617,7 @@
         <members>PortalNoShowStatementPerExam</members>
         <members>PortalNotOnFile</members>
         <members>PortalNotYetNumbered</members>
+        <members>PortalPayLicenseHeading</members>
         <members>PortalPrintLicenseHold</members>
         <members>PortalPrintLicenseNotCurrent</members>
         <members>PortalPrintLicenseUnavailable</members>
