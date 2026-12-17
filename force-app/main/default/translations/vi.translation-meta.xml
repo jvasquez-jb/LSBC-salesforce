@@ -3390,7 +3390,7 @@
             </screens>
             <screens>
                 <fields>
-                    <fieldText>&lt;p&gt;Nếu câu trả lời là CÓ, quý vị hãy đính kèm giải trình và hồ sơ cho thấy quý vị đã hoàn thành các nghĩa vụ theo lệnh của tòa án. Quý vị có thể tải hồ sơ lên cùng với các giấy tờ khác.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Nếu câu trả lời là CÓ, hãy giải thích trong ô bên dưới.&lt;/p&gt;</fieldText>
                     <name>QM_Attach</name>
                 </fields>
                 <fields>
@@ -3399,7 +3399,7 @@
                 </fields>
                 <fields>
                     <fieldText>Quý vị có từng bị đình chỉ, thu hồi hoặc từ chối giấy phép, chứng nhận hoặc đăng ký tại bất kỳ tiểu bang nào không?</fieldText>
-                    <helpText>Nếu câu trả lời là CÓ, quý vị hãy đính kèm giải trình và hồ sơ cho thấy quý vị đã hoàn thành các nghĩa vụ theo lệnh của tòa án.</helpText>
+                    <helpText>Nếu câu trả lời là CÓ, hãy giải thích trong ô bên dưới.</helpText>
                     <name>QM_PriorAction</name>
                 </fields>
                 <name>QuestionsMilitary</name>

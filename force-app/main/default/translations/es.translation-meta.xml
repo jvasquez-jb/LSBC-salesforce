@@ -3390,7 +3390,7 @@
             </screens>
             <screens>
                 <fields>
-                    <fieldText>&lt;p&gt;Si la respuesta es SÍ, adjunte una explicación y documentos que demuestren que cumplió con las obligaciones ordenadas por el tribunal. Puede subir los documentos junto con sus demás documentos.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Si la respuesta es SÍ, explíquelo en el cuadro de abajo.&lt;/p&gt;</fieldText>
                     <name>QM_Attach</name>
                 </fields>
                 <fields>
@@ -3399,7 +3399,7 @@
                 </fields>
                 <fields>
                     <fieldText>¿Le han suspendido, revocado o denegado una licencia, certificación o registro en algún estado?</fieldText>
-                    <helpText>Si la respuesta es SÍ, adjunte una explicación y documentos que demuestren que cumplió con las obligaciones ordenadas por el tribunal.</helpText>
+                    <helpText>Si la respuesta es SÍ, explíquelo en el cuadro de abajo.</helpText>
                     <name>QM_PriorAction</name>
                 </fields>
                 <name>QuestionsMilitary</name>
