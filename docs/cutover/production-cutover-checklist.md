@@ -26,6 +26,7 @@ Tick each item when done and note who did it.
 - [ ] **No-reply sender:** verify `noreply@lsbc.louisiana.gov` as an organization-wide email address, and set the custom label `NoReplyEmailAddress` to it. The sandbox uses `noreply-sandbox@lsbc.louisiana.gov`.
 - [ ] **Letterhead:** check the labels `LetterheadMailingAddress`, `LetterheadPhone` and `LetterheadWebsite` against LSBC's current letterhead (sandbox values: 11622 Sunbelt Court, Baton Rouge, Louisiana 70809; 225-756-3404; lsbc.louisiana.gov; no fax).
 - [ ] **Account history tracking:** tick Home Parish, Certification Number and Maiden Name in Account > Set History Tracking (person fields can't be tracked through metadata).
+- [ ] **Find a School demo data:** delete the mock staff (the person accounts named "… (Demo)": Jordan Sample, Casey Example, Riley Placeholder, Morgan Mockup, Taylor Sample, Avery Example, Quinn Testcase, and their Instructor relationships to Ray J's College of Hair., Aveda Arts & Sciences Institute Baton Rouge and LaSalle Tech - Baton Rouge) and clear the fake Public Email and Website on those three schools (`example.com`, `example.org`, `example.net`). Set Setup > Custom Metadata Types > Portal Setting > Default > Show School Staff on Find a School to off unless the Board has approved naming staff publicly (it is on in LSBC-Partial for the demo; the record in the repo deploys it ticked).
 
 ## When Shield encryption is switched on (15 Jan 2027)
 

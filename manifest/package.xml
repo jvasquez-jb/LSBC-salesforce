@@ -98,6 +98,7 @@
         <members>Account.PersonMobilePhone</members>
         <members>Account.Phone</members>
         <members>Account.PortalAccessSyncPending__c</members>
+        <members>Account.PublicEmail__c</members>
         <members>Account.ShippingAddress</members>
         <members>Account.StopCodeSyncPending__c</members>
         <members>Account.TaxIdentificationNumber__c</members>
@@ -370,6 +371,7 @@
         <members>PersonExamination.Score</members>
         <members>PersonExamination.VerificationDateTime</members>
         <members>PersonExamination.VerificationStatus</members>
+        <members>PortalSetting__mdt.ShowSchoolStaffOnFindASchool__c</members>
         <members>Product2.Description</members>
         <members>Product2.Family</members>
         <members>Product2.FeeCode__c</members>
@@ -529,13 +531,22 @@
         <members>PortalApplicationsView</members>
         <members>PortalCaptchaRequired</members>
         <members>PortalCardAddress</members>
+        <members>PortalCardBackToSummary</members>
         <members>PortalCardCity</members>
+        <members>PortalCardEmail</members>
         <members>PortalCardExpires</members>
+        <members>PortalCardGetDirections</members>
+        <members>PortalCardHours</members>
         <members>PortalCardLicenseNumber</members>
+        <members>PortalCardOpensInNewTab</members>
         <members>PortalCardOwner</members>
         <members>PortalCardPhone</members>
+        <members>PortalCardPrograms</members>
         <members>PortalCardResults</members>
+        <members>PortalCardStaff</members>
         <members>PortalCardStatus</members>
+        <members>PortalCardViewSchoolDetails</members>
+        <members>PortalCardWebsite</members>
         <members>PortalContractualFeesAttestation</members>
         <members>PortalDocumentKindBankStatement</members>
         <members>PortalDocumentKindBirthCertificate</members>
@@ -727,6 +738,7 @@
         <members>LetterTemplate.ReturnedMail</members>
         <members>LetterTemplate.ReturnedPayment</members>
         <members>LicenseQrSetting.Default</members>
+        <members>PortalSetting.Default</members>
         <members>ReCaptchaSetting.Default</members>
         <name>CustomMetadata</name>
     </types>
@@ -750,6 +762,7 @@
         <members>PaymentAllocation__c</members>
         <members>Payment__c</members>
         <members>PersonExamination</members>
+        <members>PortalSetting__mdt</members>
         <members>ReCaptchaSetting__mdt</members>
         <members>RecordAlert</members>
         <members>RegulatoryAuthorizationType</members>

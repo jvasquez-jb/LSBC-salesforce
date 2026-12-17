@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ShowSchoolStaffOnFindASchool__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Ticked: each school's card on the portal's Find a School page lists its current instructors (name and role only), from the school's active relationships with the Instructor role, which the Instructor Quarterly Roster keeps. Unticked: no Staff section appears. Keep it off unless the Board has agreed to name staff publicly.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Tick to list each school's current instructors (name and role) on Find a School. Keep it off unless the Board has agreed to name staff publicly.</inlineHelpText>
+    <label>Show School Staff on Find a School</label>
+    <type>Checkbox</type>
+</CustomField>

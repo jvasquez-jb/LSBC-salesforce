@@ -1417,6 +1417,78 @@
         <value>Phone</value>
     </labels>
     <labels>
+        <fullName>PortalCardBackToSummary</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Card Back To Summary</shortDescription>
+        <value>Back to summary</value>
+    </labels>
+    <labels>
+        <fullName>PortalCardEmail</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Card Email</shortDescription>
+        <value>Email</value>
+    </labels>
+    <labels>
+        <fullName>PortalCardGetDirections</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Card Get Directions</shortDescription>
+        <value>Get directions</value>
+    </labels>
+    <labels>
+        <fullName>PortalCardHours</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Card Hours</shortDescription>
+        <value>{0} hours</value>
+    </labels>
+    <labels>
+        <fullName>PortalCardOpensInNewTab</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Card Opens In New Tab</shortDescription>
+        <value>(opens in a new tab)</value>
+    </labels>
+    <labels>
+        <fullName>PortalCardPrograms</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Card Programs</shortDescription>
+        <value>Programs offered</value>
+    </labels>
+    <labels>
+        <fullName>PortalCardStaff</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Card Staff</shortDescription>
+        <value>Staff</value>
+    </labels>
+    <labels>
+        <fullName>PortalCardViewSchoolDetails</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Card View School Details</shortDescription>
+        <value>View school details</value>
+    </labels>
+    <labels>
+        <fullName>PortalCardWebsite</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Card Website</shortDescription>
+        <value>Website</value>
+    </labels>
+    <labels>
         <fullName>PortalCardStatus</fullName>
         <categories>Portal</categories>
         <language>en_US</language>

@@ -2,22 +2,80 @@
     <template lwc:if={hasItems}>
         <ul class="cards" aria-label={labels.results}>
             <template for:each={items} for:item="card">
-                <li key={card.key} class="card">
-                    <h3 class="card-title">{card.title}</h3>
-                    <template lwc:if={card.hasStatus}>
-                        <p class="card-status"><span class={card.badgeClass}><span class="assistive">{labels.status}: </span>{card.status}</span></p>
-                    </template>
-                    <template lwc:if={card.subtitle}>
-                        <p class="card-subtitle">{card.subtitle}</p>
-                    </template>
-                    <dl class="card-fields">
-                        <template for:each={card.fields} for:item="field">
-                            <div key={field.key} class={field.cssClass}>
-                                <dt>{field.label}</dt>
-                                <dd>{field.value}</dd>
+                <li key={card.key} class={card.cardClass}>
+                    <div class="flip-inner">
+                        <div class="face face-front" data-face-panel="front" aria-hidden={card.frontHidden}>
+                            <h3 class="card-title" tabindex="-1" data-heading={card.frontHeading}>{card.title}</h3>
+                            <template lwc:if={card.hasStatus}>
+                                <p class="card-status"><span class={card.badgeClass}><span class="assistive">{labels.status}: </span>{card.status}</span></p>
+                            </template>
+                            <template lwc:if={card.subtitle}>
+                                <p class="card-subtitle">{card.subtitle}</p>
+                            </template>
+                            <dl class="card-fields">
+                                <template for:each={card.fields} for:item="field">
+                                    <div key={field.key} class={field.cssClass}>
+                                        <dt>{field.label}</dt>
+                                        <dd>
+                                            <template lwc:if={field.isLink}><a href={field.href}>{field.text}</a></template>
+                                            <template lwc:elseif={field.isNewTabLink}><a href={field.href} target="_blank" rel="noopener noreferrer">{field.text}<span class="assistive"> {labels.opensInNewTab}</span></a></template>
+                                            <template lwc:else>{field.value}</template>
+                                        </dd>
+                                    </div>
+                                </template>
+                            </dl>
+                            <template lwc:if={card.hasDetails}>
+                                <button type="button" class="turn-button" data-key={card.key} data-face="front" aria-expanded={card.expanded}
+                                    aria-controls={card.backId} onclick={handleTurn}>{labels.viewDetails}<span class="assistive">: {card.title}</span></button>
+                            </template>
+                        </div>
+                        <template lwc:if={card.hasDetails}>
+                            <div class="face face-back" id={card.backId} data-face-panel="back" aria-hidden={card.backHidden}>
+                                <h3 class="card-title" tabindex="-1" data-heading={card.backHeading}>{card.title}</h3>
+                                <template lwc:if={card.hasPrograms}>
+                                    <h4 class="back-heading">{labels.programs}</h4>
+                                    <ul class="back-list">
+                                        <template for:each={card.programs} for:item="program">
+                                            <li key={program.key}>{program.text}</li>
+                                        </template>
+                                    </ul>
+                                </template>
+                                <dl class="card-fields">
+                                    <template lwc:if={card.address}>
+                                        <div class="card-field card-field-stacked">
+                                            <dt>{labels.address}</dt>
+                                            <dd>{card.address}<br /><a href={card.directionsUrl} target="_blank" rel="noopener noreferrer">{labels.getDirections}<span class="assistive"> {labels.opensInNewTab}</span></a></dd>
+                                        </div>
+                                    </template>
+                                    <template for:each={card.contacts} for:item="field">
+                                        <div key={field.key} class={field.cssClass}>
+                                            <dt>{field.label}</dt>
+                                            <dd>
+                                                <template lwc:if={field.isLink}><a href={field.href}>{field.text}</a></template>
+                                                <template lwc:elseif={field.isNewTabLink}><a href={field.href} target="_blank" rel="noopener noreferrer">{field.text}<span class="assistive"> {labels.opensInNewTab}</span></a></template>
+                                            </dd>
+                                        </div>
+                                    </template>
+                                    <template lwc:if={card.owner}>
+                                        <div class="card-field">
+                                            <dt>{labels.owner}</dt>
+                                            <dd>{card.owner}</dd>
+                                        </div>
+                                    </template>
+                                </dl>
+                                <template lwc:if={card.hasStaff}>
+                                    <h4 class="back-heading">{labels.staff}</h4>
+                                    <ul class="back-list">
+                                        <template for:each={card.staff} for:item="person">
+                                            <li key={person.key}>{person.text}</li>
+                                        </template>
+                                    </ul>
+                                </template>
+                                <button type="button" class="turn-button" data-key={card.key} data-face="back" aria-expanded={card.expanded}
+                                    aria-controls={card.backId} onclick={handleTurn}>{labels.backToSummary}<span class="assistive">: {card.title}</span></button>
                             </div>
                         </template>
-                    </dl>
+                    </div>
                 </li>
             </template>
         </ul>

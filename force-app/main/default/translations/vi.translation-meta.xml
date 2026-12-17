@@ -185,16 +185,36 @@
         <name>PortalCardAddress</name>
     </customLabels>
     <customLabels>
+        <label>Quay lại phần tóm tắt</label>
+        <name>PortalCardBackToSummary</name>
+    </customLabels>
+    <customLabels>
         <label>Thành phố</label>
         <name>PortalCardCity</name>
+    </customLabels>
+    <customLabels>
+        <label>Email</label>
+        <name>PortalCardEmail</name>
     </customLabels>
     <customLabels>
         <label>Hết hạn</label>
         <name>PortalCardExpires</name>
     </customLabels>
     <customLabels>
+        <label>Chỉ đường</label>
+        <name>PortalCardGetDirections</name>
+    </customLabels>
+    <customLabels>
+        <label>{0} giờ</label>
+        <name>PortalCardHours</name>
+    </customLabels>
+    <customLabels>
         <label>Số giấy phép</label>
         <name>PortalCardLicenseNumber</name>
+    </customLabels>
+    <customLabels>
+        <label>(mở trong thẻ mới)</label>
+        <name>PortalCardOpensInNewTab</name>
     </customLabels>
     <customLabels>
         <label>Chủ sở hữu</label>
@@ -205,12 +225,28 @@
         <name>PortalCardPhone</name>
     </customLabels>
     <customLabels>
+        <label>Chương trình đào tạo</label>
+        <name>PortalCardPrograms</name>
+    </customLabels>
+    <customLabels>
         <label>Kết quả tìm kiếm</label>
         <name>PortalCardResults</name>
     </customLabels>
     <customLabels>
+        <label>Nhân viên</label>
+        <name>PortalCardStaff</name>
+    </customLabels>
+    <customLabels>
         <label>Tình trạng</label>
         <name>PortalCardStatus</name>
+    </customLabels>
+    <customLabels>
+        <label>Xem chi tiết trường</label>
+        <name>PortalCardViewSchoolDetails</name>
+    </customLabels>
+    <customLabels>
+        <label>Trang web</label>
+        <name>PortalCardWebsite</name>
     </customLabels>
     <customLabels>
         <label>Tôi xác nhận, với tư cách là chủ trường hoặc nhân viên được trường ủy quyền, phần Xác nhận học phí theo hợp đồng đã chọn ở trên cho học viên này.</label>

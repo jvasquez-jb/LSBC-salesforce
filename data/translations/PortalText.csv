@@ -164,6 +164,15 @@ CustomLabel.PortalCardCity,City,Ciudad,Thành phố
 CustomLabel.PortalCardOwner,Owner,Propietario,Chủ sở hữu
 CustomLabel.PortalCardAddress,Address,Dirección,Địa chỉ
 CustomLabel.PortalCardPhone,Phone,Teléfono,Điện thoại
+CustomLabel.PortalCardBackToSummary,Back to summary,Volver al resumen,Quay lại phần tóm tắt
+CustomLabel.PortalCardEmail,Email,Correo electrónico,Email
+CustomLabel.PortalCardGetDirections,Get directions,Cómo llegar,Chỉ đường
+CustomLabel.PortalCardHours,{0} hours,{0} horas,{0} giờ
+CustomLabel.PortalCardOpensInNewTab,(opens in a new tab),(se abre en una pestaña nueva),(mở trong thẻ mới)
+CustomLabel.PortalCardPrograms,Programs offered,Programas ofrecidos,Chương trình đào tạo
+CustomLabel.PortalCardStaff,Staff,Personal,Nhân viên
+CustomLabel.PortalCardViewSchoolDetails,View school details,Ver detalles de la escuela,Xem chi tiết trường
+CustomLabel.PortalCardWebsite,Website,Sitio web,Trang web
 CustomLabel.PortalCardStatus,Status,Estado,Tình trạng
 CustomLabel.PortalCardResults,Search results,Resultados de la búsqueda,Kết quả tìm kiếm
 CustomLabel.PortalVerifyNotFound,This license number wasn't found. Contact the Board.,No se encontró este número de licencia. Comuníquese con la Junta.,Không tìm thấy số giấy phép này. Hãy liên hệ với Hội đồng.

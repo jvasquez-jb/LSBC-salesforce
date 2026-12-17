@@ -185,16 +185,36 @@
         <name>PortalCardAddress</name>
     </customLabels>
     <customLabels>
+        <label>Volver al resumen</label>
+        <name>PortalCardBackToSummary</name>
+    </customLabels>
+    <customLabels>
         <label>Ciudad</label>
         <name>PortalCardCity</name>
+    </customLabels>
+    <customLabels>
+        <label>Correo electrónico</label>
+        <name>PortalCardEmail</name>
     </customLabels>
     <customLabels>
         <label>Vence</label>
         <name>PortalCardExpires</name>
     </customLabels>
     <customLabels>
+        <label>Cómo llegar</label>
+        <name>PortalCardGetDirections</name>
+    </customLabels>
+    <customLabels>
+        <label>{0} horas</label>
+        <name>PortalCardHours</name>
+    </customLabels>
+    <customLabels>
         <label>Número de licencia</label>
         <name>PortalCardLicenseNumber</name>
+    </customLabels>
+    <customLabels>
+        <label>(se abre en una pestaña nueva)</label>
+        <name>PortalCardOpensInNewTab</name>
     </customLabels>
     <customLabels>
         <label>Propietario</label>
@@ -205,12 +225,28 @@
         <name>PortalCardPhone</name>
     </customLabels>
     <customLabels>
+        <label>Programas ofrecidos</label>
+        <name>PortalCardPrograms</name>
+    </customLabels>
+    <customLabels>
         <label>Resultados de la búsqueda</label>
         <name>PortalCardResults</name>
     </customLabels>
     <customLabels>
+        <label>Personal</label>
+        <name>PortalCardStaff</name>
+    </customLabels>
+    <customLabels>
         <label>Estado</label>
         <name>PortalCardStatus</name>
+    </customLabels>
+    <customLabels>
+        <label>Ver detalles de la escuela</label>
+        <name>PortalCardViewSchoolDetails</name>
+    </customLabels>
+    <customLabels>
+        <label>Sitio web</label>
+        <name>PortalCardWebsite</name>
     </customLabels>
     <customLabels>
         <label>Certifico, como propietario de la escuela o personal autorizado de la escuela, la sección de la Certificación de tarifas contractuales elegida arriba para este estudiante.</label>

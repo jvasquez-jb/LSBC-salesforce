@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PublicEmail__c</fullName>
+    <description>A school's email address for the public. The portal's Find a School page shows it as a link on the school's card. Leave it blank for any address the school doesn't want published.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>The school's email address for the public, shown on the portal's Find a School page.</inlineHelpText>
+    <label>Public Email</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Email</type>
+    <unique>false</unique>
+</CustomField>
