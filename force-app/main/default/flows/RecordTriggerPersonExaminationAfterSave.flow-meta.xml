@@ -1,6 +1,108 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>66.0</apiVersion>
+    <actionCalls>
+        <name>CalculatePermitExpiration</name>
+        <label>Calculate Permit Expiration Date</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>LicenseExpirationDate</actionName>
+        <actionType>runExpressionSet</actionType>
+        <connector>
+            <targetReference>IssuePermit</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>ExpirationBasis</name>
+            <value>
+                <elementReference>GetPermitType.ExpirationBasis__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>TermLength</name>
+            <value>
+                <elementReference>GetPermitType.TermLength__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>DurationType</name>
+            <value>
+                <elementReference>forT_DurationType</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>StartDate</name>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>BirthMonth</name>
+            <value>
+                <elementReference>forN_BirthMonth</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>BirthDay</name>
+            <value>
+                <elementReference>forN_BirthDay</elementReference>
+            </value>
+        </inputParameters>
+        <outputParameters>
+            <assignToReference>varDT_NewPeriodEnd</assignToReference>
+            <name>NewPeriodEnd</name>
+        </outputParameters>
+    </actionCalls>
+    <decisions>
+        <name>IsItAPassedMilitaryPermitStateExam</name>
+        <label>Is It a Passed Military Permit State Exam?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>GetHolderFirstRecordInSameSave</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>PassedMilitaryPermitStateExam</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>forB_IssuesMilitaryPermit</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GetPermitHolder</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>IsThereADraftPermitToIssue</name>
+        <label>Is There a Draft Permit to Issue?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>GetHolderFirstRecordInSameSave</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>DraftPermitToIssue</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>forB_CanIssuePermit</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GetPermitType</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
     <decisions>
         <name>IsThisTheFirstRecordForTheHolder</name>
         <label>Is This The First Record For The Holder In This Save?</label>
@@ -23,8 +125,58 @@
             <label>Yes</label>
         </rules>
     </decisions>
-    <description>After an examination attempt is recorded or its result changes, queues a re-check of automatic stop codes for the candidate. One sync per candidate per save. The re-check runs in the background a few seconds after the save (Record-Trigger: Account After Save).</description>
+    <description>After an examination attempt is recorded or its result changes: a passing Military Permit State exam issues the holder's Draft Military Permit (Active, its License Number, an expiration date on the holder's birthday, sent to print; the permit is created in Draft when a military reciprocity application is approved before the exam). Then queues a re-check of automatic stop codes for the candidate. One sync per candidate per save. The re-check runs in the background a few seconds after the save (Record-Trigger: Account After Save).</description>
     <environments>Default</environments>
+    <formulas>
+        <name>forB_CanIssuePermit</name>
+        <description>True when the holder has a Draft Military Permit and a certification number to number it with.</description>
+        <dataType>Boolean</dataType>
+        <expression>NOT(ISBLANK({!GetDraftPermit.Id})) &amp;&amp; NOT(ISBLANK({!GetPermitHolder.CertificationNumber__pc}))</expression>
+    </formulas>
+    <formulas>
+        <name>forB_IssuesMilitaryPermit</name>
+        <description>True when this attempt is a pass on the Military Permit's state exam.</description>
+        <dataType>Boolean</dataType>
+        <expression>TEXT({!$Record.Result}) = "Pass" &amp;&amp; TEXT({!$Record.Examination.ExamType__c}) = "State" &amp;&amp; {!$Record.Examination.LicenseType__r.RegulatoryAuthCode} = "MP"</expression>
+    </formulas>
+    <formulas>
+        <name>forDT_PeriodEnd</name>
+        <description>The new expiration date at noon Louisiana time (the rule returns midnight GMT).</description>
+        <dataType>DateTime</dataType>
+        <expression>{!varDT_NewPeriodEnd} + (17 / 24)</expression>
+    </formulas>
+    <formulas>
+        <name>forDT_PeriodStart</name>
+        <description>Today at noon Louisiana time.</description>
+        <dataType>DateTime</dataType>
+        <expression>DATETIMEVALUE(TEXT({!$Flow.CurrentDate}) &amp; " 17:00:00")</expression>
+    </formulas>
+    <formulas>
+        <name>forN_BirthDay</name>
+        <description>The holder's birth day, for the birthday expiration.</description>
+        <dataType>Number</dataType>
+        <expression>IF(ISBLANK({!GetPermitHolder.DateOfBirth__pc}), 1, DAY({!GetPermitHolder.DateOfBirth__pc}))</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>forN_BirthMonth</name>
+        <description>The holder's birth month, for the birthday expiration.</description>
+        <dataType>Number</dataType>
+        <expression>IF(ISBLANK({!GetPermitHolder.DateOfBirth__pc}), 1, MONTH({!GetPermitHolder.DateOfBirth__pc}))</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>forT_DurationType</name>
+        <description>The unit of the permit type's term: days for a term from the issue date, otherwise months.</description>
+        <dataType>String</dataType>
+        <expression>IF(TEXT({!GetPermitType.ExpirationBasis__c}) = "From Issue Date", "Day", "Month")</expression>
+    </formulas>
+    <formulas>
+        <name>forT_PermitNumber</name>
+        <description>The permit's License Number: the holder's certification number, a dash and the type's code.</description>
+        <dataType>String</dataType>
+        <expression>{!GetPermitHolder.CertificationNumber__pc} &amp; "-" &amp; {!GetPermitType.RegulatoryAuthCode}</expression>
+    </formulas>
     <interviewLabel>Record-Trigger: Person Examination After Save {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Record-Trigger: Person Examination After Save</label>
     <processMetadataValues>
@@ -46,6 +198,94 @@
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>GetDraftPermit</name>
+        <description>The holder's Military Permit waiting for this exam.</description>
+        <label>Get Draft Permit</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>IsThereADraftPermitToIssue</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>GetPermitHolder.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Draft</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>RegulatoryAuthorizationTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Examination.LicenseType__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>BusinessLicense</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>GetPermitHolder</name>
+        <description>The person who passed the exam.</description>
+        <label>Get Permit Holder</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>GetDraftPermit</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Contact.AccountId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>CertificationNumber__pc</queriedFields>
+        <queriedFields>DateOfBirth__pc</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>GetPermitType</name>
+        <description>The permit's license type, for its term and code.</description>
+        <label>Get Permit Type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CalculatePermitExpiration</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Examination.LicenseType__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RegulatoryAuthorizationType</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>RegulatoryAuthCode</queriedFields>
+        <queriedFields>ExpirationBasis__c</queriedFields>
+        <queriedFields>TermLength__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordLookups>
         <name>GetHolderFirstRecordInSameSave</name>
         <description>The holder's first record of this object in the same save, by Id. Only that record's run ticks Stop Code Sync Pending on the holder, so a bulk save queues one background sync per holder.</description>
@@ -77,6 +317,55 @@
         <sortOrder>Asc</sortOrder>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordUpdates>
+        <name>IssuePermit</name>
+        <description>Issues the permit: Active, numbered, a new period to the holder's birthday, and sent to print.</description>
+        <label>Issue Permit</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>GetHolderFirstRecordInSameSave</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>GetDraftPermit.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Identifier</field>
+            <value>
+                <elementReference>forT_PermitNumber</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PeriodEnd</field>
+            <value>
+                <elementReference>forDT_PeriodEnd</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PeriodStart</field>
+            <value>
+                <elementReference>forDT_PeriodStart</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PrintRequestedDate__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Active</stringValue>
+            </value>
+        </inputAssignments>
+        <object>BusinessLicense</object>
+    </recordUpdates>
     <recordUpdates>
         <name>SetHolderStopCodeSyncPendingToTrue</name>
         <description>Queues the background stop code sync for the holder (Record-Trigger: Account After Save) instead of syncing during this save.</description>
@@ -110,7 +399,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>GetHolderFirstRecordInSameSave</targetReference>
+            <targetReference>IsItAPassedMilitaryPermitStateExam</targetReference>
         </connector>
         <filterFormula>ISNEW() || ISCHANGED({!$Record.Result}) || ISCHANGED({!$Record.ExaminationId}) || ISCHANGED({!$Record.ExaminationDate})</filterFormula>
         <object>PersonExamination</object>
@@ -118,4 +407,12 @@
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
+    <variables>
+        <name>varDT_NewPeriodEnd</name>
+        <description>The expiration date from License Expiration Date (midnight GMT).</description>
+        <dataType>DateTime</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
 </Flow>

@@ -100,6 +100,18 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
         F.formula('forT_NewLicenseNumber', 'String',
                   'IF(ISBLANK({!forT_CertificationNumber}), {!DA_LicenseNumber}, {!forT_CertificationNumber} & IF(ISBLANK({!GetLicenseType.RegulatoryAuthCode}), "", "-" & {!GetLicenseType.RegulatoryAuthCode}))',
                   'The new license\'s License Number: the establishment\'s certification number, a dash and the license type\'s code (779947961-SH), or the number staff typed when the establishment has none (a school).')
+    if is_person:
+        F.formula('forB_WaitsForStateExam', 'Boolean',
+                  'TEXT({!GetApplication.ApplicationPath__c}) = "Military" && {!GetLicenseType.RequiresStateExam__c} && ISBLANK({!GetPassedStateExam.Id})',
+                  'True for a military reciprocity application whose permit needs the state exam and has no passing result yet: the permit is created in Draft and issued when the exam is passed.')
+    else:
+        F.formula('forB_WaitsForStateExam', 'Boolean', 'false', 'Business licenses never wait for an exam.')
+    F.var('varD_NotRequested', 'Date', 'Never set: the print request date of a license that is not issued yet.')
+    F.formula('forT_NewLicenseStatus', 'String', 'IF({!forB_WaitsForStateExam}, "Draft", "Active")', 'Active, or Draft for a permit waiting for its state exam.')
+    F.formula('forT_IssuedLicenseNumber', 'String', 'IF({!forB_WaitsForStateExam}, "", {!forT_NewLicenseNumber})',
+              'The License Number to save: none until a permit waiting for its state exam is issued.')
+    F.formula('forD_PrintRequested', 'Date', 'IF({!forB_WaitsForStateExam}, {!varD_NotRequested}, {!$Flow.CurrentDate})',
+              'Today, so the license goes to print, unless it is a permit waiting for its state exam.')
     F.formula('forN_BirthMonth', 'Number', 'IF(ISBLANK({!GetHolder.DateOfBirth__pc}), 1, MONTH({!GetHolder.DateOfBirth__pc}))', 'The holder\'s birth month, for licenses that expire on the birthday.', scale=0)
     F.formula('forN_BirthDay', 'Number', 'IF(ISBLANK({!GetHolder.DateOfBirth__pc}), 1, DAY({!GetHolder.DateOfBirth__pc}))', 'The holder\'s birth day, for licenses that expire on the birthday.', scale=0)
     F.var('varDT_NoExpiration', 'DateTime', 'Never set: the expiration date of a license whose type has no term.')
@@ -113,7 +125,8 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
               'The license the application is for: the one just created, the holder\'s existing license of the same number that was reissued, or the license the application names.')
     F.formula('forT_ApprovedMessage', 'String',
               'IF(ISBLANK({!forT_LicenseId}), "<p>No license is issued for this application.</p>", '
-              '"<p>The license is marked ready to print. It prints once the holder has no active stop codes.</p>")',
+              'IF({!forB_WaitsForStateExam}, "<p>The permit is not issued yet. It is issued, numbered and sent to print when a passing state exam result is recorded; stop code 17 stays open until the exam has a result.</p>", '
+              '"<p>The license is marked ready to print. It prints once the holder has no active stop codes.</p>"))',
               'The approval message: whether a license was issued or renewed and goes to print, or the application issues none (a shampoo assistant\'s start of training, for example).')
     F.formula('forT_ItemLine', 'String', '"<li>" & {!LoopThroughOpenItems.Name} & " (" & TEXT({!LoopThroughOpenItems.Status}) & ")</li>"', 'One open checklist item for the summary.')
     F.formula('forT_StopCodeLine', 'String', '"<li>" & {!LoopThroughStopCodes.Subject} & "</li>"', 'One active stop code for the summary.')
@@ -194,7 +207,7 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
     F.lookup('GetLicense', 'Get License', 'BusinessLicense', [('Id', 'EqualTo', REF('GetApplication.LicensePermitNameId'))],
              ['Id', 'Identifier', 'PeriodEnd', 'RenewalCount__c', 'RegulatoryAuthorizationTypeId'], 'GetLicenseType', first=True, sort=None)
     F.lookup('GetLicenseType', 'Get License Type', 'RegulatoryAuthorizationType', [('Id', 'EqualTo', REF('forT_LicenseTypeId'))],
-             ['Id', 'Name', 'ExpirationBasis__c', 'TermLength__c', 'RegulatoryAuthCode'], 'GetHolder', first=True, sort=None)
+             ['Id', 'Name', 'ExpirationBasis__c', 'TermLength__c', 'RegulatoryAuthCode', 'RequiresStateExam__c'], 'GetHolder', first=True, sort=None)
     F.lookup('GetHolder', 'Get Holder', 'Account', [('Id', 'EqualTo', REF('GetApplication.AccountId'))],
              ['Id', 'Name', 'DateOfBirth__pc'] + (['PersonContactId', 'CertificationNumber__pc'] if is_person else ['CertificationNumber__c', 'OwnerId']),
              'IsTheBirthdayNeeded', first=True, sort=None)
@@ -215,7 +228,16 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
         ('BirthDay', REF('forN_BirthDay')),
     ], 'IsItARenewal', 'CouldNotSaveDecision')
     F.decision('IsItARenewal', 'Is It a Renewal?', [('IsRenewal', 'Yes', [cond('forB_IsRenewal', 'EqualTo', BOOL(True))], 'RenewLicense', 'and')],
-               'DoesTheHolderNeedANumber')
+               'GetStateExam' if is_person else 'DoesTheHolderNeedANumber')
+    if is_person:
+        # The Military Permit is issued only after the state exam is passed (Record-Trigger: Person Examination After Save
+        # issues it then): a military reciprocity approval with no passing state exam on file leaves the permit in Draft,
+        # with no number and nothing sent to print.
+        F.lookup('GetStateExam', 'Get State Exam', 'Examination', [('LicenseType__c', 'EqualTo', REF('GetApplication.LicenseTypeId')),
+                 ('ExamType__c', 'EqualTo', STR('State'))], ['Id'], 'GetPassedStateExam', first=True, sort=None)
+        F.lookup('GetPassedStateExam', 'Get Passed State Exam', 'PersonExamination', [('ContactId', 'EqualTo', REF('GetHolder.PersonContactId')),
+                 ('ExaminationId', 'EqualTo', REF('GetStateExam.Id')), ('Result', 'EqualTo', STR('Pass'))], ['Id'], 'DoesTheHolderNeedANumber',
+                 first=True, sort=None)
     F.decision('DoesTheHolderNeedANumber', 'Does the Holder Need a Certification Number?', [
         ('NeedsNumber', 'Yes', [cond('forB_NeedsNumber', 'EqualTo', BOOL(True))], 'CreateCounter', 'and')], 'GetExistingLicense', default_label='Has a Number or Not Numbered')
     if is_person:
@@ -250,19 +272,19 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
     update('ReissueLicense', 'Reissue Existing License', 'GetExistingLicense.Id', 'BusinessLicense', [
         ('PeriodEnd', REF('forDT_PeriodEnd')),
         ('PeriodStart', REF('forDT_PeriodStart')),
-        ('PrintRequestedDate__c', REF('$Flow.CurrentDate')),
+        ('PrintRequestedDate__c', REF('forD_PrintRequested')),
         ('PrintedDate__c', None),
-        ('Status', STR('Active')),
+        ('Status', REF('forT_NewLicenseStatus')),
     ], after_license, 'CouldNotSaveDecision')
     F.create_one('CreateLicense', 'Create License', 'BusinessLicense', [
         ('AccountId', REF('GetApplication.AccountId')),
-        ('Identifier', REF('forT_NewLicenseNumber')),
+        ('Identifier', REF('forT_IssuedLicenseNumber')),
         ('Name', REF('forT_LicenseName')),
         ('PeriodEnd', REF('forDT_PeriodEnd')),
         ('PeriodStart', REF('forDT_PeriodStart')),
-        ('PrintRequestedDate__c', REF('$Flow.CurrentDate')),
+        ('PrintRequestedDate__c', REF('forD_PrintRequested')),
         ('RegulatoryAuthorizationTypeId', REF('GetApplication.LicenseTypeId')),
-        ('Status', STR('Active')),
+        ('Status', REF('forT_NewLicenseStatus')),
     ], 'ApproveApplication' if is_person else 'IsItANewSchoolLicense', 'CouldNotSaveDecision')
     if not is_person:
         # A newly licensed school appears on the portal's Find a School; staff untick the box when a school closes.

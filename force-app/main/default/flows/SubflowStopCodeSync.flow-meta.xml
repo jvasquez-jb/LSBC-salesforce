@@ -2227,7 +2227,7 @@
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>GetOpenLicensureApplication</targetReference>
+            <targetReference>GetReciprocityRecordType</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -2249,8 +2249,37 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>GetReciprocityRecordType</name>
+        <description>A military reciprocity application counts as open licensure: the Military Permit is issued only after the state exam is passed, so stop code 17 stays until it has a result.</description>
+        <label>Get Reciprocity Record Type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>GetOpenLicensureApplication</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>IndividualApplication</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Reciprocity</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>GetOpenLicensureApplication</name>
-        <description>The newest new licensure application, open or approved. Stop code 17 stays until each exam its license type requires has a result, so an approved license is held from printing until the exams are taken.</description>
+        <description>The newest new licensure application or military reciprocity application, open or approved. Stop code 17 stays until each exam its license type requires has a result, so an approved license is held from printing until the exams are taken.</description>
         <label>Get Latest Licensure Application</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
@@ -2258,7 +2287,7 @@
         <connector>
             <targetReference>IsThereAnOpenApplication</targetReference>
         </connector>
-        <filterLogic>1 AND 2 AND (3 OR 4 OR 5 OR 6)</filterLogic>
+        <filterLogic>1 AND (2 OR (7 AND 8)) AND (3 OR 4 OR 5 OR 6)</filterLogic>
         <filters>
             <field>AccountId</field>
             <operator>EqualTo</operator>
@@ -2299,6 +2328,20 @@
             <operator>EqualTo</operator>
             <value>
                 <stringValue>Approved</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>GetReciprocityRecordType.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>ApplicationPath__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Military</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>

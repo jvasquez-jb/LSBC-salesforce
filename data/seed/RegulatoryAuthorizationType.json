@@ -163,6 +163,7 @@
       "TermLength__c": 12,
       "DurationType": "Month",
       "LateFeeGraceDays__c": 30,
+      "RequiresStateExam__c": true,
       "RegulatoryAuthCode": "MP"
     },
     {
