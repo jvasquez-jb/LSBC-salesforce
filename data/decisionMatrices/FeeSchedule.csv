@@ -46,7 +46,7 @@ Threading Permit Late Fee,,35
 Booth Rental Permit Renewal,DB,50
 Booth Rental Permit Late Fee,DF,35
 Microdermabrasion Renewal,CD,50
-Microdermabrasion Late Fee,,35
+Microdermabrasion Late Fee,CI,35
 Make-up Application Renewal,CH,50
 Make-up Application Late Fee,,35
 Manager Renewal,EH,35
