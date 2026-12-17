@@ -9,7 +9,7 @@
         <name>ApplicationOnHoldMessage</name>
     </customLabels>
     <customLabels>
-        <label>Suba archivos PDF, JPG o PNG. Cada archivo debe pesar 25 MB o menos.</label>
+        <label>Suba archivos PDF, JPG, PNG o HEIC. Cada archivo debe pesar 25 MB o menos.</label>
         <name>DocumentUploadFileLimit</name>
     </customLabels>
     <customLabels>
@@ -938,6 +938,17 @@
                     <name>NNF_Message</name>
                 </fields>
                 <name>NewInstructorNotFound</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Volver a Mis solicitudes&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NCI_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;b&gt;{!GetNewInstructor.Name}&lt;/b&gt; no se puede agregar a la lista: no tiene una licencia de instructor vigente (Instructor de Cosmetología, Esteticista o Manicurista). Regrese y verifique el número, o déjelo en blanco y llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>NCI_Message</name>
+                </fields>
+                <name>NotACurrentInstructor</name>
             </screens>
             <screens>
                 <fields>

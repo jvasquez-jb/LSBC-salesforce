@@ -857,9 +857,26 @@ def instructor_roster(outdir):
     f.decide('IsAnInstructorAdded', 'Is an Instructor Added?', [
         ('Added', 'Yes', [('RO_NewNumber', 'IsBlank', False)], 'GetNewInstructor', 'and')], 'Certification')
     f.lookup('GetNewInstructor', 'Get New Instructor', 'Contact', [('CertificationNumber__c', 'EqualTo', '=forT_NewNumberClean')],
-             ['Id', 'Name'], 'IsTheNewInstructorFound', first=True)
+             ['Id', 'Name', 'AccountId'], 'IsTheNewInstructorFound', first=True)
     f.decide('IsTheNewInstructorFound', 'Is the New Instructor Found?', [
-        ('Found', 'Yes', [('GetNewInstructor.Id', 'IsNull', False)], 'ConfirmNewInstructor', 'and')], 'NewInstructorNotFound')
+        ('Found', 'Yes', [('GetNewInstructor.Id', 'IsNull', False)], 'GetCosmetologyInstructorType', 'and')], 'NewInstructorNotFound')
+    # only a holder of a current instructor license (Cosmetology, Esthetician or Manicurist Instructor) goes on the roster
+    for code, n, nxt in [('CI', 'Cosmetology', 'GetEstheticianInstructorType'), ('EI', 'Esthetician', 'GetManicuristInstructorType'),
+                         ('MI', 'Manicurist', 'GetCurrentInstructorLicense')]:
+        f.lookup(f'Get{n}InstructorType', f'Get {n} Instructor Type', 'RegulatoryAuthorizationType',
+                 [('RegulatoryAuthCode', 'EqualTo', code)], ['Id'], nxt, first=True)
+    f.lookup('GetCurrentInstructorLicense', 'Get Current Instructor License', 'BusinessLicense', [
+        ('AccountId', 'EqualTo', '=GetNewInstructor.AccountId'), ('Status', 'EqualTo', 'Active'),
+        ('PeriodEnd', 'GreaterThanOrEqualTo', '=$Flow.CurrentDateTime'),
+        ('RegulatoryAuthorizationTypeId', 'EqualTo', '=GetCosmetologyInstructorType.Id'),
+        ('RegulatoryAuthorizationTypeId', 'EqualTo', '=GetEstheticianInstructorType.Id'),
+        ('RegulatoryAuthorizationTypeId', 'EqualTo', '=GetManicuristInstructorType.Id')],
+        ['Id'], 'DoesTheInstructorHoldACurrentLicense', first=True, logic='1 AND 2 AND 3 AND (4 OR 5 OR 6)')
+    f.decide('DoesTheInstructorHoldACurrentLicense', 'Does the Instructor Hold a Current License?', [
+        ('Current', 'Yes', [('GetCurrentInstructorLicense.Id', 'IsNull', False)], 'ConfirmNewInstructor', 'and')], 'NotACurrentInstructor')
+    f.screen('NotACurrentInstructor', 'Not a Current Instructor', [display('NCI_Message', '<p><b>{!GetNewInstructor.Name}</b> can\'t be '
+             'added to the roster: they don\'t hold a current instructor license (Cosmetology, Esthetician or Manicurist Instructor). '
+             f'Go back and check the number, or leave it blank and call the Board at {PHONE}.</p>')], None, back=True, pause=False)
     f.screen('NewInstructorNotFound', 'Not Found', [display('NNF_Message', '<p>No licensee has license number {!RO_NewNumber}. Go back and '
              'check the number, or leave it blank and call the Board.</p>')], None, back=True, pause=False)
     f.screen('ConfirmNewInstructor', 'New Instructor', [display('CN_Message', '<p><b>{!GetNewInstructor.Name}</b> will be added to the '

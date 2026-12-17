@@ -318,7 +318,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Document Upload File Limit</shortDescription>
-        <value>Upload PDF, JPG or PNG files. Each file must be 25 MB or smaller.</value>
+        <value>Upload PDF, JPG, PNG or HEIC files. Each file must be 25 MB or smaller.</value>
     </labels>
     <labels>
         <fullName>DocumentUploadMaxMegabytes</fullName>
@@ -334,7 +334,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Document Upload Allowed Types</shortDescription>
-        <value>pdf,jpg,jpeg,png</value>
+        <value>pdf,jpg,jpeg,png,heic</value>
     </labels>
     <labels>
         <fullName>ApplicationOnHoldMessage</fullName>

@@ -9,7 +9,7 @@
         <name>ApplicationOnHoldMessage</name>
     </customLabels>
     <customLabels>
-        <label>Tải lên tệp PDF, JPG hoặc PNG. Mỗi tệp không được lớn hơn 25 MB.</label>
+        <label>Tải lên tệp PDF, JPG, PNG hoặc HEIC. Mỗi tệp không được lớn hơn 25 MB.</label>
         <name>DocumentUploadFileLimit</name>
     </customLabels>
     <customLabels>
@@ -938,6 +938,17 @@
                     <name>NNF_Message</name>
                 </fields>
                 <name>NewInstructorNotFound</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Quay lại Đơn của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NCI_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Không thể thêm &lt;b&gt;{!GetNewInstructor.Name}&lt;/b&gt; vào danh sách: người này không có giấy phép giảng viên còn hiệu lực (Giảng viên Thẩm mỹ, Chăm sóc da hoặc Làm móng). Hãy quay lại và kiểm tra số, hoặc để trống và gọi Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>NCI_Message</name>
+                </fields>
+                <name>NotACurrentInstructor</name>
             </screens>
             <screens>
                 <fields>
