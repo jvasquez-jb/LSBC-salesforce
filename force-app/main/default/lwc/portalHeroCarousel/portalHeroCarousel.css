@@ -83,6 +83,7 @@
     font: 600 0.875rem/1 var(--lsbc-sans, sans-serif);
     color: #ffffff;
     min-width: 4.5rem;
+    white-space: nowrap;
     text-align: center;
 }
 
