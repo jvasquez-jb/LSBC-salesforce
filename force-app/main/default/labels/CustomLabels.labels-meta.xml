@@ -534,7 +534,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Portal Upload Sent To Board Text</shortDescription>
-        <value>Provide it as the instruction says (by mail, sent straight from another state or organization, or shown at the inspection). You can submit without it. If you have a copy, you may upload it here so we can start reviewing; the official document must still reach the Board.</value>
+        <value>Provide it as the instruction says (by mail or email, sent straight from another state or organization, or shown at the inspection). You can submit without it. If you have a copy, you may upload it here so we can start reviewing; the official document must still reach the Board.</value>
     </labels>
     <labels>
         <fullName>PortalUploadNoDocuments</fullName>

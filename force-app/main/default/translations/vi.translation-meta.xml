@@ -825,7 +825,7 @@
         <name>PortalUploadSentToBoard</name>
     </customLabels>
     <customLabels>
-        <label>Hãy nộp giấy tờ này theo hướng dẫn (gửi qua bưu điện, gửi thẳng từ tiểu bang hoặc tổ chức khác, hoặc xuất trình khi kiểm tra). Quý vị có thể nộp đơn mà chưa có giấy tờ này. Nếu có bản sao, quý vị có thể tải lên tại đây để chúng tôi bắt đầu xem xét; giấy tờ chính thức vẫn phải được gửi đến Hội đồng.</label>
+        <label>Hãy nộp giấy tờ này theo hướng dẫn (gửi qua bưu điện hoặc email, gửi thẳng từ tiểu bang hoặc tổ chức khác, hoặc xuất trình khi kiểm tra). Quý vị có thể nộp đơn mà chưa có giấy tờ này. Nếu có bản sao, quý vị có thể tải lên tại đây để chúng tôi bắt đầu xem xét; giấy tờ chính thức vẫn phải được gửi đến Hội đồng.</label>
         <name>PortalUploadSentToBoardText</name>
     </customLabels>
     <customLabels>

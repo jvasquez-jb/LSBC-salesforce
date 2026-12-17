@@ -825,7 +825,7 @@
         <name>PortalUploadSentToBoard</name>
     </customLabels>
     <customLabels>
-        <label>Entréguelo como se indica en las instrucciones (por correo postal, enviado directamente desde otro estado u organización, o presentado en la inspección). Puede enviar la solicitud sin él. Si tiene una copia, puede subirla aquí para que podamos comenzar la revisión; el documento oficial debe llegar de todos modos a la Junta.</label>
+        <label>Entréguelo como se indica en las instrucciones (por correo postal o correo electrónico, enviado directamente desde otro estado u organización, o presentado en la inspección). Puede enviar la solicitud sin él. Si tiene una copia, puede subirla aquí para que podamos comenzar la revisión; el documento oficial debe llegar de todos modos a la Junta.</label>
         <name>PortalUploadSentToBoardText</name>
     </customLabels>
     <customLabels>
