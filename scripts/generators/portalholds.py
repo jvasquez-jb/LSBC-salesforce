@@ -29,11 +29,11 @@ var('varT_CategoryDeveloperName', 'String', 'The current hold\'s category develo
 var('varT_HolderName', 'String', 'The name of the person or business the current hold is on.')
 
 lookup('GetRunningUser', 'Get Running User', 'User', [('Id', 'EqualTo', REF('$User.Id'))], ['Id', 'ContactId', 'AccountId'],
-       'AddOwnAccount', first=True, sort=None)
+       'AddOwnAccount', first=True, sort=None, fault='LoadError')
 assignment('AddOwnAccount', 'Add Own Account to Holder Ids', [('varT_HolderIds', 'Add', REF('GetRunningUser.AccountId'))], 'GetRelations')
 lookup('GetRelations', 'Get Account Contact Relations', 'AccountContactRelation',
        [('ContactId', 'EqualTo', REF('GetRunningUser.ContactId')), ('IsActive', 'EqualTo', BOOL(True)), ('IsDirect', 'EqualTo', BOOL(False))],
-       ['Id', 'AccountId', 'Roles'], 'LoopThroughRelations', sort=None)
+       ['Id', 'AccountId', 'Roles'], 'LoopThroughRelations', sort=None, fault='LoadError')
 loop('LoopThroughRelations', 'Loop Through Relations', 'GetRelations', 'IsABusinessRole', 'GetHolds')
 formula('forB_IsBusinessRole', 'Boolean',
         'OR(INCLUDES({!LoopThroughRelations.Roles}, "Owner"), INCLUDES({!LoopThroughRelations.Roles}, "Manager"), INCLUDES({!LoopThroughRelations.Roles}, "School Administrator"))',
@@ -43,11 +43,11 @@ decision('IsABusinessRole', 'Is It an Owner, Manager or School Administrator?',
 assignment('AddBusinessAccount', 'Add Business to Holder Ids', [('varT_HolderIds', 'Add', REF('LoopThroughRelations.AccountId'))], 'LoopThroughRelations')
 
 lookup('GetHolds', 'Get Open Holds', 'RecordAlert', [('WhatId', 'In', REF('varT_HolderIds')), ('IsActive', 'EqualTo', BOOL(True))],
-       ['Id', 'WhatId', 'RecordAlertCategoryId', 'EffectiveDate'], 'AreThereHolds', sort='EffectiveDate')
-decision('AreThereHolds', 'Are There Open Holds?', [('Holds', 'Yes', [cond('GetHolds', 'IsEmpty', BOOL(False))], 'GetCategories', 'and')], None)
+       ['Id', 'WhatId', 'RecordAlertCategoryId', 'EffectiveDate'], 'AreThereHolds', sort='EffectiveDate', fault='LoadError')
+decision('AreThereHolds', 'Are There Open Holds?', [('Holds', 'Yes', [cond('GetHolds', 'IsEmpty', BOOL(False))], 'GetCategories', 'and')], 'NoHolds')
 lookup('GetCategories', 'Get Hold Categories', 'RecordAlertCategory', [('DeveloperName', 'IsNull', BOOL(False))],
-       ['Id', 'DeveloperName', 'MasterLabel'], 'GetHolders', sort=None)
-lookup('GetHolders', 'Get Holders', 'Account', [('Id', 'In', REF('varT_HolderIds'))], ['Id', 'Name'], 'LoopThroughHolds', sort=None)
+       ['Id', 'DeveloperName', 'MasterLabel'], 'GetHolders', sort=None, fault='LoadError')
+lookup('GetHolders', 'Get Holders', 'Account', [('Id', 'In', REF('varT_HolderIds'))], ['Id', 'Name'], 'LoopThroughHolds', sort=None, fault='LoadError')
 
 loop('LoopThroughHolds', 'Loop Through Holds', 'GetHolds', 'LoopThroughCategories', 'ShowHolds')
 loop('LoopThroughCategories', 'Loop Through Categories', 'GetCategories', 'IsThisTheHoldsCategory', 'LoopThroughHolders')
@@ -76,10 +76,12 @@ screen('ShowHolds', 'My Holds', [
     display('MH_Holds', '<h2>Holds on your license</h2><p>A hold stops a license from being printed and mailed. The license stays valid '
             'while the hold is open. Do what each hold says below; the Board ends the hold once it is cleared.</p><ul>{!varT_Rows}</ul>'),
 ], None)
+screen('NoHolds', 'No Holds', [display('NH_Message', '<h2>Holds on your license</h2><p>You have no holds on your license.</p>')], None)
+screen('LoadError', 'Holds Not Loaded', [display('LE_Message', '<h2>Holds on your license</h2><p>We couldn\'t load your holds. Please try again later or call the Board at 225-756-3404.</p>')], None)
 
 desc = ('Screen Flow: Account Portal Holds. Portal page component (My Applications and Licenses): lists the holds (stop codes) open on the '
         'signed-in person and on the businesses they are Owner, Manager or School Administrator of, each with its name, who it is on and '
-        'what to do to clear it (a custom label per category, PortalHoldHowToClear...). Shows nothing when there are none. Runs in system '
+        'what to do to clear it (a custom label per category, PortalHoldHowToClear...). Always ends on a screen: the holds, a no-holds message, or an error message if they can\'t be read. Runs in system '
         'context because portal users have no access to Record Alerts; it reads only the category, holder and effective date, never staff notes. '
         'Legal and investigative holds (codes 14, 24, 29, 30) show as "Hold set by the Board".')
 
@@ -93,9 +95,7 @@ for k, v in [('BuilderType', 'LightningFlowBuilder'), ('CanvasMode', 'AUTO_LAYOU
 body += '<processType>Flow</processType>' + ''.join(els['recordLookups'])
 body += '<runInMode>SystemModeWithoutSharing</runInMode>' + ''.join(els['screens'])
 body += f'<start>{loc()}{conn("GetRunningUser")}</start><status>Active</status>' + ''.join(els['variables']) + '</Flow>\n'
-# The screen is a block on a page: no header, no Next/Finish footer.
-i = body.find('<screens><name>ShowHolds</name>')
-j = body.find('</screens>', i)
-body = body[:i] + body[i:j].replace('<showFooter>true</showFooter>', '<showFooter>false</showFooter>') + body[j:]
+# The screens are a block on a page: no header, no Next/Finish footer.
+body = body.replace('<showFooter>true</showFooter>', '<showFooter>false</showFooter>')
 open(sys.argv[1] + '/ScreenFlowAccountPortalHolds.flow-meta.xml', 'w').write(head + body)
 print('written')

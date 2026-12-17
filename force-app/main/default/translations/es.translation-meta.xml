@@ -1056,6 +1056,20 @@
         <flows>
             <screens>
                 <fields>
+                    <fieldText>&lt;h2&gt;Retenciones sobre su licencia&lt;/h2&gt;&lt;p&gt;No pudimos cargar sus retenciones. Inténtelo de nuevo más tarde o llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>LE_Message</name>
+                </fields>
+                <name>LoadError</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Retenciones sobre su licencia&lt;/h2&gt;&lt;p&gt;No tiene retenciones sobre su licencia.&lt;/p&gt;</fieldText>
+                    <name>NH_Message</name>
+                </fields>
+                <name>NoHolds</name>
+            </screens>
+            <screens>
+                <fields>
                     <fieldText>&lt;h2&gt;Retenciones sobre su licencia&lt;/h2&gt;&lt;p&gt;Una retención impide que una licencia se imprima y se envíe por correo. La licencia sigue siendo válida mientras la retención esté abierta. Haga lo que indica cada retención a continuación; la Junta termina la retención cuando se haya resuelto.&lt;/p&gt;&lt;ul&gt;{!varT_Rows}&lt;/ul&gt;</fieldText>
                     <name>MH_Holds</name>
                 </fields>
@@ -4796,7 +4810,21 @@
         <flows>
             <screens>
                 <fields>
-                    <fieldText>&lt;h2&gt;Pagos recibidos&lt;/h2&gt;&lt;p&gt;Pagos que la Junta ha registrado para usted y sus negocios, del más antiguo al más reciente. El dinero que no se aplica a un cargo queda como crédito hasta que la Junta lo aplique o lo reembolse.&lt;/p&gt;&lt;table class="lsbc-table"&gt;&lt;tr&gt;&lt;th&gt;Recibido&lt;/th&gt;&lt;th&gt;Pagado por&lt;/th&gt;&lt;th&gt;Monto&lt;/th&gt;&lt;th&gt;Método&lt;/th&gt;&lt;th&gt;Aplicado a cargos&lt;/th&gt;&lt;th&gt;Crédito&lt;/th&gt;&lt;th&gt;Estado&lt;/th&gt;&lt;/tr&gt;{!varT_Rows}&lt;/table&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Mis pagos&lt;/h2&gt;&lt;p&gt;No pudimos cargar sus pagos. Inténtelo de nuevo más tarde o llame a la Junta al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>LE_Message</name>
+                </fields>
+                <name>LoadError</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Mis pagos&lt;/h2&gt;&lt;p&gt;Todavía no tiene pagos registrados.&lt;/p&gt;</fieldText>
+                    <name>NP_Message</name>
+                </fields>
+                <name>NoPayments</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Mis pagos&lt;/h2&gt;&lt;p&gt;Pagos que la Junta ha registrado para usted y sus negocios, del más antiguo al más reciente. El dinero que no se aplica a un cargo queda como crédito hasta que la Junta lo aplique o lo reembolse.&lt;/p&gt;&lt;table class="lsbc-table"&gt;&lt;tr&gt;&lt;th&gt;Recibido&lt;/th&gt;&lt;th&gt;Pagado por&lt;/th&gt;&lt;th&gt;Monto&lt;/th&gt;&lt;th&gt;Método&lt;/th&gt;&lt;th&gt;Número de recibo o de transacción&lt;/th&gt;&lt;th&gt;Aplicado a&lt;/th&gt;&lt;th&gt;Crédito&lt;/th&gt;&lt;th&gt;Estado&lt;/th&gt;&lt;/tr&gt;{!varT_Rows}&lt;/table&gt;</fieldText>
                     <name>MP_Payments</name>
                 </fields>
                 <name>ShowPayments</name>

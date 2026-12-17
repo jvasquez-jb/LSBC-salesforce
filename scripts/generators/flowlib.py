@@ -52,8 +52,8 @@ def formula(name, dtype, expr, desc, scale=None):
 def loop(name, label, coll, nxt, done):
     els['loops'].append(f'<loops><name>{name}</name><label>{e(label)}</label>{loc()}<collectionReference>{coll}</collectionReference><iterationOrder>Asc</iterationOrder>{conn(nxt, "nextValueConnector")}{conn(done, "noMoreValuesConnector")}</loops>')
 
-def lookup(name, label, obj, filters, fields, nxt, first=False, logic='and', sort='CreatedDate'):
-    x = f'<recordLookups><name>{name}</name><label>{e(label)}</label>{loc()}<assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>{conn(nxt)}<filterLogic>{logic}</filterLogic>'
+def lookup(name, label, obj, filters, fields, nxt, first=False, logic='and', sort='CreatedDate', fault=None):
+    x = f'<recordLookups><name>{name}</name><label>{e(label)}</label>{loc()}<assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>{conn(nxt)}{conn(fault, "faultConnector")}<filterLogic>{logic}</filterLogic>'
     for f, op, v in filters:
         x += f'<filters><field>{f}</field><operator>{op}</operator><value>{val(v)}</value></filters>'
     x += f'<getFirstRecordOnly>{"true" if first else "false"}</getFirstRecordOnly><object>{obj}</object>'

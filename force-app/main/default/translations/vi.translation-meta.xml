@@ -1056,6 +1056,20 @@
         <flows>
             <screens>
                 <fields>
+                    <fieldText>&lt;h2&gt;Lệnh giữ đối với giấy phép của quý vị&lt;/h2&gt;&lt;p&gt;Chúng tôi không thể tải các lệnh giữ của quý vị. Vui lòng thử lại sau hoặc gọi Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>LE_Message</name>
+                </fields>
+                <name>LoadError</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Lệnh giữ đối với giấy phép của quý vị&lt;/h2&gt;&lt;p&gt;Giấy phép của quý vị không có lệnh giữ nào.&lt;/p&gt;</fieldText>
+                    <name>NH_Message</name>
+                </fields>
+                <name>NoHolds</name>
+            </screens>
+            <screens>
+                <fields>
                     <fieldText>&lt;h2&gt;Lệnh giữ đối với giấy phép của quý vị&lt;/h2&gt;&lt;p&gt;Lệnh giữ khiến giấy phép không được in và gửi qua bưu điện. Giấy phép vẫn có hiệu lực trong thời gian lệnh giữ còn mở. Hãy làm theo hướng dẫn của từng lệnh giữ bên dưới; Hội đồng sẽ kết thúc lệnh giữ khi vấn đề được giải quyết.&lt;/p&gt;&lt;ul&gt;{!varT_Rows}&lt;/ul&gt;</fieldText>
                     <name>MH_Holds</name>
                 </fields>
@@ -4796,7 +4810,21 @@
         <flows>
             <screens>
                 <fields>
-                    <fieldText>&lt;h2&gt;Các khoản thanh toán đã nhận&lt;/h2&gt;&lt;p&gt;Các khoản thanh toán Hội đồng đã ghi nhận cho quý vị và doanh nghiệp của quý vị, khoản mới nhất ở cuối. Số tiền chưa áp dụng vào khoản phí nào được giữ làm tín dụng cho đến khi Hội đồng áp dụng hoặc hoàn trả.&lt;/p&gt;&lt;table class="lsbc-table"&gt;&lt;tr&gt;&lt;th&gt;Ngày nhận&lt;/th&gt;&lt;th&gt;Người trả&lt;/th&gt;&lt;th&gt;Số tiền&lt;/th&gt;&lt;th&gt;Phương thức&lt;/th&gt;&lt;th&gt;Đã áp dụng vào phí&lt;/th&gt;&lt;th&gt;Tín dụng&lt;/th&gt;&lt;th&gt;Trạng thái&lt;/th&gt;&lt;/tr&gt;{!varT_Rows}&lt;/table&gt;</fieldText>
+                    <fieldText>&lt;h2&gt;Các khoản thanh toán của tôi&lt;/h2&gt;&lt;p&gt;Chúng tôi không thể tải các khoản thanh toán của quý vị. Vui lòng thử lại sau hoặc gọi Hội đồng theo số 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>LE_Message</name>
+                </fields>
+                <name>LoadError</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Các khoản thanh toán của tôi&lt;/h2&gt;&lt;p&gt;Quý vị chưa có khoản thanh toán nào được ghi nhận.&lt;/p&gt;</fieldText>
+                    <name>NP_Message</name>
+                </fields>
+                <name>NoPayments</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Các khoản thanh toán của tôi&lt;/h2&gt;&lt;p&gt;Các khoản thanh toán Hội đồng đã ghi nhận cho quý vị và doanh nghiệp của quý vị, khoản mới nhất ở cuối. Số tiền chưa áp dụng vào khoản phí nào được giữ làm tín dụng cho đến khi Hội đồng áp dụng hoặc hoàn trả.&lt;/p&gt;&lt;table class="lsbc-table"&gt;&lt;tr&gt;&lt;th&gt;Ngày nhận&lt;/th&gt;&lt;th&gt;Người trả&lt;/th&gt;&lt;th&gt;Số tiền&lt;/th&gt;&lt;th&gt;Phương thức&lt;/th&gt;&lt;th&gt;Số biên nhận hoặc số giao dịch&lt;/th&gt;&lt;th&gt;Đã áp dụng vào&lt;/th&gt;&lt;th&gt;Tín dụng&lt;/th&gt;&lt;th&gt;Trạng thái&lt;/th&gt;&lt;/tr&gt;{!varT_Rows}&lt;/table&gt;</fieldText>
                     <name>MP_Payments</name>
                 </fields>
                 <name>ShowPayments</name>
