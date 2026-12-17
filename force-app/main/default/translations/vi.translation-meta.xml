@@ -501,7 +501,7 @@
         <name>PortalLicenseStatusRevoked</name>
     </customLabels>
     <customLabels>
-        <label>Giấy phép của bạn</label>
+        <label>Giấy phép của quý vị</label>
         <name>PortalMyLicensesListLabel</name>
     </customLabels>
     <customLabels>
@@ -541,7 +541,7 @@
         <name>PortalPrintLicenseNotCurrent</name>
     </customLabels>
     <customLabels>
-        <label>Không thể in giấy phép này tại đây. Hãy mở Giấy phép của tôi và chọn một giấy phép của chính bạn.</label>
+        <label>Không thể in giấy phép này tại đây. Hãy mở Giấy phép của tôi và chọn một giấy phép của chính quý vị.</label>
         <name>PortalPrintLicenseUnavailable</name>
     </customLabels>
     <customLabels>
@@ -829,7 +829,7 @@
         <name>PortalUploadNoDocuments</name>
     </customLabels>
     <customLabels>
-        <label>Mục này không hỏi loại giấy tờ bạn đang tải lên.</label>
+        <label>Mục này không hỏi loại giấy tờ quý vị đang tải lên.</label>
         <name>PortalUploadNoIdentificationAsked</name>
     </customLabels>
     <customLabels>
@@ -2102,7 +2102,7 @@
             </choices>
             <screens>
                 <fields>
-                    <fieldText>&lt;p&gt;Giấy phép và chứng chỉ hành nghề của bạn do Hội đồng cấp. Khi thanh tra viên của Hội đồng đến kiểm tra, hãy mở trang này trên điện thoại và cho họ xem mã QR của giấy phép. Mã này mở giấy phép của bạn trên trang Xác minh giấy phép của Hội đồng.&lt;/p&gt;&lt;p&gt;Bạn có thể in giấy phép còn hiệu lực trên giấy thường bằng nút In giấy phép của tôi.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Giấy phép và chứng chỉ hành nghề của quý vị do Hội đồng cấp. Khi thanh tra viên của Hội đồng đến kiểm tra, hãy mở trang này trên điện thoại và cho họ xem mã QR của giấy phép. Mã này mở giấy phép của quý vị trên trang Xác minh giấy phép của Hội đồng.&lt;/p&gt;&lt;p&gt;Quý vị có thể in giấy phép còn hiệu lực trên giấy thường bằng nút In giấy phép của tôi.&lt;/p&gt;</fieldText>
                     <name>ML_Intro</name>
                 </fields>
                 <name>ShowLicenses</name>
