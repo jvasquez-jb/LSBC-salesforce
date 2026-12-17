@@ -410,7 +410,9 @@ Still open:
   `SystemModeWithSharing` and the run restriction) before deploying them. Test person: `UAT Number Applicant` (1846410407, IA-0000000205/206). Student licence (16 Dec 2026, Deborah): Decide
   issues the L licence on every approved Student Registration (no expiry when the type has no Term Length); the National Exam and
   No Show forms and the staff completion form (`newlicensure.py`) take its number with or without the L and must match the
-  student's L licence (`student_license_rule` in `schoolforms.py`). A student with no approved registration can't use those forms.
+  student's L licence (`student_license_rule` in `schoolforms.py`). A student with no approved registration can't use those forms. The Renewal form (staff and portal,
+  hand-maintained) never offers the L licence for renewal (`GetStudentLicenseType`, decision `IsItAStudentLicense` after
+  `SetLicenseChoice`), but keeps it in the Duplicate list (16 Dec 2026).
 - Licence printing: Print Licenses (list view Licenses Ready to Print) opens `LicensePdf` on the LBC-19 three-part
   stock; the licence page's Print License button (`LicensePdfRecord`, one licence) and Mark Printed action show only while Ready to
   Print is ticked (16 Dec 2026). Both pages render component `LicenseSheets`; a `renderAs="pdf"` page's styles must sit in `<head>`
