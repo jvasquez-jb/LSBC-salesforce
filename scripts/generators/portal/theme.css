@@ -313,3 +313,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .js-dynamic-collection .forceCommunityCarousel .slds-scrollable_none { overflow: visible !important; }
   .forceCommunityFlexTileLayout .slds-hyphenate { hyphens: manual !important; }
 }
+
+/* ---------- Find a School: the school photo at the top of the page, at its own ratio ---------- */
+.lsbc-page-photo { display: block; width: 100%; max-width: 40rem; height: auto; margin: 0 auto 1.5rem; }

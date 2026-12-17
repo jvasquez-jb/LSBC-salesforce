@@ -164,6 +164,20 @@ CustomLabel.PortalCardCity,City,Ciudad,Thành phố
 CustomLabel.PortalCardOwner,Owner,Propietario,Chủ sở hữu
 CustomLabel.PortalCardAddress,Address,Dirección,Địa chỉ
 CustomLabel.PortalPayLicenseHeading,License {0} of {1}: {2},Licencia {0} de {1}: {2},Giấy phép {0}/{1}: {2}
+CustomLabel.PortalCarouselAlt01,"Three heads of long, wavy hair in brown, blonde and black","Tres cabelleras largas y onduladas en castaño, rubio y negro","Ba mái tóc dài gợn sóng màu nâu, vàng và đen"
+CustomLabel.PortalCarouselAlt02,Blonde hair wrapped around a curling wand,Cabello rubio enrollado en una tenaza rizadora,Tóc vàng được quấn quanh máy uốn tóc
+CustomLabel.PortalCarouselAlt03,A bright salon floor with caramel styling chairs and oval mirrors,Un salón luminoso con sillones de peinado color caramelo y espejos ovalados,Một tiệm tóc sáng sủa với ghế làm tóc màu nâu caramel và gương bầu dục
+CustomLabel.PortalCarouselAlt04,A stylist placing hair extensions along a part,Una estilista colocando extensiones de cabello a lo largo de una raya,Thợ làm tóc đang gắn tóc nối dọc theo đường rẽ ngôi
+CustomLabel.PortalCarouselAlt05,Hair being rinsed at a shampoo basin,Cabello enjuagado en un lavacabezas,Tóc đang được xả nước tại bồn gội đầu
+CustomLabel.PortalCarouselAlt06,A stylist curling dark hair with a curling iron,Una estilista rizando cabello oscuro con una plancha rizadora,Thợ làm tóc đang uốn mái tóc sẫm màu bằng máy uốn
+CustomLabel.PortalCarouselLabel,Salon photos,Fotos de salones,Hình ảnh tiệm tóc
+CustomLabel.PortalCarouselNext,Next photo,Foto siguiente,Hình tiếp theo
+CustomLabel.PortalCarouselPause,Pause the photos,Pausar las fotos,Tạm dừng hình ảnh
+CustomLabel.PortalCarouselPlay,Play the photos,Reproducir las fotos,Phát hình ảnh
+CustomLabel.PortalCarouselPrevious,Previous photo,Foto anterior,Hình trước
+CustomLabel.PortalCarouselSlide,Photo {0} of {1},Foto {0} de {1},Hình {0}/{1}
+CustomLabel.PortalHeroKicker,Louisiana State Board of Cosmetology,Junta Estatal de Cosmetología de Luisiana,Hội đồng Thẩm mỹ Tiểu bang Louisiana
+CustomLabel.PortalHeroTitle,How can we help?,¿Cómo podemos ayudarle?,Chúng tôi có thể giúp gì cho quý vị?
 CustomLabel.PortalCardPhone,Phone,Teléfono,Điện thoại
 CustomLabel.PortalCardBackToSummary,Back to summary,Volver al resumen,Quay lại phần tóm tắt
 CustomLabel.PortalCardEmail,Email,Correo electrónico,Email
@@ -1555,11 +1569,6 @@ Site.a56eaad2-9293-4751-81e0-b3f9bfcd7dd0.richTextValue,"<!-- Site footer (black
     </div>
   </div>
 </footer>"
-Site.eb80b6e3-befa-4eda-8565-deab1ec977e3.captionText,"Licensing, Permit, and Inspection","Licencias, permisos e inspecciones","Cấp phép, giấy phép và thanh tra"
-Site.eb80b6e3-befa-4eda-8565-deab1ec977e3.ctaBtnOneText,Apply for License or Permit,Solicitar una licencia o permiso,Nộp đơn xin giấy phép
-Site.eb80b6e3-befa-4eda-8565-deab1ec977e3.ctaBtnTwoText,Help,Ayuda,Trợ giúp
-Site.eb80b6e3-befa-4eda-8565-deab1ec977e3.subtitleText,Louisiana State Board of Cosmetology,Junta Estatal de Cosmetología de Luisiana,Hội đồng Thẩm mỹ Tiểu bang Louisiana
-Site.eb80b6e3-befa-4eda-8565-deab1ec977e3.titleText,How can we help?,¿Cómo podemos ayudarle?,Chúng tôi có thể giúp gì cho quý vị?
 Site.d307d0cc-7f99-496d-b948-4fa04ad0086d.buttonText,Log in,Iniciar sesión,Đăng nhập
 Site.b208c6a6-e71c-438c-8ef9-a85180ba83b0.richTextValue,"<!-- Sign up link beside Log in. Hidden by the theme CSS once someone is logged in -->
 <a class=""lsbc-signup"" href=""/LPI/s/sign-up"">Sign up</a>","<!-- Sign up link beside Log in. Hidden by the theme CSS once someone is logged in -->
@@ -2057,6 +2066,22 @@ Site.1d2f850f-81a3-4798-ae02-0e3574ae6403.richTextValue,"<!-- Heading: seal, tit
   <h1>Kiểm tra email của quý vị</h1>
   <p>Chúng tôi đã gửi đường liên kết để đặt mật khẩu mới đến địa chỉ email quý vị dùng để đăng nhập. Nếu sau vài phút chưa thấy, vui lòng kiểm tra thư mục thư rác.</p>
 </div>"
+Site.d1d6719a-1bdd-4840-8c2c-2cdb66d1e116.richTextValue,"<!-- Login header: LSBC wordmark on navy, linking back to the portal home -->
+<div class=""lsbc-login-header"">
+  <a href=""/LPI/s/"" aria-label=""LSBC licensing portal home"">
+    <img class=""lsbc-login-header__logo"" src=""/sfsites/c/resource/PortalLogoBlack"" alt=""Louisiana State Board of Cosmetology"">
+  </a>
+</div>","<!-- Login header: LSBC wordmark on navy, linking back to the portal home -->
+<div class=""lsbc-login-header"">
+  <a href=""/LPI/s/"" aria-label=""Inicio del portal de licencias de LSBC"">
+    <img class=""lsbc-login-header__logo"" src=""/sfsites/c/resource/PortalLogoBlack"" alt=""Junta Estatal de Cosmetología de Luisiana"">
+  </a>
+</div>","<!-- Login header: LSBC wordmark on navy, linking back to the portal home -->
+<div class=""lsbc-login-header"">
+  <a href=""/LPI/s/"" aria-label=""Trang chủ cổng cấp phép LSBC"">
+    <img class=""lsbc-login-header__logo"" src=""/sfsites/c/resource/PortalLogoBlack"" alt=""Hội đồng Thẩm mỹ Tiểu bang Louisiana"">
+  </a>
+</div>"
 Site.12a55c6e-a2ba-44fb-94ee-3a8588887e40.title,Continue Application,Continuar la solicitud,Tiếp tục làm đơn
 Site.95e719e2-dda1-45b1-8eec-9608fb9140cf.richTextValue,"<!-- Page heading and one-line introduction -->
 <h1 class=""lsbc-page-title"">Continue Your Application</h1>
@@ -2100,6 +2125,7 @@ Site.2e5dcc37-b443-4282-b01b-390bc1c7eb87.richTextValue,"<!-- Page heading and o
 <h1 class=""lsbc-page-title"">Nộp khiếu nại</h1>
 <p class=""lsbc-page-intro"">Báo cáo tiệm, trường hoặc người hành nghề cho Hội đồng. Quý vị phải cung cấp tên, thông tin liên lạc và ký tên vào khiếu nại.</p>"
 Site.21843de5-51f6-4fc5-be80-d79913cbe3f1.title,Find a School,Buscar una escuela,Tìm trường
+Site.c7e1d2a9-4b3f-4e8a-9d61-5f2a8b0c3e47.richTextValue,"<img class=""lsbc-page-photo"" src=""/sfsites/c/resource/PortalPhotoSchool"" alt=""An instructor teaching cosmetology students at a practice station"">","<img class=""lsbc-page-photo"" src=""/sfsites/c/resource/PortalPhotoSchool"" alt=""Un instructor enseñando a estudiantes de cosmetología en una estación de práctica"">","<img class=""lsbc-page-photo"" src=""/sfsites/c/resource/PortalPhotoSchool"" alt=""Giáo viên đang hướng dẫn học viên thẩm mỹ tại bàn thực hành"">"
 Site.ea29c3d2-d63c-48bf-879c-021320afb04e.richTextValue,"<!-- Page heading and one-line introduction -->
 <h1 class=""lsbc-page-title"">Find a School</h1>
 <p class=""lsbc-page-intro"">Louisiana cosmetology schools, by program or by city.</p>","<!-- Page heading and one-line introduction -->
@@ -2139,6 +2165,22 @@ Site.3c01aaba-f0d1-433d-851a-d9bd04fcc499.richTextValue,"<!-- Heading: seal, tit
   <img class=""lsbc-login-intro__seal"" src=""/sfsites/c/resource/PortalSeal"" alt="""">
   <h1>Đặt lại mật khẩu</h1>
   <p>Nhập địa chỉ email quý vị dùng để đăng nhập. Chúng tôi sẽ gửi email cho quý vị đường liên kết để đặt mật khẩu mới.</p>
+</div>"
+Site.38314ec6-ff4f-4bc7-a6b6-c168136e6339.richTextValue,"<!-- Login header: LSBC wordmark on navy, linking back to the portal home -->
+<div class=""lsbc-login-header"">
+  <a href=""/LPI/s/"" aria-label=""LSBC licensing portal home"">
+    <img class=""lsbc-login-header__logo"" src=""/sfsites/c/resource/PortalLogoBlack"" alt=""Louisiana State Board of Cosmetology"">
+  </a>
+</div>","<!-- Login header: LSBC wordmark on navy, linking back to the portal home -->
+<div class=""lsbc-login-header"">
+  <a href=""/LPI/s/"" aria-label=""Inicio del portal de licencias de LSBC"">
+    <img class=""lsbc-login-header__logo"" src=""/sfsites/c/resource/PortalLogoBlack"" alt=""Junta Estatal de Cosmetología de Luisiana"">
+  </a>
+</div>","<!-- Login header: LSBC wordmark on navy, linking back to the portal home -->
+<div class=""lsbc-login-header"">
+  <a href=""/LPI/s/"" aria-label=""Trang chủ cổng cấp phép LSBC"">
+    <img class=""lsbc-login-header__logo"" src=""/sfsites/c/resource/PortalLogoBlack"" alt=""Hội đồng Thẩm mỹ Tiểu bang Louisiana"">
+  </a>
 </div>"
 Site.c1896d87-d2a4-49e6-85a3-6b0bc38d3abf.title,Forms and Resources,Formularios y recursos,Mẫu đơn và tài liệu
 Site.91d59772-cdab-4ae4-bd8e-751a51107497.richTextValue,"<!-- Forms and Resources: the Board's paper forms and reference documents.
@@ -2361,9 +2403,9 @@ Site.1aaa3c58-0373-4185-9025-eaa24288eff4.richTextValue,"<div class=""lsbc-wrap"
     <h2 class=""lsbc-rubric"" id=""lsbc-popular-title"">Popular tasks</h2>
     <div class=""lsbc-stories"">
       <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoStations"" alt=""A row of salon styling stations with round mirrors and pendant lights""><span class=""lsbc-kicker"">Licenses</span><h3><a href=""/LPI/s/renew-license-permit"">Renew my license</a></h3><p>Renew before it expires and avoid the late fee.</p></article>
-      <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoSalon"" alt=""A stylist and her client laughing in a salon""><span class=""lsbc-kicker"">Public search</span><h3><a href=""/LPI/s/search-license-permit-holder"">Look up a license</a></h3><p>Check a practitioner, salon or school before you book.</p></article>
+      <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoChairs"" alt=""A row of caramel salon styling chairs""><span class=""lsbc-kicker"">Public search</span><h3><a href=""/LPI/s/search-license-permit-holder"">Look up a license</a></h3><p>Check a practitioner, salon or school before you book.</p></article>
       <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoMirror"" alt=""A large round mirror reflecting a salon's styling stations""><span class=""lsbc-kicker"">New to Louisiana</span><h3><a href=""/LPI/s/apply-license-permit"">Apply for reciprocity</a></h3><p>Licensed in another state? Transfer your license here.</p></article>
-      <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoSink"" alt=""A marble salon sink with a brass faucet""><span class=""lsbc-kicker"">Leaving Louisiana</span><h3><a href=""/LPI/s/affidavit"">Request an affidavit</a></h3><p>Moving to another state? Get proof of your Louisiana license or hours.</p></article>
+      <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoProducts"" alt=""A salon wall of hair products and hair extensions""><span class=""lsbc-kicker"">Leaving Louisiana</span><h3><a href=""/LPI/s/affidavit"">Request an affidavit</a></h3><p>Moving to another state? Get proof of your Louisiana license or hours.</p></article>
       <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoShampoo"" alt=""A row of shampoo chairs and basins in a salon""><span class=""lsbc-kicker"">Licenses</span><h3><a href=""/LPI/s/renew-license-permit"">Request a duplicate license</a></h3><p>Replace a lost or damaged license.</p></article>
       <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoOrchid"" alt=""A white orchid beside a carved wooden column in a salon""><span class=""lsbc-kicker"">Payments</span><h3><a href=""/LPI/s/view-fees"">Pay a fee</a></h3><p>See what you owe and pay online.</p></article>
     </div>
@@ -2411,9 +2453,9 @@ Site.1aaa3c58-0373-4185-9025-eaa24288eff4.richTextValue,"<div class=""lsbc-wrap"
     <h2 class=""lsbc-rubric"" id=""lsbc-popular-title"">Trámites frecuentes</h2>
     <div class=""lsbc-stories"">
       <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoStations"" alt=""Una fila de puestos de peinado de un salón con espejos redondos y lámparas colgantes""><span class=""lsbc-kicker"">Licencias</span><h3><a href=""/LPI/s/renew-license-permit"">Renovar mi licencia</a></h3><p>Renueve antes de que venza y evite el recargo por demora.</p></article>
-      <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoSalon"" alt=""Una estilista y su clienta riendo en un salón""><span class=""lsbc-kicker"">Búsqueda pública</span><h3><a href=""/LPI/s/search-license-permit-holder"">Buscar una licencia</a></h3><p>Verifique a un profesional, salón o escuela antes de hacer una cita.</p></article>
+      <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoChairs"" alt=""Una fila de sillones de peinado color caramelo en un salón""><span class=""lsbc-kicker"">Búsqueda pública</span><h3><a href=""/LPI/s/search-license-permit-holder"">Buscar una licencia</a></h3><p>Verifique a un profesional, salón o escuela antes de hacer una cita.</p></article>
       <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoMirror"" alt=""Un gran espejo redondo que refleja los puestos de peinado de un salón""><span class=""lsbc-kicker"">Nuevo en Luisiana</span><h3><a href=""/LPI/s/apply-license-permit"">Solicitar reciprocidad</a></h3><p>¿Tiene licencia en otro estado? Transfiera su licencia aquí.</p></article>
-      <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoSink"" alt=""Un lavabo de mármol de un salón con un grifo de latón""><span class=""lsbc-kicker"">Salir de Luisiana</span><h3><a href=""/LPI/s/affidavit"">Solicitar una declaración jurada</a></h3><p>¿Se muda a otro estado? Obtenga constancia de su licencia u horas de Luisiana.</p></article>
+      <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoProducts"" alt=""Una pared de productos y extensiones de cabello en un salón""><span class=""lsbc-kicker"">Salir de Luisiana</span><h3><a href=""/LPI/s/affidavit"">Solicitar una declaración jurada</a></h3><p>¿Se muda a otro estado? Obtenga constancia de su licencia u horas de Luisiana.</p></article>
       <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoShampoo"" alt=""Una fila de sillones y lavacabezas en un salón""><span class=""lsbc-kicker"">Licencias</span><h3><a href=""/LPI/s/renew-license-permit"">Solicitar una licencia duplicada</a></h3><p>Reemplace una licencia perdida o dañada.</p></article>
       <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoOrchid"" alt=""Una orquídea blanca junto a una columna de madera tallada en un salón""><span class=""lsbc-kicker"">Pagos</span><h3><a href=""/LPI/s/view-fees"">Pagar una tarifa</a></h3><p>Vea lo que debe y pague en línea.</p></article>
     </div>
@@ -2461,9 +2503,9 @@ Site.1aaa3c58-0373-4185-9025-eaa24288eff4.richTextValue,"<div class=""lsbc-wrap"
     <h2 class=""lsbc-rubric"" id=""lsbc-popular-title"">Việc thường làm</h2>
     <div class=""lsbc-stories"">
       <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoStations"" alt=""Một dãy bàn làm tóc trong tiệm với gương tròn và đèn treo""><span class=""lsbc-kicker"">Giấy phép</span><h3><a href=""/LPI/s/renew-license-permit"">Gia hạn giấy phép của tôi</a></h3><p>Gia hạn trước khi hết hạn để tránh lệ phí trễ hạn.</p></article>
-      <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoSalon"" alt=""Thợ làm tóc và khách hàng đang cười trong tiệm""><span class=""lsbc-kicker"">Tra cứu công khai</span><h3><a href=""/LPI/s/search-license-permit-holder"">Tra cứu giấy phép</a></h3><p>Kiểm tra người hành nghề, tiệm hoặc trường trước khi đặt hẹn.</p></article>
+      <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoChairs"" alt=""Một dãy ghế làm tóc màu nâu caramel trong tiệm""><span class=""lsbc-kicker"">Tra cứu công khai</span><h3><a href=""/LPI/s/search-license-permit-holder"">Tra cứu giấy phép</a></h3><p>Kiểm tra người hành nghề, tiệm hoặc trường trước khi đặt hẹn.</p></article>
       <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoMirror"" alt=""Một tấm gương tròn lớn phản chiếu các bàn làm tóc của tiệm""><span class=""lsbc-kicker"">Mới đến Louisiana</span><h3><a href=""/LPI/s/apply-license-permit"">Nộp đơn công nhận giấy phép</a></h3><p>Quý vị có giấy phép ở tiểu bang khác? Hãy chuyển giấy phép tại đây.</p></article>
-      <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoSink"" alt=""Một bồn rửa bằng đá cẩm thạch trong tiệm với vòi nước bằng đồng""><span class=""lsbc-kicker"">Rời Louisiana</span><h3><a href=""/LPI/s/affidavit"">Yêu cầu bản khai có tuyên thệ</a></h3><p>Chuyển đến tiểu bang khác? Nhận giấy xác nhận giấy phép hoặc số giờ học tại Louisiana.</p></article>
+      <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoProducts"" alt=""Một bức tường sản phẩm và tóc nối trong tiệm""><span class=""lsbc-kicker"">Rời Louisiana</span><h3><a href=""/LPI/s/affidavit"">Yêu cầu bản khai có tuyên thệ</a></h3><p>Chuyển đến tiểu bang khác? Nhận giấy xác nhận giấy phép hoặc số giờ học tại Louisiana.</p></article>
       <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoShampoo"" alt=""Một dãy ghế và bồn gội đầu trong tiệm""><span class=""lsbc-kicker"">Giấy phép</span><h3><a href=""/LPI/s/renew-license-permit"">Yêu cầu bản sao giấy phép</a></h3><p>Thay thế giấy phép bị mất hoặc hư hỏng.</p></article>
       <article class=""lsbc-story""><img class=""lsbc-story__photo"" src=""/sfsites/c/resource/PortalPhotoOrchid"" alt=""Một nhánh lan trắng bên cạnh cột gỗ chạm khắc trong tiệm""><span class=""lsbc-kicker"">Thanh toán</span><h3><a href=""/LPI/s/view-fees"">Thanh toán lệ phí</a></h3><p>Xem số tiền quý vị còn nợ và thanh toán trực tuyến.</p></article>
     </div>
@@ -2519,7 +2561,7 @@ Site.83076612-e9a9-442a-bcb4-a66b2fa20e20.richTextValue,"<!-- Home page body (on
     <a class=""lsbc-circle"" href=""/LPI/s/file-a-complaint""><span class=""lsbc-circle__ring""><img src=""/sfsites/c/resource/PortalIconComplaint?v=2"" alt=""""></span><span class=""lsbc-circle__label"">File a complaint</span></a>
   </nav>
 
-  <!-- Feature (Vogue style): a large photo beside a serif headline. Photos are LSBC's mock-ups (15 Dec 2026) until salons approve real ones -->
+  <!-- Feature (Vogue style): a large photo beside a serif headline. Photos are LSBC's mock-ups (15 Dec 2026) until salons approve real ones; the hero carousel and two tiles are Moxy photos (17 Dec 2026) -->
   <section class=""lsbc-feature"" aria-labelledby=""lsbc-feature-title"">
     <img class=""lsbc-feature__photo"" src=""/sfsites/c/resource/PortalPhotoSchool"" alt=""An instructor teaching cosmetology students at a practice station"">
     <div class=""lsbc-feature__text"">
@@ -2553,7 +2595,7 @@ Site.83076612-e9a9-442a-bcb4-a66b2fa20e20.richTextValue,"<!-- Home page body (on
     <a class=""lsbc-circle"" href=""/LPI/s/file-a-complaint""><span class=""lsbc-circle__ring""><img src=""/sfsites/c/resource/PortalIconComplaint?v=2"" alt=""""></span><span class=""lsbc-circle__label"">Presentar una queja</span></a>
   </nav>
 
-  <!-- Feature (Vogue style): a large photo beside a serif headline. Photos are LSBC's mock-ups (15 Dec 2026) until salons approve real ones -->
+  <!-- Feature (Vogue style): a large photo beside a serif headline. Photos are LSBC's mock-ups (15 Dec 2026) until salons approve real ones; the hero carousel and two tiles are Moxy photos (17 Dec 2026) -->
   <section class=""lsbc-feature"" aria-labelledby=""lsbc-feature-title"">
     <img class=""lsbc-feature__photo"" src=""/sfsites/c/resource/PortalPhotoSchool"" alt=""Un instructor enseñando a estudiantes de cosmetología en una estación de práctica"">
     <div class=""lsbc-feature__text"">
@@ -2586,7 +2628,7 @@ Site.83076612-e9a9-442a-bcb4-a66b2fa20e20.richTextValue,"<!-- Home page body (on
     <a class=""lsbc-circle"" href=""/LPI/s/file-a-complaint""><span class=""lsbc-circle__ring""><img src=""/sfsites/c/resource/PortalIconComplaint?v=2"" alt=""""></span><span class=""lsbc-circle__label"">Nộp khiếu nại</span></a>
   </nav>
 
-  <!-- Feature (Vogue style): a large photo beside a serif headline. Photos are LSBC's mock-ups (15 Dec 2026) until salons approve real ones -->
+  <!-- Feature (Vogue style): a large photo beside a serif headline. Photos are LSBC's mock-ups (15 Dec 2026) until salons approve real ones; the hero carousel and two tiles are Moxy photos (17 Dec 2026) -->
   <section class=""lsbc-feature"" aria-labelledby=""lsbc-feature-title"">
     <img class=""lsbc-feature__photo"" src=""/sfsites/c/resource/PortalPhotoSchool"" alt=""Giáo viên đang hướng dẫn học viên thẩm mỹ tại bàn thực hành"">
     <div class=""lsbc-feature__text"">
@@ -2648,6 +2690,22 @@ Site.0b8333fa-d9f2-4313-8087-761a14bb2b6c.richTextValue,"<!-- Login heading: sea
   <h1>Đăng nhập</h1>
   <p>vào cổng thông tin cấp phép LSBC để gia hạn, nộp đơn và thanh toán trực tuyến.</p>
 </div>"
+Site.28209d80-1d0c-44bd-b255-8ba22f1cf1c2.richTextValue,"<!-- Login header: LSBC wordmark on navy, linking back to the portal home -->
+<div class=""lsbc-login-header"">
+  <a href=""/LPI/s/"" aria-label=""LSBC licensing portal home"">
+    <img class=""lsbc-login-header__logo"" src=""/sfsites/c/resource/PortalLogoBlack"" alt=""Louisiana State Board of Cosmetology"">
+  </a>
+</div>","<!-- Login header: LSBC wordmark on navy, linking back to the portal home -->
+<div class=""lsbc-login-header"">
+  <a href=""/LPI/s/"" aria-label=""Inicio del portal de licencias de LSBC"">
+    <img class=""lsbc-login-header__logo"" src=""/sfsites/c/resource/PortalLogoBlack"" alt=""Junta Estatal de Cosmetología de Luisiana"">
+  </a>
+</div>","<!-- Login header: LSBC wordmark on navy, linking back to the portal home -->
+<div class=""lsbc-login-header"">
+  <a href=""/LPI/s/"" aria-label=""Trang chủ cổng cấp phép LSBC"">
+    <img class=""lsbc-login-header__logo"" src=""/sfsites/c/resource/PortalLogoBlack"" alt=""Hội đồng Thẩm mỹ Tiểu bang Louisiana"">
+  </a>
+</div>"
 Site.bdb9b62b-665d-4814-ba77-0f72c8ba83f0.title,Login Error,Error al iniciar sesión,Lỗi đăng nhập
 Site.8fd5936b-148d-4c1b-86ee-59214fdfe5b1.richTextValue,"<!-- Help under the form -->
 <div class=""lsbc-login-help"">
@@ -2680,6 +2738,22 @@ Site.004ec7a6-bd25-4126-b281-bbd858a59c20.richTextValue,"<!-- Heading: seal, tit
   <img class=""lsbc-login-intro__seal"" src=""/sfsites/c/resource/PortalSeal"" alt="""">
   <h1>Đã xảy ra lỗi</h1>
   <p>Chúng tôi không thể đăng nhập cho quý vị. Vui lòng thử lại hoặc đặt lại mật khẩu.</p>
+</div>"
+Site.b5a86198-c2eb-4e08-a613-f72380fb478b.richTextValue,"<!-- Login header: LSBC wordmark on navy, linking back to the portal home -->
+<div class=""lsbc-login-header"">
+  <a href=""/LPI/s/"" aria-label=""LSBC licensing portal home"">
+    <img class=""lsbc-login-header__logo"" src=""/sfsites/c/resource/PortalLogoBlack"" alt=""Louisiana State Board of Cosmetology"">
+  </a>
+</div>","<!-- Login header: LSBC wordmark on navy, linking back to the portal home -->
+<div class=""lsbc-login-header"">
+  <a href=""/LPI/s/"" aria-label=""Inicio del portal de licencias de LSBC"">
+    <img class=""lsbc-login-header__logo"" src=""/sfsites/c/resource/PortalLogoBlack"" alt=""Junta Estatal de Cosmetología de Luisiana"">
+  </a>
+</div>","<!-- Login header: LSBC wordmark on navy, linking back to the portal home -->
+<div class=""lsbc-login-header"">
+  <a href=""/LPI/s/"" aria-label=""Trang chủ cổng cấp phép LSBC"">
+    <img class=""lsbc-login-header__logo"" src=""/sfsites/c/resource/PortalLogoBlack"" alt=""Hội đồng Thẩm mỹ Tiểu bang Louisiana"">
+  </a>
 </div>"
 Site.6f1d2a4e-8b37-4c52-9e0a-3b7c5d1e2f01.richTextValue,"<h2 class=""slds-m-top_x-large slds-m-bottom_small"">My Submitted Applications</h2>","<h2 class=""slds-m-top_x-large slds-m-bottom_small"">Mis solicitudes enviadas</h2>","<h2 class=""slds-m-top_x-large slds-m-bottom_small"">Đơn đã nộp của tôi</h2>"
 Site.a2c9e7b1-4d5f-4e8a-b6c3-9f0d1e2a3b02.richTextValue,"<h2 class=""slds-m-top_large slds-m-bottom_small"">My Returned Applications</h2>","<h2 class=""slds-m-top_large slds-m-bottom_small"">Mis solicitudes devueltas</h2>","<h2 class=""slds-m-top_large slds-m-bottom_small"">Đơn bị trả lại của tôi</h2>"

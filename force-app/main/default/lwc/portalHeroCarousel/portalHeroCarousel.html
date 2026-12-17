@@ -1,0 +1,23 @@
+<template>
+    <section class="hero" aria-roledescription="carousel" aria-label={labels.carousel} onkeydown={handleKeydown}
+        onmouseenter={handleEnter} onmouseleave={handleLeave} onfocusin={handleEnter} onfocusout={handleLeave}>
+        <div class="slides">
+            <template for:each={slides} for:item="slide">
+                <div key={slide.key} class={slide.cssClass} role="group" aria-roledescription="slide" aria-label={slide.label} aria-hidden={slide.hidden}>
+                    <img src={slide.src} alt={slide.alt} />
+                </div>
+            </template>
+        </div>
+        <div class="shade"></div>
+        <div class="text">
+            <p class="kicker">{labels.kicker}</p>
+            <h1 class="title">{labels.title}</h1>
+        </div>
+        <div class="controls">
+            <button type="button" class="control" onclick={handleToggle} aria-label={toggleLabel} title={toggleLabel}><span class={toggleIcon}></span></button>
+            <button type="button" class="control" onclick={handlePrevious} aria-label={labels.previous} title={labels.previous}><span class="icon icon-previous"></span></button>
+            <span class="status" aria-live={live} aria-atomic="true">{status}</span>
+            <button type="button" class="control" onclick={handleNext} aria-label={labels.next} title={labels.next}><span class="icon icon-next"></span></button>
+        </div>
+    </section>
+</template>

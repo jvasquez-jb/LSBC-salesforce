@@ -547,6 +547,18 @@
         <members>PortalCardStatus</members>
         <members>PortalCardViewSchoolDetails</members>
         <members>PortalCardWebsite</members>
+        <members>PortalCarouselAlt01</members>
+        <members>PortalCarouselAlt02</members>
+        <members>PortalCarouselAlt03</members>
+        <members>PortalCarouselAlt04</members>
+        <members>PortalCarouselAlt05</members>
+        <members>PortalCarouselAlt06</members>
+        <members>PortalCarouselLabel</members>
+        <members>PortalCarouselNext</members>
+        <members>PortalCarouselPause</members>
+        <members>PortalCarouselPlay</members>
+        <members>PortalCarouselPrevious</members>
+        <members>PortalCarouselSlide</members>
         <members>PortalContractualFeesAttestation</members>
         <members>PortalDocumentKindBankStatement</members>
         <members>PortalDocumentKindBirthCertificate</members>
@@ -573,6 +585,8 @@
         <members>PortalFeesFee</members>
         <members>PortalFeesPaid</members>
         <members>PortalFeesPartlyPaid</members>
+        <members>PortalHeroKicker</members>
+        <members>PortalHeroTitle</members>
         <members>PortalHoldHowToClearDefault</members>
         <members>PortalHoldHowToClearInPersonVerificationRequired</members>
         <members>PortalHoldHowToClearNameChangeProofPending</members>
@@ -1117,6 +1131,7 @@
         <members>documentChecklistUpload</members>
         <members>guestCaptcha</members>
         <members>licenseQrCode</members>
+        <members>portalHeroCarousel</members>
         <members>publicSearchResults</members>
         <name>LightningComponentBundle</name>
     </types>
@@ -1644,6 +1659,12 @@
     </types>
     <types>
         <members>LicenseRenewalForm</members>
+        <members>PortalCarousel01</members>
+        <members>PortalCarousel02</members>
+        <members>PortalCarousel03</members>
+        <members>PortalCarousel04</members>
+        <members>PortalCarousel05</members>
+        <members>PortalCarousel06</members>
         <members>PortalFonts</members>
         <members>PortalIconApplications</members>
         <members>PortalIconApply</members>
@@ -1658,12 +1679,12 @@
         <members>PortalLogoBlack</members>
         <members>PortalLogoNavy</members>
         <members>PortalLogoWhite</members>
+        <members>PortalPhotoChairs</members>
         <members>PortalPhotoMirror</members>
         <members>PortalPhotoOrchid</members>
-        <members>PortalPhotoSalon</members>
+        <members>PortalPhotoProducts</members>
         <members>PortalPhotoSchool</members>
         <members>PortalPhotoShampoo</members>
-        <members>PortalPhotoSink</members>
         <members>PortalPhotoStations</members>
         <members>PortalSeal</members>
         <name>StaticResource</name>

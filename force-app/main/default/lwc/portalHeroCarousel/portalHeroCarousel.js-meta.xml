@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Portal Hero Carousel</masterLabel>
+    <description>Portal home top: salon photos behind the headline, with pause, previous and next buttons and arrow keys; never moves under reduced motion. Photos PortalCarousel01-06, alt texts PortalCarouselAlt01-06.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+</LightningComponentBundle>

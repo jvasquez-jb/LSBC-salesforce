@@ -78,7 +78,9 @@ SKIP_MENU_ITEMS = {'Experience Workspaces', 'Experience Builder', 'Salesforce Se
 
 
 def needs_translation(text):
-    """True when the text has words of its own, not only merge fields, labels and tags."""
+    """True when the text has words of its own, not only merge fields, labels and tags. An image's alt text counts."""
+    if re.search(r'\balt="[^"]*[A-Za-z]{2,}', text or ''):
+        return True
     bare = re.sub(r'\{![^}]*\}|<[^>]+>|&nbsp;', ' ', text or '')
     return bool(re.search(r'[A-Za-z]{2,}', bare))
 

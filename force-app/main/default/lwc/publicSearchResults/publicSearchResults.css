@@ -212,3 +212,20 @@
     clip: rect(0 0 0 0);
     border: 0;
 }
+
+/* One card per row (phones): no row to line up with, so each face takes only its own height. The hidden face is
+   taken out of the layout, which also means the turn shows without the 3D animation there. */
+@media (max-width: 40em) {
+    .card-flip .flip-inner {
+        transition: none;
+        transform: none;
+    }
+
+    .card-flip .face {
+        transform: none;
+    }
+
+    .card-flip .face[aria-hidden='true'] {
+        display: none;
+    }
+}

@@ -154,7 +154,22 @@ def theme():
             elif name == 'forceCommunity:htmlBlock' and region == 'themeFooter':
                 attrs['richTextValue'] = footer
         add_language_picker(view)
+        if view['componentName'] == 'siteforce:lpiLayoutStarter':  # the Home layout
+            put_carousel_in_hero(view)
     save(path, t)
+
+
+CAROUSEL = {'componentAttributes': {}, 'componentName': 'c:portalHeroCarousel', 'id': 'b5c2f0d4-6a1e-4f3b-9c8e-2d7a1f0e9c11',
+            'renderPriority': 'NEUTRAL', 'renditionMap': {}, 'type': 'component'}
+
+
+def put_carousel_in_hero(view):
+    """The home layout's hero region holds the photo carousel (LWC portalHeroCarousel: Moxy salon photos behind the
+    headline, with pause, previous and next; Erin, 17 Dec 2026) in place of the black hero. Its headline and alt texts
+    are custom labels, translated with the other portal labels."""
+    for region in view.get('regions', []) or []:
+        if region.get('regionName') == 'themeHero':
+            region['components'] = [dict(CAROUSEL)]
 
 
 def add_language_picker(view):

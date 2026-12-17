@@ -249,6 +249,54 @@
         <name>PortalCardWebsite</name>
     </customLabels>
     <customLabels>
+        <label>Tres cabelleras largas y onduladas en castaño, rubio y negro</label>
+        <name>PortalCarouselAlt01</name>
+    </customLabels>
+    <customLabels>
+        <label>Cabello rubio enrollado en una tenaza rizadora</label>
+        <name>PortalCarouselAlt02</name>
+    </customLabels>
+    <customLabels>
+        <label>Un salón luminoso con sillones de peinado color caramelo y espejos ovalados</label>
+        <name>PortalCarouselAlt03</name>
+    </customLabels>
+    <customLabels>
+        <label>Una estilista colocando extensiones de cabello a lo largo de una raya</label>
+        <name>PortalCarouselAlt04</name>
+    </customLabels>
+    <customLabels>
+        <label>Cabello enjuagado en un lavacabezas</label>
+        <name>PortalCarouselAlt05</name>
+    </customLabels>
+    <customLabels>
+        <label>Una estilista rizando cabello oscuro con una plancha rizadora</label>
+        <name>PortalCarouselAlt06</name>
+    </customLabels>
+    <customLabels>
+        <label>Fotos de salones</label>
+        <name>PortalCarouselLabel</name>
+    </customLabels>
+    <customLabels>
+        <label>Foto siguiente</label>
+        <name>PortalCarouselNext</name>
+    </customLabels>
+    <customLabels>
+        <label>Pausar las fotos</label>
+        <name>PortalCarouselPause</name>
+    </customLabels>
+    <customLabels>
+        <label>Reproducir las fotos</label>
+        <name>PortalCarouselPlay</name>
+    </customLabels>
+    <customLabels>
+        <label>Foto anterior</label>
+        <name>PortalCarouselPrevious</name>
+    </customLabels>
+    <customLabels>
+        <label>Foto {0} de {1}</label>
+        <name>PortalCarouselSlide</name>
+    </customLabels>
+    <customLabels>
         <label>Certifico, como propietario de la escuela o personal autorizado de la escuela, la sección de la Certificación de tarifas contractuales elegida arriba para este estudiante.</label>
         <name>PortalContractualFeesAttestation</name>
     </customLabels>
@@ -351,6 +399,14 @@
     <customLabels>
         <label>Pagada en parte, faltan {0} por pagar</label>
         <name>PortalFeesPartlyPaid</name>
+    </customLabels>
+    <customLabels>
+        <label>Junta Estatal de Cosmetología de Luisiana</label>
+        <name>PortalHeroKicker</name>
+    </customLabels>
+    <customLabels>
+        <label>¿Cómo podemos ayudarle?</label>
+        <name>PortalHeroTitle</name>
     </customLabels>
     <customLabels>
         <label>Llame a la Junta al 225-756-3404, de lunes a viernes, de 8:00 a. m. a 4:00 p. m., hora del Centro, para saber cómo levantar esta retención.</label>

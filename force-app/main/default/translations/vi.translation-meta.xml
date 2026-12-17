@@ -249,6 +249,54 @@
         <name>PortalCardWebsite</name>
     </customLabels>
     <customLabels>
+        <label>Ba mái tóc dài gợn sóng màu nâu, vàng và đen</label>
+        <name>PortalCarouselAlt01</name>
+    </customLabels>
+    <customLabels>
+        <label>Tóc vàng được quấn quanh máy uốn tóc</label>
+        <name>PortalCarouselAlt02</name>
+    </customLabels>
+    <customLabels>
+        <label>Một tiệm tóc sáng sủa với ghế làm tóc màu nâu caramel và gương bầu dục</label>
+        <name>PortalCarouselAlt03</name>
+    </customLabels>
+    <customLabels>
+        <label>Thợ làm tóc đang gắn tóc nối dọc theo đường rẽ ngôi</label>
+        <name>PortalCarouselAlt04</name>
+    </customLabels>
+    <customLabels>
+        <label>Tóc đang được xả nước tại bồn gội đầu</label>
+        <name>PortalCarouselAlt05</name>
+    </customLabels>
+    <customLabels>
+        <label>Thợ làm tóc đang uốn mái tóc sẫm màu bằng máy uốn</label>
+        <name>PortalCarouselAlt06</name>
+    </customLabels>
+    <customLabels>
+        <label>Hình ảnh tiệm tóc</label>
+        <name>PortalCarouselLabel</name>
+    </customLabels>
+    <customLabels>
+        <label>Hình tiếp theo</label>
+        <name>PortalCarouselNext</name>
+    </customLabels>
+    <customLabels>
+        <label>Tạm dừng hình ảnh</label>
+        <name>PortalCarouselPause</name>
+    </customLabels>
+    <customLabels>
+        <label>Phát hình ảnh</label>
+        <name>PortalCarouselPlay</name>
+    </customLabels>
+    <customLabels>
+        <label>Hình trước</label>
+        <name>PortalCarouselPrevious</name>
+    </customLabels>
+    <customLabels>
+        <label>Hình {0}/{1}</label>
+        <name>PortalCarouselSlide</name>
+    </customLabels>
+    <customLabels>
         <label>Tôi xác nhận, với tư cách là chủ trường hoặc nhân viên được trường ủy quyền, phần Xác nhận học phí theo hợp đồng đã chọn ở trên cho học viên này.</label>
         <name>PortalContractualFeesAttestation</name>
     </customLabels>
@@ -351,6 +399,14 @@
     <customLabels>
         <label>Đã thanh toán một phần, còn {0} phải trả</label>
         <name>PortalFeesPartlyPaid</name>
+    </customLabels>
+    <customLabels>
+        <label>Hội đồng Thẩm mỹ Tiểu bang Louisiana</label>
+        <name>PortalHeroKicker</name>
+    </customLabels>
+    <customLabels>
+        <label>Chúng tôi có thể giúp gì cho quý vị?</label>
+        <name>PortalHeroTitle</name>
     </customLabels>
     <customLabels>
         <label>Hãy gọi Hội đồng theo số 225-756-3404, từ Thứ Hai đến Thứ Sáu, 8:00 sáng đến 4:00 chiều giờ miền Trung, để biết cách gỡ lệnh giữ này.</label>

@@ -14,8 +14,31 @@
           "componentName": "forceCommunity:htmlBlock",
           "id": "b5a86198-c2eb-4e08-a613-f72380fb478b",
           "renderPriority": "NEUTRAL",
-          "renditionMap": {},
-          "type": "component"
+          "renditionMap": {
+            "es": "a6448ffb-c6f8-5d62-9520-f21c8d6b214f",
+            "vi": "bd936643-5fb8-54d1-b407-24fa33ace426"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "a6448ffb-c6f8-5d62-9520-f21c8d6b214f",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Login header: LSBC wordmark on navy, linking back to the portal home -->\n<div class=\"lsbc-login-header\">\n  <a href=\"/LPI/s/\" aria-label=\"Inicio del portal de licencias de LSBC\">\n    <img class=\"lsbc-login-header__logo\" src=\"/sfsites/c/resource/PortalLogoBlack\" alt=\"Junta Estatal de Cosmetología de Luisiana\">\n  </a>\n</div>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "bd936643-5fb8-54d1-b407-24fa33ace426",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Login header: LSBC wordmark on navy, linking back to the portal home -->\n<div class=\"lsbc-login-header\">\n  <a href=\"/LPI/s/\" aria-label=\"Trang chủ cổng cấp phép LSBC\">\n    <img class=\"lsbc-login-header__logo\" src=\"/sfsites/c/resource/PortalLogoBlack\" alt=\"Hội đồng Thẩm mỹ Tiểu bang Louisiana\">\n  </a>\n</div>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
         }
       ],
       "id": "1d1d6484-d5b4-4794-90d8-e788341cf4f5",

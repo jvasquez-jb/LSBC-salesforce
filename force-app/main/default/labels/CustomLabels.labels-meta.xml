@@ -1417,6 +1417,118 @@
         <value>License {0} of {1}: {2}</value>
     </labels>
     <labels>
+        <fullName>PortalCarouselAlt01</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Carousel Alt 01</shortDescription>
+        <value>Three heads of long, wavy hair in brown, blonde and black</value>
+    </labels>
+    <labels>
+        <fullName>PortalCarouselAlt02</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Carousel Alt 02</shortDescription>
+        <value>Blonde hair wrapped around a curling wand</value>
+    </labels>
+    <labels>
+        <fullName>PortalCarouselAlt03</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Carousel Alt 03</shortDescription>
+        <value>A bright salon floor with caramel styling chairs and oval mirrors</value>
+    </labels>
+    <labels>
+        <fullName>PortalCarouselAlt04</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Carousel Alt 04</shortDescription>
+        <value>A stylist placing hair extensions along a part</value>
+    </labels>
+    <labels>
+        <fullName>PortalCarouselAlt05</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Carousel Alt 05</shortDescription>
+        <value>Hair being rinsed at a shampoo basin</value>
+    </labels>
+    <labels>
+        <fullName>PortalCarouselAlt06</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Carousel Alt 06</shortDescription>
+        <value>A stylist curling dark hair with a curling iron</value>
+    </labels>
+    <labels>
+        <fullName>PortalCarouselLabel</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Carousel Label</shortDescription>
+        <value>Salon photos</value>
+    </labels>
+    <labels>
+        <fullName>PortalCarouselNext</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Carousel Next</shortDescription>
+        <value>Next photo</value>
+    </labels>
+    <labels>
+        <fullName>PortalCarouselPause</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Carousel Pause</shortDescription>
+        <value>Pause the photos</value>
+    </labels>
+    <labels>
+        <fullName>PortalCarouselPlay</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Carousel Play</shortDescription>
+        <value>Play the photos</value>
+    </labels>
+    <labels>
+        <fullName>PortalCarouselPrevious</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Carousel Previous</shortDescription>
+        <value>Previous photo</value>
+    </labels>
+    <labels>
+        <fullName>PortalCarouselSlide</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Carousel Slide</shortDescription>
+        <value>Photo {0} of {1}</value>
+    </labels>
+    <labels>
+        <fullName>PortalHeroKicker</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hero Kicker</shortDescription>
+        <value>Louisiana State Board of Cosmetology</value>
+    </labels>
+    <labels>
+        <fullName>PortalHeroTitle</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Hero Title</shortDescription>
+        <value>How can we help?</value>
+    </labels>
+    <labels>
         <fullName>PortalCardPhone</fullName>
         <categories>Portal</categories>
         <language>en_US</language>

@@ -2,5 +2,5 @@
 <StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
     <cacheControl>Public</cacheControl>
     <contentType>image/jpeg</contentType>
-    <description>Portal home page photo (Salon). A mock-up image made by LSBC (Erin Marceaux, 15 Dec 2026) until salons approve real photos; replace the file to change it.</description>
+    <description>Home page photo carousel, slide 02. A Moxy salon photo (cleared for use, 17 Dec 2026), 1284 x 480. Alt text: label PortalCarouselAlt02. Replace the file to change it.</description>
 </StaticResource>
