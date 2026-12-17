@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Returned Mail Letter</label>
+    <protected>false</protected>
+    <values>
+        <field>AppliesTo__c</field>
+        <value xsi:type="xsd:string">Account;IndividualApplication;BusinessLicenseApplication</value>
+    </values>
+    <values>
+        <field>Body__c</field>
+        <value xsi:type="xsd:string">Dear Applicant,
+
+The enclosed content is being returned to you due to the reason(s) checked below:
+
+{{Reasons}}
+
+{{#ChangeDocuments}}
+Any request for a name and/or address change must be sent in with a copy of acceptable documentation verifying the requested change. (SEE BELOW)
+
+Acceptable Address Change
+- Current Utility Bill in your name
+- Driver's license/state issued identification card
+- Current lease
+- Certain current government issued documents (case by case)
+
+Acceptable Last Name Change
+- Driver's license/State issued identification card
+- Marriage license/divorce decree
+- Social security card
+{{/ChangeDocuments}}
+
+YOU MUST RETURN THIS LETTER WITH THE REQUESTED INFORMATION WITHIN 10 CALENDAR DAYS TO ENSURE YOU ARE NOT PROCESSED AS LATE
+
+*Please note: Payments should be made in the form of a check, money order or certified check. Please do not send in cash. If you have any questions, please contact our office at the above telephone number.
+
+Thank you,</value>
+    </values>
+    <values>
+        <field>Heading__c</field>
+        <value xsi:type="xsd:string">L{{CertificationNumber}}</value>
+    </values>
+    <values>
+        <field>SignatureStyle__c</field>
+        <value xsi:type="xsd:string">Initials</value>
+    </values>
+</CustomMetadata>

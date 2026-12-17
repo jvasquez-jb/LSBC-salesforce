@@ -265,12 +265,28 @@
         <value>noreply-sandbox@lsbc.louisiana.gov</value>
     </labels>
     <labels>
+        <fullName>LetterheadBoardName</fullName>
+        <categories>Letters</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Letterhead board name</shortDescription>
+        <value>Louisiana State Board of Cosmetology</value>
+    </labels>
+    <labels>
+        <fullName>LetterheadFax</fullName>
+        <categories>Letters</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Letterhead fax</shortDescription>
+        <value>(225) 756-3410 Fax</value>
+    </labels>
+    <labels>
         <fullName>LetterheadMailingAddress</fullName>
         <categories>Letters</categories>
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Letterhead Mailing Address</shortDescription>
-        <value>11622 Sunbelt Court, Baton Rouge, Louisiana 70809</value>
+        <value>11622 Sunbelt Court, Baton Rouge, LA 70809</value>
     </labels>
     <labels>
         <fullName>LetterheadPhone</fullName>
@@ -278,7 +294,15 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Letterhead Phone</shortDescription>
-        <value>225-756-3404</value>
+        <value>(225) 756-3404 Telephone</value>
+    </labels>
+    <labels>
+        <fullName>LetterheadState</fullName>
+        <categories>Letters</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Letterhead state line</shortDescription>
+        <value>State of Louisiana</value>
     </labels>
     <labels>
         <fullName>LetterheadWebsite</fullName>
@@ -286,7 +310,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Letterhead Website</shortDescription>
-        <value>lsbc.louisiana.gov</value>
+        <value>www.lsbc.louisiana.gov</value>
     </labels>
     <labels>
         <fullName>LicenseGovernorName</fullName>

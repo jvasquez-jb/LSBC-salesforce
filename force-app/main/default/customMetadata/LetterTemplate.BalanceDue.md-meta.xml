@@ -10,19 +10,22 @@
         <field>Body__c</field>
         <value xsi:type="xsd:string">Dear {{Name}},
 
-Our records show a balance of {{BalanceDue}} due to the Board as of {{Date}}.
+Our records show a total of {{BalanceDue}} in Late Fees and Renewal Fees due.
+
+{{FeeBreakdown}}
+
+Please submit this letter with your renewal and payment.
 
 {{Details}}
 
-Please pay the balance online by card through the Board&apos;s Elavon payment page, reached from www.lsbc.louisiana.gov or the LSBC portal. The Board no longer accepts checks or money orders. Your license cannot be printed or renewed until the balance is paid.
-
-Sincerely,
-
-Licensing Division
-Louisiana State Board of Cosmetology</value>
+Sincerely,</value>
     </values>
     <values>
         <field>Heading__c</field>
         <value xsi:type="xsd:string">Balance due on your account</value>
+    </values>
+    <values>
+        <field>SignatureStyle__c</field>
+        <value xsi:type="xsd:string">FullName</value>
     </values>
 </CustomMetadata>

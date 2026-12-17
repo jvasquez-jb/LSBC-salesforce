@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>The wording of each letter staff can generate with Generate Letter. An admin edits the heading and body here, in Setup, Custom Metadata Types. The body takes merge fields in double braces: {{Name}}, {{Date}}, {{ApplicationNumber}}, {{MissingItems}}, {{BalanceDue}} and {{Details}} (what staff type when they generate the letter). A blank line starts a new paragraph.</description>
+    <description>The wording of each letter staff can generate with Generate Letter. An admin edits the heading, body and signature style here, in Setup, Custom Metadata Types. The body takes merge fields in double braces: {{Name}}, {{Date}}, {{ApplicationNumber}}, {{CertificationNumber}}, {{MissingItems}}, {{BalanceDue}}, {{FeeBreakdown}} (the open fees, the license expiration date and the total), {{Reasons}} (the Letter Reasons ticked) and {{Details}} (what staff type). Text between {{#ChangeDocuments}} and {{/ChangeDocuments}} prints only when a ticked reason has Shows Change Documents. A blank line starts a new paragraph; lines starting with a dash and a space print as a list. The page signs the letter with the generating user, so bodies end with the closing word only.</description>
     <label>Letter Template</label>
     <pluralLabel>Letter Templates</pluralLabel>
     <visibility>Public</visibility>

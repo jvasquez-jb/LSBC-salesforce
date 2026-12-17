@@ -13,6 +13,13 @@
         .heading { font-weight: bold; margin-bottom: 16px; }
         p { margin: 0 0 11px 0; }
         ul { margin: 0 0 11px 22px; padding: 0; }
+        .stateline { font-size: 9.5pt; letter-spacing: 1px; color: #333333; }
+        .reasongroup { font-weight: bold; margin-bottom: 4px; }
+        table.fees { margin: 0 0 14px 0; border-collapse: collapse; }
+        table.fees td { padding: 2px 28px 2px 0; }
+        table.fees td.amount { text-align: right; padding-right: 0; }
+        table.fees tr.total td { border-top: 1px solid #111111; padding-top: 4px; }
+        .signature { margin-top: 26px; }
     </style>
 </head>
 <body>
@@ -20,9 +27,10 @@
         <tr>
             <td width="80"><img src="{!$Resource.PortalSeal}" width="68" height="68"/></td>
             <td>
-                <div class="board">Louisiana State Board of Cosmetology</div>
+                <div class="stateline"><apex:outputText value="{!$Label.LetterheadState}"/></div>
+                <div class="board"><apex:outputText value="{!$Label.LetterheadBoardName}"/></div>
                 <div class="boardline"><apex:outputText value="{!$Label.LetterheadMailingAddress}"/></div>
-                <div class="boardline"><apex:outputText value="{!$Label.LetterheadPhone}"/>&#160;&#183;&#160;<apex:outputText value="{!$Label.LetterheadWebsite}"/></div>
+                <div class="boardline"><apex:outputText value="{!$Label.LetterheadPhone}"/>&#160;&#183;&#160;<apex:outputText value="{!$Label.LetterheadFax}"/>&#160;&#183;&#160;<apex:outputText value="{!$Label.LetterheadWebsite}"/></div>
             </td>
         </tr>
     </table>
@@ -31,8 +39,17 @@
         <div><apex:outputText value="{!addresseeName}"/></div>
         <apex:repeat value="{!addressLines}" var="line"><div><apex:outputText value="{!line}"/></div></apex:repeat>
     </div>
-    <div class="heading">RE:&#160;<apex:outputText value="{!heading}"/></div>
+    <apex:outputPanel layout="block" styleClass="heading" rendered="{!showHeading}">RE:&#160;<apex:outputText value="{!heading}"/></apex:outputPanel>
     <apex:outputText value="{!bodyHtml}" escape="false"/>
+    <!-- Signed by the staff user generating the letter: the page renders in their session. -->
+    <apex:outputPanel layout="block" styleClass="signature" rendered="{!signatureStyle != 'Initials'}">
+        <div><apex:outputText value="{!$User.FirstName} {!$User.LastName}"/></div>
+        <apex:outputPanel layout="block" rendered="{!NOT(ISBLANK($User.Title))}"><apex:outputText value="{!$User.Title}"/></apex:outputPanel>
+        <div><apex:outputText value="{!$Label.LetterheadBoardName}"/></div>
+    </apex:outputPanel>
+    <apex:outputPanel layout="block" styleClass="signature" rendered="{!signatureStyle == 'Initials'}">
+        <div>LSBC Staff&#160;&#160;&#160;<apex:outputText value="{!LEFT($User.FirstName, 1)}{!LEFT($User.LastName, 1)}"/></div>
+    </apex:outputPanel>
 </body>
 </html>
 </apex:page>

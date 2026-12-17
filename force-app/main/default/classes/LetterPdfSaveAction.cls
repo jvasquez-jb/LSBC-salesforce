@@ -11,6 +11,8 @@ public with sharing class LetterPdfSaveAction {
         public String templateName;
         @InvocableVariable(label='Details' description='Text staff typed for {{Details}}.')
         public String details;
+        @InvocableVariable(label='Reasons' description='The Letter Reasons staff ticked, developer names separated by semicolons.')
+        public String reasons;
     }
 
     public class Result {
@@ -18,6 +20,8 @@ public with sharing class LetterPdfSaveAction {
         public Id contentDocumentId;
         @InvocableVariable(label='File Title')
         public String title;
+        @InvocableVariable(label='Encloses Renewal Form' description='True when a ticked reason asks for the License Renewal Form to be enclosed.')
+        public Boolean enclosesRenewalForm;
     }
 
     @InvocableMethod(label='Save Letter PDF' description='Generates a letter from a Letter Template and saves it as a PDF file on the record.' category='Letters')
@@ -31,6 +35,13 @@ public with sharing class LetterPdfSaveAction {
             if (String.isNotBlank(request.details)) {
                 page.getParameters().put('details', request.details);
             }
+            Set<String> reasonNames = new Set<String>();
+            if (String.isNotBlank(request.reasons)) {
+                page.getParameters().put('reasons', request.reasons);
+                for (String name : request.reasons.split(';')) {
+                    reasonNames.add(name.trim());
+                }
+            }
             Blob pdf = Test.isRunningTest() ? Blob.valueOf('test letter') : page.getContentAsPDF();
             String title = (template == null ? request.templateName : template.MasterLabel) + ' ' + Datetime.now().format('yyyy-MM-dd HHmm');
             ContentVersion version = new ContentVersion(
@@ -43,6 +54,7 @@ public with sharing class LetterPdfSaveAction {
             Result result = new Result();
             result.contentDocumentId = [SELECT ContentDocumentId FROM ContentVersion WHERE Id = :version.Id].ContentDocumentId;
             result.title = title;
+            result.enclosesRenewalForm = ![SELECT Id FROM LetterReason__mdt WHERE DeveloperName IN :reasonNames AND EnclosesRenewalForm__c = true LIMIT 1].isEmpty();
             results.add(result);
         }
         return results;

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EnclosesRenewalForm__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>When ticked, Generate Letter reminds staff to enclose a blank License Renewal Form and links to it, after the letter is saved.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Staff are reminded to enclose the License Renewal Form.</inlineHelpText>
+    <label>Encloses Renewal Form</label>
+    <type>Checkbox</type>
+</CustomField>

@@ -16,13 +16,14 @@ The Board has received and reviewed your affidavit {{ApplicationNumber}}.
 
 Please keep this letter with your records.
 
-Sincerely,
-
-Licensing Division
-Louisiana State Board of Cosmetology</value>
+Sincerely,</value>
     </values>
     <values>
         <field>Heading__c</field>
         <value xsi:type="xsd:string">Certification of your affidavit</value>
+    </values>
+    <values>
+        <field>SignatureStyle__c</field>
+        <value xsi:type="xsd:string">FullName</value>
     </values>
 </CustomMetadata>

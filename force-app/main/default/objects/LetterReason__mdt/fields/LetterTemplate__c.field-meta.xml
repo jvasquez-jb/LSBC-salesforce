@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LetterTemplate__c</fullName>
+    <description>The letter this reason belongs to.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>The letter that offers this reason.</inlineHelpText>
+    <label>Letter Template</label>
+    <referenceTo>LetterTemplate__mdt</referenceTo>
+    <relationshipLabel>Letter Reasons</relationshipLabel>
+    <relationshipName>LetterReasons</relationshipName>
+    <required>true</required>
+    <type>MetadataRelationship</type>
+    <unique>false</unique>
+</CustomField>

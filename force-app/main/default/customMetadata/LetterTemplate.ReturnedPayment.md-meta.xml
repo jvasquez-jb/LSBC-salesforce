@@ -16,13 +16,14 @@ Your payment to the Board was returned unpaid by your bank.
 
 Please make a replacement payment online by card through the Board&apos;s Elavon payment page, reached from www.lsbc.louisiana.gov or the LSBC portal. Until it is received, the fees it covered remain due.
 
-Sincerely,
-
-Licensing Division
-Louisiana State Board of Cosmetology</value>
+Sincerely,</value>
     </values>
     <values>
         <field>Heading__c</field>
         <value xsi:type="xsd:string">Your payment was returned</value>
+    </values>
+    <values>
+        <field>SignatureStyle__c</field>
+        <value xsi:type="xsd:string">FullName</value>
     </values>
 </CustomMetadata>

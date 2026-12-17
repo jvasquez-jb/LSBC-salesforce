@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ReasonGroup__c</fullName>
+    <description>The group the reason is listed under, on the Generate Letter screen and in the letter, where the group's name is printed in capitals as its heading.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>The heading the reason is listed under.</inlineHelpText>
+    <label>Reason Group</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Financial</fullName>
+                <default>true</default>
+                <label>Financial</label>
+            </value>
+            <value>
+                <fullName>NameAddressChanges</fullName>
+                <default>false</default>
+                <label>Last Name/Address Changes</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

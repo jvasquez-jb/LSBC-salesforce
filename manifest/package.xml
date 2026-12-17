@@ -288,9 +288,17 @@
         <members>IndividualApplication.TuesdayHours__c</members>
         <members>IndividualApplication.WasReturned</members>
         <members>IndividualApplication.WednesdayHours__c</members>
+        <members>LetterReason__mdt.AddsDetails__c</members>
+        <members>LetterReason__mdt.EnclosesRenewalForm__c</members>
+        <members>LetterReason__mdt.LetterTemplate__c</members>
+        <members>LetterReason__mdt.ReasonGroup__c</members>
+        <members>LetterReason__mdt.ReasonText__c</members>
+        <members>LetterReason__mdt.ShowsChangeDocuments__c</members>
+        <members>LetterReason__mdt.SortOrder__c</members>
         <members>LetterTemplate__mdt.AppliesTo__c</members>
         <members>LetterTemplate__mdt.Body__c</members>
         <members>LetterTemplate__mdt.Heading__c</members>
+        <members>LetterTemplate__mdt.SignatureStyle__c</members>
         <members>LicenseQrSetting__mdt.IsEnabled__c</members>
         <members>LicenseQrSetting__mdt.VerifyBaseUrl__c</members>
         <members>PaymentAllocation__c.Amount__c</members>
@@ -463,8 +471,11 @@
         <members>DocumentUploadMaxMegabytes</members>
         <members>ElavonPaymentUrl</members>
         <members>InspectorRoutingFallbackEmail</members>
+        <members>LetterheadBoardName</members>
+        <members>LetterheadFax</members>
         <members>LetterheadMailingAddress</members>
         <members>LetterheadPhone</members>
+        <members>LetterheadState</members>
         <members>LetterheadWebsite</members>
         <members>LicenseGovernorName</members>
         <members>NoReplyEmailAddress</members>
@@ -690,9 +701,19 @@
     </types>
     <types>
         <members>HearingTaskSetting.Default</members>
+        <members>LetterReason.ReturnedMailMissingInformation</members>
+        <members>LetterReason.ReturnedMailMissingSignature</members>
+        <members>LetterReason.ReturnedMailNoPaymentEnclosed</members>
+        <members>LetterReason.ReturnedMailNoProofOfNameChange</members>
+        <members>LetterReason.ReturnedMailNoProofOfResidence</members>
+        <members>LetterReason.ReturnedMailOther</members>
+        <members>LetterReason.ReturnedMailPayableToTheBoard</members>
+        <members>LetterReason.ReturnedMailRestorationExam</members>
         <members>LetterTemplate.AffidavitCertification</members>
         <members>LetterTemplate.BalanceDue</members>
+        <members>LetterTemplate.ProblemLetter</members>
         <members>LetterTemplate.ReturnLetter</members>
+        <members>LetterTemplate.ReturnedMail</members>
         <members>LetterTemplate.ReturnedPayment</members>
         <members>LicenseQrSetting.Default</members>
         <members>ReCaptchaSetting.Default</members>
@@ -711,6 +732,7 @@
         <members>EstablishmentNumberCounter__c</members>
         <members>HearingTaskSetting__mdt</members>
         <members>IndividualApplication</members>
+        <members>LetterReason__mdt</members>
         <members>LetterTemplate__mdt</members>
         <members>LicenseQrSetting__mdt</members>
         <members>Opportunity</members>
@@ -1044,6 +1066,7 @@
         <members>EstablishmentNumberCounter__c-Establishment Number Counter Layout</members>
         <members>Examination-Examination Layout</members>
         <members>IndividualApplication-Individual Application Layout</members>
+        <members>LetterReason__mdt-Letter Reason Layout</members>
         <members>LetterTemplate__mdt-Letter Template Layout</members>
         <members>PaymentAllocation__c-Payment Allocation Layout</members>
         <members>Payment__c-Payment Layout</members>
@@ -1589,6 +1612,7 @@
         <name>StandardValueSet</name>
     </types>
     <types>
+        <members>LicenseRenewalForm</members>
         <members>PortalFonts</members>
         <members>PortalIconApplications</members>
         <members>PortalIconApply</members>

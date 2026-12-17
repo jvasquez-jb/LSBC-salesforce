@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ShowsChangeDocuments__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>When ticked, the letter prints the part of its body between {{#ChangeDocuments}} and {{/ChangeDocuments}} (the lists of documents accepted for a name or address change). Without a ticked reason that has this, that part is left out.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Prints the accepted documents lists when this reason is ticked.</inlineHelpText>
+    <label>Shows Change Documents</label>
+    <type>Checkbox</type>
+</CustomField>

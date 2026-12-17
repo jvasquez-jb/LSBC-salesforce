@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AddsDetails__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>When ticked, the reason prints followed by the details staff typed when generating the letter, as the Other reason does.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Prints the typed details after the reason.</inlineHelpText>
+    <label>Adds Details</label>
+    <type>Checkbox</type>
+</CustomField>

@@ -4,7 +4,9 @@
  * class only reads records and lays the letter out.
  *
  * Page parameters: id (an Account, Individual Application or Business License Application),
- * template (the Letter Template's developer name) and details (text staff typed, optional).
+ * template (the Letter Template's developer name), details (text staff typed, optional) and
+ * reasons (the Letter Reasons staff ticked, developer names separated by semicolons, optional).
+ * The signature is printed by the page from the generating user's own name, title and initials.
  */
 public with sharing class LetterPdfController {
     public String addresseeName { get; private set; }
@@ -12,23 +14,32 @@ public with sharing class LetterPdfController {
     public String letterDate { get; private set; }
     public String heading { get; private set; }
     public String bodyHtml { get; private set; }
+    /** FullName or Initials, from the template's Signature Style. */
+    public String signatureStyle { get; private set; }
+    /** False when the heading came out empty, for example a letter about an account with no application number. */
+    public Boolean showHeading { get; private set; }
 
     private static final Set<String> OPEN_FEE_STATUSES = new Set<String>{ 'DUE', 'PARTIALLY_PAID' };
     private static final Set<String> MISSING_ITEM_STATUSES = new Set<String>{ 'New', 'Rejected' };
 
     public LetterPdfController() {
         Map<String, String> params = ApexPages.currentPage().getParameters();
-        build(params.get('id'), params.get('template'), params.get('details'));
+        build(params.get('id'), params.get('template'), params.get('details'), params.get('reasons'));
     }
 
     @TestVisible
     private LetterPdfController(String recordId, String templateName, String details) {
-        build(recordId, templateName, details);
+        build(recordId, templateName, details, null);
     }
 
-    private void build(String recordId, String templateName, String details) {
+    @TestVisible
+    private LetterPdfController(String recordId, String templateName, String details, String reasons) {
+        build(recordId, templateName, details, reasons);
+    }
+
+    private void build(String recordId, String templateName, String details, String reasons) {
         // Queried, not getInstance(): getInstance() cuts long text fields to 255 characters.
-        List<LetterTemplate__mdt> templates = [SELECT Heading__c, Body__c FROM LetterTemplate__mdt WHERE DeveloperName = :templateName LIMIT 1];
+        List<LetterTemplate__mdt> templates = [SELECT Heading__c, Body__c, SignatureStyle__c FROM LetterTemplate__mdt WHERE DeveloperName = :templateName LIMIT 1];
         LetterTemplate__mdt template = templates.isEmpty() ? null : templates[0];
         if (template == null || String.isBlank(recordId)) {
             throw new LetterException('Letter template or record not found.');
@@ -53,14 +64,69 @@ public with sharing class LetterPdfController {
 
         Account holder = [
             SELECT Name, IsPersonAccount, PersonMailingStreet, PersonMailingCity, PersonMailingState, PersonMailingPostalCode,
-                BillingStreet, BillingCity, BillingState, BillingPostalCode
+                BillingStreet, BillingCity, BillingState, BillingPostalCode, CertificationNumber__c, CertificationNumber__pc
             FROM Account WHERE Id = :accountId
         ];
         addresseeName = holder.Name;
         addressLines = addressOf(holder);
         letterDate = Date.today().format();
-        heading = fillMergeFields(template.Heading__c, holder.Name, applicationNumber, details, parentId, accountId, objectName, false);
-        bodyHtml = fillMergeFields(template.Body__c, holder.Name, applicationNumber, details, parentId, accountId, objectName, true);
+        signatureStyle = String.isBlank(template.SignatureStyle__c) ? 'FullName' : template.SignatureStyle__c;
+
+        MergeValues m = new MergeValues();
+        m.name = holder.Name;
+        m.applicationNumber = applicationNumber;
+        m.certificationNumber = holder.IsPersonAccount ? holder.CertificationNumber__pc : holder.CertificationNumber__c;
+        m.details = details == null ? '' : details.trim();
+        m.parentId = parentId;
+        m.accountId = accountId;
+        m.objectName = objectName;
+        m.reasons = tickedReasons(reasons);
+        heading = fillMergeFields(template.Heading__c, m, false).trim();
+        showHeading = String.isNotBlank(heading) && heading != 'L';
+        bodyHtml = fillMergeFields(template.Body__c, m, true);
+    }
+
+    /** What the merge fields are filled from. */
+    private class MergeValues {
+        String name;
+        String applicationNumber;
+        String certificationNumber;
+        String details;
+        Id parentId;
+        Id accountId;
+        String objectName;
+        List<LetterReason__mdt> reasons;
+    }
+
+    /** The Letter Reasons ticked, in their group's order (as the Reason Group picklist lists them), then by Sort Order. */
+    private static List<LetterReason__mdt> tickedReasons(String reasons) {
+        Set<String> names = new Set<String>();
+        for (String name : (reasons == null ? '' : reasons).split(';')) {
+            if (String.isNotBlank(name)) {
+                names.add(name.trim());
+            }
+        }
+        List<LetterReason__mdt> ordered = new List<LetterReason__mdt>();
+        if (names.isEmpty()) {
+            return ordered;
+        }
+        List<LetterReason__mdt> found = [
+            SELECT DeveloperName, ReasonGroup__c, ReasonText__c, SortOrder__c, ShowsChangeDocuments__c, AddsDetails__c
+            FROM LetterReason__mdt WHERE DeveloperName IN :names ORDER BY SortOrder__c, DeveloperName
+        ];
+        for (Schema.PicklistEntry groupValue : LetterReason__mdt.ReasonGroup__c.getDescribe().getPicklistValues()) {
+            for (LetterReason__mdt reason : found) {
+                if (reason.ReasonGroup__c == groupValue.getValue()) {
+                    ordered.add(reason);
+                }
+            }
+        }
+        for (LetterReason__mdt reason : found) {
+            if (String.isBlank(reason.ReasonGroup__c)) {
+                ordered.add(reason);
+            }
+        }
+        return ordered;
     }
 
     private static List<String> addressOf(Account holder) {
@@ -79,31 +145,46 @@ public with sharing class LetterPdfController {
         return lines;
     }
 
-    /** Replaces the merge fields. As HTML, text is escaped, blank lines become paragraphs and line breaks stay. */
-    private static String fillMergeFields(String text, String name, String applicationNumber, String details, Id parentId, Id accountId, String objectName, Boolean asHtml) {
+    /**
+     * Replaces the merge fields. As HTML, text is escaped, blank lines become paragraphs, line breaks stay,
+     * and lines starting "- " become a bulleted list. The part between {{#ChangeDocuments}} and
+     * {{/ChangeDocuments}} prints only when a ticked reason has Shows Change Documents.
+     */
+    private static String fillMergeFields(String text, MergeValues m, Boolean asHtml) {
         if (text == null) {
             return '';
         }
-        Map<String, String> values = new Map<String, String>{
-            '{{Name}}' => name,
-            '{{Date}}' => Date.today().format(),
-            '{{ApplicationNumber}}' => applicationNumber,
-            '{{Details}}' => details == null ? '' : details.trim()
-        };
-        if (text.contains('{{BalanceDue}}')) {
-            values.put('{{BalanceDue}}', balanceDue(parentId, accountId, objectName));
+        text = text.replace('\r\n', '\n');
+        Boolean showChangeDocuments = false;
+        for (LetterReason__mdt reason : m.reasons) {
+            showChangeDocuments = showChangeDocuments || reason.ShowsChangeDocuments__c;
         }
-        String missingHtml = '';
+        text = showChangeDocuments
+            ? text.replace('{{#ChangeDocuments}}', '').replace('{{/ChangeDocuments}}', '')
+            : text.replaceAll('(?s)\\{\\{#ChangeDocuments\\}\\}.*?\\{\\{/ChangeDocuments\\}\\}', '');
+        Map<String, String> values = new Map<String, String>{
+            '{{Name}}' => m.name,
+            '{{Date}}' => Date.today().format(),
+            '{{ApplicationNumber}}' => m.applicationNumber,
+            '{{CertificationNumber}}' => m.certificationNumber,
+            '{{Details}}' => m.details
+        };
+        // Merge fields that stand as a paragraph of their own and print as HTML blocks.
+        Map<String, String> blocks = new Map<String, String>();
+        if (text.contains('{{BalanceDue}}') || text.contains('{{FeeBreakdown}}')) {
+            FeeSummary fees = feeSummary(m.parentId, m.accountId, m.objectName);
+            values.put('{{BalanceDue}}', money(fees.total));
+            values.put('{{FeeBreakdown}}', fees.text);
+            blocks.put('{{FeeBreakdown}}', fees.html);
+        }
         if (text.contains('{{MissingItems}}')) {
-            List<String> missing = missingItems(parentId);
+            List<String> missing = missingItems(m.parentId);
             values.put('{{MissingItems}}', String.join(missing, '; '));
-            if (asHtml) {
-                missingHtml = '<ul>';
-                for (String item : missing) {
-                    missingHtml += '<li>' + item.escapeHtml4() + '</li>';
-                }
-                missingHtml += '</ul>';
-            }
+            blocks.put('{{MissingItems}}', bulletList(missing));
+        }
+        if (text.contains('{{Reasons}}')) {
+            values.put('{{Reasons}}', reasonsText(m.reasons, m.details));
+            blocks.put('{{Reasons}}', reasonsHtml(m.reasons, m.details));
         }
         if (!asHtml) {
             String result = text;
@@ -112,23 +193,101 @@ public with sharing class LetterPdfController {
             }
             return result;
         }
+        // Typed details go in before the text is split, so their own blank lines and "- " lines become paragraphs and lists.
+        text = text.replace('{{Details}}', m.details.replace('\r\n', '\n'));
         String html = '';
-        for (String paragraph : text.replace('\r\n', '\n').split('\n\\s*\n')) {
+        for (String paragraph : text.split('\n\\s*\n')) {
             String trimmed = paragraph.trim();
-            if (trimmed == '{{MissingItems}}') {
-                html += missingHtml;
+            if (blocks.containsKey(trimmed)) {
+                html += blocks.get(trimmed);
                 continue;
             }
-            String escaped = trimmed.escapeHtml4();
-            for (String token : values.keySet()) {
-                String value = values.get(token) == null ? '' : values.get(token);
-                escaped = escaped.replace(token, value.escapeHtml4().replace('\n', '<br/>'));
+            String text2 = '';
+            List<String> bullets = new List<String>();
+            for (String line : trimmed.split('\n')) {
+                String escaped = line.trim().escapeHtml4();
+                for (String token : values.keySet()) {
+                    String value = values.get(token) == null ? '' : values.get(token);
+                    escaped = escaped.replace(token, value.escapeHtml4().replace('\n', '<br/>'));
+                }
+                if (line.trim().startsWith('- ')) {
+                    bullets.add(escaped.substring(2));
+                    continue;
+                }
+                if (!bullets.isEmpty()) {
+                    html += paragraphHtml(text2) + listHtml(bullets);
+                    text2 = '';
+                    bullets = new List<String>();
+                }
+                text2 += (String.isBlank(text2) ? '' : '<br/>') + escaped;
             }
-            if (String.isNotBlank(escaped)) {
-                html += '<p>' + escaped.replace('\n', '<br/>') + '</p>';
-            }
+            html += paragraphHtml(text2) + listHtml(bullets);
         }
         return html;
+    }
+
+    private static String paragraphHtml(String content) {
+        return String.isBlank(content) ? '' : '<p>' + content + '</p>';
+    }
+
+    /** Items already escaped. */
+    private static String listHtml(List<String> items) {
+        if (items.isEmpty()) {
+            return '';
+        }
+        String html = '<ul>';
+        for (String item : items) {
+            html += '<li>' + item + '</li>';
+        }
+        return html + '</ul>';
+    }
+
+    private static String bulletList(List<String> items) {
+        List<String> escaped = new List<String>();
+        for (String item : items) {
+            escaped.add(item.escapeHtml4());
+        }
+        return listHtml(escaped);
+    }
+
+    private static String reasonLine(LetterReason__mdt reason, String details) {
+        return reason.ReasonText__c + (reason.AddsDetails__c && String.isNotBlank(details) ? ' ' + details : '');
+    }
+
+    /** The ticked reasons under their group's name in capitals, as the returned mail letter prints them. */
+    private static String reasonsHtml(List<LetterReason__mdt> reasons, String details) {
+        String html = '';
+        String currentGroup;
+        List<String> items = new List<String>();
+        Map<String, String> groupLabels = groupLabels();
+        for (LetterReason__mdt reason : reasons) {
+            if (reason.ReasonGroup__c != currentGroup) {
+                html += listHtml(items);
+                items = new List<String>();
+                currentGroup = reason.ReasonGroup__c;
+                if (String.isNotBlank(currentGroup)) {
+                    html += '<p class="reasongroup">' + groupLabels.get(currentGroup).toUpperCase().escapeHtml4() + ':</p>';
+                }
+            }
+            items.add(reasonLine(reason, details).escapeHtml4().replace('\n', '<br/>'));
+        }
+        return html + listHtml(items);
+    }
+
+    private static String reasonsText(List<LetterReason__mdt> reasons, String details) {
+        List<String> lines = new List<String>();
+        for (LetterReason__mdt reason : reasons) {
+            lines.add(reasonLine(reason, details));
+        }
+        return String.join(lines, '; ');
+    }
+
+    private static Map<String, String> groupLabels() {
+        Map<String, String> labels = new Map<String, String>();
+        for (Schema.PicklistEntry entry : LetterReason__mdt.ReasonGroup__c.getDescribe().getPicklistValues()) {
+            labels.put(entry.getValue(), entry.getLabel());
+        }
+        return labels;
     }
 
     private static List<String> missingItems(Id parentId) {
@@ -146,15 +305,74 @@ public with sharing class LetterPdfController {
         return names;
     }
 
-    private static String balanceDue(Id parentId, Id accountId, String objectName) {
+    /** The open fees' total, and the breakdown the balance due letter lists. */
+    private class FeeSummary {
         Decimal total = 0;
+        String html = '';
+        String text = '';
+    }
+
+    /**
+     * Open fees on the record (or, for an account, all the holder's open fees): the expiration date of each
+     * license they are for, each fee item, anything already paid, and the total in bold.
+     */
+    private static FeeSummary feeSummary(Id parentId, Id accountId, String objectName) {
         List<RegulatoryTrxnFee> fees = objectName == 'Account'
-            ? [SELECT TotalFeeAmount, AmountPaid__c FROM RegulatoryTrxnFee WHERE AccountId = :accountId AND Status IN :OPEN_FEE_STATUSES]
-            : [SELECT TotalFeeAmount, AmountPaid__c FROM RegulatoryTrxnFee WHERE ParentRecordId = :parentId AND Status IN :OPEN_FEE_STATUSES];
+            ? [SELECT ParentRecordId, TotalFeeAmount, AmountPaid__c, (SELECT Name, FeeAmount FROM RegulatoryTrxnFeeItems ORDER BY CreatedDate, Name)
+               FROM RegulatoryTrxnFee WHERE AccountId = :accountId AND Status IN :OPEN_FEE_STATUSES ORDER BY CreatedDate]
+            : [SELECT ParentRecordId, TotalFeeAmount, AmountPaid__c, (SELECT Name, FeeAmount FROM RegulatoryTrxnFeeItems ORDER BY CreatedDate, Name)
+               FROM RegulatoryTrxnFee WHERE ParentRecordId = :parentId AND Status IN :OPEN_FEE_STATUSES ORDER BY CreatedDate];
+        Set<Id> applicationIds = new Set<Id>();
         for (RegulatoryTrxnFee fee : fees) {
-            total += (fee.TotalFeeAmount == null ? 0 : fee.TotalFeeAmount) - (fee.AmountPaid__c == null ? 0 : fee.AmountPaid__c);
+            if (fee.ParentRecordId != null) {
+                applicationIds.add(fee.ParentRecordId);
+            }
         }
-        return money(total);
+        if (objectName != 'Account') {
+            applicationIds.add(parentId);
+        }
+        Set<Id> licenseIds = new Set<Id>();
+        for (IndividualApplication app : [SELECT LicensePermitNameId FROM IndividualApplication WHERE Id IN :applicationIds AND LicensePermitNameId != null]) {
+            licenseIds.add(app.LicensePermitNameId);
+        }
+        for (BusinessLicenseApplication app : [SELECT LicensePermitNameId FROM BusinessLicenseApplication WHERE Id IN :applicationIds AND LicensePermitNameId != null]) {
+            licenseIds.add(app.LicensePermitNameId);
+        }
+
+        FeeSummary summary = new FeeSummary();
+        List<String> rows = new List<String>();
+        List<String> lines = new List<String>();
+        for (BusinessLicense license : [SELECT Identifier, Name, PeriodEnd FROM BusinessLicense WHERE Id IN :licenseIds AND PeriodEnd != null ORDER BY PeriodEnd]) {
+            String label = 'Expiration date, license ' + (String.isNotBlank(license.Identifier) ? license.Identifier : license.Name);
+            String value = license.PeriodEnd.date().format();
+            rows.add(row(label, value, false));
+            lines.add(label + ': ' + value);
+        }
+        Decimal paid = 0;
+        for (RegulatoryTrxnFee fee : fees) {
+            for (RegulatoryTrxnFeeItem item : fee.RegulatoryTrxnFeeItems) {
+                Decimal amount = item.FeeAmount == null ? 0 : item.FeeAmount;
+                rows.add(row(item.Name, money(amount), false));
+                lines.add(item.Name + ': ' + money(amount));
+            }
+            paid += fee.AmountPaid__c == null ? 0 : fee.AmountPaid__c;
+            summary.total += (fee.TotalFeeAmount == null ? 0 : fee.TotalFeeAmount) - (fee.AmountPaid__c == null ? 0 : fee.AmountPaid__c);
+        }
+        if (paid > 0) {
+            rows.add(row('Less amount already paid', money(-paid), false));
+            lines.add('Less amount already paid: ' + money(-paid));
+        }
+        rows.add(row('Total due', money(summary.total), true));
+        lines.add('Total due: ' + money(summary.total));
+        summary.html = '<table class="fees" cellpadding="0" cellspacing="0">' + String.join(rows, '') + '</table>';
+        summary.text = String.join(lines, '; ');
+        return summary;
+    }
+
+    private static String row(String label, String value, Boolean bold) {
+        String open = bold ? '<b>' : '';
+        String close = bold ? '</b>' : '';
+        return '<tr' + (bold ? ' class="total"' : '') + '><td>' + open + label.escapeHtml4() + close + '</td><td class="amount">' + open + value.escapeHtml4() + close + '</td></tr>';
     }
 
     /** $1,234.50 style, independent of the user's locale. */

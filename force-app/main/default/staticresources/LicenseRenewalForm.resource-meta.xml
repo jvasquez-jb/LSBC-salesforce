@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Private</cacheControl>
+    <contentType>application/pdf</contentType>
+    <description>LSBC's blank License Renewal Form, as the Board prints it. Staff print it from Generate Letter and enclose it with the returned mail letter when information is missing. To change it, replace this file with the Board's new PDF.</description>
+</StaticResource>
