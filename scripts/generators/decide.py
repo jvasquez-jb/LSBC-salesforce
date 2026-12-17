@@ -102,9 +102,9 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
                   'The new license\'s License Number: the establishment\'s certification number, a dash and the license type\'s code (779947961-SH), or the number staff typed when the establishment has none (a school).')
     if is_person:
         F.formula('forB_WaitsForStateExam', 'Boolean',
-                  'TEXT({!GetApplication.ApplicationPath__c}) = "Military" && {!GetLicenseType.RequiresStateExam__c} && NOT({!varB_HasPassedStateExam})',
+                  '{!varB_WaitsForStateExam}',
                   'True for a military reciprocity application whose permit needs the state exam and has no passing result yet: the permit is created in Draft and issued when the exam is passed.')
-        F.var('varB_HasPassedStateExam', 'Boolean', 'True when the holder has a passing result on the license type\'s state exam.', default=BOOL(False))
+        F.var('varB_WaitsForStateExam', 'Boolean', 'True when the permit waits for its state exam: set by the decision Does the Permit Wait for Its State Exam?', default=BOOL(False))
     else:
         F.formula('forB_WaitsForStateExam', 'Boolean', 'false', 'Business licenses never wait for an exam.')
     F.var('varD_NotRequested', 'Date', 'Never set: the print request date of a license that is not issued yet.')
@@ -141,7 +141,7 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
 
     F.lookup('GetApplication', 'Get Application', obj, [('Id', 'EqualTo', REF('recordId'))],
              ['Id', 'Name', 'Status', 'AccountId', 'LicenseTypeId', 'LicensePermitNameId', 'ApplicationType', 'IsCertified__c']
-             + ([] if is_person else ['ApplicantId', 'PrimaryOwnerId']), 'IsItAlreadyDecided', first=True, sort=None)
+             + (['ApplicationPath__c'] if is_person else ['ApplicantId', 'PrimaryOwnerId']), 'IsItAlreadyDecided', first=True, sort=None)
     already = [cond('GetApplication.Status', 'EqualTo', STR('Approved')), cond('GetApplication.Status', 'EqualTo', STR(refuse_status))]
     if not is_person:
         already.append(cond('GetApplication.Status', 'EqualTo', STR('Approved with Conditions')))
@@ -237,14 +237,17 @@ def build(obj, label_obj, refuse_status, refuse_word, outdir):
         F.lookup('GetStateExam', 'Get State Exam', 'Examination', [('LicenseType__c', 'EqualTo', REF('GetApplication.LicenseTypeId')),
                  ('ExamType__c', 'EqualTo', STR('State'))], ['Id'], 'GetPassedStateExam', first=True, sort=None)
         F.lookup('GetPassedStateExam', 'Get Passed State Exam', 'PersonExamination', [('ContactId', 'EqualTo', REF('GetHolder.PersonContactId')),
-                 ('ExaminationId', 'EqualTo', REF('GetStateExam.Id')), ('Result', 'EqualTo', STR('Pass'))], ['Id'], 'WasAPassingStateExamFound',
+                 ('ExaminationId', 'EqualTo', REF('GetStateExam.Id')), ('Result', 'EqualTo', STR('Pass'))], ['Id'], 'DoesThePermitWaitForItsStateExam',
                  first=True, sort=None)
-        # A formula that reads a field of a lookup that found nothing evaluates blank, not true, so the result is kept in a
-        # Boolean set here (a blank forB_WaitsForStateExam issued the permit at once).
-        F.decision('WasAPassingStateExamFound', 'Was a Passing State Exam Found?', [
-            ('PassFound', 'Yes', [cond('GetPassedStateExam', 'IsNull', BOOL(False))], 'SetHasPassedStateExam', 'and')],
+        # Decided here, not in a formula: a formula that reads a blank field, or a field of a lookup that found nothing,
+        # evaluates blank rather than false, and every IF on it (status, number, print date, the approval message) then
+        # goes blank for every application. A decision treats those as not matching.
+        F.decision('DoesThePermitWaitForItsStateExam', 'Does the Permit Wait for Its State Exam?', [
+            ('Waits', 'Yes', [cond('GetApplication.ApplicationPath__c', 'EqualTo', STR('Military')),
+                              cond('GetLicenseType.RequiresStateExam__c', 'EqualTo', BOOL(True)),
+                              cond('GetPassedStateExam', 'IsNull', BOOL(True))], 'SetWaitsForStateExam', 'and')],
             'DoesTheHolderNeedANumber')
-        F.assignment('SetHasPassedStateExam', 'Set Has Passed State Exam to True', [('varB_HasPassedStateExam', 'Assign', BOOL(True))],
+        F.assignment('SetWaitsForStateExam', 'Set Waits For State Exam to True', [('varB_WaitsForStateExam', 'Assign', BOOL(True))],
                      'DoesTheHolderNeedANumber')
     F.decision('DoesTheHolderNeedANumber', 'Does the Holder Need a Certification Number?', [
         ('NeedsNumber', 'Yes', [cond('forB_NeedsNumber', 'EqualTo', BOOL(True))], 'CreateCounter', 'and')], 'GetExistingLicense', default_label='Has a Number or Not Numbered')
