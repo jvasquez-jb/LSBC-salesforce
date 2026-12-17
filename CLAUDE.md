@@ -627,8 +627,8 @@ Still open:
   `Mirror`, `Sink`, `Shampoo`, `Orchid`, 16 Dec 2026, no credit shown). 17 Dec 2026: the home hero is the LWC `portalHeroCarousel`
   (six photos `PortalCarousel01`–`06`, 1284×480; text and alt text are labels `PortalCarousel*`/`PortalHero*`), put in the
   `siteforce:lpiLayoutStarter` hero region by `portaltheme.py` (`put_carousel_in_hero`); Look up a license uses
-  `PortalPhotoChairs` and the affidavit tile `PortalPhotoProducts` (`PortalPhotoSalon` and `PortalPhotoSink` deleted). Find a School
-  has `PortalPhotoSchool` at the top (class `lsbc-page-photo`). `translations.py` treats an HTML block with alt text as translatable.
+  `PortalPhotoChairs` and the affidavit tile `PortalPhotoProducts` (`PortalPhotoSalon` and `PortalPhotoSink` deleted). `PortalPhotoSchool` is the home page's
+  Find a School tile only; the Find a School page has no photo (Erin; removed in Builder 17 Dec 2026). `translations.py` treats an HTML block with alt text as translatable.
 - Working notes: the sf CLI's "Missing message metadata.transfer:Finalizing for locale en_US" is cosmetic; read the result with
   `sf project deploy report --job-id <id>` (or deploy `--async` and poll). When adding elements to a flow file by script, keep the
   top-level elements grouped and in alphabetical order by tag, or the deploy fails ("invalid at this location"). When other work

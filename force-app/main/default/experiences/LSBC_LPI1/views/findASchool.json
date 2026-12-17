@@ -39,39 +39,6 @@
               "type": "renditionComponent"
             }
           ]
-        },
-        {
-          "componentAttributes": {
-            "richTextValue": "<img class=\"lsbc-page-photo\" src=\"/sfsites/c/resource/PortalPhotoSchool\" alt=\"An instructor teaching cosmetology students at a practice station\">"
-          },
-          "componentName": "forceCommunity:htmlBlock",
-          "id": "c7e1d2a9-4b3f-4e8a-9d61-5f2a8b0c3e47",
-          "renderPriority": "NEUTRAL",
-          "renditionMap": {
-            "es": "56120386-9ae9-5dc2-a34c-2d73bd797df6",
-            "vi": "1c264f8b-36d1-5d87-9a36-dd420b4318ef"
-          },
-          "type": "component",
-          "renditions": [
-            {
-              "id": "56120386-9ae9-5dc2-a34c-2d73bd797df6",
-              "renditionValue": {
-                "componentAttributes": {
-                  "richTextValue": "<img class=\"lsbc-page-photo\" src=\"/sfsites/c/resource/PortalPhotoSchool\" alt=\"Un instructor enseñando a estudiantes de cosmetología en una estación de práctica\">"
-                }
-              },
-              "type": "renditionComponent"
-            },
-            {
-              "id": "1c264f8b-36d1-5d87-9a36-dd420b4318ef",
-              "renditionValue": {
-                "componentAttributes": {
-                  "richTextValue": "<img class=\"lsbc-page-photo\" src=\"/sfsites/c/resource/PortalPhotoSchool\" alt=\"Giáo viên đang hướng dẫn học viên thẩm mỹ tại bàn thực hành\">"
-                }
-              },
-              "type": "renditionComponent"
-            }
-          ]
         }
       ],
       "id": "eeaed68e-fbdd-4920-afd2-8e799d1aecea",
