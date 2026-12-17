@@ -22,7 +22,12 @@ var('varT_Cards', 'String', 'The license cards so far, as JSON objects separated
 lookup('GetRunningUser', 'Get Running User', 'User', [('Id', 'EqualTo', REF('$User.Id'))], ['Id', 'AccountId'],
        'IsThereAPersonAccount', first=True, sort=None)
 decision('IsThereAPersonAccount', 'Is There a Person Account?',
-         [('PersonAccount', 'Yes', [cond('GetRunningUser.AccountId', 'IsNull', BOOL(False))], 'GetLicenses', 'and')], 'ShowNoLicenses')
+         [('PersonAccount', 'Yes', [cond('GetRunningUser.AccountId', 'IsNull', BOOL(False))], 'GetActiveHold', 'and')], 'ShowNoLicenses')
+# A stop code that withholds printing: the same check Licenses Ready to Print and Mark Printed make.
+lookup('GetActiveHold', 'Get Active Hold', 'RecordAlert',
+       [('WhatId', 'EqualTo', REF('GetRunningUser.AccountId')), ('IsActive', 'EqualTo', BOOL(True)),
+        ('ValidUntilDate', 'GreaterThan', REF('$Flow.CurrentDateTime')), ('RecordAlertCategoryId', 'IsNull', BOOL(False))],
+       ['Id'], 'GetLicenses', first=True, sort=None)
 lookup('GetLicenses', 'Get My Licenses', 'BusinessLicense',
        [('AccountId', 'EqualTo', REF('GetRunningUser.AccountId')), ('Status', 'NotEqualTo', STR('Draft'))],
        [], 'AreThereLicenses', sort='PeriodEnd')
@@ -36,9 +41,15 @@ formula('forT_Card', 'String',
         ' & "\\",\\"statusKey\\":\\"" & {!GetPublicStatus.varT_StatusKey} & "\\",\\"status\\":\\"" & ' +
         ESC('{!GetPublicStatus.varT_StatusLabel}') + ' & "\\",\\"fields\\":[{\\"k\\":\\"number\\",\\"v\\":\\"" & ' +
         ESC('{!LoopThroughLicenses.Identifier}') +
-        ' & "\\"},{\\"k\\":\\"expires\\",\\"v\\":\\"" & IF({!GetPublicStatus.varT_StatusKey} = "Active", {!GetPublicStatus.varT_ExpirationDate}, "") & "\\"}]}"',
-        'One license card as JSON for the License QR Code component: type, status, number (put in the QR code) and, on a '
-        'current license, the expiry. Values are escaped for JSON.')
+        ' & "\\"},{\\"k\\":\\"expires\\",\\"v\\":\\"" & IF({!GetPublicStatus.varT_StatusKey} = "Active", {!GetPublicStatus.varT_ExpirationDate}, "") & "\\"}],\\"printUrl\\":\\"" & IF({!forT_PrintNote} = "", "/LPI/apex/LicensePdfPortal?id=" & {!LoopThroughLicenses.Id}, "") & "\\",\\"printNote\\":\\"" & {!forT_PrintNote} & "\\"}"',
+        'One license card as JSON for the License QR Code component: type, status, number (put in the QR code), on a '
+        'current license the expiry, and either the Print my license address or why it can\'t print. Values are escaped for JSON.')
+formula('forT_PrintNote', 'String',
+        'IF(TEXT({!LoopThroughLicenses.Status}) = "Active" && {!LoopThroughLicenses.PeriodEnd} >= {!$Flow.CurrentDateTime}, '
+        'IF(ISBLANK({!GetActiveHold.Id}), "", "hold"), '
+        'IF(TEXT({!LoopThroughLicenses.Status}) = "Active" || TEXT({!LoopThroughLicenses.Status}) = "Expired", "notcurrent", "none"))',
+        'Blank when the license may be printed at home (Active, not past its end date, no hold on the holder); otherwise hold, '
+        'notcurrent (expired) or none (revoked, retired and the like: no button and no note).')
 formula('forT_CardsWithThisOne', 'String', 'IF(ISBLANK({!varT_Cards}), "", {!varT_Cards} & ",") & {!forT_Card}',
         'The cards so far with this one added, comma separated.')
 formula('forT_CardsJson', 'String', '"[" & {!varT_Cards} & "]"', 'All the license cards as a JSON list.')
@@ -52,7 +63,8 @@ subflow = ('<subflows><name>GetPublicStatus</name><label>Get Public Status</labe
 formula('forT_Status', 'String', 'TEXT({!LoopThroughLicenses.Status})', 'The license\'s Status as text, for the status subflow.')
 
 INTRO = ('<p>Your licenses and permits from the Board. When a Board inspector visits, open this page on your phone and show '
-         'them the QR code for your license. The code opens your license on the Board\'s Verify License page.</p>')
+         'them the QR code for your license. The code opens your license on the Board\'s Verify License page.</p>'
+         '<p>You can print a current license on plain paper with Print my license.</p>')
 screen('ShowLicenses', 'My Licenses', [
     display('ML_Intro', INTRO),
     '<fields><name>ML_Cards</name><extensionName>c:licenseQrCode</extensionName><fieldType>ComponentInstance</fieldType>'

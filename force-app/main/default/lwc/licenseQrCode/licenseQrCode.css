@@ -127,3 +127,27 @@
     clip: rect(0 0 0 0);
     white-space: nowrap;
 }
+
+.print-button {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 0.25rem;
+    background-color: #111111;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.print-button:hover,
+.print-button:focus {
+    background-color: #091580;
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.print-note {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+}

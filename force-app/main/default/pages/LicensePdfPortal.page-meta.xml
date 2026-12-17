@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <availableInTouch>false</availableInTouch>
+    <confirmationTokenRequired>false</confirmationTokenRequired>
+    <description>Print my license, from My Licenses on the portal: the signed-in licensee's own license on plain letter paper, with its verification QR code. Prints only an Active, unexpired license whose holder has no active stop code; otherwise says why.</description>
+    <label>License PDF (Portal)</label>
+</ApexPage>

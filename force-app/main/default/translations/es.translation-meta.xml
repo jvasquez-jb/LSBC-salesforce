@@ -493,6 +493,22 @@
         <name>PortalNotYetNumbered</name>
     </customLabels>
     <customLabels>
+        <label>Esta licencia no se puede imprimir hasta que se levante una retención. Comuníquese con la Junta.</label>
+        <name>PortalPrintLicenseHold</name>
+    </customLabels>
+    <customLabels>
+        <label>Solo se puede imprimir una licencia vigente. Renuévela para imprimirla.</label>
+        <name>PortalPrintLicenseNotCurrent</name>
+    </customLabels>
+    <customLabels>
+        <label>Esta licencia no se puede imprimir aquí. Abra Mis licencias y elija una de sus propias licencias.</label>
+        <name>PortalPrintLicenseUnavailable</name>
+    </customLabels>
+    <customLabels>
+        <label>Imprimir mi licencia</label>
+        <name>PortalPrintMyLicense</name>
+    </customLabels>
+    <customLabels>
         <label>Aprobado para {0}</label>
         <name>PortalProvidersApprovedFor</name>
     </customLabels>
@@ -2046,7 +2062,7 @@
             </choices>
             <screens>
                 <fields>
-                    <fieldText>&lt;p&gt;Sus licencias y permisos de la Junta. Cuando un inspector de la Junta lo visite, abra esta página en su teléfono y muéstrele el código QR de su licencia. El código abre su licencia en la página Verificar licencia de la Junta.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Sus licencias y permisos de la Junta. Cuando un inspector de la Junta lo visite, abra esta página en su teléfono y muéstrele el código QR de su licencia. El código abre su licencia en la página Verificar licencia de la Junta.&lt;/p&gt;&lt;p&gt;Puede imprimir una licencia vigente en papel común con Imprimir mi licencia.&lt;/p&gt;</fieldText>
                     <name>ML_Intro</name>
                 </fields>
                 <name>ShowLicenses</name>

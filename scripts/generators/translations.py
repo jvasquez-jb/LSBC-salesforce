@@ -58,7 +58,8 @@ NS = '{http://soap.sforce.com/2006/04/metadata}'
 # Custom labels applicants see. Labels that hold a URL, a number, a file type list or a name are left out.
 SKIP_LABELS = {'LicenseGovernorName', 'ElavonPaymentUrl', 'DocumentUploadMaxMegabytes', 'DocumentUploadAllowedTypes',
                # Staff-side and letter values, English only (emails, letters and staff screens stay English)
-               'NoReplyEmailAddress', 'InspectorRoutingFallbackEmail', 'LetterheadMailingAddress', 'LetterheadPhone', 'LetterheadWebsite'}
+               'NoReplyEmailAddress', 'InspectorRoutingFallbackEmail', 'LetterheadMailingAddress', 'LetterheadPhone', 'LetterheadWebsite',
+               'LetterheadState', 'LetterheadBoardName', 'LetterheadFax'}
 
 SCREEN_ATTRS = ['backButtonLabel', 'helpText', 'nextOrFinishButtonLabel', 'pauseButtonLabel', 'pausedText']
 # Standard screen components' inputs that are labels or hints. The address component's other inputs are default

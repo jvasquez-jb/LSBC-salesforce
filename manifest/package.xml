@@ -12,6 +12,8 @@
         <members>LetterPdfSaveAction</members>
         <members>LicensePdfController</members>
         <members>LicensePdfControllerTest</members>
+        <members>LicensePortalPdfController</members>
+        <members>LicensePortalPdfControllerTest</members>
         <members>LicenseQrController</members>
         <members>LicenseQrControllerTest</members>
         <members>PortalLoginDeactivation</members>
@@ -23,6 +25,7 @@
         <name>ApexClass</name>
     </types>
     <types>
+        <members>LicenseSheetPlain</members>
         <members>LicenseSheets</members>
         <name>ApexComponent</name>
     </types>
@@ -30,6 +33,7 @@
         <members>GuestCaptcha</members>
         <members>LetterPdf</members>
         <members>LicensePdf</members>
+        <members>LicensePdfPortal</members>
         <members>LicensePdfRecord</members>
         <name>ApexPage</name>
     </types>
@@ -599,6 +603,10 @@
         <members>PortalNoShowStatementPerExam</members>
         <members>PortalNotOnFile</members>
         <members>PortalNotYetNumbered</members>
+        <members>PortalPrintLicenseHold</members>
+        <members>PortalPrintLicenseNotCurrent</members>
+        <members>PortalPrintLicenseUnavailable</members>
+        <members>PortalPrintMyLicense</members>
         <members>PortalProvidersApprovedFor</members>
         <members>PortalProvidersNoneListed</members>
         <members>PortalProvidersNoneThisYear</members>

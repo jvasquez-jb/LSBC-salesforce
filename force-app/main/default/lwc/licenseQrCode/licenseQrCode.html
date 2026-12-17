@@ -16,6 +16,12 @@
                                 </div>
                             </template>
                         </dl>
+                        <template lwc:if={card.printUrl}>
+                            <a class="print-button" href={card.printUrl} target="_blank" rel="noopener" aria-label={card.printLabel}>{labels.print}</a>
+                        </template>
+                        <template lwc:elseif={card.printNote}>
+                            <p class="print-note">{card.printNote}</p>
+                        </template>
                     </div>
                     <template lwc:if={card.hasCode}>
                         <figure class="qr">

@@ -1809,4 +1809,36 @@
         <shortDescription>Application type Start of Training</shortDescription>
         <value>Start of Training</value>
     </labels>
+    <labels>
+        <fullName>PortalPrintMyLicense</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Print my license button</shortDescription>
+        <value>Print my license</value>
+    </labels>
+    <labels>
+        <fullName>PortalPrintLicenseHold</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>License cannot print: hold</shortDescription>
+        <value>This license can't be printed until a hold is cleared. Contact the Board.</value>
+    </labels>
+    <labels>
+        <fullName>PortalPrintLicenseNotCurrent</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>License cannot print: not current</shortDescription>
+        <value>Only a current license can be printed. Renew it to print it.</value>
+    </labels>
+    <labels>
+        <fullName>PortalPrintLicenseUnavailable</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>License cannot print: not found</shortDescription>
+        <value>This license can't be printed here. Open My Licenses and choose one of your own licenses.</value>
+    </labels>
 </CustomLabels>

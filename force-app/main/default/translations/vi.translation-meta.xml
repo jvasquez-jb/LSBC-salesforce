@@ -493,6 +493,22 @@
         <name>PortalNotYetNumbered</name>
     </customLabels>
     <customLabels>
+        <label>Không thể in giấy phép này cho đến khi lệnh giữ được gỡ bỏ. Hãy liên hệ với Hội đồng.</label>
+        <name>PortalPrintLicenseHold</name>
+    </customLabels>
+    <customLabels>
+        <label>Chỉ có thể in giấy phép còn hiệu lực. Hãy gia hạn giấy phép để in.</label>
+        <name>PortalPrintLicenseNotCurrent</name>
+    </customLabels>
+    <customLabels>
+        <label>Không thể in giấy phép này tại đây. Hãy mở Giấy phép của tôi và chọn một giấy phép của chính bạn.</label>
+        <name>PortalPrintLicenseUnavailable</name>
+    </customLabels>
+    <customLabels>
+        <label>In giấy phép của tôi</label>
+        <name>PortalPrintMyLicense</name>
+    </customLabels>
+    <customLabels>
         <label>Được chấp thuận cho {0}</label>
         <name>PortalProvidersApprovedFor</name>
     </customLabels>
@@ -2046,7 +2062,7 @@
             </choices>
             <screens>
                 <fields>
-                    <fieldText>&lt;p&gt;Giấy phép và chứng chỉ hành nghề của bạn do Hội đồng cấp. Khi thanh tra viên của Hội đồng đến kiểm tra, hãy mở trang này trên điện thoại và cho họ xem mã QR của giấy phép. Mã này mở giấy phép của bạn trên trang Xác minh giấy phép của Hội đồng.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Giấy phép và chứng chỉ hành nghề của bạn do Hội đồng cấp. Khi thanh tra viên của Hội đồng đến kiểm tra, hãy mở trang này trên điện thoại và cho họ xem mã QR của giấy phép. Mã này mở giấy phép của bạn trên trang Xác minh giấy phép của Hội đồng.&lt;/p&gt;&lt;p&gt;Bạn có thể in giấy phép còn hiệu lực trên giấy thường bằng nút In giấy phép của tôi.&lt;/p&gt;</fieldText>
                     <name>ML_Intro</name>
                 </fields>
                 <name>ShowLicenses</name>

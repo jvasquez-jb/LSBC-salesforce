@@ -1,0 +1,59 @@
+<apex:component layout="none">
+<!--
+    One license on plain letter paper, for licensees printing their own from My Licenses (page LicensePdfPortal).
+    Unlike LicenseSheets, which prints only the values onto the Board's pre-printed stock (form LBC-19), this draws
+    the whole certificate: border, the Board's name, the holder, the license type, number, dates, the governor and,
+    when License QR Setting is enabled, the verification QR code.
+-->
+<apex:attribute name="pdf" type="LicensePortalPdfController" required="false" description="The page's controller, with the license to print."/>
+<apex:attribute name="part" type="String" required="true" description="style (inside the page's head) or license (inside its body)."/>
+<apex:outputPanel layout="none" rendered="{!part == 'style'}">
+    <style type="text/css">
+        @page { size: 8.5in 11in; margin: 0.6in; }
+        body { margin: 0; font-family: "Times New Roman", serif; color: #111111; }
+        .cert { border: 3px double #051E5F; padding: 0.35in 0.45in; text-align: center; }
+        .state { font-size: 10pt; letter-spacing: 2px; text-transform: uppercase; }
+        .board { font-size: 20pt; font-weight: bold; color: #051E5F; margin: 4px 0 18px 0; }
+        .certifies { font-size: 11pt; font-style: italic; }
+        .holder { font-size: 18pt; font-weight: bold; margin: 8px 0 10px 0; }
+        .type { font-size: 14pt; font-weight: bold; margin: 6px 0 18px 0; }
+        table.facts { margin: 0 auto 16px auto; border-collapse: collapse; font-size: 11pt; }
+        table.facts td { padding: 3px 12px; text-align: left; }
+        table.facts td.k { color: #444444; }
+        .foot { margin-top: 10px; }
+        .gov { font-style: italic; font-size: 11pt; }
+        .govlabel { font-size: 9pt; color: #444444; }
+        .qrwrap { margin: 6px auto 0 auto; width: 1.2in; }
+        .qr { position: relative; width: 1.2in; height: 1.2in; background-color: #FFFFFF; }
+        .qr div { position: absolute; background-color: #000000; }
+        .qrcap { font-size: 8pt; text-align: center; }
+        .message { font-family: sans-serif; font-size: 13pt; padding: 1in 0.5in; }
+    </style>
+</apex:outputPanel>
+<apex:outputPanel layout="none" rendered="{!part == 'license'}">
+<div class="cert">
+    <div class="state">State of Louisiana</div>
+    <div class="board">Louisiana State Board of Cosmetology</div>
+    <div class="certifies">This certifies that</div>
+    <div class="holder">{!pdf.sheet.holderName}</div>
+    <div class="certifies">holds a current license from the Board as</div>
+    <div class="type">{!pdf.sheet.typeLine}</div>
+    <table class="facts">
+        <tr><td class="k">License number</td><td><b>{!pdf.sheet.certificationNumber}</b></td></tr>
+        <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(pdf.sheet.issueDate))}"><tr><td class="k">Issued</td><td>{!pdf.sheet.issueDate}</td></tr></apex:outputPanel>
+        <tr><td class="k">Expires</td><td><b>{!pdf.sheet.expirationDate}</b></td></tr>
+    </table>
+    <apex:outputPanel layout="block" styleClass="qrwrap" rendered="{!pdf.sheet.hasQrCode}">
+        <!-- The runs are laid out for a 0.9 in code on the stock; times 4/3 gives 1.2 in here. -->
+        <div class="qr">
+            <apex:repeat value="{!pdf.sheet.qrRuns}" var="r"><div style="left: {!r.x * 4 / 3}in; top: {!r.y * 4 / 3}in; width: {!r.width * 4 / 3}in; height: {!r.height * 4 / 3}in;"></div></apex:repeat>
+        </div>
+        <div class="qrcap">Scan to verify this license</div>
+    </apex:outputPanel>
+    <div class="foot">
+        <div class="gov">{!pdf.governor}</div>
+        <div class="govlabel">Governor</div>
+    </div>
+</div>
+</apex:outputPanel>
+</apex:component>

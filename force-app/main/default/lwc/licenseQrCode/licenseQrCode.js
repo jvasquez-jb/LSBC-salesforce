@@ -6,10 +6,15 @@ import STATUS from '@salesforce/label/c.PortalCardStatus';
 import SHOW_INSPECTOR from '@salesforce/label/c.PortalMyLicensesShowInspector';
 import QR_ALT from '@salesforce/label/c.PortalMyLicensesQrAlt';
 import LIST_LABEL from '@salesforce/label/c.PortalMyLicensesListLabel';
+import PRINT from '@salesforce/label/c.PortalPrintMyLicense';
+import PRINT_HOLD from '@salesforce/label/c.PortalPrintLicenseHold';
+import PRINT_NOT_CURRENT from '@salesforce/label/c.PortalPrintLicenseNotCurrent';
 
 const FIELD_LABELS = { number: LICENSE_NUMBER, expires: EXPIRES };
 // Values of any length sit on the line under their label, so every card lines up whatever the number's length.
 const STACKED = new Set(['number']);
+// Why a license can't be printed at home, as the flow decides it (printNote).
+const PRINT_NOTES = { hold: PRINT_HOLD, notcurrent: PRINT_NOT_CURRENT };
 const BADGE = { Active: 'badge badge-active', Expired: 'badge badge-expired', Revoked: 'badge badge-revoked' };
 // Light cells around the code, as the QR standard asks, so phone cameras find its edges.
 const QUIET = 4;
@@ -17,12 +22,13 @@ const QUIET = 4;
 /**
  * My Licenses: one card per license with its verification QR code. The flow finds the user's own licenses and words the
  * type and status (JSON, the same card shape as Public Search Results); LicenseQrController turns each license number
- * into the code's grid of dark and light cells. This component only draws them (no business logic).
+ * into the code's grid of dark and light cells. This component only draws them (no business logic). The flow also says
+ * whether each license may be printed at home: a Print my license link (printUrl) or the reason it can't (printNote).
  */
 export default class LicenseQrCode extends LightningElement {
     @api cards;
 
-    labels = { status: STATUS, showInspector: SHOW_INSPECTOR, qrAlt: QR_ALT, list: LIST_LABEL };
+    labels = { status: STATUS, showInspector: SHOW_INSPECTOR, qrAlt: QR_ALT, list: LIST_LABEL, print: PRINT };
     codes = {};
     requested = new Set();
 
@@ -56,6 +62,9 @@ export default class LicenseQrCode extends LightningElement {
                         value: f.v,
                         cssClass: STACKED.has(f.k) ? 'card-field card-field-stacked' : 'card-field'
                     })),
+                printUrl: card.printUrl,
+                printLabel: PRINT + ': ' + card.title,
+                printNote: card.printUrl ? null : PRINT_NOTES[card.printNote] || null,
                 hasCode: !!(code && code.path),
                 path: code ? code.path : '',
                 viewBox: code ? code.viewBox : '0 0 1 1'

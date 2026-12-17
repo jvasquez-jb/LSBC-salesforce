@@ -1,0 +1,15 @@
+<apex:page controller="LicensePortalPdfController" renderAs="pdf" applyHtmlTag="false" applyBodyTag="false"
+    showHeader="false" sidebar="false" standardStylesheets="false">
+<!-- Print my license on the portal: the signed-in licensee's own license on plain paper, or why it can't print. -->
+<html>
+<head><c:LicenseSheetPlain part="style"/></head>
+<body>
+<apex:outputPanel layout="none" rendered="{!sheet != null}">
+    <c:LicenseSheetPlain part="license" pdf="{!pdf}"/>
+</apex:outputPanel>
+<apex:outputPanel layout="block" styleClass="message" rendered="{!sheet == null}">
+    <apex:outputText value="{!message}"/>
+</apex:outputPanel>
+</body>
+</html>
+</apex:page>
