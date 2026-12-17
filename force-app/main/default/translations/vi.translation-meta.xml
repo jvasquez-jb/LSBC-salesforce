@@ -1059,7 +1059,7 @@
                     <name>MS_Body</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;p&gt;&lt;b&gt;Mẫu đơn của trường&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/student-enrollment"&gt;Ghi danh học viên&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/contractual-fees"&gt;Xác nhận học phí theo hợp đồng&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/transfer-hours"&gt;Chuyển giờ học&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/relinquish-hours"&gt;Từ bỏ giờ học&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/notice-of-termination"&gt;Thông báo chấm dứt&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/activity-hours"&gt;Chuyến đi thực tế, hội thảo, triển lãm và phục vụ cộng đồng&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/exam-application"&gt;Đơn thi&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/instructor-roster"&gt;Danh sách giảng viên hằng quý&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Mẫu đơn của trường&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/student-enrollment"&gt;Ghi danh học viên&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/contractual-fees"&gt;Xác nhận học phí theo hợp đồng&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/transfer-hours"&gt;Chuyển giờ học&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/relinquish-hours"&gt;Từ bỏ giờ học&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/notice-of-termination"&gt;Thông báo chấm dứt&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/activity-hours"&gt;Chuyến đi thực tế, hội thảo, triển lãm và phục vụ cộng đồng&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/exam-application"&gt;Đơn thi&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/instructor-roster"&gt;Danh sách giảng viên hằng quý&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/exam-results"&gt;Kết quả thi của tôi&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
                     <name>MS_Forms</name>
                 </fields>
                 <name>School</name>
@@ -4847,6 +4847,128 @@
             </screens>
         </flows>
         <fullName>ScreenFlowPaymentPortalList</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <choices>
+                <choiceText>Tất cả chương trình học</choiceText>
+                <name>choice_ProgramAll</name>
+            </choices>
+            <choices>
+                <choiceText>Giấy phép thiết kế tóc thay thế</choiceText>
+                <name>choice_ProgramAlternativeHairDesignPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Chuyên viên thẩm mỹ</choiceText>
+                <name>choice_ProgramCosmetologist</name>
+            </choices>
+            <choices>
+                <choiceText>Giảng viên thẩm mỹ</choiceText>
+                <name>choice_ProgramCosmetologyInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Chuyên viên chăm sóc da</choiceText>
+                <name>choice_ProgramEsthetician</name>
+            </choices>
+            <choices>
+                <choiceText>Giảng viên chăm sóc da</choiceText>
+                <name>choice_ProgramEstheticianInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Thợ làm móng</choiceText>
+                <name>choice_ProgramManicurist</name>
+            </choices>
+            <choices>
+                <choiceText>Giảng viên làm móng</choiceText>
+                <name>choice_ProgramManicuristInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Tất cả loại bài thi</choiceText>
+                <name>choice_TestTypeAll</name>
+            </choices>
+            <choices>
+                <choiceText>Quốc gia</choiceText>
+                <name>choice_TestTypeNational</name>
+            </choices>
+            <choices>
+                <choiceText>Thực hành</choiceText>
+                <name>choice_TestTypePractical</name>
+            </choices>
+            <choices>
+                <choiceText>Tiểu bang</choiceText>
+                <name>choice_TestTypeState</name>
+            </choices>
+            <screens>
+                <fields>
+                    <fieldText>Bài thi từ ngày</fieldText>
+                    <name>ER_From</name>
+                </fields>
+                <fields>
+                    <fieldText>Bao gồm các lần thi lại</fieldText>
+                    <name>ER_IncludeRetakes</name>
+                </fields>
+                <fields>
+                    <fieldText>Chương trình học</fieldText>
+                    <name>ER_Program</name>
+                </fields>
+                <fields>
+                    <fieldText>Trường</fieldText>
+                    <name>ER_School</name>
+                </fields>
+                <fields>
+                    <fieldText>Loại bài thi</fieldText>
+                    <name>ER_TestType</name>
+                </fields>
+                <fields>
+                    <fieldText>Bài thi đến ngày</fieldText>
+                    <name>ER_To</name>
+                    <validationRule>
+                        <errorMessage>Ngày kết thúc phải bằng hoặc sau ngày bắt đầu.</errorMessage>
+                    </validationRule>
+                </fields>
+                <name>ChooseSchool</name>
+                <nextOrFinishButtonLabel>Xem báo cáo</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Quay lại Đơn của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NSA_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Kết quả thi của tôi dành cho Quản trị viên trường của một trường. Tài khoản cổng thông tin của quý vị chưa được liên kết với trường nào với vai trò Quản trị viên trường. Hãy yêu cầu Hội đồng thêm quý vị: gọi 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>NSA_Message</name>
+                </fields>
+                <name>NotSchoolAdministrator</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Quay lại Đơn của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>RS_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Để thay đổi ngày, chương trình học hoặc loại bài thi, hãy dùng Trước rồi xem lại báo cáo.&lt;/p&gt;</fieldText>
+                    <name>RS_Change</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;h2&gt;Từng lần thi&lt;/h2&gt;&lt;table class="lsbc-table"&gt;&lt;tr&gt;&lt;th&gt;Chương trình học&lt;/th&gt;&lt;th&gt;Loại bài thi&lt;/th&gt;&lt;th&gt;Số chứng nhận&lt;/th&gt;&lt;th&gt;Học viên&lt;/th&gt;&lt;th&gt;Kết quả&lt;/th&gt;&lt;th&gt;Ngày&lt;/th&gt;&lt;th&gt;Lần thi&lt;/th&gt;&lt;/tr&gt;{!varT_DetailRows}&lt;/table&gt;</fieldText>
+                    <name>RS_Detail</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Chỉ 2.000 lần thi đầu tiên được liệt kê từng lần. Các số tổng ở trên bao gồm mọi lần thi. Hãy chọn khoảng thời gian ngắn hơn, một chương trình học hoặc một loại bài thi để xem phần còn lại.&lt;/p&gt;</fieldText>
+                    <name>RS_DetailLimit</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Không có kết quả thi nào phù hợp với lựa chọn của quý vị. Hãy dùng Trước để thay đổi ngày, chương trình học hoặc loại bài thi.&lt;/p&gt;</fieldText>
+                    <name>RS_None</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;h2&gt;Đạt và không đạt theo bài thi&lt;/h2&gt;&lt;table class="lsbc-table"&gt;&lt;tr&gt;&lt;th&gt;Chương trình học&lt;/th&gt;&lt;th&gt;Loại bài thi&lt;/th&gt;&lt;th&gt;Đạt&lt;/th&gt;&lt;th&gt;Không đạt&lt;/th&gt;&lt;th&gt;Tổng&lt;/th&gt;&lt;th&gt;% đạt&lt;/th&gt;&lt;th&gt;% không đạt&lt;/th&gt;&lt;/tr&gt;{!varT_SummaryRows}&lt;/table&gt;</fieldText>
+                    <name>RS_Summary</name>
+                </fields>
+                <name>Results</name>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowPersonExaminationPortalResults</fullName>
     </flowDefinitions>
     <flowDefinitions>
         <flows>

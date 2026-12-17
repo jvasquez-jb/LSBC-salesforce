@@ -1059,7 +1059,7 @@
                     <name>MS_Body</name>
                 </fields>
                 <fields>
-                    <fieldText>&lt;p&gt;&lt;b&gt;Formularios escolares&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/student-enrollment"&gt;Inscripción de estudiantes&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/contractual-fees"&gt;Certificación de tarifas contractuales&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/transfer-hours"&gt;Transferencia de horas&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/relinquish-hours"&gt;Renuncia a horas&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/notice-of-termination"&gt;Aviso de baja&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/activity-hours"&gt;Excursiones, talleres, exhibiciones y servicio comunitario&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/exam-application"&gt;Solicitud de examen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/instructor-roster"&gt;Lista trimestral de instructores&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;b&gt;Formularios escolares&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/student-enrollment"&gt;Inscripción de estudiantes&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/contractual-fees"&gt;Certificación de tarifas contractuales&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/transfer-hours"&gt;Transferencia de horas&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/relinquish-hours"&gt;Renuncia a horas&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/notice-of-termination"&gt;Aviso de baja&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/activity-hours"&gt;Excursiones, talleres, exhibiciones y servicio comunitario&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/exam-application"&gt;Solicitud de examen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/instructor-roster"&gt;Lista trimestral de instructores&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a target="_self" href="/LPI/s/exam-results"&gt;Mis resultados de exámenes&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
                     <name>MS_Forms</name>
                 </fields>
                 <name>School</name>
@@ -4847,6 +4847,128 @@
             </screens>
         </flows>
         <fullName>ScreenFlowPaymentPortalList</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <choices>
+                <choiceText>Todos los programas</choiceText>
+                <name>choice_ProgramAll</name>
+            </choices>
+            <choices>
+                <choiceText>Permiso de diseño alternativo del cabello</choiceText>
+                <name>choice_ProgramAlternativeHairDesignPermit</name>
+            </choices>
+            <choices>
+                <choiceText>Cosmetólogo(a)</choiceText>
+                <name>choice_ProgramCosmetologist</name>
+            </choices>
+            <choices>
+                <choiceText>Instructor(a) de cosmetología</choiceText>
+                <name>choice_ProgramCosmetologyInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Esteticista</choiceText>
+                <name>choice_ProgramEsthetician</name>
+            </choices>
+            <choices>
+                <choiceText>Instructor(a) de estética</choiceText>
+                <name>choice_ProgramEstheticianInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Manicurista</choiceText>
+                <name>choice_ProgramManicurist</name>
+            </choices>
+            <choices>
+                <choiceText>Instructor(a) de manicura</choiceText>
+                <name>choice_ProgramManicuristInstructor</name>
+            </choices>
+            <choices>
+                <choiceText>Todos los tipos de examen</choiceText>
+                <name>choice_TestTypeAll</name>
+            </choices>
+            <choices>
+                <choiceText>Nacional</choiceText>
+                <name>choice_TestTypeNational</name>
+            </choices>
+            <choices>
+                <choiceText>Práctico</choiceText>
+                <name>choice_TestTypePractical</name>
+            </choices>
+            <choices>
+                <choiceText>Estatal</choiceText>
+                <name>choice_TestTypeState</name>
+            </choices>
+            <screens>
+                <fields>
+                    <fieldText>Exámenes desde</fieldText>
+                    <name>ER_From</name>
+                </fields>
+                <fields>
+                    <fieldText>Incluir repeticiones</fieldText>
+                    <name>ER_IncludeRetakes</name>
+                </fields>
+                <fields>
+                    <fieldText>Programa</fieldText>
+                    <name>ER_Program</name>
+                </fields>
+                <fields>
+                    <fieldText>Escuela</fieldText>
+                    <name>ER_School</name>
+                </fields>
+                <fields>
+                    <fieldText>Tipo de examen</fieldText>
+                    <name>ER_TestType</name>
+                </fields>
+                <fields>
+                    <fieldText>Exámenes hasta</fieldText>
+                    <name>ER_To</name>
+                    <validationRule>
+                        <errorMessage>La fecha final debe ser igual o posterior a la fecha inicial.</errorMessage>
+                    </validationRule>
+                </fields>
+                <name>ChooseSchool</name>
+                <nextOrFinishButtonLabel>Ver informe</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Volver a Mis solicitudes&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NSA_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Mis resultados de exámenes es para el/la Administrador(a) Escolar de una escuela. Su cuenta del portal no está vinculada a ninguna escuela como Administrador(a) Escolar. Pida a la Junta que lo/la agregue: llame al 225-756-3404.&lt;/p&gt;</fieldText>
+                    <name>NSA_Message</name>
+                </fields>
+                <name>NotSchoolAdministrator</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/view-license-permit-status"&gt;Volver a Mis solicitudes&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>RS_BackToMyApplications</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Para cambiar las fechas, el programa o el tipo de examen, use Anterior y vuelva a ver el informe.&lt;/p&gt;</fieldText>
+                    <name>RS_Change</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;h2&gt;Cada intento&lt;/h2&gt;&lt;table class="lsbc-table"&gt;&lt;tr&gt;&lt;th&gt;Programa&lt;/th&gt;&lt;th&gt;Tipo de examen&lt;/th&gt;&lt;th&gt;Número de certificación&lt;/th&gt;&lt;th&gt;Estudiante&lt;/th&gt;&lt;th&gt;Resultado&lt;/th&gt;&lt;th&gt;Fecha&lt;/th&gt;&lt;th&gt;Intento&lt;/th&gt;&lt;/tr&gt;{!varT_DetailRows}&lt;/table&gt;</fieldText>
+                    <name>RS_Detail</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Solo se muestran uno por uno los primeros 2,000 intentos. Los totales de arriba incluyen todos los intentos. Elija un período más corto, un programa o un tipo de examen para ver el resto.&lt;/p&gt;</fieldText>
+                    <name>RS_DetailLimit</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;p&gt;Ningún resultado de examen coincide con lo que eligió. Use Anterior para cambiar las fechas, el programa o el tipo de examen.&lt;/p&gt;</fieldText>
+                    <name>RS_None</name>
+                </fields>
+                <fields>
+                    <fieldText>&lt;h2&gt;Aprobados y reprobados por examen&lt;/h2&gt;&lt;table class="lsbc-table"&gt;&lt;tr&gt;&lt;th&gt;Programa&lt;/th&gt;&lt;th&gt;Tipo de examen&lt;/th&gt;&lt;th&gt;Aprobados&lt;/th&gt;&lt;th&gt;Reprobados&lt;/th&gt;&lt;th&gt;Total&lt;/th&gt;&lt;th&gt;% aprobados&lt;/th&gt;&lt;th&gt;% reprobados&lt;/th&gt;&lt;/tr&gt;{!varT_SummaryRows}&lt;/table&gt;</fieldText>
+                    <name>RS_Summary</name>
+                </fields>
+                <name>Results</name>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowPersonExaminationPortalResults</fullName>
     </flowDefinitions>
     <flowDefinitions>
         <flows>

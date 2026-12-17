@@ -1148,7 +1148,7 @@ def examination(outdir):
 FORM_LINKS = [('student-enrollment', 'Student Enrollment'), ('contractual-fees', 'Certification of Contractual Fees'),
               ('transfer-hours', 'Transfer Hours'), ('relinquish-hours', 'Relinquish Hours'), ('notice-of-termination', 'Notice of Termination'),
               ('activity-hours', 'Field Trips, Workshops, Shows and Community Service'), ('exam-application', 'Exam Application'),
-              ('instructor-roster', 'Instructor Quarterly Roster')]
+              ('instructor-roster', 'Instructor Quarterly Roster'), ('exam-results', 'My Exam Results')]
 
 
 def listing(f, name, coll, line_expr, desc, nxt, var):
@@ -1259,6 +1259,112 @@ def my_businesses(outdir):
     f.write(outdir, 'GetRunningUser')
 
 
+# Programs and test types offered on My Exam Results: the licence types and exam types exam results are recorded under.
+EXAM_RESULT_PROGRAMS = ['Cosmetologist', 'Esthetician', 'Manicurist', 'Cosmetology Instructor', 'Esthetician Instructor',
+                        'Manicurist Instructor', 'Alternative Hair Design Permit']
+EXAM_RESULT_TYPES = ['National', 'Practical', 'State']
+# The most results listed one by one; the counts always cover every result.
+EXAM_RESULT_DETAIL_LIMIT = 2000
+
+
+def exam_results(outdir):
+    f = Flow('ScreenFlowPersonExaminationPortalResults', 'My Exam Results',
+             'Screen Flow: Person Examination Portal Results. A School Administrator\'s exam pass/fail report on the portal, in place of '
+             'the report staff mailed to schools: for one of their schools, a date range, a program and a test type (retakes in or out), '
+             'pass and fail counts with percentages by program and test type, and each attempt (certification number, name, P or F). '
+             'Every attempt counts; results with no outcome are left out, as in the staff Exam Results reports. Reads only exam '
+             'results whose School is the chosen school; runs in system context and offers only the schools the signed-in person '
+             'administers.', disclaimer=False)
+    school_start(f, 'My Exam Results', 'ResetResults')
+    f.choice('choice_ProgramAll', 'All programs')
+    for prog in EXAM_RESULT_PROGRAMS:
+        f.choice('choice_Program' + prog.replace(' ', ''), prog)
+    f.choice('choice_TestTypeAll', 'All test types')
+    for t in EXAM_RESULT_TYPES:
+        f.choice('choice_TestType' + t, t)
+    f.formula('forD_DefaultFrom', 'Date', '{!$Flow.CurrentDate} - 365', 'Default start of the date range: a year ago.')
+    f.screen('ChooseSchool', 'My Exam Results', [
+        radio('ER_School', 'School', ['choice_Schools']),
+        inp('ER_From', 'Date', 'Exams from', required=True, default='=forD_DefaultFrom'),
+        inp('ER_To', 'Date', 'Exams to', required=True, default='=$Flow.CurrentDate',
+            rule=('The end date must be on or after the start date.', '{!ER_To} >= {!ER_From}')),
+        radio('ER_Program', 'Program', ['choice_ProgramAll'] + ['choice_Program' + p.replace(' ', '') for p in EXAM_RESULT_PROGRAMS],
+              default='choice_ProgramAll'),
+        radio('ER_TestType', 'Test type', ['choice_TestTypeAll'] + ['choice_TestType' + t for t in EXAM_RESULT_TYPES], default='choice_TestTypeAll'),
+        inp('ER_IncludeRetakes', 'Boolean', 'Include retakes', required=True, default=True),
+    ], 'ResetResults', back=False, pause=False, next_label='Run report')
+    for v, d in [('varT_SummaryRows', 'The summary table rows.'), ('varT_DetailRows', 'The detail table rows.')]:
+        f.var(v, 'String', d)
+    for v, d in [('varN_TotalAll', 'Results counted in all.'), ('varN_GroupTotal', 'Results for the exam being counted.'),
+                 ('varN_GroupPass', 'Passes for the exam being counted.'), ('varN_DetailCount', 'Results listed one by one.')]:
+        f.var(v, 'Number', d, scale=0)
+    f.assign('ResetResults', 'Set Results to Empty', [('varT_SummaryRows', 'Assign', ''), ('varT_DetailRows', 'Assign', ''),
+             ('varN_TotalAll', 'Assign', 0), ('varN_DetailCount', 'Assign', 0)], 'GetExaminations')
+    f.lookup('GetExaminations', 'Get Examinations', 'Examination', [('Id', 'IsNull', False)], ['Id', 'Name', 'ExamType__c', 'LicenseType__c'],
+             'LoopThroughExams', sort='Name')
+    f.loop('LoopThroughExams', 'Loop Through Examinations', 'GetExaminations', 'IsThisExamChosen', 'Results')
+    f.formula('forB_ExamChosen', 'Boolean',
+              'AND(OR({!ER_Program} = "All programs", {!LoopThroughExams.LicenseType__r.Name} = {!ER_Program}), '
+              'OR({!ER_TestType} = "All test types", TEXT({!LoopThroughExams.ExamType__c}) = {!ER_TestType}))',
+              'The exam matches the program and test type chosen.')
+    f.decide('IsThisExamChosen', 'Is This Exam Chosen?', [('ExamChosen', 'Yes', [('forB_ExamChosen', 'EqualTo', True)], 'GetExamResults', 'and')],
+             'LoopThroughExams')
+    f.formula('forDT_From', 'DateTime', 'DATETIMEVALUE({!ER_From})', 'Start of the date range.')
+    f.formula('forDT_ToEnd', 'DateTime', 'DATETIMEVALUE({!ER_To} + 1)', 'End of the date range: the start of the day after the To date.')
+    f.formula('forN_MaxAttempt', 'Number', 'IF({!ER_IncludeRetakes}, 100000, 1)', 'The highest attempt number counted: 1 leaves retakes out.', scale=0)
+    f.lookup('GetExamResults', 'Get Exam Results', 'PersonExamination', [
+        ('School__c', 'EqualTo', '=ER_School'), ('ExaminationId', 'EqualTo', '=LoopThroughExams.Id'),
+        ('ExaminationDate', 'GreaterThanOrEqualTo', '=forDT_From'), ('ExaminationDate', 'LessThan', '=forDT_ToEnd'),
+        ('AttemptNumber__c', 'LessThanOrEqualTo', '=forN_MaxAttempt'), ('Result', 'EqualTo', 'Pass'), ('Result', 'EqualTo', 'Fail'),
+        ('AttemptNumber__c', 'IsNull', True)],
+        ['Id', 'ContactId', 'ExaminationDate', 'Result', 'AttemptNumber__c'], 'AreThereExamResults', sort='ExaminationDate',
+        logic='1 AND 2 AND 3 AND 4 AND (5 OR 8) AND (6 OR 7)')
+    f.decide('AreThereExamResults', 'Are There Results for This Exam?', [
+        ('HasResults', 'Yes', [('GetExamResults', 'IsEmpty', False)], 'CountExamResults', 'and')], 'LoopThroughExams')
+    f.assign('CountExamResults', 'Count Exam Results', [('varN_GroupTotal', 'AssignCount', '=GetExamResults'), ('varN_GroupPass', 'Assign', 0)],
+             'LoopThroughResults')
+    f.loop('LoopThroughResults', 'Loop Through Exam Results', 'GetExamResults', 'IsItAPass', 'AddSummaryRow')
+    f.decide('IsItAPass', 'Is It a Pass?', [('Pass', 'Yes', [('forB_ResultIsPass', 'EqualTo', True)], 'AddPass', 'and')], 'IsTheDetailListFull')
+    f.formula('forB_ResultIsPass', 'Boolean', 'TEXT({!LoopThroughResults.Result}) = "Pass"', 'The attempt passed.')
+    f.assign('AddPass', 'Add Pass', [('varN_GroupPass', 'Add', 1)], 'IsTheDetailListFull')
+    f.decide('IsTheDetailListFull', 'Is the Detail List Full?', [
+        ('DetailListFull', 'Yes', [('varN_DetailCount', 'GreaterThanOrEqualTo', EXAM_RESULT_DETAIL_LIMIT)], 'LoopThroughResults', 'and')],
+        'AddDetailRow')
+    f.formula('forT_ProgramName', 'String', 'BLANKVALUE({!LoopThroughExams.LicenseType__r.Name}, {!LoopThroughExams.Name})',
+              'The program the exam is for (the restoration exam serves every program, so it shows its own name).')
+    f.formula('forT_DetailRow', 'String',
+              '"<tr><td>" & {!forT_ProgramName} & "</td><td>" & TEXT({!LoopThroughExams.ExamType__c}) & "</td><td>" & '
+              'IF(ISBLANK({!LoopThroughResults.Contact.CertificationNumber__c}), "", "L" & {!LoopThroughResults.Contact.CertificationNumber__c}) & '
+              '"</td><td>" & {!LoopThroughResults.Contact.LastName} & IF(ISBLANK({!LoopThroughResults.Contact.FirstName}), "", ", " & '
+              '{!LoopThroughResults.Contact.FirstName}) & "</td><td>" & IF(TEXT({!LoopThroughResults.Result}) = "Pass", "P", "F") & "</td><td>" & '
+              + mdy('DATEVALUE({!LoopThroughResults.ExaminationDate})') + ' & "</td><td>" & TEXT(BLANKVALUE({!LoopThroughResults.AttemptNumber__c}, 1)) & "</td></tr>"',
+              'One attempt as a table row: program, test type, certification number, student name (last, first), P or F, date and attempt.')
+    f.assign('AddDetailRow', 'Add Detail Row', [('varT_DetailRows', 'Add', '=forT_DetailRow'), ('varN_DetailCount', 'Add', 1)], 'LoopThroughResults')
+    f.formula('forT_SummaryRow', 'String',
+              '"<tr><td>" & {!forT_ProgramName} & "</td><td>" & TEXT({!LoopThroughExams.ExamType__c}) & "</td><td>" & TEXT({!varN_GroupPass}) & '
+              '"</td><td>" & TEXT({!varN_GroupTotal} - {!varN_GroupPass}) & "</td><td>" & TEXT({!varN_GroupTotal}) & "</td><td>" & '
+              'TEXT(ROUND({!varN_GroupPass} / {!varN_GroupTotal} * 100, 0)) & "%</td><td>" & '
+              'TEXT(ROUND(({!varN_GroupTotal} - {!varN_GroupPass}) / {!varN_GroupTotal} * 100, 0)) & "%</td></tr>"',
+              'One exam\'s counts as a table row: program, test type, pass, fail, total, pass % and fail %.')
+    f.assign('AddSummaryRow', 'Add Summary Row', [('varT_SummaryRows', 'Add', '=forT_SummaryRow'), ('varN_TotalAll', 'Add', '=varN_GroupTotal')],
+             'LoopThroughExams')
+    f.screen('Results', 'My Exam Results', [
+        display('RS_None', '<p>No exam results match your choices. Use Previous to change the dates, program or test type.</p>',
+                vis_if('varN_TotalAll', 'EqualTo', 0)),
+        display('RS_Summary', '<h2>Pass and fail by exam</h2><table class="lsbc-table"><tr><th>Program</th><th>Test type</th><th>Pass</th>'
+                '<th>Fail</th><th>Total</th><th>Pass %</th><th>Fail %</th></tr>{!varT_SummaryRows}</table>',
+                vis_if('varN_TotalAll', 'GreaterThan', 0)),
+        display('RS_Detail', '<h2>Each attempt</h2><table class="lsbc-table"><tr><th>Program</th><th>Test type</th><th>Certification number</th>'
+                '<th>Student</th><th>Result</th><th>Date</th><th>Attempt</th></tr>{!varT_DetailRows}</table>',
+                vis_if('varN_TotalAll', 'GreaterThan', 0)),
+        display('RS_DetailLimit', f'<p>Only the first {EXAM_RESULT_DETAIL_LIMIT:,} attempts are listed one by one. The counts above include '
+                'every attempt. Choose a shorter date range, a program or a test type to see the rest.</p>',
+                vis_if('varN_DetailCount', 'GreaterThanOrEqualTo', EXAM_RESULT_DETAIL_LIMIT)),
+        display('RS_Change', '<p>To change the dates, program or test type, use Previous and run the report again.</p>'),
+    ], None, back=True, pause=False)
+    f.write(outdir, 'GetRunningUser')
+
+
 EXPERIENCE = 'force-app/main/default/experiences/LSBC_LPI1'
 APP_PAGE = '39740273-a4f0-4311-b732-31661924917d'
 
@@ -1319,6 +1425,7 @@ if __name__ == '__main__':
     examination(sys.argv[1])
     my_school(sys.argv[1])
     my_businesses(sys.argv[1])
+    exam_results(sys.argv[1])
     page('studentEnrollment', 'Student Enrollment', 'student-enrollment',
          'Enroll a new student, a transfer or a student seeking additional training at your school.',
          'ScreenFlowIndividualApplicationStudentEnrollment')
@@ -1336,6 +1443,9 @@ if __name__ == '__main__':
          'File your school\'s instructor roster for the quarter.', 'ScreenFlowAccountInstructorRoster')
     page('examApplication', 'Exam Application', 'exam-application',
          'Apply for a student\'s national, practical or state exam, a retake or a no-show reapplication.', 'ScreenFlowIndividualApplicationExamination')
+    page('examResults', 'My Exam Results', 'exam-results',
+         'Pass and fail counts for your school\'s students, by program and test type, for the dates you choose.',
+         'ScreenFlowPersonExaminationPortalResults')
     page('mySchool', 'My School', 'my-school', 'Your school\'s licenses, students and school forms.', 'ScreenFlowAccountMySchool')
     page('myBusinesses', 'My Businesses', 'my-businesses', 'The licenses, applications and violations of the businesses you own or manage.',
          'ScreenFlowAccountMyBusinesses')

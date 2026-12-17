@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>School__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The school that trained the person for this exam, so exam results can be counted by school (Exam Results reports, the portal's My Exam Results). Filled when the result is created, from the person's latest application on one of the school's programs (an exam application, else a student registration). Migrated results were filled from the student's CLOSE registration at the time of the exam. Blank when the person trained elsewhere, for example reciprocity applicants.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>The school that trained the person for this exam. Filled automatically; staff may correct it.</inlineHelpText>
+    <label>School</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>Choose a school account.</errorMessage>
+        <filterItems>
+            <field>Account.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>School</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Exam Results</relationshipLabel>
+    <relationshipName>ExamResults</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

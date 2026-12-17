@@ -1,0 +1,12 @@
+{
+  "activeViewId": "c7d3304b-b7c4-526e-a50e-d3c10f644ab5",
+  "appPageId": "39740273-a4f0-4311-b732-31661924917d",
+  "configurationTags": [],
+  "devName": "examResults",
+  "id": "878d4a51-6844-531d-ac3b-7f8c80889700",
+  "label": "My Exam Results",
+  "pageAccess": "RequiresLogin",
+  "routeType": "custom-exam-results",
+  "type": "route",
+  "urlPrefix": "exam-results"
+}

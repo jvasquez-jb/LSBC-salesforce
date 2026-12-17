@@ -363,7 +363,10 @@
         <members>PersonExamination.ExaminationDate</members>
         <members>PersonExamination.ExaminationId</members>
         <members>PersonExamination.InstitutionName</members>
+        <members>PersonExamination.IsFail__c</members>
+        <members>PersonExamination.IsPass__c</members>
         <members>PersonExamination.Result</members>
+        <members>PersonExamination.School__c</members>
         <members>PersonExamination.Score</members>
         <members>PersonExamination.VerificationDateTime</members>
         <members>PersonExamination.VerificationStatus</members>
@@ -941,6 +944,7 @@
         <members>RecordTriggerPaymentAllocationBeforeSave</members>
         <members>RecordTriggerPaymentBeforeDelete</members>
         <members>RecordTriggerPersonExaminationAfterSave</members>
+        <members>RecordTriggerPersonExaminationBeforeSave</members>
         <members>RecordTriggerProductBeforeSave</members>
         <members>RecordTriggerRegulatoryCodeViolationAfterSave</members>
         <members>RecordTriggerRegulatoryTransactionFeeAfterSave</members>
@@ -1002,6 +1006,7 @@
         <members>ScreenFlowPaymentAllocationReverse</members>
         <members>ScreenFlowPaymentPortalList</members>
         <members>ScreenFlowPaymentRefund</members>
+        <members>ScreenFlowPersonExaminationPortalResults</members>
         <members>ScreenFlowRecordAlertEndStopCode</members>
         <members>ScreenFlowRegulatoryTransactionFeeItemChangeYear</members>
         <members>ScreenFlowTrainingCourseParticipantActivityHours</members>
@@ -1327,6 +1332,9 @@
         <name>RemoteSiteSetting</name>
     </types>
     <types>
+        <members>ExamResults/</members>
+        <members>ExamResults/ExamPassFailBySchoolDetail</members>
+        <members>ExamResults/ExamPassFailRatioBySchool</members>
         <members>LSBCFinance/</members>
         <members>LSBCFinance/Overpayments</members>
         <members>LSBCFinance/PaymentsAppliedByLicenseYear</members>
@@ -1346,6 +1354,7 @@
     <types>
         <members>BusinessLicenseApplications</members>
         <members>BusinessLicenses</members>
+        <members>ExamResultsWithSchool</members>
         <members>Fees</members>
         <members>IndividualApplications</members>
         <members>Payments</members>

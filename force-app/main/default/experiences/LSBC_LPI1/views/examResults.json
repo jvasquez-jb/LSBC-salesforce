@@ -1,0 +1,116 @@
+{
+  "appPageId": "39740273-a4f0-4311-b732-31661924917d",
+  "componentName": "siteforce:sldsOneColLayout",
+  "dataProviders": [],
+  "id": "c7d3304b-b7c4-526e-a50e-d3c10f644ab5",
+  "label": "My Exam Results",
+  "regions": [
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">My Exam Results</h1>\n<p class=\"lsbc-page-intro\">Pass and fail counts for your school's students, by program and test type, for the dates you choose.</p>"
+          },
+          "componentName": "forceCommunity:richTextInline",
+          "id": "0be5b52c-b937-5f07-b1ca-e835a5292fd6",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {
+            "es": "02f9c53e-ebaa-5db5-b7ac-fef3a8e2af3a",
+            "vi": "3fcf344c-f8f9-5c64-b717-cdcaf1669f18"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "02f9c53e-ebaa-5db5-b7ac-fef3a8e2af3a",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Mis resultados de exámenes</h1>\n<p class=\"lsbc-page-intro\">Aprobados y reprobados de los estudiantes de su escuela, por programa y tipo de examen, para las fechas que elija.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "3fcf344c-f8f9-5c64-b717-cdcaf1669f18",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Kết quả thi của tôi</h1>\n<p class=\"lsbc-page-intro\">Số lần đạt và không đạt của học viên trường quý vị, theo chương trình học và loại bài thi, trong khoảng thời gian quý vị chọn.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        }
+      ],
+      "id": "0ffeadca-2f3b-5981-8e92-1e1b3debfec7",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "flowArguments": "",
+            "flowName": "ScreenFlowPersonExaminationPortalResults"
+          },
+          "componentName": "forceCommunity:flowCommunity",
+          "id": "dd5e6687-22d4-5d67-9b8d-3aef86f62513",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "71e5f54a-a472-55dc-8e45-d938e13875c1",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "id": "3ab38687-6aa6-5ae6-8302-03c2263e6a1e",
+      "regionName": "footer",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "customHeadTags": "",
+            "description": "",
+            "title": "My Exam Results"
+          },
+          "componentName": "forceCommunity:seoAssistant",
+          "id": "ab46ef57-4116-5459-aad1-1d3a03d78e21",
+          "renditionMap": {
+            "es": "4b83b9a5-6147-5684-ba44-8a2e2c62c8d5",
+            "vi": "95a16497-88d5-590b-9362-4f24731455c1"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "4b83b9a5-6147-5684-ba44-8a2e2c62c8d5",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Mis resultados de exámenes"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "95a16497-88d5-590b-9362-4f24731455c1",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Kết quả thi của tôi"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        }
+      ],
+      "id": "0912243b-db24-518b-8201-b883ee670b0d",
+      "regionName": "sfdcHiddenRegion",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "custom-exam-results"
+}

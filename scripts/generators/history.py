@@ -55,7 +55,7 @@ FIELDS = {
                         'GraduationDate', 'EducationLevel', 'VerificationStatus', 'SchoolCity__c', 'SchoolState__c'],
     'PersonExamination': ['ContactId', 'ExaminationId', 'ExaminationDate', 'Score', 'Result', 'InstitutionName',
                           'VerificationStatus', 'VerificationDateTime', 'EffectiveFrom', 'EffectiveTo',
-                          'AttemptNumber__c'],
+                          'AttemptNumber__c', 'School__c'],
     'Product2': ['Name', 'ProductCode', 'Description', 'IsActive', 'Family', 'FeeCode__c', 'RevenueCode__c'],
     'PublicComplaint': ['AccountId', 'Status', 'Priority', 'IncidentDate', 'ComplaintType', 'ComplaintSubType',
                         'BusinessName', 'ComplaintCaseId', 'FirstName', 'LastName', 'Email', 'MobileNumber',
