@@ -80,7 +80,7 @@ function hours(h) {
 /**
  * Public search results as cards with large text. The flow finds the records, works out the status wording and passes the
  * cards as JSON; this component only lays them out (no business logic). A card that carries details (Find a School) has a
- * back face: its button turns the card over in place.
+ * details side: its button opens the details in the same card, which grows to fit them, and Back to summary closes them.
  */
 export default class PublicSearchResults extends LightningElement {
     _cards;

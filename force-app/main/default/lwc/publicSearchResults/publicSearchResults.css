@@ -15,25 +15,21 @@
     flex-direction: column;
 }
 
-/* Both faces share one grid cell, so the card is as tall as its taller face; cards in a row stretch to the row's height. */
+/* A card with details (Find a School) is only as tall as the side showing: the summary keeps it short, and View school
+   details opens the details in the same card, which grows. Such cards don't stretch to their row, so opening one leaves
+   its neighbours as they are. */
 .flip-inner {
     flex: 1 1 auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    transition: transform 0.4s ease;
-    transform-style: preserve-3d;
+    display: flex;
+    flex-direction: column;
 }
 
 .card-flip {
-    perspective: 1600px;
-}
-
-.card-turned .flip-inner {
-    transform: rotateY(180deg);
+    align-self: start;
 }
 
 .face {
-    grid-area: 1 / 1;
+    flex: 1 1 auto;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -41,27 +37,14 @@
     border: 1px solid #c9ced6;
     border-radius: 0.5rem;
     padding: 1rem 1.25rem;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
+}
+
+.face[aria-hidden='true'] {
+    display: none;
 }
 
 .face > * {
     max-width: 100%;
-}
-
-.face-back {
-    transform: rotateY(180deg);
-}
-
-/* No turning animation for visitors who ask for less motion: the faces simply switch. */
-@media (prefers-reduced-motion: reduce) {
-    .flip-inner {
-        transition: none;
-    }
-
-    .face[aria-hidden='true'] {
-        visibility: hidden;
-    }
 }
 
 .card-title:focus {
@@ -94,7 +77,7 @@
 
 .card-flip .card-fields,
 .card-flip .back-list {
-    margin-bottom: 0.75rem;
+    margin-bottom: 1rem;
 }
 
 .turn-button:hover {
@@ -211,21 +194,4 @@
     overflow: hidden;
     clip: rect(0 0 0 0);
     border: 0;
-}
-
-/* One card per row (phones): no row to line up with, so each face takes only its own height. The hidden face is
-   taken out of the layout, which also means the turn shows without the 3D animation there. */
-@media (max-width: 40em) {
-    .card-flip .flip-inner {
-        transition: none;
-        transform: none;
-    }
-
-    .card-flip .face {
-        transform: none;
-    }
-
-    .card-flip .face[aria-hidden='true'] {
-        display: none;
-    }
 }
