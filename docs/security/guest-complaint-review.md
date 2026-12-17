@@ -90,3 +90,15 @@ Added 2 Dec 2026, when LSBC asked for staff approval of new sign-ups.
 - **New to the Board:** the flow creates **one person account** with no login. It is owned by the LSBC Automation system user and marked Portal Sign-Up Status Pending Approval. Its fields are name, date of birth, email, mobile, mailing address, portal language, and what the person is signing up to do. If a person with the same name and date of birth is already on file, or an email is already used as a username, nothing is created. Staff then review the sign-up: approving creates the login, and a spam decline deletes the account.
 - **What the visitor reads back:** only their own first name and email on the confirmation screen. Nothing about the matched person or anyone else is shown.
 - **Volume:** each new-to-Board submission needs a fresh reCAPTCHA answer and creates one account at most. Junk sign-ups wait in the staff list view New-to-Board Sign-ups Awaiting Approval, never get a login, and are deleted when declined as spam.
+
+## 9. Encrypted fields written from the portal
+
+Added 16 Dec 2026. Shield encryption is switched on in January 2027 for three fields: the social security number, the date of birth and accommodation details. Staff read them; three portal paths write them. Each runs as a flow in system context, so the portal user needs no access to the field and gets none: they type a value, the flow saves it, and they can't read it back.
+
+| Path | Who | What it writes | Notes |
+|---|---|---|---|
+| Student Enrollment, new student | A School Administrator (portal login), for a student the Board has no record of | The student's **full social security number** and date of birth, on a new person account owned by the school's owner at the Board | The only portal path that writes the social security number. The number is typed in a plain text box (nine digits, dashes allowed) and saved as typed. It is never used to find or match anyone: an existing student is found by first and last name, with the date of birth compared after the query. The school can't see the student's record afterwards; its forms read students only through their registrations |
+| Sign Up, new to the Board | A guest, after reCAPTCHA | Date of birth, on a Pending Approval person account (section 8) | Compared after a name query for duplicates, never filtered on |
+| Accommodation request on an exam or reciprocity form | The applicant (portal login) | Accommodation details on their own Person Disability record | Read only by the Reciprocity Desk, Testing Desk and Program Manager |
+
+Every portal form otherwise shows an applicant only the last four digits of their own number and the year of their birth. All three paths are in the cutover checklist's post-encryption test (`docs/cutover/production-cutover-checklist.md`, "When Shield encryption is switched on").

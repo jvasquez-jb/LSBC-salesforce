@@ -27,6 +27,21 @@ Tick each item when done and note who did it.
 - [ ] **Letterhead:** check the labels `LetterheadMailingAddress`, `LetterheadPhone` and `LetterheadWebsite` against LSBC's current letterhead (sandbox values: 11622 Sunbelt Court, Baton Rouge, Louisiana 70809; 225-756-3404; lsbc.louisiana.gov; no fax).
 - [ ] **Account history tracking:** tick Home Parish, Certification Number and Maiden Name in Account > Set History Tracking (person fields can't be tracked through metadata).
 
+## When Shield encryption is switched on (15 Jan 2027)
+
+Three fields are encrypted with probabilistic encryption (design `SEC-04`): `Contact.SocialSecurityNumber__c`, `Contact.DateOfBirth__c` and `PersonDisability.AccommodationDetails__c`. Nothing filters, sorts or builds a formula field on them, but every flow that reads or writes them must be run once after encryption is on, in LSBC-Partial and again in production. Tick each one after it is run through its real screen.
+
+- [ ] **Encrypt the fields** (Setup > Encryption Policy > Encrypt Fields), then encrypt the values already stored (Setup > Encryption Statistics > Sync for Contact and Person Disability).
+- [ ] **Student Enrollment, new student, as a school's portal user.** This is the one path where a portal user writes the social security number: a School Administrator adding a new student types the full number, and the flow (system context, without sharing) saves it with the date of birth on the new person account. Check that the account saves, the number reads back on the person to a user with Identity Access, and the school's portal user still can't see it anywhere afterwards. Also add a returning student: the flow finds them by first and last name and compares the date of birth after the query, so it must still find them.
+- [ ] **Applicant details on any portal form** (`Subflow: Applicant Details`): shows ***-**-1234 and the year of birth only.
+- [ ] **Completion and Initial License** (staff, `Screen Flow: Individual Application New Licensure`): shows the masked number.
+- [ ] **Sign Up, new to the Board, as a guest:** saves the date of birth; a second sign-up with the same name and date of birth is told one is already waiting.
+- [ ] **Review Portal Sign-Up** (staff): shows the date of birth and anyone on file with the same name.
+- [ ] **Threading Permit:** the age check still works (the flow reads the date of birth and passes an age).
+- [ ] **Decide** on an individual and a business application: issues a licence that expires on the birthday and a certification number ending in the birth month and day.
+- [ ] **Accommodation request** on a portal form (`Subflow: Accommodation Request`): saves the details; only Reciprocity Desk, Testing Desk and Program Manager can read them.
+- [ ] **CLOSE load scripts:** a test load into an encrypted sandbox still loads dates of birth (the loader matches on legacy keys, never on these fields).
+
 ## Portal sign-up approval
 
 - [ ] **Assign Review Portal Sign-Up** to the Front Desk, Front Desk Supervisor and Program Manager users (it comes with their desk groups) and show them the list view New-to-Board Sign-ups Awaiting Approval on Home. New-to-Board applicants get no login until one of them approves.
