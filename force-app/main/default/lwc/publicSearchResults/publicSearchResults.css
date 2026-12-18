@@ -15,17 +15,17 @@
     flex-direction: column;
 }
 
-/* A card with details (Find a School) is only as tall as the side showing: the summary keeps it short, and View school
-   details opens the details in the same card, which grows. Such cards don't stretch to their row, so opening one leaves
-   its neighbours as they are. */
+/* A card with details (Find a School) shows one side at a time. Closed cards in a row are all as tall as the tallest
+   summary, so they line up. View school details opens the details in the same card, which then takes a whole row of
+   its own, so the closed cards beside it keep their size. */
 .flip-inner {
     flex: 1 1 auto;
     display: flex;
     flex-direction: column;
 }
 
-.card-flip {
-    align-self: start;
+.card-turned {
+    grid-column: 1 / -1;
 }
 
 .face {

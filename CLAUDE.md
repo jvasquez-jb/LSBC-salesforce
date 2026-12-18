@@ -512,8 +512,8 @@ Still open:
   the component joins raw line breaks with ", " before parsing. Find a School searches by Program or by City (`S_SearchBy`), not both.
   My Licenses (QR codes) is its own page `/my-licenses` in the profile menu, not a tab on My Applications.
   Find a School cards (17 Dec 2026): the card JSON carries `details` (address, email, website, programs, staff); View school
-  details opens them in the same card, which grows (each card only as tall as the side showing, not stretched to its row;
-  no turn animation, Jonathan); Back to summary closes them (hidden side `inert` and not laid out). Public
+  details opens them in the same card, which then spans a full row of its own (closed cards in a row stay one height,
+  phone or not; no turn animation; Jonathan, 17 Dec 2026); Back to summary closes them (hidden side `inert`, not laid out). Public
   email is `Account.PublicEmail__c`; instructors (Instructor relations) show only while `PortalSetting__mdt.Default`
   `ShowSchoolStaffOnFindASchool__c` is ticked (ticked in the sandbox with seven `(Demo)` instructors and demo emails on three Baton
   Rouge schools: sandbox only). Print my license (portal): `LicensePdfPortal` / `LicensePortalPdfController` (without sharing so a
