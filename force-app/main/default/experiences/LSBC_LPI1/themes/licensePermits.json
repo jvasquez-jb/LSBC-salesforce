@@ -233,7 +233,7 @@
                       "componentAttributes": {
                         "enableTextWrapInDropdown": false,
                         "navAlignment": "center",
-                        "navItemThreshold": 5,
+                        "navItemThreshold": 15,
                         "navigationMenuEditorRefresh": ""
                       },
                       "componentName": "forceCommunity:themeNav",
@@ -478,7 +478,7 @@
                       "componentAttributes": {
                         "enableTextWrapInDropdown": false,
                         "navAlignment": "center",
-                        "navItemThreshold": 5,
+                        "navItemThreshold": 15,
                         "navigationMenuEditorRefresh": ""
                       },
                       "componentName": "forceCommunity:themeNav",
