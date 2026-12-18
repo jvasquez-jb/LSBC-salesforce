@@ -1465,6 +1465,30 @@
         <value>A stylist curling dark hair with a curling iron</value>
     </labels>
     <labels>
+        <fullName>PortalCarouselAlt07</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Carousel Alt 07</shortDescription>
+        <value>A wall of square green moss tiles</value>
+    </labels>
+    <labels>
+        <fullName>PortalCarouselAlt08</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Carousel Alt 08</shortDescription>
+        <value>A spa sink with a white and purple marble backsplash and a brass faucet</value>
+    </labels>
+    <labels>
+        <fullName>PortalCarouselAlt09</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal Carousel Alt 09</shortDescription>
+        <value>A dark green marble spa basin with a metal tray</value>
+    </labels>
+    <labels>
         <fullName>PortalCarouselLabel</fullName>
         <categories>Portal</categories>
         <language>en_US</language>

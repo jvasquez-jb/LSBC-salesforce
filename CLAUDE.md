@@ -626,7 +626,7 @@ Still open:
 - Portal HTML blocks refuse inline `<svg>`/`<path>` and an `<img>` `loading` attribute: icons are static resources
   (`PortalIconInstagram`). Home photos are static resources `PortalPhoto*`: Popular Tasks use Neill Corporation's salon interiors (`PortalPhotoStations`,
   `Mirror`, `Sink`, `Shampoo`, `Orchid`, 16 Dec 2026, no credit shown). 17 Dec 2026: the home hero is the LWC `portalHeroCarousel`
-  (six photos `PortalCarousel01`–`06`, 1284×480; text and alt text are labels `PortalCarousel*`/`PortalHero*`), put in the
+  (nine photos, 1284×480: `PortalCarousel01`–`06` salon photos, `07`–`09` spa photos from Erin, the moss wall and two marble sinks, cropped from portrait originals, added 17 Dec 2026; Erin sent all the photos LSBC has, no nail or pedicure ones; text and alt text are labels `PortalCarousel*`/`PortalHero*`), put in the
   `siteforce:lpiLayoutStarter` hero region by `portaltheme.py` (`put_carousel_in_hero`); Look up a license uses
   `PortalPhotoChairs` and the affidavit tile `PortalPhotoProducts` (`PortalPhotoSalon` and `PortalPhotoSink` deleted). `PortalPhotoSchool` is the home page's
   Find a School tile only; the Find a School page has no photo (Erin; removed in Builder 17 Dec 2026). `translations.py` treats an HTML block with alt text as translatable.

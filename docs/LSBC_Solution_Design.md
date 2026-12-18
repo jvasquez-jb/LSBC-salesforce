@@ -2471,3 +2471,4 @@ the source.
 | 17 Dec 2026 | Find a School cards (`PT-10`): closed cards in a row are one height, sized to the summaries; View school details opens the details in the same card, which takes a full row of its own, instead of turning it over, so closed cards leave no empty space (Jonathan). |
 | 17 Dec 2026 | Portal (`PT-03`): Holds on your license moves from My Applications to the top of My Licenses, beside the licences it stops from printing (Jonathan). |
 | 17 Dec 2026 | Portal main menu (`PT-03`): My Licenses added after My Applications for signed-in users; it stays in the profile menu too (Jonathan). |
+| 17 Dec 2026 | Portal home (`PT-24`): three spa photos from Erin (a moss tile wall and two marble sinks) join the carousel as slides 7 to 9. Erin sent all the photos LSBC has; none show nail or pedicure work, so the photo question is closed until she asks for a change. |

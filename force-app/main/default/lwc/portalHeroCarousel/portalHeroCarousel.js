@@ -13,6 +13,9 @@ import ALT03 from '@salesforce/label/c.PortalCarouselAlt03';
 import ALT04 from '@salesforce/label/c.PortalCarouselAlt04';
 import ALT05 from '@salesforce/label/c.PortalCarouselAlt05';
 import ALT06 from '@salesforce/label/c.PortalCarouselAlt06';
+import ALT07 from '@salesforce/label/c.PortalCarouselAlt07';
+import ALT08 from '@salesforce/label/c.PortalCarouselAlt08';
+import ALT09 from '@salesforce/label/c.PortalCarouselAlt09';
 
 // One entry per slide: the static resource and its alt text (a label, so it reads in the page's language).
 const SLIDES = [
@@ -21,7 +24,10 @@ const SLIDES = [
     ['PortalCarousel03', ALT03],
     ['PortalCarousel04', ALT04],
     ['PortalCarousel05', ALT05],
-    ['PortalCarousel06', ALT06]
+    ['PortalCarousel06', ALT06],
+    ['PortalCarousel07', ALT07],
+    ['PortalCarousel08', ALT08],
+    ['PortalCarousel09', ALT09]
 ];
 const INTERVAL_MS = 6000;
 

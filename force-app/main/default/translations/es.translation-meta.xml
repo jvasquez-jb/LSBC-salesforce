@@ -273,6 +273,18 @@
         <name>PortalCarouselAlt06</name>
     </customLabels>
     <customLabels>
+        <label>Una pared de azulejos cuadrados de musgo verde</label>
+        <name>PortalCarouselAlt07</name>
+    </customLabels>
+    <customLabels>
+        <label>Un lavabo de spa con salpicadero de mármol blanco y morado y grifo de latón</label>
+        <name>PortalCarouselAlt08</name>
+    </customLabels>
+    <customLabels>
+        <label>Un lavabo de spa de mármol verde oscuro con una bandeja de metal</label>
+        <name>PortalCarouselAlt09</name>
+    </customLabels>
+    <customLabels>
         <label>Fotos de salones</label>
         <name>PortalCarouselLabel</name>
     </customLabels>

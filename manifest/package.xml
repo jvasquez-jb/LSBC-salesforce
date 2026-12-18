@@ -553,6 +553,9 @@
         <members>PortalCarouselAlt04</members>
         <members>PortalCarouselAlt05</members>
         <members>PortalCarouselAlt06</members>
+        <members>PortalCarouselAlt07</members>
+        <members>PortalCarouselAlt08</members>
+        <members>PortalCarouselAlt09</members>
         <members>PortalCarouselLabel</members>
         <members>PortalCarouselNext</members>
         <members>PortalCarouselPause</members>
@@ -1665,6 +1668,9 @@
         <members>PortalCarousel04</members>
         <members>PortalCarousel05</members>
         <members>PortalCarousel06</members>
+        <members>PortalCarousel07</members>
+        <members>PortalCarousel08</members>
+        <members>PortalCarousel09</members>
         <members>PortalFonts</members>
         <members>PortalIconApplications</members>
         <members>PortalIconApply</members>
