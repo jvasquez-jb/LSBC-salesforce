@@ -8,6 +8,10 @@
     To nudge everything for a printer, add dx and dy (inches) to the page address, e.g. &dx=0.05&dy=-0.1.
     The verification QR code (when License QR Setting is enabled) sits at the right of each wall certificate, 0.9 in
     square with its white margin, captioned "Scan to verify"; it moves with dx and dy like everything else.
+    The wallet card (3.5 x 2 in, on the renewal stub) carries the holder's photo at its left and the name, license type,
+    number and expiration beside it, at the positions measured for the card's printed labels. The photo box is 0.75 x 1 in
+    at 4.85 in / 5.70 in: check it on a blank sheet and move it here if it touches the card's printed text. A person with
+    no accepted photo gets the box with "No photo on file" (label LicenseNoPhotoOnFile); businesses and schools get none.
 -->
 <apex:attribute name="pdf" type="LicensePdfController" required="false" description="The page's controller, with the sheets to print."/>
 <apex:attribute name="part" type="String" required="true" description="style (inside the page's head: the PDF renderer reads styles only there) or sheets (inside its body)."/>
@@ -25,6 +29,10 @@
         .qr { position: absolute; width: 0.9in; height: 0.9in; background-color: #FFFFFF; }
         .qr div { position: absolute; background-color: #000000; }
         .qrcap { width: 0.9in; text-align: center; font-size: 7pt; }
+        .wallet { font-size: 8pt; }
+        .photo { position: absolute; width: 0.75in; height: 1in; overflow: hidden; text-align: center; }
+        .photo img { width: 0.75in; }
+        .nophoto { border: 1px solid #000000; font-size: 6pt; padding-top: 0.38in; height: 0.62in; }
     </style>
 </apex:outputPanel>
 <apex:outputPanel layout="none" rendered="{!part == 'sheets'}">
@@ -61,7 +69,17 @@
     </div>
     <div class="f" style="left: 2.35in; top: 6.97in;">{!s.expirationDate}</div>
 
-    <!-- The wallet card on the stub is left blank: the Board no longer prints it with the license. -->
+    <!-- Wallet card: photo at the left, then name, type, number and expiration -->
+    <apex:outputPanel layout="none" rendered="{!s.isPerson}">
+        <div class="photo {!IF(s.hasPhoto, '', 'nophoto')}" style="left: 4.85in; top: 5.70in;">
+            <apex:outputPanel layout="none" rendered="{!s.hasPhoto}"><img src="{!s.photoUrl}" alt=""/></apex:outputPanel>
+            <apex:outputText value="{!$Label.LicenseNoPhotoOnFile}" rendered="{!NOT(s.hasPhoto)}"/>
+        </div>
+    </apex:outputPanel>
+    <div class="f wallet" style="left: 6.40in; top: 5.96in;"><b>{!s.holderName}</b></div>
+    <div class="f wallet" style="left: 6.40in; top: 6.26in;">{!s.walletType}</div>
+    <div class="f wallet" style="left: 6.40in; top: 6.56in;">{!s.certificationNumber}</div>
+    <div class="f wallet" style="left: 6.40in; top: 6.85in;">{!s.walletExpiration}</div>
 
     <!-- Bottom wall certificate: the top one 7.36 in lower; Type and Date 0.06 in higher to sit on their lines -->
     <div class="f num" style="left: 0.30in; top: 7.81in;">{!s.certificationNumber}</div>

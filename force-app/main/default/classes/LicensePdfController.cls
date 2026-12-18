@@ -1,7 +1,7 @@
 /**
  * Lays licenses out on the Board's three-part license stock (form LBC-19) for the LicensePdf page:
- * a wall certificate at the top, the renewal stub in the middle (its wallet card is left blank), and a second
- * wall certificate at the bottom, one sheet per license.
+ * a wall certificate at the top, the renewal stub in the middle with its wallet card (the holder's photo, name, license type,
+ * number and expiration), and a second wall certificate at the bottom, one sheet per license.
  *
  * Opened from the Print Licenses button on the Licenses Ready to Print list view with the ticked
  * licenses (page LicensePdf), or from Print License on one license's page (page LicensePdfRecord); both pages
@@ -16,6 +16,9 @@
  *
  * When the custom metadata License QR Setting (record Default) is enabled, each wall certificate also carries a QR code
  * that opens the portal's Verify License page for the license number (QrEncoder draws the grid; nothing is stored).
+ *
+ * The photo is the holder's newest accepted Photo of Applicant image (LicensePhoto). A person with none gets a
+ * "No photo on file" box on the wallet card; businesses and schools get no photo box.
  */
 public with sharing class LicensePdfController {
     public List<Sheet> sheets { get; private set; }
@@ -98,9 +101,10 @@ public with sharing class LicensePdfController {
         ]) {
             held.add(alert.WhatId);
         }
+        Map<Id, Id> photos = LicensePhoto.latestVersionIds(holderIds);
         for (BusinessLicense license : licenses) {
             if (license.IsReadyToPrint__c && !held.contains(license.AccountId)) {
-                sheets.add(new Sheet(license));
+                sheets.add(new Sheet(license, photos.get(license.AccountId)));
             }
         }
         skippedCount = licenses.size() - sheets.size();
@@ -114,17 +118,32 @@ public with sharing class LicensePdfController {
         public String expirationDate { get; private set; }
         public String holderName { get; private set; }
         public List<String> addressLines { get; private set; }
+        /** The license type in capitals and the expiration as 31-MAR-27, for the wallet card. */
+        public String walletType { get; private set; }
+        public String walletExpiration { get; private set; }
+        /** The holder's photo (a thumbnail address), or null; only people get a photo box. */
+        public String photoUrl { get; private set; }
+        public Boolean hasPhoto { get { return String.isNotBlank(photoUrl); } }
+        public Boolean isPerson { get; private set; }
         /** The verification QR code's dark runs, in inches from the code's top-left corner; empty when no code prints. */
         public List<QrRun> qrRuns { get; private set; }
         public Boolean hasQrCode { get { return !qrRuns.isEmpty(); } }
 
         public Sheet(BusinessLicense license) {
+            this(license, null);
+        }
+
+        public Sheet(BusinessLicense license, Id photoVersionId) {
             Account holder = license.Account;
+            isPerson = holder.IsPersonAccount == true;
+            photoUrl = isPerson ? LicensePhoto.imageUrl(photoVersionId) : null;
             String holderNumber = holder.IsPersonAccount ? holder.CertificationNumber__pc : holder.CertificationNumber__c;
             // The L goes only in front of a certification number; a typed license number (schools, older licenses) prints as it is.
             certificationNumber = String.isNotBlank(holderNumber) ? 'L' + holderNumber : license.Identifier;
             String typeName = license.RegulatoryAuthorizationType.Name;
             typeLine = typeName + '-' + reason(license) + permitCount(license);
+            walletType = typeName == null ? '' : typeName.toUpperCase();
+            walletExpiration = license.PeriodEnd == null ? '' : license.PeriodEnd.format('dd-MMM-yy', 'America/Chicago').toUpperCase();
             issueDate = license.PrintRequestedDate__c == null ? ''
                 : Datetime.newInstance(license.PrintRequestedDate__c, Time.newInstance(12, 0, 0, 0)).format('MMMM d, yyyy');
             expirationDate = license.PeriodEnd == null ? '' : license.PeriodEnd.format('MMMM d, yyyy', 'America/Chicago');

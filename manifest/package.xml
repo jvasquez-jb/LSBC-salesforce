@@ -12,6 +12,8 @@
         <members>LetterPdfSaveAction</members>
         <members>LicensePdfController</members>
         <members>LicensePdfControllerTest</members>
+        <members>LicensePhoto</members>
+        <members>LicensePhotoTest</members>
         <members>LicensePortalPdfController</members>
         <members>LicensePortalPdfControllerTest</members>
         <members>LicenseQrController</members>
@@ -487,6 +489,7 @@
         <members>LetterheadState</members>
         <members>LetterheadWebsite</members>
         <members>LicenseGovernorName</members>
+        <members>LicenseNoPhotoOnFile</members>
         <members>NoReplyEmailAddress</members>
         <members>PortalActivityHoursAttestation</members>
         <members>PortalAffidavitSchoolHeading</members>
@@ -635,7 +638,9 @@
         <members>PortalNotOnFile</members>
         <members>PortalNotYetNumbered</members>
         <members>PortalPayLicenseHeading</members>
+        <members>PortalPhotoUpdateIntro</members>
         <members>PortalPrintLicenseHold</members>
+        <members>PortalPrintLicenseNoPhoto</members>
         <members>PortalPrintLicenseNotCurrent</members>
         <members>PortalPrintLicenseUnavailable</members>
         <members>PortalPrintMyLicense</members>
@@ -1012,6 +1017,7 @@
         <members>ScreenFlowCaseApplyAddressChange</members>
         <members>ScreenFlowCaseApplyNameChange</members>
         <members>ScreenFlowCaseNameChangeRequest</members>
+        <members>ScreenFlowCasePhotoUpdateRequest</members>
         <members>ScreenFlowCasePublicComplaint</members>
         <members>ScreenFlowCaseRecordComplaint</members>
         <members>ScreenFlowDocumentChecklistItemUpload</members>

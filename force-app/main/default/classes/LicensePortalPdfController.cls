@@ -1,6 +1,7 @@
 /**
  * Print my license, from My Licenses on the portal: lays one of the signed-in licensee's own licenses out on plain
- * letter paper (component LicenseSheetPlain, page LicensePdfPortal), with the same verification QR code as the card.
+ * letter paper (component LicenseSheetPlain, page LicensePdfPortal), with the same verification QR code as the card and
+ * the licensee's newest accepted photo (LicensePhoto). Without one, the license still prints, with a note on how to add one.
  *
  * Page parameter: id (the license). The license prints only when it belongs to the signed-in person, is Active and not
  * past its end date, and its holder has no active stop code: the same hold check Licenses Ready to Print makes. Anything
@@ -60,7 +61,7 @@ public without sharing class LicensePortalPdfController {
             message = Label.PortalPrintLicenseHold;
             return;
         }
-        sheet = new LicensePdfController.Sheet(license);
+        sheet = new LicensePdfController.Sheet(license, LicensePhoto.latestVersionIds(new Set<Id>{ holderId }).get(holderId));
         typeName = license.RegulatoryAuthorizationType.Name;
         message = null;
     }

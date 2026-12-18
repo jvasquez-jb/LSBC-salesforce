@@ -59,8 +59,11 @@ F.formula('forT_ExistingToken', 'String', '";" & {!LoopThroughExistingItems.Docu
 F.formula('forT_DocToken', 'String', '";" & {!varT_DocTypeId}', 'This item\'s document type, for the list.')
 F.formula('forB_AlreadyOnApplication', 'Boolean', 'CONTAINS(";" & {!varT_ExistingTypeIds}, {!varT_DocTypeId})',
           'True when the application already has this document type.')
-F.formula('forB_LeaveOut', 'Boolean', 'AND({!varB_LeaveOutReceipt}, {!varT_DocTypeId} = {!GetPaymentReceiptType.Id})',
-          'True for the payment receipt when it is to be left out.')
+F.formula('forB_LeaveOut', 'Boolean', 'OR(AND({!varB_LeaveOutReceipt}, {!varT_DocTypeId} = {!GetPaymentReceiptType.Id}), '
+          'AND(OR({!varB_PhotoOnFile}, AND({!varB_LeaveOutPhoto}, OR({!forT_RecordTypePart} = "Renewal", {!forT_RecordTypePart} = "NewLicensure"))), '
+          '{!varT_DocTypeId} = {!GetPhotoType.Id}))',
+          'True for the payment receipt when it is to be left out, and for the Photo of Applicant on a renewal, duplicate or new licensure '
+          'checklist when the person has a photo or staff enter a paper form.')
 F.formula('forB_IsSentToBoard', 'Boolean',
           'AND(NOT(ISBLANK({!varT_TemplateCategoryId})), {!varT_TemplateCategoryId} = {!GetSentToTheBoardCategory.Id})',
           'True when the template puts the item in the Sent to the Board category: the document reaches the Board by mail or from another state or company.')
@@ -103,7 +106,38 @@ F.lookup('GetSentToTheBoardCategory', 'Get Sent to the Board Category', 'Documen
 F.lookup('GetPaymentReceiptType', 'Get Payment Receipt Document Type', 'DocumentType',
          [('DeveloperName', 'EqualTo', STR('PaymentReceipt'))], ['Id'], 'GetCategoryLinks', first=True, sort=None)
 F.lookup('GetCategoryLinks', 'Get Document Category Links', 'DocumentCategoryDocumentType',
-         [('DocumentTypeId', 'IsNull', BOOL(False))], ['Id', 'DocumentTypeId', 'DocumentCategoryId'], 'LoopThroughTemplateItems', sort=None)
+         [('DocumentTypeId', 'IsNull', BOOL(False))], ['Id', 'DocumentTypeId', 'DocumentCategoryId'], 'GetPhotoType', sort=None)
+
+# The photo printed on the license: renewal, duplicate and new licensure forms ask for a Photo of Applicant only when the
+# person has none accepted, and only once for several applications made together (the first one's item, made in the last
+# day and not returned, counts). Reciprocity, exam and student forms always ask. Staff entering a paper form can leave it out.
+F.lookup('GetPhotoType', 'Get Photo of Applicant Document Type', 'DocumentType',
+         [('DeveloperName', 'EqualTo', STR('PhotoOfApplicant'))], ['Id'], 'DoesThePhotoRuleApply', first=True, sort=None)
+F.formula('forB_PhotoRuleApplies', 'Boolean',
+          f'AND(OR({P} = "Renewal", {P} = "NewLicensure"), NOT({{!varB_LeaveOutPhoto}}), NOT(ISBLANK({{!varT_AccountId}})))',
+          'True on renewal, duplicate and new licensure checklists, where the photo is asked for only when the person has none.')
+F.decision('DoesThePhotoRuleApply', 'Does the Photo Rule Apply?', [
+    ('PhotoRule', 'Yes', [cond('forB_PhotoRuleApplies', 'EqualTo', BOOL(True))], 'GetHolderApplications', 'and')], 'LoopThroughTemplateItems')
+F.lookup('GetHolderApplications', "Get Person's Applications", 'IndividualApplication',
+         [('AccountId', 'EqualTo', REF('varT_AccountId'))], ['Id'], 'LoopThroughHolderApplications', sort=None)
+F.loop('LoopThroughHolderApplications', "Loop Through Person's Applications", 'GetHolderApplications', 'AddHolderApplicationId', 'GetHolderCases')
+F.assignment('AddHolderApplicationId', 'Add Application Id', [('varT_HolderRecordIds', 'Add', REF('LoopThroughHolderApplications.Id')),
+             ('varN_HolderRecords', 'Add', NUM(1))], 'LoopThroughHolderApplications')
+F.lookup('GetHolderCases', "Get Person's Cases", 'Case', [('AccountId', 'EqualTo', REF('varT_AccountId'))], ['Id'], 'LoopThroughHolderCases', sort=None)
+F.loop('LoopThroughHolderCases', "Loop Through Person's Cases", 'GetHolderCases', 'AddHolderCaseId', 'DoesThePersonHaveRecords')
+F.assignment('AddHolderCaseId', 'Add Case Id', [('varT_HolderRecordIds', 'Add', REF('LoopThroughHolderCases.Id')),
+             ('varN_HolderRecords', 'Add', NUM(1))], 'LoopThroughHolderCases')
+F.decision('DoesThePersonHaveRecords', 'Does the Person Have Applications or Cases?', [
+    ('HasRecords', 'Yes', [cond('varN_HolderRecords', 'GreaterThan', NUM(0))], 'GetPhotoItems', 'and')], 'LoopThroughTemplateItems')
+F.lookup('GetPhotoItems', "Get Person's Photo Items", 'DocumentChecklistItem',
+         [('ParentRecordId', 'In', REF('varT_HolderRecordIds')), ('DocumentTypeId', 'EqualTo', REF('GetPhotoType.Id')),
+          ('Status', 'NotEqualTo', STR('Rejected'))], ['Id', 'Status', 'CreatedDate'], 'LoopThroughPhotoItems', sort=None)
+F.formula('forB_PhotoCounts', 'Boolean', 'OR(TEXT({!LoopThroughPhotoItems.Status}) = "Accepted", {!LoopThroughPhotoItems.CreatedDate} >= NOW() - 1)',
+          'True for an accepted photo, or a photo item made in the last day that was not returned (another application made with this one asks for it).')
+F.loop('LoopThroughPhotoItems', 'Loop Through Photo Items', 'GetPhotoItems', 'DoesThisPhotoCount', 'LoopThroughTemplateItems')
+F.decision('DoesThisPhotoCount', 'Does This Photo Count?', [
+    ('Counts', 'Yes', [cond('forB_PhotoCounts', 'EqualTo', BOOL(True))], 'SetLeaveOutPhoto', 'and')], 'LoopThroughPhotoItems')
+F.assignment('SetLeaveOutPhoto', 'Set Leave Out Photo to True', [('varB_PhotoOnFile', 'Assign', BOOL(True))], 'LoopThroughPhotoItems')
 
 # One checklist item per template item
 F.loop('LoopThroughTemplateItems', 'Loop Through Template Items', 'GetTemplateItems', 'SetItemDefaults', 'AreThereItemsToCreate')
@@ -166,6 +200,11 @@ F.var('varB_LeaveOutReceipt', 'Boolean',
       'True to leave out the payment receipt: when staff enter a paper application (they record the payment with Record Payment), '
       'on all but the first application of a renewal form, which shares one receipt, and on drafts whose receipt is added on the application.',
       inp=True, default=BOOL(False))
+F.var('varB_LeaveOutPhoto', 'Boolean', 'True to leave out the Photo of Applicant on a renewal, duplicate or new licensure checklist: staff '
+      'entering a paper form. The person can add a photo later from My Licenses (Update My Photo).', inp=True, default=BOOL(False))
+F.var('varB_PhotoOnFile', 'Boolean', 'True when the person has an accepted photo, or a photo item made in the last day that was not returned.', default=BOOL(False))
+F.var('varT_HolderRecordIds', 'String', "The Ids of the person's applications and Cases, where their photos are.", coll=True)
+F.var('varN_HolderRecords', 'Number', "How many applications and Cases the person has.", default=NUM(0), scale=0)
 F.var('varT_TemplateId', 'String', 'The template that applies.')
 F.var('varN_BestRank', 'Number', 'How specific the template picked so far is (lower is more specific). Templates are read oldest first, so of two equally specific templates the newer is kept.', default=NUM(9), scale=0)
 F.var('varT_ItemIds', 'String', "The template's item Ids.", coll=True)
@@ -193,7 +232,7 @@ desc = ("Creates an application's document checklist from its document checklist
         "type with the licence type, path and application type, the most specific first, and the newest of equals, so a "
         "published clone replaces the template it was cloned from (see the admin guide). An item the template puts in "
         "the Sent to the Board category is ticked Sent to the Board and filed under its document type's usual category. "
-        "The payment receipt is left out when asked. Items already on the application are not added twice, so it is safe "
+        "The payment receipt is left out when asked. On renewal, duplicate and new licensure checklists the Photo of Applicant is left out when the person already has an accepted photo, when another application made with this one asks for it, or when staff enter a paper form. Items already on the application are not added twice, so it is safe "
         "to run again after an answer changes. Runs in system context to read the templates and document types.")
 label = 'Subflow: Document Checklist Generate'
 head = '<?xml version="1.0" encoding="UTF-8"?>\n<Flow xmlns="http://soap.sforce.com/2006/04/metadata"><apiVersion>66.0</apiVersion>'

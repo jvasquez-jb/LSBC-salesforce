@@ -3,7 +3,8 @@
     One license on plain letter paper, for licensees printing their own from My Licenses (page LicensePdfPortal).
     Unlike LicenseSheets, which prints only the values onto the Board's pre-printed stock (form LBC-19), this draws
     the whole certificate: border, the Board's name, the holder, the license type, number, dates, the governor and,
-    when License QR Setting is enabled, the verification QR code.
+    when License QR Setting is enabled, the verification QR code. The holder's newest accepted photo (LicensePhoto) sits
+    above their name, 1.2 x 1.6 in; without one the box says "No photo on file" (label LicenseNoPhotoOnFile) and how to add one (PortalPrintLicenseNoPhoto).
 -->
 <apex:attribute name="pdf" type="LicensePortalPdfController" required="false" description="The page's controller, with the license to print."/>
 <apex:attribute name="part" type="String" required="true" description="style (inside the page's head) or license (inside its body)."/>
@@ -27,6 +28,9 @@
         .qr { position: relative; width: 1.2in; height: 1.2in; background-color: #FFFFFF; }
         .qr div { position: absolute; background-color: #000000; }
         .qrcap { font-size: 8pt; text-align: center; }
+        .photo { margin: 10px auto 4px auto; width: 1.2in; height: 1.6in; overflow: hidden; text-align: center; }
+        .photo img { width: 1.2in; }
+        .nophoto { border: 1px solid #051E5F; font-family: sans-serif; font-size: 8pt; color: #444444; padding: 0.4in 0.08in 0 0.08in; width: 1.04in; height: 1.2in; }
         .message { font-family: sans-serif; font-size: 13pt; padding: 1in 0.5in; }
     </style>
 </apex:outputPanel>
@@ -35,6 +39,8 @@
     <div class="state">State of Louisiana</div>
     <div class="board">Louisiana State Board of Cosmetology</div>
     <div class="certifies">This certifies that</div>
+    <apex:outputPanel layout="block" styleClass="photo" rendered="{!pdf.sheet.isPerson && pdf.sheet.hasPhoto}"><img src="{!pdf.sheet.photoUrl}" alt=""/></apex:outputPanel>
+    <apex:outputPanel layout="block" styleClass="photo nophoto" rendered="{!pdf.sheet.isPerson && NOT(pdf.sheet.hasPhoto)}">{!$Label.LicenseNoPhotoOnFile}<br/><br/>{!$Label.PortalPrintLicenseNoPhoto}</apex:outputPanel>
     <div class="holder">{!pdf.sheet.holderName}</div>
     <div class="certifies">holds a current license from the Board as</div>
     <div class="type">{!pdf.sheet.typeLine}</div>

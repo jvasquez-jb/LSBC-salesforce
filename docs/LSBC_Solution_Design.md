@@ -1274,14 +1274,26 @@ today's Printed Date. The **Licenses Ready to Print** report groups the queue by
 (the approval day, oldest first), then licence type, so staff print one day's batch at a time.
 **Print Licenses** on the list view opens the ticked licences as a PDF laid out on LSBC's three-part
 stock (form LBC-19, 8.5 x 11 in: a wall certificate, the renewal stub, and a second wall certificate),
-one sheet per licence (`LicensePdf`, `LicensePdfController`). **Print License** on a licence page (16 Dec 2026, `LicensePdfRecord`) prints that one licence the same way; it and Mark Printed show only while Ready to Print is ticked. The stub's 3.5 x 2 in wallet card is left
-blank (William, 18 Nov 2026); Erin is proposing to the Board that a wallet card be sold as a $25 duplicate. Both leave
+one sheet per licence (`LicensePdf`, `LicensePdfController`). **Print License** on a licence page (16 Dec 2026, `LicensePdfRecord`) prints that one licence the same way; it and Mark Printed show only while Ready to Print is ticked. The stub's 3.5 x 2 in wallet card
+carries the holder's photo with their name, licence type, number and expiry (17 Dec 2026, Erin via Jonathan; it was left blank
+before, William, 18 Nov 2026); Erin is proposing to the Board that a wallet card be sold as a $25 duplicate. Both leave
 out licences not waiting to print and holders with an active stop code, the same check as Mark Printed (`BR-01`),
 and mark nothing printed. Positions were measured from LSBC's scan of a blank sheet; they are checked on
 blank stock LSBC is mailing, and the page takes `dx` and `dy` (inches) to nudge a printer's offset. The
 governor's name is the custom label License Governor Name. A temporary permit's Type line ends Permit 1 of 2
 before its renewal and Permit 2 of 2 after it, from Renewal Count (15 Dec 2026, `BR-28`); temporary permits print
 on the same stock. Both wall certificates carry the verification QR code when it is switched on (`PT-25`).
+
+**The licensee's photo** (17 Dec 2026, Erin: "very important"). The photo printed is the person's newest Photo of Applicant
+image (JPG, PNG or GIF) that staff accepted, on any of their Individual Applications or Cases (`LicensePhoto`); a pending,
+new or returned photo never prints. It sits at the left of the wallet card on the LBC-19 stock and above the name on
+Print my license. Without one the licence still prints, with a "No photo on file" box (Print my license adds how to add
+one). The page shows Salesforce's thumbnail of the file, so a large phone photo isn't read into memory. Photos are
+collected two ways: renewal, duplicate and new licensure checklists ask for a Photo of Applicant only when the person has
+no accepted photo (and only once when several licences are renewed together; staff entering a paper form leave it out),
+while reciprocity, exam and student forms always ask; and **Update My Photo** (`/update-my-photo`, linked from My
+Licenses) sends a photo at any time as a Case (Type Photo Update, General Inquiries queue) that closes itself when staff
+accept the photo. The photo's position on the wallet card is to be checked on blank stock.
 
 `PT-25` `[SETTLED]` **Printed licenses carry a QR code that opens a public verification
 page** (approved by LSBC, 11 Dec 2026; build approved by Jonathan, 15 Dec 2026). Anyone (an inspector, an employer, a member of the
@@ -1301,7 +1313,7 @@ app or Salesforce license is needed.
 **Where the code is drawn.** On both wall certificates of the LBC-19 stock (Print
 Licenses, `LicensePdf`). It is about 0.9 in square, including the white margin a scanner
 needs, with the caption "Scan to verify". It is positioned in inches, so the `dx` and `dy`
-printer offsets move it too. The wallet card stays blank (William, 18 Nov 2026).
+printer offsets move it too. The wallet card carries the photo, not the QR code.
 
 **How it is generated.** A pure Apex encoder, `QrEncoder`, takes a string and returns
 rows of on/off cells. It makes no query or callout and holds no business logic.
@@ -2472,3 +2484,4 @@ the source.
 | 17 Dec 2026 | Portal (`PT-03`): Holds on your license moves from My Applications to the top of My Licenses, beside the licences it stops from printing (Jonathan). |
 | 17 Dec 2026 | Portal main menu (`PT-03`): My Licenses added after My Applications for signed-in users; it stays in the profile menu too (Jonathan). |
 | 17 Dec 2026 | Portal home (`PT-24`): three spa photos from Erin (a moss tile wall and two marble sinks) join the carousel as slides 7 to 9. Erin sent all the photos LSBC has; none show nail or pedicure work, so the photo question is closed until she asks for a change. |
+| 17 Dec 2026 | Licensee photo on printed licences (`PT-16`, `PT-25`; Erin via Jonathan): the newest accepted Photo of Applicant prints on the LBC-19 wallet card (with name, type, number and expiry; this reverses William's 18 Nov decision to leave the wallet card blank) and on Print my license; no photo prints a "No photo on file" box. Renewal, duplicate and new licensure checklists ask for the photo only when none is accepted; portal Update My Photo sends one as a Photo Update Case that closes when staff accept it. |

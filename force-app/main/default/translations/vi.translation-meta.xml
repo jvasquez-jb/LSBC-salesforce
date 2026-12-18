@@ -601,6 +601,10 @@
         <name>PortalPayLicenseHeading</name>
     </customLabels>
     <customLabels>
+        <label>Tải lên một ảnh màu gần đây chụp khuôn mặt của quý vị, cỡ ảnh hộ chiếu: phông nền trơn, không đội mũ hay đeo kính râm. Không phải bản sao hộ chiếu hay giấy tờ tùy thân. Khi nhân viên Hội đồng chấp nhận, ảnh sẽ được in trên giấy phép của quý vị.</label>
+        <name>PortalPhotoUpdateIntro</name>
+    </customLabels>
+    <customLabels>
         <label>Không thể in giấy phép này cho đến khi lệnh giữ được gỡ bỏ. Hãy liên hệ với Hội đồng.</label>
         <name>PortalPrintLicenseHold</name>
     </customLabels>
@@ -2170,7 +2174,7 @@
             </choices>
             <screens>
                 <fields>
-                    <fieldText>&lt;p&gt;Giấy phép và chứng chỉ hành nghề của quý vị do Hội đồng cấp. Khi thanh tra viên của Hội đồng đến kiểm tra, hãy mở trang này trên điện thoại và cho họ xem mã QR của giấy phép. Mã này mở giấy phép của quý vị trên trang Xác minh giấy phép của Hội đồng.&lt;/p&gt;&lt;p&gt;Quý vị có thể in giấy phép còn hiệu lực trên giấy thường bằng nút In giấy phép của tôi.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Giấy phép và chứng chỉ hành nghề của quý vị do Hội đồng cấp. Khi thanh tra viên của Hội đồng đến kiểm tra, hãy mở trang này trên điện thoại và cho họ xem mã QR của giấy phép. Mã này mở giấy phép của quý vị trên trang Xác minh giấy phép của Hội đồng.&lt;/p&gt;&lt;p&gt;Quý vị có thể in giấy phép còn hiệu lực trên giấy thường bằng nút In giấy phép của tôi.&lt;/p&gt;&lt;p&gt;Giấy phép của quý vị có in ảnh của quý vị. Để thêm hoặc thay đổi ảnh, hãy dùng &lt;a target="_self" href="/LPI/s/update-my-photo"&gt;Cập nhật ảnh của tôi&lt;/a&gt;. Nhân viên Hội đồng kiểm tra ảnh mới trước khi in.&lt;/p&gt;</fieldText>
                     <name>ML_Intro</name>
                 </fields>
                 <name>ShowLicenses</name>
@@ -2570,6 +2574,40 @@
             </screens>
         </flows>
         <fullName>ScreenFlowCaseNameChangeRequest</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;Không gửi được ảnh của quý vị. Vui lòng thử lại sau hoặc liên hệ Hội đồng.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/my-licenses"&gt;Quay lại Giấy phép của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>CNS_Message</name>
+                </fields>
+                <name>CouldNotSubmit</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Ảnh chỉ dành cho người có giấy phép&lt;/h2&gt;&lt;p&gt;Mẫu đơn này thêm ảnh được in trên giấy phép cá nhân. Thẩm mỹ viện, trường học và cơ sở không có ảnh trên giấy phép.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/my-licenses"&gt;Quay lại Giấy phép của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NA_Message</name>
+                </fields>
+                <name>NotAvailable</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Quý vị có một yêu cầu cập nhật ảnh đã lưu&lt;/h2&gt;&lt;p&gt;&lt;a target="_self" href="/LPI/s/continue-application?interviewId={!varT_SavedFormId}"&gt;&lt;b&gt;Tiếp tục yêu cầu cập nhật ảnh đã lưu&lt;/b&gt;&lt;/a&gt; để làm tiếp từ chỗ quý vị đã dừng. Đơn đã lưu được giữ 30 ngày kể từ lần cuối quý vị làm việc với đơn.&lt;/p&gt;&lt;p&gt;Hoặc bắt đầu lại. Đơn đã lưu, và mọi thứ đã tải lên, sẽ bị xóa.&lt;/p&gt;</fieldText>
+                    <name>SV_Message</name>
+                </fields>
+                <name>SavedApplication</name>
+                <nextOrFinishButtonLabel>Bắt đầu lại</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Ảnh của quý vị đã được gửi&lt;/h2&gt;&lt;p&gt;Nhân viên Hội đồng sẽ kiểm tra ảnh. Khi được chấp nhận, ảnh sẽ được in trên giấy phép của quý vị, kể cả khi In giấy phép của tôi. Cho đến lúc đó, giấy phép hiển thị ảnh Hội đồng đã có, hoặc không có ảnh.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/my-licenses"&gt;Quay lại Giấy phép của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>SUB_Message</name>
+                </fields>
+                <name>Submitted</name>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowCasePhotoUpdateRequest</fullName>
     </flowDefinitions>
     <flowDefinitions>
         <flows>

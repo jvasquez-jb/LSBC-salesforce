@@ -601,6 +601,10 @@
         <name>PortalPayLicenseHeading</name>
     </customLabels>
     <customLabels>
+        <label>Suba una foto reciente a color de su cara, tamaño pasaporte: fondo liso, sin sombrero ni lentes de sol. No una copia de su pasaporte o identificación. Cuando el personal de la Junta la acepte, aparecerá en sus licencias.</label>
+        <name>PortalPhotoUpdateIntro</name>
+    </customLabels>
+    <customLabels>
         <label>Esta licencia no se puede imprimir hasta que se levante una retención. Comuníquese con la Junta.</label>
         <name>PortalPrintLicenseHold</name>
     </customLabels>
@@ -2170,7 +2174,7 @@
             </choices>
             <screens>
                 <fields>
-                    <fieldText>&lt;p&gt;Sus licencias y permisos de la Junta. Cuando un inspector de la Junta lo visite, abra esta página en su teléfono y muéstrele el código QR de su licencia. El código abre su licencia en la página Verificar licencia de la Junta.&lt;/p&gt;&lt;p&gt;Puede imprimir una licencia vigente en papel común con Imprimir mi licencia.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Sus licencias y permisos de la Junta. Cuando un inspector de la Junta lo visite, abra esta página en su teléfono y muéstrele el código QR de su licencia. El código abre su licencia en la página Verificar licencia de la Junta.&lt;/p&gt;&lt;p&gt;Puede imprimir una licencia vigente en papel común con Imprimir mi licencia.&lt;/p&gt;&lt;p&gt;Su licencia muestra su foto. Para agregarla o cambiarla, use &lt;a target="_self" href="/LPI/s/update-my-photo"&gt;Actualizar mi foto&lt;/a&gt;. El personal de la Junta revisa una foto nueva antes de imprimirla.&lt;/p&gt;</fieldText>
                     <name>ML_Intro</name>
                 </fields>
                 <name>ShowLicenses</name>
@@ -2570,6 +2574,40 @@
             </screens>
         </flows>
         <fullName>ScreenFlowCaseNameChangeRequest</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <fieldText>&lt;p&gt;No se pudo enviar su foto. Inténtelo más tarde o comuníquese con la Junta.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/my-licenses"&gt;Volver a Mis licencias&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>CNS_Message</name>
+                </fields>
+                <name>CouldNotSubmit</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Fotos solo para titulares de licencia&lt;/h2&gt;&lt;p&gt;Este formulario agrega la foto impresa en una licencia individual. Los salones, escuelas e instalaciones no llevan foto en su licencia.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/my-licenses"&gt;Volver a Mis licencias&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>NA_Message</name>
+                </fields>
+                <name>NotAvailable</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Tiene una actualización de foto guardada&lt;/h2&gt;&lt;p&gt;&lt;a target="_self" href="/LPI/s/continue-application?interviewId={!varT_SavedFormId}"&gt;&lt;b&gt;Continúe su actualización de foto guardada&lt;/b&gt;&lt;/a&gt; para seguir donde la dejó. Las solicitudes guardadas se conservan 30 días desde la última vez que trabajó en ellas.&lt;/p&gt;&lt;p&gt;O empiece de nuevo. La guardada, y todo lo que haya subido, se borrará.&lt;/p&gt;</fieldText>
+                    <name>SV_Message</name>
+                </fields>
+                <name>SavedApplication</name>
+                <nextOrFinishButtonLabel>Empezar de nuevo</nextOrFinishButtonLabel>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Su foto fue enviada&lt;/h2&gt;&lt;p&gt;El personal de la Junta la revisará. Cuando la acepten, aparecerá en sus licencias, incluida Imprimir mi licencia. Hasta entonces, su licencia muestra la foto que la Junta ya tiene, o ninguna.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/my-licenses"&gt;Volver a Mis licencias&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>SUB_Message</name>
+                </fields>
+                <name>Submitted</name>
+            </screens>
+        </flows>
+        <fullName>ScreenFlowCasePhotoUpdateRequest</fullName>
     </flowDefinitions>
     <flowDefinitions>
         <flows>

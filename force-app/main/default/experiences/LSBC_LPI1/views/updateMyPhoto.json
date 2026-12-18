@@ -1,0 +1,116 @@
+{
+  "appPageId": "39740273-a4f0-4311-b732-31661924917d",
+  "componentName": "siteforce:sldsOneColLayout",
+  "dataProviders": [],
+  "id": "8fc5e87e-b07a-5ca3-a622-43cbfdd2db84",
+  "label": "Update My Photo",
+  "regions": [
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Update My Photo</h1>\n<p class=\"lsbc-page-intro\">Add or change the photo printed on your license. Board staff check it before it is used.</p>"
+          },
+          "componentName": "forceCommunity:richTextInline",
+          "id": "5d2b9fc6-9423-5ec4-9295-91d5abbf42cc",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {
+            "es": "deb19236-ead2-52fe-9c1d-0fdace5d2f11",
+            "vi": "c8066323-bd24-5687-bb9e-83cfd24a4833"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "deb19236-ead2-52fe-9c1d-0fdace5d2f11",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Actualizar mi foto</h1>\n<p class=\"lsbc-page-intro\">Agregue o cambie la foto impresa en su licencia. El personal de la Junta la revisa antes de usarla.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "c8066323-bd24-5687-bb9e-83cfd24a4833",
+              "renditionValue": {
+                "componentAttributes": {
+                  "richTextValue": "<!-- Page heading and one-line introduction -->\n<h1 class=\"lsbc-page-title\">Cập nhật ảnh của tôi</h1>\n<p class=\"lsbc-page-intro\">Thêm hoặc thay đổi ảnh in trên giấy phép của quý vị. Nhân viên Hội đồng kiểm tra ảnh trước khi sử dụng.</p>"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        }
+      ],
+      "id": "59992af6-5f14-5cf1-9c52-63350f71e253",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "flowArguments": "",
+            "flowName": "ScreenFlowCasePhotoUpdateRequest"
+          },
+          "componentName": "forceCommunity:flowCommunity",
+          "id": "627dac37-bbeb-52a7-8d3a-99d2a82dc2e2",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "f6891d74-f945-594b-ae0a-44bb22901c0f",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "id": "37980dbd-f481-5c53-97c0-a8a256077a98",
+      "regionName": "footer",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "customHeadTags": "",
+            "description": "",
+            "title": "Update My Photo"
+          },
+          "componentName": "forceCommunity:seoAssistant",
+          "id": "e1435754-ea45-5c57-ab2a-f8ac104204e3",
+          "renditionMap": {
+            "es": "c550fed2-efe2-5d1f-b293-b721a68f9bb3",
+            "vi": "1300c111-6023-596f-9fe1-77cba5ffa70b"
+          },
+          "type": "component",
+          "renditions": [
+            {
+              "id": "c550fed2-efe2-5d1f-b293-b721a68f9bb3",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Actualizar mi foto"
+                }
+              },
+              "type": "renditionComponent"
+            },
+            {
+              "id": "1300c111-6023-596f-9fe1-77cba5ffa70b",
+              "renditionValue": {
+                "componentAttributes": {
+                  "title": "Cập nhật ảnh của tôi"
+                }
+              },
+              "type": "renditionComponent"
+            }
+          ]
+        }
+      ],
+      "id": "07ab1a3f-6604-5ecf-a37c-223c2654d372",
+      "regionName": "sfdcHiddenRegion",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "custom-update-my-photo"
+}

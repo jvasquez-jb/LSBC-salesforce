@@ -313,6 +313,14 @@
         <value>www.lsbc.louisiana.gov</value>
     </labels>
     <labels>
+        <fullName>LicenseNoPhotoOnFile</fullName>
+        <categories>Licenses</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>License No Photo On File</shortDescription>
+        <value>No photo on file</value>
+    </labels>
+    <labels>
         <fullName>LicenseGovernorName</fullName>
         <categories>Licenses</categories>
         <language>en_US</language>
@@ -2056,5 +2064,21 @@
         <protected>false</protected>
         <shortDescription>License cannot print: not found</shortDescription>
         <value>This license can't be printed here. Open My Licenses and choose one of your own licenses.</value>
+    </labels>
+    <labels>
+        <fullName>PortalPrintLicenseNoPhoto</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Printed license: how to add a photo</shortDescription>
+        <value>Add your photo on the Board&apos;s portal: My Licenses, Update My Photo.</value>
+    </labels>
+    <labels>
+        <fullName>PortalPhotoUpdateIntro</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Update My Photo: upload instructions</shortDescription>
+        <value>Upload a current color photo of your face, passport size: plain background, no hat or sunglasses. Not a copy of your passport or ID. Once Board staff accept it, it prints on your licenses.</value>
     </labels>
 </CustomLabels>

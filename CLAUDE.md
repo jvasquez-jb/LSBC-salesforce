@@ -417,7 +417,16 @@ Still open:
   stock; the licence page's Print License button (`LicensePdfRecord`, one licence) and Mark Printed action show only while Ready to
   Print is ticked (16 Dec 2026). Both pages render component `LicenseSheets`; a `renderAs="pdf"` page's styles must sit in `<head>`
   (`part="style"`) or the PDF loses its layout; positions in inches in the component, nudged with `dx`/`dy`. Governor: custom label `LicenseGovernorName`.
-  The stub's wallet card is left blank (William, 18 Nov 2026); a $25 wallet duplicate waits for the Board. The licence carries the Verify License QR code, drawn server-side by Apex `QrEncoder`,
+  The stub's wallet card carries the photo, name, type, number and expiry (17 Dec 2026; blank before), positions in `LicenseSheets`, to be
+  checked on blank stock; a $25 wallet duplicate waits for the Board. Photo (17 Dec 2026, Erin): Apex `LicensePhoto`, the newest Accepted
+  Photo of Applicant image (jpg/png/gif) on the holder's Individual Applications or Cases, shown through the file's THUMB720BY480 rendition URL
+  (renders in the PDF for staff and portal users; the PDF renderer ignores max-width/max-height, so the box sets width and clips); none prints
+  "No photo on file" (`LicenseNoPhotoOnFile`; Print my license adds `PortalPrintLicenseNoPhoto`; both English, in `SKIP_LABELS`).
+  `SubflowDocumentChecklistGenerate` leaves the Photo of Applicant off Renewal and NewLicensure checklists when the person has an accepted photo
+  or a non-Rejected photo item made in the last day (several renewals together), or `varB_LeaveOutPhoto` (staff paper entry; the Renewal and
+  New Licensure forms pass `forB_IsStaffEntry`); the Renewal form shows its upload step when the draft has a photo item. Portal Update My Photo
+  (`ScreenFlowCasePhotoUpdateRequest`, `photoupdate.py`, `/update-my-photo`, linked in the My Licenses intro) makes a Case Type Photo Update
+  (template `PhotoUpdate`); `RecordTriggerDocumentChecklistItemAfterSave` closes it when its photo is accepted. The licence carries the Verify License QR code, drawn server-side by Apex `QrEncoder`,
   shown while `LicenseQrSetting.Default.IsEnabled__c` is ticked (on since 16 Dec 2026; production needs it ticked too).
 - Paths (Jonathan, 23 Nov 2026): `scripts/generators/paths.py` writes `pathAssistants/` (Individual Application and
   Business License Application per record type, `BusinessApplication<RecordType>` because Path names and labels are at most

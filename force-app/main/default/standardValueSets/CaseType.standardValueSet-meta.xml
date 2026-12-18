@@ -21,4 +21,9 @@
         <default>false</default>
         <label>Name Change</label>
     </standardValue>
+    <standardValue>
+        <fullName>Photo Update</fullName>
+        <default>false</default>
+        <label>Photo Update</label>
+    </standardValue>
 </StandardValueSet>
