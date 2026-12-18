@@ -510,7 +510,7 @@ Still open:
 - Public result cards (`publicSearchResults`, Find a School, Look Up a License, Verify License): flows pass the cards as JSON text. Flow
   formulas can't match a line break (`"\n"` is literal), so a two-line street broke the JSON and showed a count with no cards (15 Dec 2026);
   the component joins raw line breaks with ", " before parsing. Find a School searches by Program or by City (`S_SearchBy`), not both.
-  My Licenses (QR codes) is its own page `/my-licenses` in the profile menu, not a tab on My Applications.
+  My Licenses (QR codes) is its own page `/my-licenses`, in the main menu after My Applications (17 Dec 2026) and the profile menu, not a tab on My Applications.
   Find a School cards (17 Dec 2026): the card JSON carries `details` (address, email, website, programs, staff); View school
   details opens them in the same card, which then spans a full row of its own (closed cards in a row stay one height,
   phone or not; no turn animation; Jonathan, 17 Dec 2026); Back to summary closes them (hidden side `inert`, not laid out). Public

@@ -39,22 +39,29 @@
         <type>InternalLink</type>
     </navigationMenuItem>
     <navigationMenuItem>
-        <label>Fees</label>
+        <label>My Licenses</label>
         <position>5</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>/my-licenses</target>
+        <type>InternalLink</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Fees</label>
+        <position>6</position>
         <publiclyAvailable>false</publiclyAvailable>
         <target>/view-fees</target>
         <type>InternalLink</type>
     </navigationMenuItem>
     <navigationMenuItem>
         <label>Forms &amp; Resources</label>
-        <position>6</position>
+        <position>7</position>
         <publiclyAvailable>true</publiclyAvailable>
         <target>/forms-and-resources</target>
         <type>InternalLink</type>
     </navigationMenuItem>
     <navigationMenuItem>
         <label>File a Complaint</label>
-        <position>7</position>
+        <position>8</position>
         <publiclyAvailable>true</publiclyAvailable>
         <target>/file-a-complaint</target>
         <type>InternalLink</type>
