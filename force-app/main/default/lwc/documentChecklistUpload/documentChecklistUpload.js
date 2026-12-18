@@ -6,6 +6,7 @@ import removeFile from '@salesforce/apex/DocumentChecklistUploadController.remov
 import checkUploadedFile from '@salesforce/apex/DocumentChecklistUploadController.checkUploadedFile';
 import setIdentificationType from '@salesforce/apex/DocumentChecklistUploadController.setIdentificationType';
 import ALLOWED_TYPES from '@salesforce/label/c.DocumentUploadAllowedTypes';
+import L_FileLimit from '@salesforce/label/c.DocumentUploadFileLimit';
 import L_StatusNew from '@salesforce/label/c.PortalUploadStatusNew';
 import L_StatusPending from '@salesforce/label/c.PortalUploadStatusPending';
 import L_StatusAccepted from '@salesforce/label/c.PortalUploadStatusAccepted';
@@ -64,7 +65,7 @@ export default class DocumentChecklistUpload extends LightningElement {
     acceptedFormats = ALLOWED_TYPES.split(',').map((t) => '.' + t.trim().toLowerCase());
 
     // Fixed wording on the template, from custom labels.
-    label = { loading: L_Loading, boardNote: L_BoardNote, files: L_Files, yes: L_Yes, no: L_No, whichPlaceholder: L_WhichIdentificationPlaceholder, addAnother: L_AddAnotherFile, whichFile: L_WhichIdentificationFile, cancel: L_Cancel };
+    label = { loading: L_Loading, boardNote: L_BoardNote, files: L_Files, yes: L_Yes, no: L_No, whichPlaceholder: L_WhichIdentificationPlaceholder, addAnother: L_AddAnotherFile, whichFile: L_WhichIdentificationFile, cancel: L_Cancel, fileLimit: L_FileLimit };
 
     @track groups = [];
     loading = true;
@@ -81,6 +82,11 @@ export default class DocumentChecklistUpload extends LightningElement {
 
     get hasItems() {
         return this.groups.length > 0;
+    }
+
+    // The general file types and size, shown only when a row takes them: a photo row carries its own JPG or PNG note.
+    get showFileLimit() {
+        return this.groups.some((g) => g.rows.some((r) => !r.fileTypesNote));
     }
 
     get noItemsMessage() {

@@ -2,7 +2,8 @@
  * The file details check: after an upload, reads the hidden details stored inside the file (EXIF and XMP in photos,
  * the producer in PDFs, content credentials) and records on the checklist item what it found, for staff:
  *  - High: an AI-generated tag (C2PA content credentials, the "trained algorithmic media" source type, or an AI
- *    generator's name).
+ *    generator's name), or a JPG, PNG or PDF whose contents are not that kind of file (a PDF renamed .jpg gets past
+ *    the upload check, which reads only the name).
  *  - Medium: editing software recorded (Photoshop, GIMP, Canva and the like).
  *  - Low: no warning sign. A JPEG with no camera details, or a PNG (usually a screenshot), is noted in the review.
  *  - Not Checked: a payment receipt, or a file over 4 MB (the background job can hold about 12 MB, and the check
@@ -19,6 +20,12 @@ public without sharing class DocumentFileCheck implements Queueable {
         'Adobe Firefly', 'Imagen', 'Gemini' };
     private static final List<String> EDITOR_MARKERS = new List<String>{
         'Photoshop', 'GIMP', 'Canva', 'Pixelmator', 'Affinity Photo', 'Paint.NET', 'paint.net', 'Photopea', 'PicsArt', 'Fotor' };
+
+    // How each kind of file begins, in base64: JPG FF D8 FF, PNG 89 50 4E 47 0D 0A 1A 0A, PDF "%PDF-".
+    private static final Map<String, String> KIND_STARTS = new Map<String, String>{
+        'jpg' => '/9j/', 'jpeg' => '/9j/', 'png' => 'iVBORw0KGgo', 'pdf' => 'JVBERi0' };
+    private static final Map<String, String> KIND_NAMES = new Map<String, String>{
+        'jpg' => 'JPG', 'jpeg' => 'JPG', 'png' => 'PNG', 'pdf' => 'PDF' };
 
     private final Id itemId;
     private final Id contentDocumentId;
@@ -59,6 +66,11 @@ public without sharing class DocumentFileCheck implements Queueable {
     private static Result assess(String extension, Blob data) {
         String encoded = EncodingUtil.base64Encode(data);
         String ext = extension == null ? '' : extension.toLowerCase();
+        String kind = KIND_NAMES.get(ext);
+        if (kind != null && !encoded.startsWith(KIND_STARTS.get(ext))) {
+            return new Result('High', 'The file is named .' + ext + ' but is not a ' + kind + ' file: it may have been renamed. '
+                + 'Open it before accepting, and return it if it is not what was asked for.');
+        }
         List<String> ai = found(encoded, AI_MARKERS);
         if (!ai.isEmpty()) {
             return new Result('High', 'The file carries a tag that AI image tools add (' + String.join(ai, ', ')

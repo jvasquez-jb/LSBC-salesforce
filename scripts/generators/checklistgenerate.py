@@ -119,10 +119,19 @@ F.formula('forB_PhotoRuleApplies', 'Boolean',
 F.decision('DoesThePhotoRuleApply', 'Does the Photo Rule Apply?', [
     ('PhotoRule', 'Yes', [cond('forB_PhotoRuleApplies', 'EqualTo', BOOL(True))], 'GetHolderApplications', 'and')], 'LoopThroughTemplateItems')
 F.lookup('GetHolderApplications', "Get Person's Applications", 'IndividualApplication',
-         [('AccountId', 'EqualTo', REF('varT_AccountId'))], ['Id'], 'LoopThroughHolderApplications', sort=None)
+         [('AccountId', 'EqualTo', REF('varT_AccountId'))], ['Id', 'Status'], 'LoopThroughHolderApplications', sort=None)
 F.loop('LoopThroughHolderApplications', "Loop Through Person's Applications", 'GetHolderApplications', 'AddHolderApplicationId', 'GetHolderCases')
 F.assignment('AddHolderApplicationId', 'Add Application Id', [('varT_HolderRecordIds', 'Add', REF('LoopThroughHolderApplications.Id')),
-             ('varN_HolderRecords', 'Add', NUM(1))], 'LoopThroughHolderApplications')
+             ('varN_HolderRecords', 'Add', NUM(1))], 'IsTheApplicationClosedUnapproved')
+# A photo not yet reviewed counts only on an application still going: one on a Denied or Canceled application never gets
+# accepted, so it must not stop the next form asking.
+F.decision('IsTheApplicationClosedUnapproved', 'Is the Application Denied or Canceled?', [
+    ('ClosedUnapproved', 'Yes', [cond('LoopThroughHolderApplications.Status', 'EqualTo', STR('Denied')),
+                                 cond('LoopThroughHolderApplications.Status', 'EqualTo', STR('Canceled'))], 'LoopThroughHolderApplications', 'or')],
+    'AddOpenApplicationId')
+F.assignment('AddOpenApplicationId', 'Add Open Application Id', [('varT_OpenRecordIds', 'Add', REF('forT_OpenApplicationToken'))],
+             'LoopThroughHolderApplications')
+F.formula('forT_OpenApplicationToken', 'String', '";" & {!LoopThroughHolderApplications.Id}', "An application still going, for the list.")
 F.lookup('GetHolderCases', "Get Person's Cases", 'Case', [('AccountId', 'EqualTo', REF('varT_AccountId'))], ['Id'], 'LoopThroughHolderCases', sort=None)
 F.loop('LoopThroughHolderCases', "Loop Through Person's Cases", 'GetHolderCases', 'AddHolderCaseId', 'DoesThePersonHaveRecords')
 F.assignment('AddHolderCaseId', 'Add Case Id', [('varT_HolderRecordIds', 'Add', REF('LoopThroughHolderCases.Id')),
@@ -131,9 +140,11 @@ F.decision('DoesThePersonHaveRecords', 'Does the Person Have Applications or Cas
     ('HasRecords', 'Yes', [cond('varN_HolderRecords', 'GreaterThan', NUM(0))], 'GetPhotoItems', 'and')], 'LoopThroughTemplateItems')
 F.lookup('GetPhotoItems', "Get Person's Photo Items", 'DocumentChecklistItem',
          [('ParentRecordId', 'In', REF('varT_HolderRecordIds')), ('DocumentTypeId', 'EqualTo', REF('GetPhotoType.Id')),
-          ('Status', 'NotEqualTo', STR('Rejected'))], ['Id', 'Status', 'CreatedDate'], 'LoopThroughPhotoItems', sort=None)
-F.formula('forB_PhotoCounts', 'Boolean', 'OR(TEXT({!LoopThroughPhotoItems.Status}) = "Accepted", {!LoopThroughPhotoItems.CreatedDate} >= NOW() - 1)',
-          'True for an accepted photo, or a photo item made in the last day that was not returned (another application made with this one asks for it).')
+          ('Status', 'NotEqualTo', STR('Rejected'))], ['Id', 'Status', 'CreatedDate', 'ParentRecordId'], 'LoopThroughPhotoItems', sort=None)
+F.formula('forB_PhotoCounts', 'Boolean', 'OR(TEXT({!LoopThroughPhotoItems.Status}) = "Accepted", AND({!LoopThroughPhotoItems.CreatedDate} >= NOW() - 1, '
+          'OR(LEFT({!LoopThroughPhotoItems.ParentRecordId}, 3) = "500", CONTAINS({!varT_OpenRecordIds} & ";", ";" & {!LoopThroughPhotoItems.ParentRecordId} & ";"))))',
+          'True for an accepted photo, or a photo item made in the last day that was not returned, on a Case or an application not Denied '
+          'or Canceled (another application made with this one asks for it).')
 F.loop('LoopThroughPhotoItems', 'Loop Through Photo Items', 'GetPhotoItems', 'DoesThisPhotoCount', 'LoopThroughTemplateItems')
 F.decision('DoesThisPhotoCount', 'Does This Photo Count?', [
     ('Counts', 'Yes', [cond('forB_PhotoCounts', 'EqualTo', BOOL(True))], 'SetLeaveOutPhoto', 'and')], 'LoopThroughPhotoItems')
@@ -204,6 +215,7 @@ F.var('varB_LeaveOutPhoto', 'Boolean', 'True to leave out the Photo of Applicant
       'entering a paper form. The person can add a photo later from My Licenses (Update My Photo).', inp=True, default=BOOL(False))
 F.var('varB_PhotoOnFile', 'Boolean', 'True when the person has an accepted photo, or a photo item made in the last day that was not returned.', default=BOOL(False))
 F.var('varT_HolderRecordIds', 'String', "The Ids of the person's applications and Cases, where their photos are.", coll=True)
+F.var('varT_OpenRecordIds', 'String', "The person's applications not Denied or Canceled, each Id preceded by a semicolon.")
 F.var('varN_HolderRecords', 'Number', "How many applications and Cases the person has.", default=NUM(0), scale=0)
 F.var('varT_TemplateId', 'String', 'The template that applies.')
 F.var('varN_BestRank', 'Number', 'How specific the template picked so far is (lower is more specific). Templates are read oldest first, so of two equally specific templates the newer is kept.', default=NUM(9), scale=0)

@@ -2,8 +2,19 @@
 private class DocumentFileCheckTest {
 
     private static Blob fileWith(String hidden) {
-        // Some leading bytes so the marker lands at different alignments.
-        return Blob.valueOf('xx\u0001header ' + hidden + ' trailer');
+        // A JPG's first bytes, then some more so the marker lands at different alignments.
+        return EncodingUtil.convertFromHex('FFD8FFE0' + EncodingUtil.convertToHex(Blob.valueOf('xx\u0001header ' + hidden + ' trailer')));
+    }
+
+    @isTest
+    static void aFileThatIsNotWhatItsNameSaysIsHigh() {
+        Blob pdf = Blob.valueOf('%PDF-1.7 a document');
+        Assert.areEqual('High', DocumentFileCheck.assess('jpg', pdf).risk);
+        Assert.areEqual('High', DocumentFileCheck.assess('png', pdf).risk);
+        Assert.areEqual('Low', DocumentFileCheck.assess('pdf', pdf).risk);
+        Blob png = EncodingUtil.convertFromHex('89504E470D0A1A0A0000000D49484452');
+        Assert.areEqual('Low', DocumentFileCheck.assess('png', png).risk);
+        Assert.isTrue(DocumentFileCheck.assess('jpg', png).review.contains('not a JPG'));
     }
 
     @isTest

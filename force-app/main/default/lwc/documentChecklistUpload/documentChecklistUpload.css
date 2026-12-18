@@ -32,3 +32,7 @@
 @media (max-width: 600px) {
     .lsbc-row__upload { flex-basis: 100%; }
 }
+
+.lsbc-limit {
+    margin: 0 0 0.75rem;
+}

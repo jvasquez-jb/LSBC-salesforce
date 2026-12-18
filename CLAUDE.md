@@ -423,13 +423,13 @@ Still open:
   (renders in the PDF for staff and portal users; the PDF renderer ignores max-width/max-height, so the box sets width and clips); none prints
   "No photo on file" (`LicenseNoPhotoOnFile`; Print my license adds `PortalPrintLicenseNoPhoto`; both English, in `SKIP_LABELS`).
   `SubflowDocumentChecklistGenerate` leaves the Photo of Applicant off Renewal and NewLicensure checklists when the person has an accepted photo
-  or a non-Rejected photo item made in the last day (several renewals together), or `varB_LeaveOutPhoto` (staff paper entry; the Renewal and
+  or a non-Rejected photo item made in the last day on a Case or an application not Denied or Canceled (several renewals together), or `varB_LeaveOutPhoto` (staff paper entry; the Renewal and
   New Licensure forms pass `forB_IsStaffEntry`); the Renewal form shows its upload step when the draft has a photo item. Portal Update My Photo
   (`ScreenFlowCasePhotoUpdateRequest`, `photoupdate.py`, `/update-my-photo`, linked in the My Licenses intro) makes a Case Type Photo Update
   (template `PhotoUpdate`); `RecordTriggerDocumentChecklistItemAfterSave` closes it when its photo is accepted.
   A returned photo is replaced on the same Case: the form opens on the open Photo Update Case's upload when its item is Rejected,
   and shows a waiting message while it is pending (no second Case). Photo items take JPG/PNG only (`PHOTO_FILE_TYPES` in
-  `DocumentChecklistUploadController`, picker and server; note `PortalPhotoUpdateFileTypes`) (UAT D-162, D-163, 17 Dec 2026). The licence carries the Verify License QR code, drawn server-side by Apex `QrEncoder`,
+  `DocumentChecklistUploadController`, picker and server; note `PortalPhotoUpdateFileTypes`); the general limit line (`DocumentUploadFileLimit`) is shown by the upload component only when a row isn't a photo row (`disclaimer.py` keeps it out of `forT_Intro`) (UAT D-162, D-163, 17 Dec 2026). The licence carries the Verify License QR code, drawn server-side by Apex `QrEncoder`,
   shown while `LicenseQrSetting.Default.IsEnabled__c` is ticked (on since 16 Dec 2026; production needs it ticked too).
 - Paths (Jonathan, 23 Nov 2026): `scripts/generators/paths.py` writes `pathAssistants/` (Individual Application and
   Business License Application per record type, `BusinessApplication<RecordType>` because Path names and labels are at most
@@ -556,7 +556,7 @@ Still open:
   is deactivated by Apex `PortalLoginDeactivation` (future), because the application triggers can't take a Run
   Asynchronously path (formula start conditions). Status value On Hold is added in Setup (both objects, 30 Nov 2026). After 30 days On Hold an Individual Application is Denied (Jonathan: they failed to come in), a Business License Application Denied too (16 Dec 2026). A student's Identification files must include one that shows the date of birth (not only the Social Security card): the
   controller sets `identificationProblem` and the component's `validate()` stops Next.
-  Salesforce generative AI needs Data Cloud, which LSBC won't buy (30 Nov 2026): instead Apex `DocumentFileCheck` (queued after each upload passes the limit) reads the file's hidden details and sets `AuthenticityRisk__c` High (AI tag), Medium (editing software), Low, or Not Checked (receipts, files over 4 MB, the queueable's 12 MB heap). List view Documents Flagged for Review. Don't propose a paid ID verification service: it needs state procurement.
+  Salesforce generative AI needs Data Cloud, which LSBC won't buy (30 Nov 2026): instead Apex `DocumentFileCheck` (queued after each upload passes the limit) reads the file's hidden details and sets `AuthenticityRisk__c` High (AI tag, or a JPG/PNG/PDF whose bytes aren't that kind of file), Medium (editing software), Low, or Not Checked (receipts, files over 4 MB, the queueable's 12 MB heap). List view Documents Flagged for Review. Don't propose a paid ID verification service: it needs state procurement.
 - Portal languages (Jonathan, 1 Dec 2026; design 3.7): English, Español, Tiếng Việt, before go-live, portal only (emails,
   letters, licences, data and staff screens stay English), chosen by the applicant: header language selector
   (`forceCommunity:languagePicker`, added by `portaltheme.py`), Sign Up's optional language (label `PortalLanguageCode`

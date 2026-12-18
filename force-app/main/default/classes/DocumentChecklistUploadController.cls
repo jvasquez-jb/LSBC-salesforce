@@ -274,7 +274,9 @@ public with sharing class DocumentChecklistUploadController {
         }
         files.deleteLink(link);
         files.deleteDocument(contentDocumentId);
-        return System.Label.PortalUploadFileRefused.replace('{0}', doc.Title).replace('{1}', problem) + ' ' + System.Label.DocumentUploadFileLimit;
+        String refused = System.Label.PortalUploadFileRefused.replace('{0}', doc.Title).replace('{1}', problem);
+        // A photo row states its own types (JPG or PNG), so the general list would contradict it.
+        return problem == System.Label.PortalPhotoUpdateFileTypes ? refused : refused + ' ' + System.Label.DocumentUploadFileLimit;
     }
 
     /**

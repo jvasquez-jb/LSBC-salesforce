@@ -1,5 +1,5 @@
-"""Adds the fraud disclaimer to every screen of the portal application forms that no generator writes, and the upload
-limit text to the Documents screen.
+"""Adds the fraud disclaimer to every screen of the portal application forms that no generator writes, and takes the
+general upload limit out of the Documents screen's introduction.
 
 The nine Apply forms (and the subflows whose screens the forms show: applicant details, accommodation request, exam
 no-show notice, education, out-of-state licenses, documents, certification and payment) are maintained by hand
@@ -72,14 +72,17 @@ def patch_screens(root):
 
 
 def patch_upload_intro(root):
-    """Adds the upload limit to the Documents screen's introduction (both the receipt and the usual wording)."""
+    """Takes the general upload limit out of the Documents screen's introduction. The upload component shows it, and
+    only when a row on the screen takes the general file types: a photo row says JPG or PNG instead."""
     for formula in root.findall(Q('formulas')):
         if formula.findtext(Q('name')) != 'forT_Intro':
             continue
         expr = formula.find(Q('expression'))
-        if LIMIT in expr.text:
+        tail = f' & " " & {LIMIT}'
+        if not expr.text.endswith(tail):
             return False
-        expr.text = f'({expr.text}) & " " & {LIMIT}'
+        text = expr.text[:-len(tail)]
+        expr.text = text[1:-1] if text.startswith('(') and text.endswith(')') else text
         return True
     raise SystemExit('forT_Intro not found in SubflowDocumentChecklistUpload')
 
@@ -96,7 +99,7 @@ def main(outdir):
             continue
         body = ET.tostring(root, encoding='unicode', short_empty_elements=False)
         open(path, 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n' + body + '\n')
-        print(f'patched {api}: {n} screens' + (', upload limit text' if limit else ''))
+        print(f'patched {api}: {n} screens' + (', upload limit text removed' if limit else ''))
 
 
 if __name__ == '__main__':

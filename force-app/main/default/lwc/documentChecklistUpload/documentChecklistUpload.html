@@ -6,6 +6,7 @@
         <p class="lsbc-error" role="alert">{errorMessage}</p>
     </template>
     <template lwc:if={hasItems}>
+        <p lwc:if={showFileLimit} class="lsbc-limit">{label.fileLimit}</p>
         <template for:each={groups} for:item="group">
             <section key={group.name} class="lsbc-group">
                 <h3 class="lsbc-group__title">{group.name}</h3>
