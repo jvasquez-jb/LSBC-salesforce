@@ -581,7 +581,7 @@ Still open:
   `Business` (public unfiled folder; Lightning templates can't go in the classic `LSBCPortalEmails` folder) and sender label
   `NoReplyEmailAddress`; Reverse Allocation (`reverseallocation.py`, Finance only via matrix block `AllocationReversal`; when the fee is owed again it returns the application's accepted Payment Receipt item as Rejected and clears `Payment__c.ChecklistItem__c` on its payments, so the new receipt records a new payment) and
   repeat refunds (`PreviousRefundsAmount__c`); Record Payment on a school lists its students' fees and can leave an application
-  unpaid with an outstanding-documents task; portal My Holds (`portalholds.py`, labels `PortalHoldHowToClear<Category>`) and
+  unpaid with an outstanding-documents task; portal My Holds (`portalholds.py`, labels `PortalHoldHowToClear<Category>`; at the top of My Licenses, `views/myLicenses.json`, since 17 Dec 2026) and
   My Payments (`portalpayments.py`, Fees page); new hours entries need a student registration
   (`RecordTriggerTrainingCourseParticipantBeforeSave`, skipped with custom permission `SkipHoursRegistrationCheck`);
   sign-up path on `Contact.PortalSignUpPath__c` (new-to-Board sign-ups then changed to staff approval, above); own addresses read only on applications (`SubflowApplicantDetails`).
