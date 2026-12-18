@@ -466,6 +466,8 @@ Still open:
   On a phone (16 Dec 2026) a guest's masthead has two rows (menu and logo; then language, Sign up, Log in), keyed on the Log in
   button with `:has()`; logged-in users keep one row. Board News lists its six documents full width with no carousel controls:
   the carousel's `slidesToShow` has no phone setting, and changing slide widths breaks its paging.
+  Menu (17 Dec 2026): 28px before each item, no flex gap, `safe center` (the component counts item widths, not a gap; plain centring cut
+  off Home at the left); at 1280px English shows all but Forms & Resources and File a Complaint, Spanish and Vietnamese the same.
   Every page and panel is the page colour, login pages and form panels included; only the home hero and footer are black. Fonts from
   `PortalFonts`. Icon links carry `?v=2`: raise it when the icons change, or browsers keep the old ones.
 - Board Documents and Publications (portal home): enhanced CMS workspace LSBC Portal Content, channel LSBC LPI

@@ -49,9 +49,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .themeHeaderBottomRow { border-top: 1px solid var(--lsbc-rule); }
 .themeHeaderBottomRowInner { justify-content: center !important; }
 .themeNav, .themeNav > div, .comm-navigation { width: auto !important; }
-.comm-navigation .visible-links { justify-content: center !important; align-items: center !important; gap: 0.5rem; }
+.comm-navigation .visible-links { justify-content: safe center !important; align-items: center !important; gap: 0 !important; }
+/* Item spacing (17 Dec 2026): the component puts 60px before each item, which sent My Licenses and Fees under More at laptop width (more so in Spanish
+   and Vietnamese); 28px keeps the row airy and fits them. No flex gap: the component counts item widths but not a gap, so a gap pushed More off the right edge. */
+.comm-navigation__top-level-item:not(:first-child) { padding-left: 28px !important; }
 .comm-navigation__top-level-item-link, .comm-navigation__top-level-item-link:hover, .comm-navigation__top-level-item-link:focus,
-.comm-navigation__top-level-item button, .comm-navigation .slds-button { background: transparent !important; color: var(--lsbc-ink) !important; font: 500 12px/1 var(--lsbc-sans) !important; letter-spacing: 0.16em !important; text-transform: uppercase !important; text-shadow: none !important; }
+.comm-navigation__top-level-item button, .comm-navigation .slds-button { background: transparent !important; color: var(--lsbc-ink) !important; font: 500 12px/1 var(--lsbc-sans) !important; letter-spacing: 0.12em !important; text-transform: uppercase !important; text-shadow: none !important; }
 .comm-navigation__top-level-item-link:hover { text-decoration: underline; text-underline-offset: 6px; }
 .comm-navigation__top-level-item-link--active { box-shadow: none !important; text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: 8px !important; }
 .comm-navigation__top-level-item-link--active::after, .comm-navigation__top-level-item-link--active::before { display: none !important; }
