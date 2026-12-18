@@ -260,6 +260,10 @@ private class DocumentChecklistUploadControllerTest {
         Assert.isNull(DocumentChecklistUploadController.uploadProblem('PDF', 1000), 'Extensions are compared ignoring case');
         Assert.isNotNull(DocumentChecklistUploadController.uploadProblem('pdf', justOver), 'A file over the maximum is refused');
         Assert.isNotNull(DocumentChecklistUploadController.uploadProblem(null, 1000), 'A file with no extension is refused');
+        Assert.isNotNull(DocumentChecklistUploadController.uploadProblem('pdf', 1000, 'PhotoOfApplicant'), 'A photo must be an image: it prints on the license');
+        Assert.isNotNull(DocumentChecklistUploadController.uploadProblem('heic', 1000, 'PhotoOfApplicant'), 'A HEIC photo would not print');
+        Assert.isNull(DocumentChecklistUploadController.uploadProblem('JPG', 1000, 'PhotoOfApplicant'));
+        Assert.isNull(DocumentChecklistUploadController.uploadProblem('pdf', 1000, 'ProofOfAddress'), 'Other documents keep the usual types');
     }
 
     private static DocumentChecklistItem identificationItem(Id appId, String documentType) {

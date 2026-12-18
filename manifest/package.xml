@@ -638,7 +638,9 @@
         <members>PortalNotOnFile</members>
         <members>PortalNotYetNumbered</members>
         <members>PortalPayLicenseHeading</members>
+        <members>PortalPhotoUpdateFileTypes</members>
         <members>PortalPhotoUpdateIntro</members>
+        <members>PortalPhotoUpdateReturnedIntro</members>
         <members>PortalPrintLicenseHold</members>
         <members>PortalPrintLicenseNoPhoto</members>
         <members>PortalPrintLicenseNotCurrent</members>

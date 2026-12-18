@@ -65,8 +65,8 @@ formula('forT_Status', 'String', 'TEXT({!LoopThroughLicenses.Status})', 'The lic
 INTRO = ('<p>Your licenses and permits from the Board. When a Board inspector visits, open this page on your phone and show '
          'them the QR code for your license. The code opens your license on the Board\'s Verify License page.</p>'
          '<p>You can print a current license on plain paper with Print my license.</p>'
-         '<p>Your license shows your photo. To add or change it, use <a target="_self" href="/LPI/s/update-my-photo">Update My Photo</a>. '
-         'Board staff check a new photo before it prints.</p>')
+         '<p>Your printed license carries the photo the Board has accepted for you. To add or change it, use '
+         '<a target="_self" href="/LPI/s/update-my-photo">Update My Photo</a>. Board staff check a new photo before it prints.</p>')
 screen('ShowLicenses', 'My Licenses', [
     display('ML_Intro', INTRO),
     '<fields><name>ML_Cards</name><extensionName>c:licenseQrCode</extensionName><fieldType>ComponentInstance</fieldType>'

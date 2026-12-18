@@ -196,9 +196,11 @@ export default class DocumentChecklistUpload extends LightningElement {
         // Upload boxes: the original item while it has no file (New or Returned), and each empty extra item, which
         // also has Cancel. A Pending or Accepted item already holds its file, even when the portal user can't see it.
         const slots = [];
+        // A row with its own file types (a photo: images only) narrows the picker; the server checks again.
+        const accept = item.fileTypes ? item.fileTypes.split(',').map((t) => '.' + t.trim()) : this.acceptedFormats;
         const slot = (i, label, isExtra) => ({
             itemId: i.id, label, isExtra, asksType, typeOptions, typeValue: i.identificationType,
-            needsType: asksType && !i.identificationType
+            needsType: asksType && !i.identificationType, accept
         });
         if (OPEN.has(item.status) && !hasFile(item)) slots.push(slot(item, item.name, false));
         extraItems.forEach((i) => {

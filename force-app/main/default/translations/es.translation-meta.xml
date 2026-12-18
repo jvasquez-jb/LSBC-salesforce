@@ -601,8 +601,16 @@
         <name>PortalPayLicenseHeading</name>
     </customLabels>
     <customLabels>
+        <label>La foto debe ser una imagen JPG o PNG.</label>
+        <name>PortalPhotoUpdateFileTypes</name>
+    </customLabels>
+    <customLabels>
         <label>Suba una foto reciente a color de su cara, tamaño pasaporte: fondo liso, sin sombrero ni lentes de sol. No una copia de su pasaporte o identificación. Cuando el personal de la Junta la acepte, aparecerá en sus licencias.</label>
         <name>PortalPhotoUpdateIntro</name>
+    </customLabels>
+    <customLabels>
+        <label>La Junta devolvió la foto que usted envió. Si dejó una nota, aparece abajo. Use Reemplazar archivo para subir una foto nueva de su cara: una foto reciente a color, tamaño pasaporte, fondo liso, sin sombrero ni lentes de sol. Solo JPG o PNG.</label>
+        <name>PortalPhotoUpdateReturnedIntro</name>
     </customLabels>
     <customLabels>
         <label>Esta licencia no se puede imprimir hasta que se levante una retención. Comuníquese con la Junta.</label>
@@ -2174,7 +2182,7 @@
             </choices>
             <screens>
                 <fields>
-                    <fieldText>&lt;p&gt;Sus licencias y permisos de la Junta. Cuando un inspector de la Junta lo visite, abra esta página en su teléfono y muéstrele el código QR de su licencia. El código abre su licencia en la página Verificar licencia de la Junta.&lt;/p&gt;&lt;p&gt;Puede imprimir una licencia vigente en papel común con Imprimir mi licencia.&lt;/p&gt;&lt;p&gt;Su licencia muestra su foto. Para agregarla o cambiarla, use &lt;a target="_self" href="/LPI/s/update-my-photo"&gt;Actualizar mi foto&lt;/a&gt;. El personal de la Junta revisa una foto nueva antes de imprimirla.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Sus licencias y permisos de la Junta. Cuando un inspector de la Junta lo visite, abra esta página en su teléfono y muéstrele el código QR de su licencia. El código abre su licencia en la página Verificar licencia de la Junta.&lt;/p&gt;&lt;p&gt;Puede imprimir una licencia vigente en papel común con Imprimir mi licencia.&lt;/p&gt;&lt;p&gt;Su licencia impresa lleva la foto que la Junta aceptó para usted. Para agregarla o cambiarla, use &lt;a target="_self" href="/LPI/s/update-my-photo"&gt;Actualizar mi foto&lt;/a&gt;. El personal de la Junta revisa una foto nueva antes de imprimirla.&lt;/p&gt;</fieldText>
                     <name>ML_Intro</name>
                 </fields>
                 <name>ShowLicenses</name>
@@ -2590,6 +2598,20 @@
                     <name>NA_Message</name>
                 </fields>
                 <name>NotAvailable</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Su foto nueva fue enviada&lt;/h2&gt;&lt;p&gt;El personal de la Junta la revisará. Cuando la acepten, aparecerá en sus licencias, incluida Imprimir mi licencia.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/my-licenses"&gt;Volver a Mis licencias&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>RS_Message</name>
+                </fields>
+                <name>PhotoResent</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Su foto se está revisando&lt;/h2&gt;&lt;p&gt;El personal de la Junta está revisando la foto que usted envió. Cuando la acepten, aparecerá en sus licencias. Si la devuelven, regrese a esta página para enviar una nueva.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/my-licenses"&gt;Volver a Mis licencias&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>PW_Message</name>
+                </fields>
+                <name>PhotoWaiting</name>
             </screens>
             <screens>
                 <fields>

@@ -67,7 +67,16 @@ public with sharing class DocumentChecklistUploadController {
         // On an Identification row's original item: why the applicant can't continue yet (a file whose form isn't
         // chosen, or a student's files that don't show the date of birth). Blank when the row is fine.
         @AuraEnabled public String identificationProblem;
+        // The file types this row's upload box takes, when narrower than the upload limit (a photo: image files only, so
+        // it can print on the license), and the line saying so. Blank for every other row.
+        @AuraEnabled public String fileTypes;
+        @AuraEnabled public String fileTypesNote;
     }
+
+    // Photo of Applicant: the license prints only an image, so the upload box takes only these (and the server refuses
+    // anything else). A phone's HEIC photo is turned into a JPG by the phone when the box asks for images.
+    private static final String PHOTO_TYPE = 'PhotoOfApplicant';
+    private static final Set<String> PHOTO_FILE_TYPES = new Set<String>{ 'jpg', 'jpeg', 'png' };
 
     /**
      * @param applicationId the Individual Application or Business License Application
@@ -106,6 +115,10 @@ public with sharing class DocumentChecklistUploadController {
             if (!i.identificationChoices.isEmpty() && String.isNotBlank(d.IdentificationDocumentType__c)
                     && !d.IdentificationDocumentType__c.contains(';')) {
                 i.identificationType = d.IdentificationDocumentType__c;
+            }
+            if (d.DocumentType?.DeveloperName == PHOTO_TYPE) {
+                i.fileTypes = String.join(new List<String>(PHOTO_FILE_TYPES), ',');
+                i.fileTypesNote = System.Label.PortalPhotoUpdateFileTypes;
             }
             documentTypes.put(d.Id, d.DocumentType?.DeveloperName);
             items.put(i.id, i);
@@ -253,7 +266,7 @@ public with sharing class DocumentChecklistUploadController {
         ContentDocumentLink link = files.link(item.Id, contentDocumentId);
         if (link == null) return null;
         ContentDocument doc = [SELECT Id, Title, FileExtension, ContentSize FROM ContentDocument WHERE Id = :contentDocumentId];
-        String problem = uploadProblem(doc.FileExtension, doc.ContentSize);
+        String problem = uploadProblem(doc.FileExtension, doc.ContentSize, item.DocumentType?.DeveloperName);
         if (problem == null) {
             // The file details check reads the file in the background and records what it finds for staff.
             System.enqueueJob(new DocumentFileCheck(item.Id, contentDocumentId));
@@ -317,6 +330,13 @@ public with sharing class DocumentChecklistUploadController {
         'DriversLicenseOrStateId', 'Passport', SOCIAL_SECURITY_CARD, 'MilitaryId', BIRTH_CERTIFICATE };
 
     // Why a file breaks the upload limit, or null when it is within it.
+    @TestVisible
+    private static String uploadProblem(String extension, Integer sizeInBytes, String documentType) {
+        String ext = extension == null ? '' : extension.toLowerCase();
+        if (documentType == PHOTO_TYPE && !PHOTO_FILE_TYPES.contains(ext)) return System.Label.PortalPhotoUpdateFileTypes;
+        return uploadProblem(extension, sizeInBytes);
+    }
+
     @TestVisible
     private static String uploadProblem(String extension, Integer sizeInBytes) {
         Set<String> allowed = new Set<String>();

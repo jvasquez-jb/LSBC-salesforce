@@ -8,7 +8,8 @@ none; this form lets a licensee add or change it at any time. Linked from My Lic
 It follows the portal form pattern (as Change My Address): a draft holds the photo until the licensee certifies, then the
 form creates a Case (Origin Web, Type Photo Update) in the General Inquiries queue and moves the photo to it. Staff check
 the photo on the Case's checklist: accepting it closes the Case (Record-Trigger: Document Checklist Item After Save) and it
-prints from then on; returning it leaves the Case open. A saved request is offered to continue, abandoned drafts are
+prints from then on; returning it leaves the Case open, and the form then asks for a replacement on that Case (a photo
+waiting for review gets a message, not a second request). A saved request is offered to continue, abandoned drafts are
 discarded (at most three per start), and the last screen links back to My Licenses (Finish would restart the form).
 Person accounts only.
 """
@@ -46,7 +47,31 @@ F.lookup('GetRunningUser', 'Get Running User', 'User', [('Id', 'EqualTo', REF('$
 F.lookup('GetApplicant', 'Get Applicant', 'Account', [('Id', 'EqualTo', REF('GetRunningUser.AccountId'))],
          ['Id', 'Name', 'IsPersonAccount', 'PersonContactId'], 'IsTheApplicantAPerson', first=True, sort=None)
 F.decision('IsTheApplicantAPerson', 'Is the Applicant a Person?', [
-    ('Person', 'Yes', [cond('GetApplicant.IsPersonAccount', 'EqualTo', BOOL(True))], 'GetEarlierDrafts', 'and')], 'NotAvailable')
+    ('Person', 'Yes', [cond('GetApplicant.IsPersonAccount', 'EqualTo', BOOL(True))], 'GetOpenPhotoCase', 'and')], 'NotAvailable')
+
+# A photo sent earlier and still open: waiting for review, or returned. A returned photo is replaced on the same Case
+# (the portal lists applications, not Cases, so this is where the licensee finds it); a new request isn't opened beside it.
+F.lookup('GetOpenPhotoCase', 'Get Open Photo Update Case', 'Case', [
+    ('AccountId', 'EqualTo', REF('GetApplicant.Id')), ('Type', 'EqualTo', STR('Photo Update')), ('IsClosed', 'EqualTo', BOOL(False))],
+    ['Id', 'CaseNumber', 'CreatedDate'], 'IsThereAnOpenPhotoCase', first=True)
+F.els['recordLookups'][-1] = F.els['recordLookups'][-1].replace('<sortOrder>Asc</sortOrder>', '<sortOrder>Desc</sortOrder>')
+F.decision('IsThereAnOpenPhotoCase', 'Is There an Open Photo Update?', [
+    ('OpenCase', 'Yes', [cond('GetOpenPhotoCase.Id', 'IsNull', BOOL(False))], 'GetSentPhoto', 'and')], 'GetEarlierDrafts')
+F.lookup('GetSentPhoto', 'Get Sent Photo', 'DocumentChecklistItem', [
+    ('ParentRecordId', 'EqualTo', REF('GetOpenPhotoCase.Id')), ('PrimaryChecklistItem__c', 'IsNull', BOOL(True))],
+    ['Id', 'Status'], 'WasThePhotoReturned', first=True, sort=None)
+F.decision('WasThePhotoReturned', 'Was the Photo Returned?', [
+    ('Returned', 'Returned', [cond('GetSentPhoto.Status', 'EqualTo', STR('Rejected'))], 'ReplaceReturnedPhoto', 'and'),
+    ('Waiting', 'Waiting for review', [cond('GetSentPhoto.Id', 'IsNull', BOOL(False))], 'PhotoWaiting', 'and')], 'GetEarlierDrafts', 'No photo on it')
+subflow('ReplaceReturnedPhoto', 'Replace Returned Photo', 'SubflowDocumentChecklistUpload', [
+    ('varB_IsStaffEntry', BOOL(False)), ('varT_ApplicationId', REF('GetOpenPhotoCase.Id')),
+    ('varT_IntroText', REF('$Label.PortalPhotoUpdateReturnedIntro'))], 'PhotoResent')
+end_screen('PhotoResent', 'Photo Resent', 'RS',
+    '<h2>Your new photo has been sent</h2><p>Board staff will check it. Once it is accepted, it prints on your licenses, '
+    'including Print my license.</p>')
+end_screen('PhotoWaiting', 'Photo Waiting', 'PW',
+    '<h2>Your photo is being checked</h2><p>Board staff are checking the photo you sent. Once they accept it, it prints on your '
+    'licenses. If they return it, come back to this page to send a new one.</p>')
 end_screen('NotAvailable', 'Not Available', 'NA',
     '<h2>Photos for licensees only</h2><p>This form adds the photo printed on an individual license. Salons, schools and '
     'facilities have no photo on their license.</p>')
@@ -143,7 +168,8 @@ desc = ('Screen Flow: Case Photo Update Request. Portal form Update My Photo (pa
         'a licensee uploads a photo of their face (a Photo of Applicant checklist item) for their printed license and certifies. '
         'The photo waits on a draft until they certify; then the form creates a Case (Origin Web, Type Photo Update) in the '
         'General Inquiries queue, moves the photo to it and deletes the draft. Staff accepting the photo closes the Case and the '
-        'photo prints from then on (the newest accepted photo is used); returning it leaves the Case open. Like the other forms, '
+        'photo prints from then on (the newest accepted photo is used); returning it leaves the Case open, and the next time the licensee '
+        'opens the form it asks them to replace the returned photo on that Case (a photo waiting for review gets a message instead of a second request). Like the other forms, '
         'the draft holds the saved-form link, a saved request is offered to continue, abandoned drafts are discarded (at most '
         'three per start), and the last screen links back to My Licenses. Person accounts only. Runs in system context like the '
         'other portal forms.')

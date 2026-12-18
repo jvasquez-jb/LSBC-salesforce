@@ -426,7 +426,10 @@ Still open:
   or a non-Rejected photo item made in the last day (several renewals together), or `varB_LeaveOutPhoto` (staff paper entry; the Renewal and
   New Licensure forms pass `forB_IsStaffEntry`); the Renewal form shows its upload step when the draft has a photo item. Portal Update My Photo
   (`ScreenFlowCasePhotoUpdateRequest`, `photoupdate.py`, `/update-my-photo`, linked in the My Licenses intro) makes a Case Type Photo Update
-  (template `PhotoUpdate`); `RecordTriggerDocumentChecklistItemAfterSave` closes it when its photo is accepted. The licence carries the Verify License QR code, drawn server-side by Apex `QrEncoder`,
+  (template `PhotoUpdate`); `RecordTriggerDocumentChecklistItemAfterSave` closes it when its photo is accepted.
+  A returned photo is replaced on the same Case: the form opens on the open Photo Update Case's upload when its item is Rejected,
+  and shows a waiting message while it is pending (no second Case). Photo items take JPG/PNG only (`PHOTO_FILE_TYPES` in
+  `DocumentChecklistUploadController`, picker and server; note `PortalPhotoUpdateFileTypes`) (UAT D-162, D-163, 17 Dec 2026). The licence carries the Verify License QR code, drawn server-side by Apex `QrEncoder`,
   shown while `LicenseQrSetting.Default.IsEnabled__c` is ticked (on since 16 Dec 2026; production needs it ticked too).
 - Paths (Jonathan, 23 Nov 2026): `scripts/generators/paths.py` writes `pathAssistants/` (Individual Application and
   Business License Application per record type, `BusinessApplication<RecordType>` because Path names and labels are at most

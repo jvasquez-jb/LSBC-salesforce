@@ -191,7 +191,7 @@ def read_sheet():
 def write_sheet(rows):
     os.makedirs(os.path.dirname(SHEET), exist_ok=True)
     with open(SHEET, 'w', newline='', encoding='utf-8') as fh:
-        w = csv.DictWriter(fh, fieldnames=['Key', 'English', 'Spanish', 'Vietnamese'])
+        w = csv.DictWriter(fh, fieldnames=['Key', 'English', 'Spanish', 'Vietnamese'], lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
 

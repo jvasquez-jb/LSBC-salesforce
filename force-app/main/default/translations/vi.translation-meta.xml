@@ -601,8 +601,16 @@
         <name>PortalPayLicenseHeading</name>
     </customLabels>
     <customLabels>
+        <label>Ảnh phải là tệp hình JPG hoặc PNG.</label>
+        <name>PortalPhotoUpdateFileTypes</name>
+    </customLabels>
+    <customLabels>
         <label>Tải lên một ảnh màu gần đây chụp khuôn mặt của quý vị, cỡ ảnh hộ chiếu: phông nền trơn, không đội mũ hay đeo kính râm. Không phải bản sao hộ chiếu hay giấy tờ tùy thân. Khi nhân viên Hội đồng chấp nhận, ảnh sẽ được in trên giấy phép của quý vị.</label>
         <name>PortalPhotoUpdateIntro</name>
+    </customLabels>
+    <customLabels>
+        <label>Hội đồng đã trả lại ảnh quý vị gửi. Nếu Hội đồng có ghi chú, ghi chú ở bên dưới. Dùng Thay tệp để tải lên ảnh mới chụp khuôn mặt của quý vị: ảnh màu gần đây, cỡ ảnh hộ chiếu, phông nền trơn, không đội mũ hay đeo kính râm. Chỉ JPG hoặc PNG.</label>
+        <name>PortalPhotoUpdateReturnedIntro</name>
     </customLabels>
     <customLabels>
         <label>Không thể in giấy phép này cho đến khi lệnh giữ được gỡ bỏ. Hãy liên hệ với Hội đồng.</label>
@@ -2174,7 +2182,7 @@
             </choices>
             <screens>
                 <fields>
-                    <fieldText>&lt;p&gt;Giấy phép và chứng chỉ hành nghề của quý vị do Hội đồng cấp. Khi thanh tra viên của Hội đồng đến kiểm tra, hãy mở trang này trên điện thoại và cho họ xem mã QR của giấy phép. Mã này mở giấy phép của quý vị trên trang Xác minh giấy phép của Hội đồng.&lt;/p&gt;&lt;p&gt;Quý vị có thể in giấy phép còn hiệu lực trên giấy thường bằng nút In giấy phép của tôi.&lt;/p&gt;&lt;p&gt;Giấy phép của quý vị có in ảnh của quý vị. Để thêm hoặc thay đổi ảnh, hãy dùng &lt;a target="_self" href="/LPI/s/update-my-photo"&gt;Cập nhật ảnh của tôi&lt;/a&gt;. Nhân viên Hội đồng kiểm tra ảnh mới trước khi in.&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Giấy phép và chứng chỉ hành nghề của quý vị do Hội đồng cấp. Khi thanh tra viên của Hội đồng đến kiểm tra, hãy mở trang này trên điện thoại và cho họ xem mã QR của giấy phép. Mã này mở giấy phép của quý vị trên trang Xác minh giấy phép của Hội đồng.&lt;/p&gt;&lt;p&gt;Quý vị có thể in giấy phép còn hiệu lực trên giấy thường bằng nút In giấy phép của tôi.&lt;/p&gt;&lt;p&gt;Giấy phép in của quý vị mang ảnh mà Hội đồng đã chấp nhận cho quý vị. Để thêm hoặc thay đổi ảnh, hãy dùng &lt;a target="_self" href="/LPI/s/update-my-photo"&gt;Cập nhật ảnh của tôi&lt;/a&gt;. Nhân viên Hội đồng kiểm tra ảnh mới trước khi in.&lt;/p&gt;</fieldText>
                     <name>ML_Intro</name>
                 </fields>
                 <name>ShowLicenses</name>
@@ -2590,6 +2598,20 @@
                     <name>NA_Message</name>
                 </fields>
                 <name>NotAvailable</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Ảnh mới của quý vị đã được gửi&lt;/h2&gt;&lt;p&gt;Nhân viên Hội đồng sẽ kiểm tra ảnh. Khi được chấp nhận, ảnh sẽ được in trên giấy phép của quý vị, kể cả khi In giấy phép của tôi.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/my-licenses"&gt;Quay lại Giấy phép của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>RS_Message</name>
+                </fields>
+                <name>PhotoResent</name>
+            </screens>
+            <screens>
+                <fields>
+                    <fieldText>&lt;h2&gt;Ảnh của quý vị đang được kiểm tra&lt;/h2&gt;&lt;p&gt;Nhân viên Hội đồng đang kiểm tra ảnh quý vị đã gửi. Khi được chấp nhận, ảnh sẽ được in trên giấy phép của quý vị. Nếu ảnh bị trả lại, hãy quay lại trang này để gửi ảnh mới.&lt;/p&gt;&lt;p&gt;&lt;a class="lsbc-button" target="_self" href="/LPI/s/my-licenses"&gt;Quay lại Giấy phép của tôi&lt;/a&gt;&lt;/p&gt;</fieldText>
+                    <name>PW_Message</name>
+                </fields>
+                <name>PhotoWaiting</name>
             </screens>
             <screens>
                 <fields>

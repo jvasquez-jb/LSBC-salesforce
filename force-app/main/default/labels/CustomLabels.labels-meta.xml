@@ -2081,4 +2081,20 @@
         <shortDescription>Update My Photo: upload instructions</shortDescription>
         <value>Upload a current color photo of your face, passport size: plain background, no hat or sunglasses. Not a copy of your passport or ID. Once Board staff accept it, it prints on your licenses.</value>
     </labels>
+    <labels>
+        <fullName>PortalPhotoUpdateFileTypes</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Photo upload: image files only</shortDescription>
+        <value>A photo must be a JPG or PNG image.</value>
+    </labels>
+    <labels>
+        <fullName>PortalPhotoUpdateReturnedIntro</fullName>
+        <categories>Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Update My Photo: photo returned</shortDescription>
+        <value>The Board returned the photo you sent. If they left a note, it is below. Use Replace file to upload a new photo of your face: a current color photo, passport size, plain background, no hat or sunglasses. JPG or PNG only.</value>
+    </labels>
 </CustomLabels>
